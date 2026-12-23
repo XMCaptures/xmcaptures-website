@@ -50,3 +50,11 @@ You can add your own boxes anywhere — no code needed:
 8. Publish, wait ~1 minute, refresh the site
 
 Honest limit: this is form-based blocks in set spots (top/middle/bottom), not a free drag-anywhere canvas like Pixieset. That keeps the Mockup 4 layout clean and mobile-safe while you add/move/resize boxes yourself.
+
+## SEO, sharing, analytics
+- Google/share title, description, and share photo are editable in /admin → Site / Contact / Links.
+- `robots.txt`, `sitemap.xml`, favicon, and local-business info (address/hours) are included. Canonical/share URLs use xmcaptures-site.pages.dev — update them when xmcaptures.com is linked.
+- Analytics: paste a Google Analytics GA4 ID (G-…) or Plausible domain in /admin to turn it on. Blank = nothing loads, no tracking.
+
+## Backup / undo (GitHub history)
+Every Publish in /admin is saved as a version in GitHub (XMCaptures/xmcaptures-website → Commits). To undo a bad edit: open the repo Commits list, find the version before the mistake, and ask Genie to revert to it — or restore the old text/photo in /admin and Publish again. Nothing is lost.

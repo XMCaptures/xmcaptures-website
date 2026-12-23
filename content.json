@@ -7,7 +7,12 @@
     "hours": "Mon–Fri 3pm–6pm · Sat–Sun 11:30am–6:30pm",
     "facebook": "https://www.facebook.com/XMCaptures",
     "bookingPhotography": "https://xmcaptures.pixieset.com/booking/Photography",
-    "bookingPhotobooth": "https://xmcaptures.pixieset.com/booking/photobooth-booking"
+    "bookingPhotobooth": "https://xmcaptures.pixieset.com/booking/photobooth-booking",
+    "seoTitle": "XMCaptures — Photography & PhotoBooth in Saint Paul",
+    "seoDescription": "XMCaptures — Photography from $100 and PhotoBooth from $200 in Saint Paul, MN. Sor (Xob) & Mai Lee at Hmong Village, Booth #49. Prices up front, easy booking.",
+    "shareImage": "/images/photo-007b3279.svg",
+    "analyticsGa4": "",
+    "analyticsPlausibleDomain": ""
   },
   "hero": {
     "image": "/images/photo-007b3279.svg",
@@ -134,84 +139,96 @@
       "caption": "Family portrait",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Family portrait"
     },
     {
       "image": "/images/photo-7c2e64ee.svg",
       "caption": "Graduation",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Graduation"
     },
     {
       "image": "/images/photo-a3b8fce6.svg",
       "caption": "Big family",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Big family"
     },
     {
       "image": "/images/photo-21e59391.svg",
       "caption": "Couples",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Couples"
     },
     {
       "image": "/images/photo-b91b7f60.svg",
       "caption": "Wedding day",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Wedding day"
     },
     {
       "image": "/images/photo-f25d7f5d.svg",
       "caption": "New baby",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "New baby"
     },
     {
       "image": "/images/photo-448cbdda.svg",
       "caption": "Headshots",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Headshots"
     },
     {
       "image": "/images/photo-eaeadeb3.svg",
       "caption": "Senior portraits",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Senior portraits"
     },
     {
       "image": "/images/photo-4b91d489.svg",
       "caption": "Maternity",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Maternity"
     },
     {
       "image": "/images/photo-44c5cb5f.svg",
       "caption": "Prom & formal",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Prom & formal"
     },
     {
       "image": "/images/photo-c6ecca65.svg",
       "caption": "Birthday & events",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Birthday & events"
     },
     {
       "image": "/images/photo-4338a845.svg",
       "caption": "Family reunion",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Family reunion"
     }
   ],
   "galleryPhotobooth": [
@@ -220,84 +237,96 @@
       "caption": "Wedding booth fun",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Wedding booth fun"
     },
     {
       "image": "/images/photo-84f78767.svg",
       "caption": "Guests laughing",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Guests laughing"
     },
     {
       "image": "/images/photo-09b81fbf.svg",
       "caption": "Printed strips",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Printed strips"
     },
     {
       "image": "/images/photo-64f1b6bb.svg",
       "caption": "Bride & guests",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Bride & guests"
     },
     {
       "image": "/images/photo-fbca06d6.svg",
       "caption": "Friends & props",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Friends & props"
     },
     {
       "image": "/images/photo-9f040cf0.svg",
       "caption": "Booth setup",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Booth setup"
     },
     {
       "image": "/images/photo-4a64f8e1.svg",
       "caption": "Outdoor parties",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Outdoor parties"
     },
     {
       "image": "/images/photo-9dbf25a0.svg",
       "caption": "Photos to your phone",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Photos to your phone"
     },
     {
       "image": "/images/photo-30063f43.svg",
       "caption": "Fun props included",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Fun props included"
     },
     {
       "image": "/images/photo-f2608391.svg",
       "caption": "Gold sequin backdrop",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Gold sequin backdrop"
     },
     {
       "image": "/images/photo-3af3aa16.svg",
       "caption": "White floral backdrop",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "White floral backdrop"
     },
     {
       "image": "/images/photo-16fac96b.svg",
       "caption": "Classic strips",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Classic strips"
     }
   ],
   "book": {

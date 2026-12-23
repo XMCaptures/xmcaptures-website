@@ -26,6 +26,11 @@ collections:
               - {label: Facebook Link, name: facebook, widget: string}
               - {label: Photography Booking Link, name: bookingPhotography, widget: string}
               - {label: PhotoBooth Booking Link, name: bookingPhotobooth, widget: string}
+              - {label: "Google / Share Title (SEO)", name: seoTitle, widget: string, required: false, hint: "Title shown on Google and when sharing the link."}
+              - {label: "Google / Share Description (SEO)", name: seoDescription, widget: text, required: false, hint: "1-2 sentences shown on Google and when sharing."}
+              - {label: "Share Photo (Facebook/text preview)", name: shareImage, widget: image, required: false}
+              - {label: "Google Analytics ID (optional, e.g. G-XXXX)", name: analyticsGa4, widget: string, required: false, hint: "Leave blank until you have a GA4 account. Nothing loads while blank."}
+              - {label: "Plausible Domain (optional)", name: analyticsPlausibleDomain, widget: string, required: false, hint: "Leave blank unless you use Plausible. Nothing loads while blank."}
           - label: Hero
             name: hero
             widget: object
@@ -114,6 +119,7 @@ collections:
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
               - {label: Caption, name: caption, widget: string}
+              - {label: "Alt text (describe photo for Google/accessibility)", name: alt, widget: string, required: false}
           - label: Work Gallery — PhotoBooth
             name: galleryPhotobooth
             widget: list
@@ -123,6 +129,7 @@ collections:
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
               - {label: Caption, name: caption, widget: string}
+              - {label: "Alt text (describe photo for Google/accessibility)", name: alt, widget: string, required: false}
           - label: Book Page
             name: book
             widget: object
