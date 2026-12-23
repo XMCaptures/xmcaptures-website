@@ -310,5 +310,24 @@
     "photoboothImage_focal_x": 50,
     "photoboothImage_focal_y": 50,
     "photoboothImage_zoom": 100
-  }
+  },
+  "custom_blocks": [
+    {
+      "enabled": false,
+      "placement": "home_middle",
+      "type": "image_text",
+      "heading": "Example text box (turn me on to show)",
+      "text": "Write anything here. Move me up or down in the list, change my size, or delete me.",
+      "image": "/images/photo-84f78767.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100,
+      "button_text": "Book now",
+      "button_link": "#book",
+      "size": "medium",
+      "align": "left",
+      "background": "gold",
+      "text_size": "normal"
+    }
+  ]
 }

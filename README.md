@@ -37,3 +37,16 @@ Book buttons link to Pixieset booking (deposit/payment there):
 - PhotoBooth: https://xmcaptures.pixieset.com/booking/photobooth-booking
 
 Do not link xmcaptures.com until owner approves. Never put secrets in this repo.
+
+## Add / move / resize text boxes (layout blocks)
+You can add your own boxes anywhere — no code needed:
+1. /admin → Website Content → scroll to **✏️ Custom Text Boxes / Layout Blocks**
+2. Tap **Add** to create a new box (or turn ON the example box to try it)
+3. **Where does it go?** — pick Home/Work/Prices/Book top, middle, or bottom, or Every page top for an announcement
+4. **Box type** — Text, Image + text, Image only, Button, Spacer, or Divider line
+5. Write Heading + Text, upload an Image if you want, add a Button + link if you want
+6. **Resize:** Box size (Small/Medium/Large/Full width) + Text size (Small/Normal/Large/Huge). Pick Align (left/center/right) and Background (white/dark/gold/none)
+7. **Move:** drag blocks up/down in the list — top of list shows first in that spot. Change "Where" to move a box to another page/spot
+8. Publish, wait ~1 minute, refresh the site
+
+Honest limit: this is form-based blocks in set spots (top/middle/bottom), not a free drag-anywhere canvas like Pixieset. That keeps the Mockup 4 layout clean and mobile-safe while you add/move/resize boxes yourself.

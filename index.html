@@ -296,6 +296,36 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
 .bottom-bar .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
 @media(min-width:821px){body{padding-bottom:0}.bottom-bar{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* custom layout blocks (Decap /admin) */
+.custom-zone{display:grid;gap:22px}
+.custom-zone:empty{display:none}
+.custom-zone:not(:empty){padding:28px 20px}
+#custom-everywhere_top:not(:empty){padding-top:22px;padding-bottom:6px}
+.cblock{width:100%;margin:0 auto;border-radius:var(--radius);padding:28px;overflow:hidden}
+.cblock.size-small{max-width:480px}.cblock.size-medium{max-width:760px}.cblock.size-large{max-width:980px}.cblock.size-full{max-width:1080px}
+.cblock.align-left{text-align:left}.cblock.align-center{text-align:center}.cblock.align-right{text-align:right}
+.cblock.bg-none{background:transparent;border:2px solid var(--line)}
+.cblock.bg-dark{background:var(--ink);color:#fff}
+.cblock.bg-gold{background:linear-gradient(120deg,#8a6414,#c49a3a);color:#fff}
+.cblock.bg-light{background:#fff;border:2px solid var(--line)}
+.cblock h2{font-weight:800;line-height:1.15;margin-bottom:10px}
+.cblock p{white-space:pre-line}
+.cblock.ts-small{font-size:15px}.cblock.ts-small h2{font-size:22px}
+.cblock.ts-normal{font-size:18px}.cblock.ts-normal h2{font-size:32px}
+.cblock.ts-large{font-size:21px}.cblock.ts-large h2{font-size:42px}
+.cblock.ts-huge{font-size:24px}.cblock.ts-huge h2{font-size:54px}
+.cblock .cbtn{margin-top:18px;padding:16px 30px;font-size:18px;min-height:58px;background:var(--gold);color:#fff}
+.cblock.bg-gold .cbtn,.cblock.bg-dark .cbtn{background:#fff;color:var(--ink)}
+.cblock.align-center .cbtn{margin-left:auto;margin-right:auto}
+.cblock .cimg-wrap{position:relative;overflow:hidden;border-radius:16px;min-height:260px}
+.cblock .cimg-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cblock.type-image{padding:0}.cblock.type-image .cimg-wrap{border-radius:var(--radius);min-height:340px}
+.cblock.type-image_text{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.cblock.type-spacer{background:transparent;border:none;padding:0}
+.cblock.type-divider{background:transparent;border:none;padding:6px 0}
+.cblock.type-divider hr{border:none;border-top:3px solid var(--gold);border-radius:99px}
+@media(max-width:820px){.cblock{padding:22px}.cblock.type-image_text{grid-template-columns:1fr}.cblock .cimg-wrap{min-height:220px}.cblock.ts-huge h2{font-size:40px}}
 /* focal-point framing (Decap /admin focus controls) */
 img[data-focal]{object-fit:cover}
 .gimg,.pimg,.oimg,.cimg,.imgbox,.hero-photo,.work-preview,.backdrop-card,.review,.visit .imgbox{overflow:hidden}
@@ -319,9 +349,11 @@ img[data-focal]{object-fit:cover}
   </div>
 </header>
 
+<div class="custom-zone wrap" id="custom-everywhere_top" data-custom-placement="everywhere_top"></div>
 <main>
 <!-- ============ HOME ============ -->
 <div class="view active" id="view-home">
+<div class="custom-zone wrap" id="custom-home_top" data-custom-placement="home_top"></div>
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
@@ -468,6 +500,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
+<div class="custom-zone wrap" id="custom-home_middle" data-custom-placement="home_middle"></div>
   <section id="about" style="background:var(--sand)">
     <div class="wrap">
       <div class="split">
@@ -562,10 +595,12 @@ img[data-focal]{object-fit:cover}
       </div>
     </div>
   </section>
+<div class="custom-zone wrap" id="custom-home_bottom" data-custom-placement="home_bottom"></div>
 </div>
 
 <!-- ============ WORK ============ -->
 <div class="view" id="view-work">
+<div class="custom-zone wrap" id="custom-work_top" data-custom-placement="work_top"></div>
   <section>
     <div class="wrap">
       <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
@@ -603,10 +638,12 @@ img[data-focal]{object-fit:cover}
       </div>
     </div>
   </section>
+<div class="custom-zone wrap" id="custom-work_bottom" data-custom-placement="work_bottom"></div>
 </div>
 
 <!-- ============ PRICES ============ -->
 <div class="view" id="view-prices">
+<div class="custom-zone wrap" id="custom-prices_top" data-custom-placement="prices_top"></div>
   <section style="padding-bottom:10px">
     <div class="wrap">
       <div class="split">
@@ -694,10 +731,12 @@ img[data-focal]{object-fit:cover}
       </div>
     </div>
   </section>
+<div class="custom-zone wrap" id="custom-prices_bottom" data-custom-placement="prices_bottom"></div>
 </div>
 
 <!-- ============ BOOK ============ -->
 <div class="view" id="view-book">
+<div class="custom-zone wrap" id="custom-book_top" data-custom-placement="book_top"></div>
   <section class="book-sec">
     <div class="wrap">
       <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
@@ -885,6 +924,7 @@ img[data-focal]{object-fit:cover}
       </div>
     </div>
   </section>
+<div class="custom-zone wrap" id="custom-book_bottom" data-custom-placement="book_bottom"></div>
 </div>
 </main>
 
@@ -1342,6 +1382,33 @@ document.getElementById("send-email").addEventListener("click", function(){
    document.querySelectorAll('a[href*="pixieset.com/booking/Photography"]').forEach(a=>{if(c.site&&c.site.bookingPhotography)a.href=c.site.bookingPhotography;});
    document.querySelectorAll('a[href*="photobooth-booking"]').forEach(a=>{if(c.site&&c.site.bookingPhotobooth)a.href=c.site.bookingPhotobooth;});
   }
+
+  // Custom layout blocks: add/move/resize text boxes from /admin
+  (function renderCustomBlocks(){
+    const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const safeLink=v=>{v=String(v||"").trim(); return /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(v)?v:"#book";};
+    const safeImg=v=>{v=String(v||"").trim(); return /^(\/images\/|https?:\/\/)/i.test(v)?v:"";};
+    const pick=(v,list,d)=>list.includes(v)?v:d;
+    document.querySelectorAll("[data-custom-placement]").forEach(z=>z.innerHTML="");
+    (Array.isArray(c.custom_blocks)?c.custom_blocks:[]).forEach(b=>{
+      if(!b||b.enabled===false)return;
+      const zone=document.getElementById("custom-"+b.placement); if(!zone)return;
+      const type=pick(b.type,["text","image_text","image","button","spacer","divider"],"text");
+      const el=document.createElement(type==="spacer"||type==="divider"?"div":"section");
+      el.className="cblock type-"+type+" size-"+pick(b.size,["small","medium","large","full"],"medium")+" align-"+pick(b.align,["left","center","right"],"left")+" bg-"+pick(b.background,["none","dark","gold","light"],"light")+" ts-"+pick(b.text_size,["small","normal","large","huge"],"normal");
+      if(type==="spacer"){el.style.height=({small:24,medium:48,large:80,full:120}[b.size]||48)+"px";zone.appendChild(el);return;}
+      if(type==="divider"){el.innerHTML="<hr>";zone.appendChild(el);return;}
+      const f=focalOf(b);
+      const img=safeImg(b.image)?`<div class="cimg-wrap"><img src="${esc(safeImg(b.image))}" alt="${esc(b.heading||"")}" loading="lazy" style="object-fit:cover;object-position:${f.focal_x}% ${f.focal_y}%;transform:scale(${f.zoom/100});transform-origin:${f.focal_x}% ${f.focal_y}%"></div>`:"";
+      const btn=(b.button_text&&safeLink(b.button_link))?`<a class="btn cbtn" href="${esc(safeLink(b.button_link))}" ${/^https?:/i.test(b.button_link)?'target="_blank" rel="noopener"':""}>${esc(b.button_text)}</a>`:"";
+      const copy=`<div class="ccopy">${b.heading?`<h2>${esc(b.heading)}</h2>`:""}${b.text?`<p>${esc(b.text)}</p>`:""}${btn}</div>`;
+      if(type==="image") el.innerHTML=img||copy;
+      else if(type==="image_text") el.innerHTML=(img||"")+copy;
+      else if(type==="button") el.innerHTML=btn||copy;
+      else el.innerHTML=copy;
+      zone.appendChild(el);
+    });
+  })();
   apply();
   new MutationObserver(()=>{clearTimeout(window.__ct);window.__ct=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  }).catch(()=>{});

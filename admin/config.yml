@@ -136,3 +136,79 @@ collections:
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: photoboothImage_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: photoboothImage_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
               - {label: Steps Text, name: steps, widget: string}
+          - label: "✏️ Custom Text Boxes / Layout Blocks — add, move, resize"
+            name: custom_blocks
+            widget: list
+            hint: "Add a new text box anywhere. Drag blocks up/down in this list to move them. Use Size + Text Size to resize. Turn Show ON to display."
+            summary: "{{heading}} — {{placement}}"
+            fields:
+              - {label: "Show this block?", name: enabled, widget: boolean, default: true, hint: "OFF = hidden. The example block starts OFF."}
+              - label: "Where does it go? (place anywhere)"
+                name: placement
+                widget: select
+                default: home_middle
+                options:
+                  - {label: "Every page — top (announcement)", value: everywhere_top}
+                  - {label: "Home — top", value: home_top}
+                  - {label: "Home — middle", value: home_middle}
+                  - {label: "Home — bottom", value: home_bottom}
+                  - {label: "Work — top", value: work_top}
+                  - {label: "Work — bottom", value: work_bottom}
+                  - {label: "Prices — top", value: prices_top}
+                  - {label: "Prices — bottom", value: prices_bottom}
+                  - {label: "Book — top", value: book_top}
+                  - {label: "Book — bottom", value: book_bottom}
+              - label: "Box type"
+                name: type
+                widget: select
+                default: text
+                options:
+                  - {label: "Text box", value: text}
+                  - {label: "Image + text (side by side)", value: image_text}
+                  - {label: "Image only", value: image}
+                  - {label: "Button only", value: button}
+                  - {label: "Spacer (empty space)", value: spacer}
+                  - {label: "Divider line", value: divider}
+              - {label: Heading, name: heading, widget: string, required: false}
+              - {label: Text, name: text, widget: text, required: false, hint: "Write anything. Line breaks are kept."}
+              - {label: "Image (for image types)", name: image, widget: image, required: false}
+              - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
+              - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
+              - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
+              - {label: "Button text (optional)", name: button_text, widget: string, required: false}
+              - {label: "Button link (optional)", name: button_link, widget: string, required: false, hint: "Examples: #book  #prices  https://www.facebook.com/XMCaptures  mailto:xmcaptures@gmail.com"}
+              - label: "Box size (resize width)"
+                name: size
+                widget: select
+                default: medium
+                options:
+                  - {label: "Small", value: small}
+                  - {label: "Medium", value: medium}
+                  - {label: "Large", value: large}
+                  - {label: "Full width", value: full}
+              - label: "Text align"
+                name: align
+                widget: select
+                default: left
+                options:
+                  - {label: "Left", value: left}
+                  - {label: "Center", value: center}
+                  - {label: "Right", value: right}
+              - label: "Background color"
+                name: background
+                widget: select
+                default: light
+                options:
+                  - {label: "White / light", value: light}
+                  - {label: "Dark charcoal", value: dark}
+                  - {label: "Gold", value: gold}
+                  - {label: "No background (border only)", value: none}
+              - label: "Text size (resize words)"
+                name: text_size
+                widget: select
+                default: normal
+                options:
+                  - {label: "Small", value: small}
+                  - {label: "Normal", value: normal}
+                  - {label: "Large", value: large}
+                  - {label: "Huge", value: huge}
