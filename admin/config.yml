@@ -2,7 +2,7 @@ backend:
   name: github
   repo: XMCaptures/xmcaptures-website
   branch: main
-  base_url: https://xmcaptures.pages.dev
+  base_url: https://xmcaptures-site.pages.dev
   auth_endpoint: api/auth
 media_folder: images
 public_folder: /images
