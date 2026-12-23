@@ -808,7 +808,7 @@ img[data-focal]{object-fit:cover}
 
           <div class="wstep" data-step="3">
             <h3>When and where?</h3>
-            <p class="hint">Pick your date and start time. We check right away if that time is free.</p>
+            <p class="hint">Pick your date and start time. Your package sets how long we stay, so we will show your end time automatically.</p>
             <p class="hint" id="lead-hint">Please book at least 7 days ahead.</p>
             <div class="field-row">
               <div class="field">
@@ -819,20 +819,6 @@ img[data-focal]{object-fit:cover}
                 <label for="f-time">🕐 Start time</label>
                 <input type="time" id="f-time" step="900">
               </div>
-            </div>
-            <div class="field">
-              <label for="f-duration">⏱ How long do you need us?</label>
-              <select id="f-duration">
-                <option value="20">20 minutes</option>
-                <option value="30">30 minutes</option>
-                <option value="60">1 hour</option>
-                <option value="120">2 hours</option>
-                <option value="180">3 hours</option>
-                <option value="240">4 hours</option>
-                <option value="300">5 hours</option>
-                <option value="360">6 hours</option>
-                <option value="480">8 hours</option>
-              </select>
             </div>
             <div class="avail-status" id="avail-status" role="status" aria-live="polite"></div>
             <div class="external-book" id="external-book"></div>
@@ -1154,7 +1140,7 @@ function serviceMatches(blockService){
 function checkAvailability(){
   var date = document.getElementById("f-date").value;
   var time = document.getElementById("f-time").value;
-  var dur = +(document.getElementById("f-duration").value || 60);
+  var dur = currentDuration();
   var a = AVAILABILITY || {};
   var msg = a.unavailable_message || "Sorry, that date and time is already booked. Please pick another time, or email xmcaptures@gmail.com and we will help you find a spot.";
   if(!date || !time) return {ok:false, ready:false, message:""};
@@ -1197,7 +1183,7 @@ function checkAvailability(){
       return {ok:false, ready:true, message:msg};
   }
   return {ok:true, ready:true, start:start, end:end, duration:dur,
-    message:"Good news — " + prettyDate(date) + " at " + fmtTime(start) + " (" + fmtDuration(dur) + ", until " + fmtTime(end) + ") looks available. Sending a request does not reserve it — your date is locked in only when your deposit is paid. First paid deposit gets the date."};
+    message:"Good news — " + prettyDate(date) + ", " + fmtTime(start) + "–" + fmtTime(end) + " (" + fmtDuration(dur) + " package) looks available. Sending a request does not reserve it — your date is locked in only when your deposit is paid. First paid deposit gets the date."};
 }
 function refreshAvailability(){
   var box = document.getElementById("avail-status");
@@ -1216,22 +1202,13 @@ function durationForPackage(service, pkgName){
   if(t.indexOf("special package") > -1) return 60;
   if(t.indexOf("big family") > -1) return 120;
   if(t.indexOf("event package") > -1) return 240;
-  return service === "photobooth" ? 180 : 60;
+  return 60;
 }
 function setDuration(mins){
-  var sel = document.getElementById("f-duration");
-  if(!sel) return;
-  var best = null;
-  for(var i=0;i<sel.options.length;i++){
-    if(+sel.options[i].value === mins) best = sel.options[i].value;
-  }
-  if(best == null){
-    var o = document.createElement("option");
-    o.value = mins; o.textContent = fmtDuration(mins);
-    sel.appendChild(o); best = String(mins);
-  }
-  sel.value = best;
-  state.duration = mins;
+  state.duration = mins || 60;
+}
+function currentDuration(){
+  return state.duration || durationForPackage(state.service, state.pkg) || 60;
 }
 
 /* ---------- tabs / views ---------- */
@@ -1455,7 +1432,7 @@ document.querySelectorAll(".book-btn").forEach(function(b){
     startBooking(b.getAttribute("data-service"), b.getAttribute("data-package"));
   });
 });
-["f-date","f-time","f-duration"].forEach(function(id){
+["f-date","f-time"].forEach(function(id){
   var el = document.getElementById(id);
   if(el){ el.addEventListener("change", refreshAvailability); el.addEventListener("input", refreshAvailability); }
 });
@@ -1489,8 +1466,7 @@ function renderSummary(){
     ["Service", SERVICE_NAMES[state.service] || "—"],
     ["Package", state.pkg || "—"],
     ["Date", prettyDate(document.getElementById("f-date").value)],
-    ["Start time", fmtTime(parseHHMM(document.getElementById("f-time").value) || 0)],
-    ["How long", fmtDuration(+(document.getElementById("f-duration").value || 60)) + " (until " + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + +(document.getElementById("f-duration").value || 60)) + ")"]
+    ["Time", fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"]
   ];
   if(leadDays() > 0) rows.push(["Advance notice", "At least " + leadDays() + (leadDays()===1 ? " day" : " days") + " ahead"]);
   if(state.service === "photobooth") rows.push(["Backdrop", document.getElementById("f-backdrop").value]);
@@ -1519,8 +1495,7 @@ document.getElementById("send-email").addEventListener("click", function(){
     "Service: " + (SERVICE_NAMES[state.service] || ""),
     "Package: " + (state.pkg || ""),
     "Date: " + prettyDate(document.getElementById("f-date").value),
-    "Start time: " + fmtTime(parseHHMM(document.getElementById("f-time").value) || 0),
-    "How long: " + fmtDuration(+(document.getElementById("f-duration").value || 60)) + " (until " + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + +(document.getElementById("f-duration").value || 60)) + ")"
+    "Time: " + fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"
   ];
   if(state.service === "photobooth") lines.push("Backdrop: " + document.getElementById("f-backdrop").value);
   var place = document.getElementById("f-place").value.trim();
