@@ -26,7 +26,7 @@ Site: https://xmcaptures-site.pages.dev · Editor: https://xmcaptures-site.pages
    in the same section — 0, 30, 90, 120… Example: paid booking 2:00–6:00 PM
    with 60/60 buffers blocks new requests that touch **1:00–7:00 PM**.
    A request ending exactly at 1:00 PM or starting exactly at 7:00 PM is OK.
-4. Also editable there: minimum lead days, earliest start / latest end time,
+4. Also editable there: advance notice needed (days, default 7 — blocks that many days from today; 0=same day, 14=two weeks), earliest start / latest end time,
    and the "already locked in" message customers see.
 5. Customers are told on the Book page: *"Sending a request does not reserve
    it — your date is locked in only when your deposit is paid. First paid
@@ -107,7 +107,7 @@ multiple package durations usually need a paid plan.
 ### 4. Google Calendar Appointment Schedules
 Simplest if you live in Google Calendar, weakest for packages/deposits.
 1. Google Calendar (computer) → Create → **Appointment schedule**: duration,
-   weekly availability, scheduling window/minimum lead time, **buffer time**
+   weekly availability, scheduling window/advance notice / minimum lead time (default 7 days), **buffer time**
    between appointments, maximum bookings per day.
 2. Turn on **Check calendars for availability** (checking secondary calendars
    may need an eligible Google Workspace/Google One plan). Busy events and

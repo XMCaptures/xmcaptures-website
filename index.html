@@ -809,6 +809,7 @@ img[data-focal]{object-fit:cover}
           <div class="wstep" data-step="3">
             <h3>When and where?</h3>
             <p class="hint">Pick your date and start time. We check right away if that time is free.</p>
+            <p class="hint" id="lead-hint">Please book at least 7 days ahead.</p>
             <div class="field-row">
               <div class="field">
                 <label for="f-date">📅 Your date</label>
@@ -917,6 +918,10 @@ img[data-focal]{object-fit:cover}
           <details>
             <summary>Where are you located?</summary>
             <p>We are at Hmong Village, Booth #49 — 1001 Johnson Pkwy, Saint Paul, MN 55106. Come say hi! For events, we travel to your venue in the Saint Paul / Twin Cities area — message us if you are farther away.</p>
+          </details>
+          <details>
+            <summary>How far ahead do I need to book?</summary>
+            <p>Please book at least <span data-lead-days>7</span> days ahead. Dates sooner than that are blocked in the booking form — email xmcaptures@gmail.com to ask about a rush request.</p>
           </details>
           <details>
             <summary>What should I bring to my photo session?</summary>
@@ -1098,11 +1103,29 @@ var state = {service:null, pkg:null, duration:null, view:"home", filter:"photogr
    Data comes from content.json > availability (edited in /admin).
    A confirmed booking added as a blocked slot blocks that time plus
    buffer_before_minutes before it and buffer_after_minutes after it. */
-var AVAILABILITY = {buffer_before_minutes:60, buffer_after_minutes:60, booking_lead_days:0,
+var AVAILABILITY = {buffer_before_minutes:60, buffer_after_minutes:60, booking_lead_days:7,
   earliest_start_time:"", latest_end_time:"", unavailable_message:"",
   blocked_dates:[], blocked_slots:[], calcom_booking_link:"", calendly_booking_link:"",
   external_booking_button_text:"Book on our live calendar"};
 function availNum(v, d){ v = (v==null ? d : +v); return isNaN(v) ? d : v; }
+function chicagoDateStr(offsetDays){
+  var parts = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Chicago", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts(new Date());
+  var y, m, d;
+  parts.forEach(function(p){ if(p.type==="year")y=+p.value; if(p.type==="month")m=+p.value; if(p.type==="day")d=+p.value; });
+  var dt = new Date(Date.UTC(y, m-1, d + (offsetDays||0)));
+  return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth()+1).padStart(2,"0") + "-" + String(dt.getUTCDate()).padStart(2,"0");
+}
+function leadDays(){ return Math.max(0, Math.floor(availNum((AVAILABILITY||{}).booking_lead_days, 7))); }
+function applyLeadDays(){
+  var lead = leadDays();
+  var input = document.getElementById("f-date");
+  if(input) input.min = chicagoDateStr(lead);
+  var hint = document.getElementById("lead-hint");
+  if(hint) hint.textContent = lead > 0
+    ? "Please book at least " + lead + (lead===1 ? " day" : " days") + " ahead — the earliest date you can pick is " + prettyDate(chicagoDateStr(lead)) + "."
+    : "Same-day requests are open when a time is still available.";
+  document.querySelectorAll("[data-lead-days]").forEach(function(el){ el.textContent = lead; });
+}
 function parseHHMM(v){
   var m = /^([01]?[0-9]|2[0-3]):([0-5][0-9])$/.exec(String(v||"").trim());
   return m ? (+m[1])*60 + (+m[2]) : null;
@@ -1138,19 +1161,17 @@ function checkAvailability(){
   var start = parseHHMM(time);
   if(start == null) return {ok:false, ready:false, message:""};
   var end = start + dur;
-  var parts = date.split("-");
-  var picked = new Date(+parts[0], +parts[1]-1, +parts[2]);
-  var today = new Date(); today.setHours(0,0,0,0);
-  var lead = Math.max(0, availNum(a.booking_lead_days, 0));
-  var earliest = new Date(today.getTime() + lead*86400000);
-  if(picked < earliest){
+  var lead = leadDays();
+  var earliest = chicagoDateStr(lead);
+  if(date < earliest){
     return {ok:false, ready:true, message: lead > 0
-      ? "We need at least " + lead + (lead === 1 ? " day" : " days") + " notice to book. Please pick a later date, or email xmcaptures@gmail.com to ask about a rush booking."
+      ? "Please choose a date at least " + lead + (lead === 1 ? " day" : " days") + " from today. The earliest bookable date is " + prettyDate(earliest) + ". For a rush request, email xmcaptures@gmail.com."
       : "That date has already passed. Please pick a future date."};
   }
-  if(picked.getTime() === today.getTime()){
-    var now = new Date();
-    if(start <= now.getHours()*60 + now.getMinutes())
+  if(date === chicagoDateStr(0)){
+    var tp = new Intl.DateTimeFormat("en-US", {timeZone:"America/Chicago", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
+    var hh=0, mm=0; tp.forEach(function(p){ if(p.type==="hour")hh=+p.value%24; if(p.type==="minute")mm=+p.value; });
+    if(start <= hh*60 + mm)
       return {ok:false, ready:true, message:"That start time today has already passed. Please pick a later time or another date."};
   }
   var early = parseHHMM(a.earliest_start_time), late = parseHHMM(a.latest_end_time);
@@ -1439,8 +1460,7 @@ document.querySelectorAll(".book-btn").forEach(function(b){
   if(el){ el.addEventListener("change", refreshAvailability); el.addEventListener("input", refreshAvailability); }
 });
 (function(){
-  var d = document.getElementById("f-date");
-  if(d){ var t = new Date(); d.min = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0"); }
+  applyLeadDays();
 })();
 document.getElementById("to-step4").addEventListener("click", function(){
   var d = document.getElementById("f-date").value;
@@ -1472,6 +1492,7 @@ function renderSummary(){
     ["Start time", fmtTime(parseHHMM(document.getElementById("f-time").value) || 0)],
     ["How long", fmtDuration(+(document.getElementById("f-duration").value || 60)) + " (until " + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + +(document.getElementById("f-duration").value || 60)) + ")"]
   ];
+  if(leadDays() > 0) rows.push(["Advance notice", "At least " + leadDays() + (leadDays()===1 ? " day" : " days") + " ahead"]);
   if(state.service === "photobooth") rows.push(["Backdrop", document.getElementById("f-backdrop").value]);
   var place = document.getElementById("f-place").value.trim();
   if(place) rows.push(["Where", place]);
@@ -1680,6 +1701,7 @@ document.getElementById("send-email").addEventListener("click", function(){
         box.classList.add("on");
       }
     }
+    if(window.applyLeadDays) applyLeadDays();
     if(window.refreshAvailability) refreshAvailability();
   })();
   apply();

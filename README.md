@@ -82,5 +82,5 @@ Templates in `docs/`: photography agreement, photobooth agreement, website terms
 **Only a paid deposit locks a date.** Requests/inquiries without payment do not block — first paid deposit gets the date.
 1. Deposit paid → /admin → Website Content → **📅 Availability / Blocked Dates & Buffer Time** → **Blocked time slots** → Add date/start/end, **Payment status = Paid**, Publish. The Book page then refuses that time plus buffers. (Add requests as **Pending** to track them — pending never blocks; flip to Paid when the deposit lands.)
 2. **Buffer before/after** default to **60/60 minutes** (1 hour each side). Change them in the same section anytime. Example: paid 2:00–6:00 PM + 60/60 blocks new requests touching 1:00–7:00 PM.
-3. Days off: **Blocked full days** (Owner block). Also editable: minimum lead days, earliest/latest times, unavailable message.
+3. Days off: **Blocked full days** (Owner block). Also editable: advance notice needed (days, default 7 — blocks that many days from today; 0=same day, 14=two weeks), earliest/latest times, unavailable message.
 4. True auto-sync (Pixieset Studio Manager + Google Calendar recommended; Cal.com/Calendly/Google Appointment Schedules compared, all gated on paid deposit): see `docs/calendar-sync-guide.md`. Paste a Cal.com/Calendly link in /admin → Availability to show a live-calendar button on the Book page.
