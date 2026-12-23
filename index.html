@@ -1,38 +1,1279 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XMCaptures — Photography & PhotoBooth in Saint Paul</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#171717;color:#fff}a{color:#f5c86b}header{position:sticky;top:0;background:#111;border-bottom:3px solid #c9a24b;z-index:9;padding:12px}.brand{font-size:28px;font-weight:800}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tabs button{flex:1;min-width:120px;padding:16px;font-size:20px;font-weight:700;border:2px solid #c9a24b;background:#222;color:#fff;border-radius:14px;cursor:pointer}.tabs button.active{background:#c9a24b;color:#111}main{max-width:1100px;margin:auto;padding:20px 16px 110px}.tab{display:none}.tab.active{display:block}.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:#222;border:1px solid #444;border-radius:20px;padding:20px;margin:22px 0}@media(max-width:760px){.row{grid-template-columns:1fr}}img{width:100%;border-radius:16px;display:block}h1{font-size:44px;line-height:1.05}h2{font-size:34px}.price{font-size:30px;color:#f5c86b;font-weight:800}.btn{display:inline-block;background:#c9a24b;color:#111;padding:16px 24px;border-radius:14px;font-weight:800;text-decoration:none;font-size:20px;margin:8px 8px 8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:#222;border-radius:16px;padding:12px}.sticky{position:fixed;left:0;right:0;bottom:0;background:#111;border-top:3px solid #c9a24b;padding:12px;text-align:center;z-index:10}footer{padding:30px 16px 120px;text-align:center;color:#ddd}.filter button{padding:14px 22px;font-size:20px;font-weight:700;border-radius:999px;border:2px solid #c9a24b;background:#222;color:#fff;margin-right:8px;cursor:pointer}.filter button.active{background:#c9a24b;color:#111}dialog{max-width:92vw;background:#222;color:#fff;border:2px solid #c9a24b;border-radius:18px}input,select,textarea{width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:10px}
-</style></head><body>
-<header><div class="brand" id="brand">XMCaptures</div><nav class="tabs">
-<button data-tab="home" class="active">🏠 Home</button><button data-tab="work">🖼️ Work</button><button data-tab="prices">💲 Prices</button><button data-tab="book">📅 Book</button></nav></header>
-<main id="app">Loading…</main><footer id="footer"></footer>
-<div class="sticky"><a class="btn" href="#" onclick="show('book');return false">📅 Book Now</a></div>
-<dialog id="light"><img id="lightImg"><p id="lightCap"></p><a class="btn" href="#" onclick="document.getElementById('light').close();show('book');return false">Book this look</a> <button class="btn" onclick="document.getElementById('light').close()">Close</button></dialog>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="description" content="XMCaptures — Photography from $100 and PhotoBooth from $200 in Saint Paul, MN. Sor (Xob) & Mai Lee at Hmong Village, Booth #49. Prices up front, easy booking.">
+<title>XMCaptures — Photography & PhotoBooth in Saint Paul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211d18; --ink2:#4a4238; --gold:#b98a2f; --gold-bright:#d9ab45;
+  --paper:#fdfaf4; --sand:#f4ecdc; --card:#ffffff; --line:#e7dcc6;
+  --green:#2e7d4f; --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.55;padding-bottom:96px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+section{padding:56px 0}
+.sec-head{max-width:720px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(30px,5vw,44px);font-weight:800}
+.sec-head p{color:var(--ink2);margin-top:10px;font-size:19px}
+.eyebrow{font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin-bottom:8px}
+.view{display:none}
+.view.active{display:block}
+.ph-tag{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;z-index:2}
+.imgbox{position:relative;border-radius:var(--radius);overflow:hidden}
+.imgbox img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border:none;cursor:pointer;border-radius:999px;font-family:inherit;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#a37a26}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-outline{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-big{padding:16px 30px;font-size:18px;min-height:58px}
+
+/* preview + header + tabs */
+.preview-bar{background:var(--ink);color:#f3e7cf;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.preview-bar b{color:var(--gold-bright)}
+header{position:sticky;top:0;z-index:50;background:rgba(253,250,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;margin-right:auto;background:none;border:none;font-family:inherit;cursor:pointer;color:var(--ink);text-align:left}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand small{display:block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+nav.tabs{display:flex;gap:6px}
+nav.tabs button{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-weight:800;font-size:17px;padding:12px 20px;border-radius:999px;min-height:52px;border:2px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+nav.tabs button svg{flex:none}
+nav.tabs button:hover{background:var(--sand)}
+nav.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.tabs button.active svg{color:var(--gold-bright)}
+.btn-book{padding:14px 26px;font-size:17px;min-height:52px}
+@media(max-width:760px){
+  .header-in{gap:8px;padding:10px 14px}
+  .btn-book{display:none}
+  nav.tabs{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  nav.tabs button{flex-direction:column;gap:3px;padding:9px 4px;font-size:15px;border-radius:14px;background:var(--sand);min-height:60px}
+  nav.tabs button.active{background:var(--ink)}
+}
+
+/* hero + splits (image next to text) */
+.hero{background:var(--ink);color:#fff;padding:0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:540px}
+.hero-copy{padding:60px 20px 52px;display:flex;flex-direction:column;justify-content:center;max-width:560px;margin-left:auto;width:100%}
+.hero-copy h1{font-size:clamp(38px,6vw,58px);font-weight:800}
+.hero-copy h1 span{color:var(--gold-bright)}
+.hero-copy p{font-size:20px;color:#e8dfcd;margin:18px 0 8px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-photo{position:relative;min-height:320px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.trust span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-photo{min-height:270px;order:-1}.hero-copy{margin:0;padding:36px 20px 44px}.hero-ctas .btn{flex:1}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.split .imgbox{min-height:340px;height:100%}
+.split .imgbox img{position:absolute;inset:0}
+.split h2{font-size:clamp(30px,5vw,42px);font-weight:800;margin-bottom:14px}
+.split p{color:var(--ink2);margin-bottom:14px;font-size:18px}
+.split.flip .imgbox{order:2}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:22px}.split .imgbox{min-height:250px;order:-1!important}}
+
+/* choice cards with photos */
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:920px;margin:-52px auto 0;position:relative;z-index:2}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;box-shadow:0 14px 34px rgba(60,45,15,.12);display:flex;flex-direction:column;cursor:pointer;font-family:inherit;text-align:left;color:var(--ink);padding:0}
+.choice:hover{border-color:var(--gold)}
+.choice .cimg{position:relative;height:210px}
+.choice .cimg img{width:100%;height:100%;object-fit:cover}
+.choice .cbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1;width:100%}
+.choice h3{font-size:25px;font-weight:800;display:flex;align-items:center;gap:10px}
+.choice h3 svg{color:var(--gold);flex:none}
+.choice p{color:var(--ink2);font-size:16px;flex:1}
+.choice .from{font-weight:800;font-size:19px}
+.choice .from b{color:var(--gold);font-size:27px}
+.choice .go{background:var(--ink);color:#fff;text-align:center;font-weight:800;padding:15px;border-radius:14px;font-size:17px;margin-top:8px}
+@media(max-width:820px){.choices{grid-template-columns:1fr;margin-top:26px}}
+
+/* steps with photos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step .simg{height:170px;position:relative}
+.step .simg img{width:100%;height:100%;object-fit:cover}
+.step .num{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;border:3px solid #fff}
+.step .sbody{padding:20px 22px 24px}
+.step h3{font-size:21px;font-weight:800;margin-bottom:6px}
+.step p{color:var(--ink2);font-size:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:130px 1fr}.step .simg{height:auto;min-height:150px}}
+
+/* offer split */
+.offer{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:26px;overflow:hidden;background:linear-gradient(120deg,#8a6414,#c49a3a);color:#fff}
+.offer .oimg{position:relative;min-height:260px}
+.offer .oimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offer .obody{padding:32px 34px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.offer .big{font-size:clamp(30px,4.5vw,42px);font-weight:800;line-height:1.1}
+.offer p{font-size:18px;color:#fff7e3}
+.offer .btn{background:#fff;color:var(--ink);padding:16px 28px;font-size:17px;min-height:56px;align-self:flex-start;margin-top:8px}
+@media(max-width:820px){.offer{grid-template-columns:1fr}.offer .oimg{min-height:210px}.offer .btn{width:100%}}
+
+/* work preview + gallery */
+.work-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.work-preview button{position:relative;border:none;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;height:230px;font-family:inherit}
+.work-preview img{width:100%;height:100%;object-fit:cover}
+.work-preview span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-weight:800;font-size:16px;text-align:left;padding:34px 16px 12px}
+@media(max-width:640px){.work-preview{grid-template-columns:1fr 1fr}.work-preview button{height:170px}}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto 30px}
+.filter-btn{display:flex;align-items:center;gap:16px;background:#fff;border:3px solid var(--line);border-radius:var(--radius);padding:12px;cursor:pointer;font-family:inherit;text-align:left;color:var(--ink);min-height:96px}
+.filter-btn img{width:92px;height:72px;object-fit:cover;border-radius:12px;flex:none}
+.filter-btn b{font-size:22px;display:block;line-height:1.2}
+.filter-btn small{color:var(--ink2);font-size:15px;font-weight:600}
+.filter-btn.active{border-color:var(--gold);background:#fbf3df;box-shadow:0 10px 26px rgba(185,138,47,.2)}
+@media(max-width:640px){.filter-row{gap:10px}.filter-btn{flex-direction:column;align-items:stretch;text-align:center;padding:10px}.filter-btn img{width:100%;height:84px}.filter-btn b{font-size:19px}}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gitem{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;font-family:inherit;text-align:left;color:var(--ink)}
+.gitem:hover{border-color:var(--gold)}
+.gitem .gimg{position:relative;height:240px}
+.gitem img{width:100%;height:100%;object-fit:cover}
+.gitem .gcap{padding:13px 16px 15px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.gitem .gcap small{color:var(--gold);font-weight:800;white-space:nowrap}
+@media(max-width:820px){.gallery{grid-template-columns:1fr 1fr;gap:12px}.gitem .gimg{height:180px}.gitem .gcap{font-size:14px;padding:10px 12px}}
+@media(max-width:420px){.gallery{grid-template-columns:1fr}.gitem .gimg{height:220px}}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,16,10,.94);display:none;align-items:center;justify-content:center;padding:18px}
+.lightbox.open{display:flex}
+.lb-card{max-width:880px;width:100%;background:var(--ink);border-radius:22px;overflow:hidden;color:#fff}
+.lb-card .lb-img{position:relative;max-height:66vh}
+.lb-card .lb-img img{width:100%;max-height:66vh;object-fit:contain;background:#000}
+.lb-bar{display:flex;align-items:center;gap:12px;padding:16px 18px;flex-wrap:wrap}
+.lb-bar .lb-cap{font-weight:800;font-size:19px;margin-right:auto}
+.lb-bar .lb-cap small{display:block;color:#cfc2a4;font-weight:600;font-size:14px}
+.lb-nav{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:24px;cursor:pointer;flex:none}
+.lb-close{position:absolute;top:14px;right:14px;z-index:3;width:52px;height:52px;border-radius:50%;border:none;background:rgba(0,0,0,.65);color:#fff;font-size:24px;cursor:pointer}
+.lb-wrap{position:relative;max-width:880px;width:100%}
+
+/* package rows: image beside text */
+.pkg-list{display:grid;gap:20px}
+.pkg-row{display:grid;grid-template-columns:340px 1fr;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
+.pkg-row.flip{grid-template-columns:1fr 340px}
+.pkg-row.flip .pimg{order:2}
+.pkg-row.pop{border-color:var(--gold);box-shadow:0 14px 34px rgba(185,138,47,.16)}
+.pkg-row .pimg{position:relative;min-height:270px}
+.pkg-row .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pkg-row .pbody{padding:26px 28px;display:flex;flex-direction:column}
+.pop-tag{position:absolute;top:14px;left:14px;z-index:2;background:var(--gold);color:#fff;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;letter-spacing:.04em}
+.pkg-row h3{font-size:26px;font-weight:800}
+.pkg-row .who{color:var(--ink2);font-size:16px;margin:5px 0 12px}
+.price{font-size:46px;font-weight:800;line-height:1}
+.price small{font-size:16px;font-weight:700;color:var(--ink2)}
+.price .was{font-size:21px;color:#c96a3b;text-decoration:line-through;font-weight:700;margin-right:8px}
+.pkg-row ul{list-style:none;margin:16px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;flex:1}
+.pkg-row li{padding:7px 0 7px 32px;position:relative;font-size:16px;border-bottom:1px dashed var(--line)}
+.pkg-row li::before{content:"✓";position:absolute;left:2px;top:6px;width:22px;height:22px;border-radius:50%;background:#e7f2ea;color:var(--green);font-weight:800;font-size:13px;display:grid;place-items:center}
+.pkg-row .btn{width:100%;padding:16px;font-size:18px;min-height:58px}
+@media(max-width:820px){
+  .pkg-row,.pkg-row.flip{grid-template-columns:1fr}
+  .pkg-row .pimg{order:-1!important;min-height:210px}
+  .pkg-row ul{grid-template-columns:1fr}
+  .pkg-row .pbody{padding:22px 20px}
+}
+.dark-sec{background:var(--ink);color:#fff}
+.dark-sec .sec-head p{color:#ddd2ba}
+.dark-sec .pkg-row{background:#2a251e;border-color:#453c2d;color:#fff}
+.dark-sec .pkg-row .who,.dark-sec .price small{color:#cfc2a4}
+.dark-sec .pkg-row li{border-color:#453c2d}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:34px}
+.explain{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);overflow:hidden}
+.explain .eimg{height:190px;position:relative}
+.explain .eimg img{width:100%;height:100%;object-fit:cover}
+.explain .ebody{padding:22px 24px}
+.explain h3{font-size:23px;font-weight:800;margin-bottom:6px}
+.explain p{color:#e8dfcd;font-size:16px}
+.explain .from{font-weight:800;margin-top:12px;color:var(--gold-bright);font-size:18px}
+@media(max-width:820px){.explain-grid{grid-template-columns:1fr}}
+.backdrop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.backdrop-card{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.backdrop-card img{width:100%;height:170px;object-fit:cover}
+.backdrop-card p{padding:13px 15px;font-weight:800;font-size:16px}
+.backdrop-card p small{display:block;color:#cfc2a4;font-weight:600;font-size:14px}
+@media(max-width:820px){.backdrop-grid{grid-template-columns:1fr 1fr}}
+
+/* reviews / visit image+text */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:#fff;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.review img{height:170px;width:100%;object-fit:cover}
+.review .rbody{padding:20px 22px 24px}
+.review .stars{color:var(--gold);font-size:21px;letter-spacing:3px}
+.review blockquote{margin:10px 0;font-size:17px}
+.review .who{color:var(--ink2);font-size:15px}
+@media(max-width:820px){.reviews{grid-template-columns:1fr}.review{display:grid;grid-template-columns:130px 1fr}.review img{height:100%}}
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.visit{background:#fff;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.visit img{height:165px;width:100%;object-fit:cover}
+.visit .vbody{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.visit h3{font-size:20px;font-weight:800;margin-bottom:10px}
+.visit p{color:var(--ink2);font-size:16px}
+.visit .btn{width:100%;padding:15px;font-size:17px;min-height:56px;margin-top:auto;padding-top:15px}
+.visit .spacer{height:16px}
+table.hours{width:100%;border-collapse:collapse;font-size:16px;color:var(--ink2)}
+table.hours td{padding:6px 0}
+table.hours td:last-child{text-align:right;font-weight:700;color:var(--ink)}
+@media(max-width:820px){.visit-grid{grid-template-columns:1fr}}
+
+/* booking */
+.book-sec{background:var(--sand)}
+.book-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;max-width:1020px;margin:0 auto}
+.wizard{scroll-margin-top:120px;background:#fff;border:2px solid var(--line);border-radius:26px;padding:30px 26px;box-shadow:0 18px 44px rgba(60,45,15,.12)}
+.book-side{display:grid;gap:16px}
+.book-side .imgbox{min-height:250px}
+.book-side .imgbox img{position:absolute;inset:0}
+.book-side .next{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:22px}
+.book-side .next h3{font-size:20px;font-weight:800;margin-bottom:12px}
+.book-side .next li{list-style:none;padding:8px 0 8px 40px;position:relative;font-size:16px;color:var(--ink2)}
+.book-side .next li b{color:var(--ink)}
+.book-side .next li i{position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--sand);color:var(--gold);font-style:normal;font-weight:800;display:grid;place-items:center}
+@media(max-width:760px){.wizard{scroll-margin-top:195px}}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}.book-side{order:-1}.book-side .imgbox{min-height:200px}}
+.progress{display:flex;align-items:center;gap:8px;margin-bottom:26px}
+.progress .dot{flex:1;text-align:center;font-size:13px;font-weight:800;color:var(--ink2)}
+.progress .dot i{display:block;height:8px;border-radius:99px;background:var(--line);margin-bottom:7px;font-style:normal}
+.progress .dot.on{color:var(--ink)}
+.progress .dot.on i{background:var(--gold)}
+.wstep{display:none}
+.wstep.active{display:block}
+.wstep h3{font-size:26px;font-weight:800;margin-bottom:6px}
+.wstep .hint{color:var(--ink2);margin-bottom:20px;font-size:16px}
+.pick-grid{display:grid;gap:12px}
+.pick{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer;min-height:84px;color:var(--ink)}
+.pick img{width:96px;height:68px;object-fit:cover;border-radius:10px;flex:none}
+.pick small{display:block;font-weight:600;color:var(--ink2);font-size:15px}
+.pick .p-price{margin-left:auto;font-weight:800;font-size:21px;white-space:nowrap;color:var(--gold)}
+.pick:hover,.pick.sel{border-color:var(--gold);background:#fbf3df}
+@media(max-width:480px){.pick img{width:70px;height:58px}.pick{font-size:16px;padding-right:14px}}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;margin-bottom:8px;font-size:16px}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:18px;padding:16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);min-height:58px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #ecd9a8;border-color:var(--gold)}
+.wiz-nav{display:flex;gap:12px;margin-top:26px}
+.wiz-nav .btn{flex:1;padding:17px;font-size:18px;min-height:60px}
+.wiz-nav .back{flex:0 0 120px}
+.summary{background:var(--sand);border-radius:16px;padding:20px 22px;font-size:17px;margin-bottom:20px}
+.summary div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed #d9cba6}
+.summary div:last-child{border-bottom:none}
+.summary b{text-align:right}
+.err{color:#b03a2e;font-weight:700;font-size:15px;margin-top:10px;display:none}
+.alt-book{text-align:center;margin-top:18px;font-size:16px;color:var(--ink2)}
+.alt-book a{font-weight:800;color:var(--gold)}
+
+/* faq split */
+.faq-grid{display:grid;grid-template-columns:360px 1fr;gap:34px;align-items:start}
+.faq-grid .imgbox{min-height:440px;position:sticky;top:120px}
+.faq-grid .imgbox img{position:absolute;inset:0}
+.faq{display:grid;gap:12px}
+details{background:#fff;border:2px solid var(--line);border-radius:16px;padding:4px 22px}
+summary{font-weight:800;font-size:18px;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--gold);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--ink2);font-size:16px}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr}.faq-grid .imgbox{min-height:230px;position:relative;top:0}}
+
+footer{background:var(--ink);color:#cfc2a4;padding:44px 0 30px;font-size:15px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#fff}
+footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;border:none;font-family:inherit;font-size:15px;cursor:pointer;padding:0;text-decoration:underline}
+.owner{background:#fff8e8;border-top:3px dashed var(--gold)}
+.owner h2{font-size:26px;font-weight:800;margin-bottom:8px}
+.owner p,.owner li{color:var(--ink2);font-size:16px}
+.owner ul{margin:14px 0 0 20px;display:grid;gap:8px}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#211d18;border-top:2px solid var(--gold);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:12px;justify-content:center}
+.bottom-bar .btn{flex:1;max-width:340px;padding:16px;font-size:18px;min-height:58px}
+.bottom-bar .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+@media(min-width:821px){body{padding-bottom:0}.bottom-bar{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+
+<header>
+  <div class="header-in">
+    <button class="brand" data-goto="home" aria-label="XMCaptures home"><img src="/images/photo-5b8cd546.svg" alt="XMCaptures logo"><span>XMCaptures<small>Saint Paul, MN</small></span></button>
+    <nav class="tabs" aria-label="Main tabs">
+      <button data-tab="home" class="active"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+      <button data-tab="work"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Work</button>
+      <button data-tab="prices"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Prices</button>
+      <button data-tab="book"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book</button>
+    </nav>
+    <button class="btn btn-gold btn-book" data-goto="book">Book Now</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>We take your photos.<br><span>You keep the memories.</span></h1>
+        <p>Hi! We are Sor (Xob) &amp; Mai Lee. Pick what you need below — prices are shown up front, and booking takes about one minute.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-gold btn-big" data-goto="prices">See prices</button>
+          <button class="btn btn-big" data-goto="work" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)">See our work</button>
+        </div>
+        <div class="trust">
+          <span>★ Prices shown up front</span>
+          <span>Visit us at Hmong Village</span>
+          <span>Family owned</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="/images/photo-007b3279.svg" alt="A happy family posing together for a portrait">
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="choices">
+      <div class="choice">
+        <span class="cimg"><img src="/images/photo-9dc77eb4.svg" alt="A family smiling together for a portrait"></span>
+        <span class="cbody">
+          <h3><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Photography</h3>
+          <p>Portraits for you, your family, graduation, or your big event. We take the photos, you get beautiful edited pictures.</p>
+          <span class="from">from <b>$100</b></span>
+          <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <button class="go book-service" data-service="photography" style="flex:1;border:none;cursor:pointer;font-family:inherit;margin-top:0">Book Photography →</button>
+            <button class="btn btn-outline" data-goto="prices" data-scroll="prices-photo" style="flex:1;padding:15px;font-size:16px;min-height:52px">See packages</button>
+          </span>
+        </span>
+      </div>
+      <div class="choice">
+        <span class="cimg"><img src="/images/photo-3a579833.svg" alt="Guests laughing together in a photo booth with props"></span>
+        <span class="cbody">
+          <h3><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>PhotoBooth</h3>
+          <p>A fun booth for weddings and parties. Guests pose, laugh, and get photos sent to their phone — or printed on the spot.</p>
+          <span class="from">from <b>$200</b></span>
+          <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <button class="go book-service" data-service="photobooth" style="flex:1;border:none;cursor:pointer;font-family:inherit;margin-top:0">Book PhotoBooth →</button>
+            <button class="btn btn-outline" data-goto="prices" data-scroll="prices-booth" style="flex:1;padding:15px;font-size:16px;min-height:52px">See packages</button>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="offer">
+        <div class="oimg"><img src="/images/photo-64f1b6bb.svg" alt="Wedding guests posing and laughing in the photo booth"></div>
+        <div class="obody">
+          <p class="big">$100 OFF Print Booth</p>
+          <p>For 2027 wedding &amp; party dates booked by <b>January 15</b>. Unlimited printed strips, props, backdrop, and attendant included. A $100 deposit locks your date.</p>
+          <p style="font-size:20px"><b>3 hours: $400</b> <s>$500</s> &nbsp;·&nbsp; <b>4 hours: $550</b> <s>$650</s></p>
+          <span style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn book-btn" data-service="photobooth" data-package="Print Booth 3 hours — $400 (2027 offer, reg. $500)">Claim 3 hrs — $400 →</button>
+            <button class="btn book-btn" data-service="photobooth" data-package="Print Booth 4 hours — $550 (2027 offer, reg. $650)">Claim 4 hrs — $550 →</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Easy booking</p>
+        <h2>Booking is 3 simple steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="simg"><img src="/images/photo-e92edd67.svg" alt="Printed photos laid out to choose from"><span class="num">1</span></div>
+          <div class="sbody"><h3>Pick a package</h3><p>Tap “Book this” on any package. The price you see is the price you pay.</p></div>
+        </div>
+        <div class="step">
+          <div class="simg"><img src="/images/photo-500b42e0.svg" alt="Marking a date on a calendar"><span class="num">2</span></div>
+          <div class="sbody"><h3>Pick your date</h3><p>Tell us the day and where. We check if we are free and reply fast.</p></div>
+        </div>
+        <div class="step">
+          <div class="simg"><img src="/images/photo-0d48c7d6.svg" alt="Photographer taking your picture with a camera"><span class="num">3</span></div>
+          <div class="sbody"><h3>Smile!</h3><p>We show up, take great photos, and send you the finished pictures.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Our work</p>
+        <h2>See what your photos could look like</h2>
+        <p>Tap any photo to see more like it. Tap a photo to see more like it.</p>
+      </div>
+      <div class="work-preview">
+        <button data-goto="work" data-filter="photography"><img src="/images/photo-a3b8fce6.svg" alt="A big extended family group portrait"><span>Big family portraits →</span></button>
+        <button data-goto="work" data-filter="photobooth"><img src="/images/photo-84f78767.svg" alt="Guests laughing in the photo booth with props"><span>PhotoBooth fun →</span></button>
+        <button data-goto="work" data-filter="photography"><img src="/images/photo-7c2e64ee.svg" alt="A graduation portrait"><span>Graduation photos →</span></button>
+        <button data-goto="work" data-filter="photobooth"><img src="/images/photo-09b81fbf.svg" alt="Printed photo booth strips held in hands"><span>Printed strips →</span></button>
+        <button data-goto="work" data-filter="photography"><img src="/images/photo-b91b7f60.svg" alt="A wedding couple celebrating with guests"><span>Weddings &amp; events →</span></button>
+        <button data-goto="work" data-filter="photobooth"><img src="/images/photo-9f040cf0.svg" alt="Guests posing at a photo booth setup"><span>Wedding booths →</span></button>
+      </div>
+      <p style="text-align:center;margin-top:26px"><button class="btn btn-dark btn-big" data-goto="work">See all our work →</button></p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <p class="eyebrow">Happy customers</p>
+        <h2>What people say about us</h2>
+        <p>What customers say about us.</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <img src="/images/photo-64f1b6bb.svg" alt="Wedding guests enjoying the photo booth">
+          <div class="rbody">
+            <p class="stars">★★★★★</p>
+            <blockquote>“The photobooth was the hit of our wedding. Guests are still talking about it!”</blockquote>
+            <p class="who"><b>— XMCaptures customer</b><br>Thank you for trusting us</p>
+          </div>
+        </article>
+        <article class="review">
+          <img src="/images/photo-dd4cba0b.svg" alt="A graduate smiling in cap and gown">
+          <div class="rbody">
+            <p class="stars">★★★★★</p>
+            <blockquote>“Our graduation photos turned out amazing — booking was easy and the price was fair.”</blockquote>
+            <p class="who"><b>— XMCaptures customer</b><br>Thank you for trusting us</p>
+          </div>
+        </article>
+        <article class="review">
+          <img src="/images/photo-4338a845.svg" alt="A happy multi-generation family together">
+          <div class="rbody">
+            <p class="stars">★★★★★</p>
+            <blockquote>“Easy to book, fair price, and our family photos came out beautiful.”</blockquote>
+            <p class="who"><b>— XMCaptures customer</b><br>Thank you for trusting us</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="background:var(--sand)">
+    <div class="wrap">
+      <div class="split">
+        <div class="imgbox">
+          <img src="/images/photo-159fb1af.svg" alt="Sor and Mai Lee of XMCaptures">
+          
+        </div>
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2>Hi, we are Sor (Xob) &amp; Mai Lee</h2>
+          <p>XMCaptures is our family business here in Saint Paul, Minnesota. Sor's Hmong name is Xob — that is where the “XM” comes from: Xob &amp; Mai Lee.</p>
+          <p>We help families and couples keep their best moments — beautiful portraits, and a PhotoBooth that gets every guest laughing. Whether it is your wedding day, a family portrait, or a birthday party, we treat every booking with care.</p>
+          <p>Thank you for supporting our work and being part of the XMCaptures journey.</p>
+          <button class="btn btn-dark btn-big" data-goto="book">Book with us →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Visit us</p>
+        <h2>Come see us in person</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="visit">
+          <img src="/images/photo-54e4a7d4.svg" alt="Inside a photo studio">
+          <div class="vbody">
+            <h3>📍 Our studio</h3>
+            <p>Hmong Village, Booth #49<br>1001 Johnson Pkwy<br>Saint Paul, MN 55106</p>
+            <div class="spacer"></div>
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Hmong+Village+1001+Johnson+Pkwy+Saint+Paul+MN+55106" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="visit">
+          <img src="/images/photo-3587b124.svg" alt="A clock showing the time">
+          <div class="vbody">
+            <h3>🕐 Studio hours</h3>
+            <table class="hours">
+              <tr><td>Monday – Friday</td><td>3:00 – 6:00 PM</td></tr>
+              <tr><td>Saturday – Sunday</td><td>11:30 AM – 6:30 PM</td></tr>
+            </table>
+            <p style="margin-top:10px">Events and PhotoBooth bookings happen at your venue, any day.</p>
+          </div>
+        </div>
+        <div class="visit">
+          <img src="/images/photo-7ddd48e0.svg" alt="Smiling while sending a message on a phone">
+          <div class="vbody">
+            <h3>✉ Talk to us</h3>
+            <p>Email: <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a><br>
+            Facebook: <a href="https://www.facebook.com/XMCaptures" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">facebook.com/XMCaptures</a><br>
+            Instagram: <a href="https://instagram.com/sorherstudio" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">@sorherstudio</a></p>
+            <div class="spacer"></div>
+            <a class="btn btn-gold" href="mailto:xmcaptures@gmail.com">Email us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Good questions</p>
+        <h2>Questions? Easy answers.</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="imgbox"><img src="/images/photo-fbca06d6.svg" alt="Friends posing with fun photo booth props"></div>
+        <div class="faq">
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>Photography starts at $100. PhotoBooth starts at $200. Every package price is on the Prices tab — the price you see is the price you pay.</p>
+          </details>
+          <details>
+            <summary>How do I save my date?</summary>
+            <p>Tap Book and answer 4 quick questions. We reply to confirm your date is free before you pay anything. For the 2027 Print Booth offer, a $100 deposit locks your date.</p>
+          </details>
+          <details>
+            <summary>Where are you located?</summary>
+            <p>Hmong Village, Booth #49 — 1001 Johnson Pkwy, Saint Paul, MN 55106. For weddings and parties, we bring the booth to your venue.</p>
+          </details>
+          <details>
+            <summary>Digital or Print booth — what is the difference?</summary>
+            <p>Digital sends photos to guests' phones by text, email, or QR code. Print does all of that <b>plus</b> unlimited paper photo strips printed on the spot.</p>
+          </details>
+          <details>
+            <summary>How do I get my photos?</summary>
+            <p>Your edited photos go into a private online gallery. You can download them and share the link with family and friends.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ WORK ============ -->
+<div class="view" id="view-work">
+  <section>
+    <div class="wrap">
+      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <p class="eyebrow">Our work</p>
+        <h2>See our work</h2>
+        <p>Tap a big button, then tap any photo to see it bigger.</p>
+      </div>
+      <div class="filter-row" role="tablist" aria-label="Choose gallery">
+        <button class="filter-btn active" data-filter-btn="photography">
+          <img src="/images/photo-9dc77eb4.svg" alt="">
+          <span><b>📷 Photography</b><small>Families, graduation, weddings</small></span>
+        </button>
+        <button class="filter-btn" data-filter-btn="photobooth">
+          <img src="/images/photo-3a579833.svg" alt="">
+          <span><b>🎉 PhotoBooth</b><small>Guests laughing, strips &amp; backdrops</small></span>
+        </button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="alt-book" style="margin-top:22px">s shown. On the live site, use your best 12–20 real photos per category from Pixieset.</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="split flip">
+        <div class="imgbox"><img src="/images/photo-84f78767.svg" alt="Guests laughing together in the photo booth"></div>
+        <div>
+          <p class="eyebrow">Like what you see?</p>
+          <h2>Your event could look like this</h2>
+          <p>Pick a package, pick your date, and we do the rest. Prices start at $100 for photography and $200 for the PhotoBooth — no surprises.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-gold btn-big" data-goto="book">Book your date</button>
+            <button class="btn btn-outline btn-big" data-goto="prices">See prices</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PRICES ============ -->
+<div class="view" id="view-prices">
+  <section style="padding-bottom:10px">
+    <div class="wrap">
+      <div class="split">
+        <div class="imgbox"><img src="/images/photo-e92edd67.svg" alt="Printed photos spread out on a table"></div>
+        <div>
+          <p class="eyebrow">Prices</p>
+          <h2>Every price, right up front</h2>
+          <p>No “message us for pricing.” Every package below shows a photo of what you get, the full price in big numbers, and exactly what is included — in plain words.</p>
+          <p>Tap <b>“Book this”</b> on the one you like. Booking takes about one minute, and no payment is needed right away.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-dark btn-big" data-scroll-to="prices-photo">📷 Photo prices</button>
+            <button class="btn btn-gold btn-big" data-scroll-to="prices-booth">🎉 Booth prices</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices-photo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Photography services</p>
+        <h2>Photo packages</h2>
+        <p>Pick the one that fits you. Every package includes edited photos in an online gallery you can download and share.</p>
+      </div>
+      <div class="pkg-list" id="photo-pkgs"></div>
+      <p class="alt-book">Not sure which one? <button data-goto="book" style="background:none;border:none;font:inherit;font-weight:800;color:var(--gold);cursor:pointer;text-decoration:underline">Start booking</button> and tell us about your day — we will help you choose.</p>
+    </div>
+  </section>
+
+  <section class="dark-sec" id="prices-booth">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">PhotoBooth services</p>
+        <h2>The booth your guests will love</h2>
+        <p>We bring the booth, set it up, and run it for you. Guests just pose and have fun.</p>
+      </div>
+
+      <div class="offer" style="margin-bottom:34px">
+        <div class="oimg"><img src="/images/photo-09b81fbf.svg" alt="Hands holding printed photo booth strips"></div>
+        <div class="obody">
+          <p class="big">$100 OFF Print Booth</p>
+          <p>For 2027 wedding &amp; party dates booked by <b>January 15</b>. A $100 deposit locks your date.</p>
+          <p style="font-size:20px"><b>3 hours: $400</b> <s>$500</s> &nbsp;·&nbsp; <b>4 hours: $550</b> <s>$650</s></p>
+          <span style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn book-btn" data-service="photobooth" data-package="Print Booth 3 hours — $400 (2027 offer, reg. $500)">Claim 3 hrs — $400 →</button>
+            <button class="btn book-btn" data-service="photobooth" data-package="Print Booth 4 hours — $550 (2027 offer, reg. $650)">Claim 4 hrs — $550 →</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="explain-grid">
+        <div class="explain">
+          <div class="eimg"><img src="/images/photo-9dbf25a0.svg" alt="Guests getting photos sent to their phones"></div>
+          <div class="ebody">
+            <h3>📱 Digital Booth</h3>
+            <p>Photos go straight to each guest's phone by text, email, or QR code. No paper prints — simple and budget-friendly.</p>
+            <p class="from">from $200</p>
+          </div>
+        </div>
+        <div class="explain">
+          <div class="eimg"><img src="/images/photo-16fac96b.svg" alt="Printed photo booth strips"></div>
+          <div class="ebody">
+            <h3>🖨 Print Booth</h3>
+            <p>Everything in Digital, <b>plus</b> unlimited paper photo strips printed on the spot for guests to take home.</p>
+            <p class="from">from $350 · $100 off 2027 dates</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-list" id="booth-pkgs"></div>
+
+      <div style="margin-top:40px">
+        <div class="sec-head" style="margin-bottom:20px">
+          <h2 style="font-size:clamp(26px,4vw,36px)">Pick your backdrop — all included free</h2>
+          <p>Every booth package includes one backdrop. This is what each one looks like:</p>
+        </div>
+        <div class="backdrop-grid">
+          <div class="backdrop-card"><img src="/images/photo-f2608391.svg" alt="Gold sequin backdrop"><p>✦ Gold Sequins<small>Classic wedding sparkle</small></p></div>
+          <div class="backdrop-card"><img src="/images/photo-7717776a.svg" alt="Silver sequin backdrop"><p>✦ Silver Sequins<small>Bright party shine</small></p></div>
+          <div class="backdrop-card"><img src="/images/photo-81438d62.svg" alt="Pink sequin backdrop"><p>✦ Pink Sequins<small>Fun &amp; colorful</small></p></div>
+          <div class="backdrop-card"><img src="/images/photo-3af3aa16.svg" alt="White 3D floral rose backdrop"><p>✿ White 3D Floral Roses<small>Soft &amp; elegant</small></p></div>
+        </div>
+        <p style="margin-top:14px;color:#cfc2a4;font-size:15px">Every booth package includes one backdrop.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ BOOK ============ -->
+<div class="view" id="view-book">
+  <section class="book-sec">
+    <div class="wrap">
+      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <p class="eyebrow">Book now</p>
+        <h2>Book in 4 easy taps</h2>
+        <p>Answer 4 quick questions. We reply to confirm your date — no payment needed right now.</p>
+      </div>
+
+      <div class="book-grid">
+        <div class="wizard" id="wizard">
+          <div class="progress" aria-hidden="true">
+            <span class="dot on" data-dot="1"><i></i>1 · Service</span>
+            <span class="dot" data-dot="2"><i></i>2 · Package</span>
+            <span class="dot" data-dot="3"><i></i>3 · Date</span>
+            <span class="dot" data-dot="4"><i></i>4 · You</span>
+          </div>
+
+          <div class="wstep active" data-step="1">
+            <h3>What do you need?</h3>
+            <p class="hint">Tap one:</p>
+            <div class="pick-grid" id="service-picks">
+              <button class="pick" data-service="photography"><img src="/images/photo-9dc77eb4.svg" alt=""><span>Photography<small>Portraits, family, graduation, events</small></span><span class="p-price">from $100</span></button>
+              <button class="pick" data-service="photobooth"><img src="/images/photo-3a579833.svg" alt=""><span>PhotoBooth<small>Fun booth for weddings &amp; parties</small></span><span class="p-price">from $200</span></button>
+            </div>
+          </div>
+
+          <div class="wstep" data-step="2">
+            <h3>Pick your package</h3>
+            <p class="hint">The price you see is the price you pay.</p>
+            <div class="pick-grid" id="package-picks"></div>
+            <div class="wiz-nav"><button class="btn btn-outline back" data-back="1">← Back</button></div>
+          </div>
+
+          <div class="wstep" data-step="3">
+            <h3>When and where?</h3>
+            <p class="hint">Pick your date. Not sure yet? Pick your best guess — we can adjust.</p>
+            <div class="field">
+              <label for="f-date">📅 Your date</label>
+              <input type="date" id="f-date">
+            </div>
+            <div class="field" id="backdrop-field" style="display:none">
+              <label for="f-backdrop">✦ Pick your backdrop (free)</label>
+              <select id="f-backdrop">
+                <option>Gold Sequins</option>
+                <option>Silver Sequins</option>
+                <option>Pink Sequins</option>
+                <option>White 3D Floral Roses</option>
+                <option>Not sure yet — help me pick</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-place">📍 Where is it? (venue or city)</label>
+              <input type="text" id="f-place" placeholder="Example: Saint Paul, or our studio at Hmong Village">
+            </div>
+            <p class="err" id="err3">Please pick a date so we can check if we are free.</p>
+            <div class="wiz-nav">
+              <button class="btn btn-outline back" data-back="2">← Back</button>
+              <button class="btn btn-gold" id="to-step4">Next →</button>
+            </div>
+          </div>
+
+          <div class="wstep" data-step="4">
+            <h3>Almost done!</h3>
+            <p class="hint">Here is your booking. Add your name and phone, then send it to us.</p>
+            <div class="summary" id="summary"></div>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input type="text" id="f-name" placeholder="Your full name" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-phone">Your phone number</label>
+              <input type="tel" id="f-phone" placeholder="Example: 651-555-0123" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="f-notes">Anything else? (optional)</label>
+              <textarea id="f-notes" rows="3" placeholder="Tell us about your event…"></textarea>
+            </div>
+            <p class="err" id="err4">Please add your name and phone number so we can reply.</p>
+            <div class="wiz-nav">
+              <button class="btn btn-outline back" data-back="3">← Back</button>
+              <button class="btn btn-gold" id="send-email">Send my booking ✉</button>
+            </div>
+            <p class="alt-book">Prefer to book online right now?<br>
+              <a href="https://xmcaptures.pixieset.com/booking/Photography" target="_blank" rel="noopener">Book Photography on Pixieset</a> ·
+              <a href="https://xmcaptures.pixieset.com/booking/photobooth-booking" target="_blank" rel="noopener">Book PhotoBooth on Pixieset</a>
+            </p>
+          </div>
+        </div>
+
+        <aside class="book-side">
+          <div class="imgbox"><img id="book-side-img" src="/images/photo-0d48c7d6.svg" alt="Photographer ready to take your photos"></div>
+          <div class="next">
+            <h3>What happens next?</h3>
+            <ul>
+              <li><i>1</i><b>We reply fast</b> to confirm your date is free.</li>
+              <li><i>2</i><b>We explain the deposit</b> simply, before you pay anything.</li>
+              <li><i>3</i><b>You smile</b> — we handle the photos.</li>
+            </ul>
+            <p style="margin-top:14px;color:var(--ink2);font-size:15px">Questions first? Email <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a> or visit Booth #49 at Hmong Village.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Good questions</p>
+        <h2>Questions? Easy answers.</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="imgbox"><img src="/images/photo-fbca06d6.svg" alt="Friends posing with fun photo booth props"></div>
+        <div class="faq">
+          <details>
+            <summary>How do I save my date?</summary>
+            <p>Send a booking above or message us. For PhotoBooth 2027 offer dates, a $100 deposit locks your date. We reply to confirm everything before you pay anything.</p>
+          </details>
+          <details>
+            <summary>Where are you located?</summary>
+            <p>We are at Hmong Village, Booth #49 — 1001 Johnson Pkwy, Saint Paul, MN 55106. Come say hi! For events, we travel to your venue in the Saint Paul / Twin Cities area — message us if you are farther away.</p>
+          </details>
+          <details>
+            <summary>What should I bring to my photo session?</summary>
+            <p>Just yourself and your smile. If your package includes 2 outfits, bring both. Arrive a few minutes early so we can start on time.</p>
+          </details>
+          <details>
+            <summary>How do I get my photos?</summary>
+            <p>Your edited photos go into a private online gallery. You can download them and share the link with family and friends.</p>
+          </details>
+          <details>
+            <summary>What is the difference between Digital and Print booth?</summary>
+            <p>Digital sends photos to guests' phones by text, email, or QR code. Print does all of that <b>plus</b> unlimited paper photo strips printed on the spot.</p>
+          </details>
+          <details>
+            <summary>Do I pay a deposit for photography?</summary>
+            <p>Booking starts with a message — no payment right away. We confirm your date first, then explain the deposit simply before you pay anything. For the PhotoBooth 2027 offer, a $100 deposit locks your date.</p>
+          </details>
+          <details>
+            <summary>How soon do I get my photos?</summary>
+            <p>We edit every photo by hand, so it takes a little time to make them beautiful. When you book, we tell you exactly when your gallery will be ready.</p>
+          </details>
+          <details>
+            <summary>What if I need to change my date?</summary>
+            <p>Life happens! Message us as soon as you can and we will do our best to move your booking to a new date.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="split flip">
+        <div class="imgbox"><img src="/images/photo-7ddd48e0.svg" alt="Smiling while sending a message on a phone"></div>
+        <div>
+          <p class="eyebrow">Talk to us</p>
+          <h2>Not ready to book? Say hi.</h2>
+          <p>Email: <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a><br>
+          Facebook: <a href="https://www.facebook.com/XMCaptures" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">facebook.com/XMCaptures</a><br>
+          Instagram: <a href="https://instagram.com/sorherstudio" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">@sorherstudio</a></p>
+          <p>Or visit us in person: Hmong Village, Booth #49, 1001 Johnson Pkwy, Saint Paul, MN 55106.<br>
+          Studio hours: Mon–Fri 3–6 PM · Sat–Sun 11:30 AM–6:30 PM.</p>
+          <form id="contact-form" style="display:grid;gap:12px;margin-top:6px">
+            <div class="field" style="margin:0">
+              <label for="c-need">What do you need?</label>
+              <select id="c-need">
+                <option>Photography</option>
+                <option>PhotoBooth</option>
+                <option>Both</option>
+                <option>Question</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0">
+              <label for="c-name">Your name</label>
+              <input type="text" id="c-name" placeholder="Your full name" autocomplete="name">
+            </div>
+            <div class="field" style="margin:0">
+              <label for="c-msg">Your message</label>
+              <textarea id="c-msg" rows="3" placeholder="Tell us your date and what you are planning…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold btn-big" style="width:100%">Send message ✉</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>XMCaptures</b> — Sor (Xob) &amp; Mai Lee<br>
+      Hmong Village Booth #49<br>1001 Johnson Pkwy, Saint Paul, MN 55106<br>
+      Studio hours: Mon–Fri 3–6 PM · Sat–Sun 11:30 AM–6:30 PM</div>
+    <div>
+      <button data-goto="home">Home</button> · <button data-goto="work">Work</button> · <button data-goto="prices">Prices</button> · <button data-goto="book">Book</button><br>
+      <a href="mailto:xmcaptures@gmail.com">xmcaptures@gmail.com</a> ·
+      <a href="https://www.facebook.com/XMCaptures" target="_blank" rel="noopener">Facebook</a> ·
+      <a href="https://instagram.com/sorherstudio" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- OWNER NOTES -->
+
+
+<div class="bottom-bar">
+  <button class="btn btn-gold" data-goto="book">Book Now</button>
+  <button class="btn btn-ghost" data-goto="work">See Work</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-wrap">
+    <button class="lb-close" id="lb-close" aria-label="Close photo">✕</button>
+    <div class="lb-card">
+      <div class="lb-img"><img id="lb-img" src="/images/photo-3a579833.svg" alt="Guests laughing together in the photo booth"></div>
+      <div class="lb-bar">
+        <button class="lb-nav" id="lb-prev" aria-label="Previous photo">←</button>
+        <div class="lb-cap"><span id="lb-cap"></span><small> — your real work goes here</small></div>
+        <button class="btn btn-gold" id="lb-book" style="padding:14px 24px;font-size:16px;min-height:52px">Book this look</button>
+        <button class="lb-nav" id="lb-next" aria-label="Next photo">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-let C=null;
-function show(id){document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0)}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
-const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-function row(img,title,text,extra=''){return `<section class="row"><img src="${esc(img)}" alt="${esc(title)}"><div><h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}</div></section>`}
-function pkg(p,link){return `<section class="row"><img src="${esc(p.image)}" alt="${esc(p.name)}"><div><h2>${esc(p.name)}</h2><p class="price">${esc(p.price)}</p><p>${esc(p.details)}</p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Book this</a></div></section>`}
-function gallery(list){return `<div class="grid">${list.map(g=>`<div class="card"><img src="${esc(g.image)}" alt="${esc(g.caption)}" onclick="openLight('${esc(g.image)}','${esc(g.caption)}')"><p>${esc(g.caption)}</p></div>`).join('')}</div>`}
-function openLight(src,cap){lightImg.src=src;lightCap.textContent=cap;light.showModal()}
-function render(c){C=c;brand.textContent=c.site.name;
-app.innerHTML=`
-<div class="tab active" id="home">${row(c.hero.image,c.hero.heading,c.hero.text,`<a class="btn" href="#" onclick="show('prices');return false">${esc(c.hero.photographyFrom)}</a><a class="btn" href="#" onclick="show('prices');return false">${esc(c.hero.photoboothFrom)}</a>`)}
-${row(c.hero.photographyImage,'Photography',c.hero.photographyFrom,`<a class="btn" href="${esc(c.site.bookingPhotography)}" target="_blank">Book Photography</a>`)}
-${row(c.hero.photoboothImage,'PhotoBooth',c.hero.photoboothFrom,`<a class="btn" href="${esc(c.site.bookingPhotobooth)}" target="_blank">Book PhotoBooth</a>`)}
-${row(c.offer.image,c.offer.heading,c.offer.text,`<a class="btn" href="${esc(c.site.bookingPhotobooth)}" target="_blank">Book PhotoBooth</a>`)}
-${row(c.about.image,c.about.heading,c.about.text)}
-${row(c.visit.image,c.visit.heading,`${c.visit.text} · ${c.site.hours} · ${c.site.email}`)}
-<h2>Quick Questions</h2>${c.faq.map(f=>`<section class="row"><div><h3>${esc(f.q)}</h3></div><p>${esc(f.a)}</p></section>`).join('')}</div>
-<div class="tab" id="work"><h1>Our Work</h1><div class="filter"><button id="fPhoto" class="active" onclick="filterWork('photo')">Photography</button><button id="fBooth" onclick="filterWork('booth')">PhotoBooth</button></div><div id="gPhoto">${gallery(c.galleryPhotography)}</div><div id="gBooth" style="display:none">${gallery(c.galleryPhotobooth)}</div></div>
-<div class="tab" id="prices"><h1>Prices</h1><h2>Photography</h2>${c.photographyPackages.map(p=>pkg(p,c.site.bookingPhotography)).join('')}<h2>PhotoBooth</h2>${c.photoboothPackages.map(p=>pkg(p,c.site.bookingPhotobooth)).join('')}${row(c.offer.image,c.offer.heading,c.offer.text)}<p><strong>Backdrops:</strong> ${esc(c.backdrops)}</p></div>
-<div class="tab" id="book"><h1>Book</h1><p>${esc(c.book.steps)}</p>
-${row(c.book.photographyImage,'Book Photography','Pick a package and date. We confirm.',`<a class="btn" href="${esc(c.site.bookingPhotography)}" target="_blank">Book Photography</a>`)}
-${row(c.book.photoboothImage,'Book PhotoBooth','Pick Digital or Print, hours, date and backdrop. We confirm.',`<a class="btn" href="${esc(c.site.bookingPhotobooth)}" target="_blank">Book PhotoBooth</a>`)}
-<form onsubmit="event.preventDefault();location.href='mailto:${esc(c.site.email)}?subject='+encodeURIComponent('Booking: '+this.service.value)+'&body='+encodeURIComponent(this.name.value+' '+this.phone.value+' '+this.msg.value)">
-<label>What do you need?<select name="service"><option>Photography</option><option>PhotoBooth</option><option>Both</option><option>Question</option></select></label>
-<input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" required><textarea name="msg" placeholder="Date, place, package"></textarea><button class="btn">Send by Email</button></form></div>`;
-footer.innerHTML=`${esc(c.site.name)} · <a href="mailto:${esc(c.site.email)}">${esc(c.site.email)}</a><br>${esc(c.site.address)}<br>${esc(c.site.hours)}<br><a href="${esc(c.site.facebook)}" target="_blank">Facebook</a>`;}
-function filterWork(t){gPhoto.style.display=t==='photo'?'block':'none';gBooth.style.display=t==='booth'?'block':'none';fPhoto.classList.toggle('active',t==='photo');fBooth.classList.toggle('active',t==='booth')}
-fetch('content.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>{app.innerHTML='<h1>XMCaptures</h1><p>Photography & PhotoBooth in Saint Paul. Email xmcaptures@gmail.com</p>'});
-</script></body></html>
+var PACKAGES = {
+  photography: [
+    {name:"Studio Package", who:"Quick & simple — great for a small family or a headshot.", detail:"20 min · 1 outfit · up to 5 people · 10 edited photos", price:"$100", img:"/images/photo-a56e541c.svg", alt:"A studio portrait session with professional lighting",
+     includes:["20 minutes of photos","1 outfit","1 backdrop","Up to 5 people","10 edited digital photos","Online gallery"]},
+    {name:"Special Package", who:"More time, more looks — great for graduation & couples.", detail:"1 hour · 2 outfits · 20 edited photos", price:"$250", img:"/images/photo-dd4cba0b.svg", alt:"A graduate smiling in cap and gown", tag:"MOST POPULAR", pop:true,
+     includes:["1 hour of photos","2 outfits","More backdrops to choose from","20 edited digital photos","Online gallery"]},
+    {name:"Big Family Package", who:"For large and extended families — bring everybody!", detail:"Large / extended family · more edited photos", price:"$500", img:"/images/photo-a3b8fce6.svg", alt:"A large extended family group portrait outdoors",
+     includes:["Room for the whole family","Group photos + smaller groups","More edited digital photos","Online gallery"]},
+    {name:"Event Package", who:"Weddings, birthdays, and big celebrations.", detail:"Multi-hour event coverage · large gallery", price:"$1,500", img:"/images/photo-86f1a71d.svg", alt:"Guests celebrating on a wedding dance floor",
+     includes:["Multi-hour event coverage","We capture the whole day","Large edited photo gallery","Online gallery to share"]}
+  ],
+  photobooth: [
+    {name:"Digital Booth · 2 hours", who:"Good for small parties. Photos go to guests' phones.", detail:"Photos to guests' phones · props + backdrop", price:"$200", img:"/images/photo-9dbf25a0.svg", alt:"Guests getting photo booth photos on their phones",
+     includes:["Unlimited photos","Text, email & QR sharing","Fun props included","Backdrop included","Attendant + setup included","Online gallery after"]},
+    {name:"Digital Booth · 3 hours", who:"More time for more guests.", detail:"Photos to guests' phones · props + backdrop", price:"$350", img:"/images/photo-fbca06d6.svg", alt:"Friends posing with photo booth props",
+     includes:["Unlimited photos","Text, email & QR sharing","Fun props included","Backdrop included","Attendant + setup included","Online gallery after"]},
+    {name:"Digital Booth · 4 hours", who:"For big parties that go all night.", detail:"Photos to guests' phones · props + backdrop", price:"$500", img:"/images/photo-4a64f8e1.svg", alt:"Guests gathered around an outdoor photo booth",
+     includes:["Unlimited photos","Text, email & QR sharing","Fun props included","Backdrop included","Attendant + setup included","Online gallery after"]},
+    {name:"Print Booth · 2 hours", who:"Paper strips guests take home.", detail:"Digital + unlimited printed strips", price:"$350", img:"/images/photo-09b81fbf.svg", alt:"Hands holding printed photo booth strips",
+     includes:["Everything in Digital","Unlimited printed strips","Fun props included","Backdrop included","Attendant + setup included","Online gallery after"]},
+    {name:"Print Booth · 3 hours", who:"Our best wedding pick.", detail:"Digital + unlimited printed strips · 2027 offer", price:"$400", was:"$500", img:"/images/photo-64f1b6bb.svg", alt:"Wedding guests laughing in the photo booth", tag:"$100 OFF 2027 DATES", pop:true,
+     includes:["Everything in Digital","Unlimited printed strips","Fun props included","Backdrop included","Attendant + setup included","Online gallery after"]},
+    {name:"Print Booth · 4 hours", who:"The full celebration, covered.", detail:"Digital + unlimited printed strips · 2027 offer", price:"$550", was:"$650", img:"/images/photo-3a579833.svg", alt:"A big group laughing in the photo booth", tag:"$100 OFF 2027 DATES", pop:true,
+     includes:["Everything in Digital","Unlimited printed strips","Fun props included","Backdrop included","Attendant + setup included","Online gallery after"]}
+  ]
+};
+var GALLERY = {
+  photography: [
+    {img:"/images/photo-9dc77eb4.svg", cap:"Family portrait", alt:"A family smiling together outdoors"},
+    {img:"/images/photo-7c2e64ee.svg", cap:"Graduation", alt:"A graduation portrait outdoors"},
+    {img:"/images/photo-a3b8fce6.svg", cap:"Big family", alt:"A large extended family group portrait"},
+    {img:"/images/photo-21e59391.svg", cap:"Couples", alt:"A couple embracing and smiling"},
+    {img:"/images/photo-b91b7f60.svg", cap:"Wedding day", alt:"A wedding couple celebrating with guests"},
+    {img:"/images/photo-f25d7f5d.svg", cap:"New baby", alt:"A family holding their newborn baby"},
+    {img:"/images/photo-448cbdda.svg", cap:"Headshots", alt:"A professional headshot portrait"},
+    {img:"/images/photo-eaeadeb3.svg", cap:"Senior portraits", alt:"A senior portrait in the studio"},
+    {img:"/images/photo-4b91d489.svg", cap:"Maternity", alt:"An expecting couple embracing"},
+    {img:"/images/photo-44c5cb5f.svg", cap:"Prom & formal", alt:"A prom couple in formal wear"},
+    {img:"/images/photo-c6ecca65.svg", cap:"Birthday & events", alt:"Friends celebrating a birthday with cake and confetti"},
+    {img:"/images/photo-4338a845.svg", cap:"Family reunion", alt:"A multi-generation family together outdoors"}
+  ],
+  photobooth: [
+    {img:"/images/photo-3a579833.svg", cap:"Wedding booth fun", alt:"A big group laughing in the photo booth with props"},
+    {img:"/images/photo-84f78767.svg", cap:"Guests laughing", alt:"Guests posing with fun props in the booth"},
+    {img:"/images/photo-09b81fbf.svg", cap:"Printed strips", alt:"Hands holding printed photo booth strips"},
+    {img:"/images/photo-64f1b6bb.svg", cap:"Bride & guests", alt:"A bride and guests posing in the booth"},
+    {img:"/images/photo-fbca06d6.svg", cap:"Friends & props", alt:"Friends wearing silly glasses props"},
+    {img:"/images/photo-9f040cf0.svg", cap:"Booth setup", alt:"Guests posing at a photo booth with gold backdrop"},
+    {img:"/images/photo-4a64f8e1.svg", cap:"Outdoor parties", alt:"Guests around an outdoor photo booth"},
+    {img:"/images/photo-9dbf25a0.svg", cap:"Photos to your phone", alt:"Guests sharing photos on their phones"},
+    {img:"/images/photo-30063f43.svg", cap:"Fun props included", alt:"Colorful photo booth props laid out"},
+    {img:"/images/photo-f2608391.svg", cap:"Gold sequin backdrop", alt:"A gold sequin backdrop with balloons"},
+    {img:"/images/photo-3af3aa16.svg", cap:"White floral backdrop", alt:"A white floral rose backdrop"},
+    {img:"/images/photo-16fac96b.svg", cap:"Classic strips", alt:"Black and white photo booth strips"}
+  ]
+};
+var SERVICE_NAMES = {photography:"Photography", photobooth:"PhotoBooth"};
+var state = {service:null, pkg:null, view:"home", filter:"photography", lbIndex:0};
+
+/* ---------- tabs / views ---------- */
+function showView(name, scrollId){
+  state.view = name;
+  document.querySelectorAll(".view").forEach(function(v){
+    v.classList.toggle("active", v.id === "view-" + name);
+  });
+  document.querySelectorAll("nav.tabs button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-tab") === name);
+  });
+  if(history.replaceState) history.replaceState(null, "", "#" + name);
+  if(scrollId){
+    var el = document.getElementById(scrollId);
+    if(el){ setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 30); return; }
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.addEventListener("click", function(){ showView(b.getAttribute("data-tab")); });
+});
+document.querySelectorAll("[data-goto]").forEach(function(el){
+  el.addEventListener("click", function(){
+    var f = el.getAttribute("data-filter");
+    if(f) setFilter(f);
+    showView(el.getAttribute("data-goto"), el.getAttribute("data-scroll"));
+  });
+});
+document.querySelectorAll("[data-scroll-to]").forEach(function(el){
+  el.addEventListener("click", function(){
+    var t = document.getElementById(el.getAttribute("data-scroll-to"));
+    if(t) t.scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* ---------- gallery + lightbox ---------- */
+function renderGallery(){
+  var box = document.getElementById("gallery");
+  box.innerHTML = "";
+  GALLERY[state.filter].forEach(function(item, i){
+    var b = document.createElement("button");
+    b.className = "gitem";
+    b.innerHTML = "<span class='gimg' style='display:block'><img src='" + item.img + "' alt='" + item.alt + "' loading='lazy'></span>" +
+      "<span class='gcap'>" + item.cap + "<small>Tap to enlarge ⤢</small></span>";
+    b.addEventListener("click", function(){ openLightbox(i); });
+    box.appendChild(b);
+  });
+}
+function setFilter(f){
+  state.filter = f;
+  document.querySelectorAll("[data-filter-btn]").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-filter-btn") === f);
+  });
+  renderGallery();
+}
+document.querySelectorAll("[data-filter-btn]").forEach(function(b){
+  b.addEventListener("click", function(){ setFilter(b.getAttribute("data-filter-btn")); });
+});
+function openLightbox(i){
+  state.lbIndex = i;
+  updateLightbox();
+  document.getElementById("lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.querySelector(".bottom-bar").style.display = "none";
+}
+function closeLightbox(){
+  document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow = "";
+  document.querySelector(".bottom-bar").style.display = "";
+}
+function updateLightbox(){
+  var items = GALLERY[state.filter];
+  state.lbIndex = (state.lbIndex + items.length) % items.length;
+  var item = items[state.lbIndex];
+  var img = document.getElementById("lb-img");
+  img.src = item.img; img.alt = item.alt;
+  document.getElementById("lb-cap").textContent = item.cap + "  ·  " + (state.lbIndex + 1) + " of " + items.length;
+}
+document.getElementById("lb-close").addEventListener("click", closeLightbox);
+document.getElementById("lb-prev").addEventListener("click", function(){ state.lbIndex--; updateLightbox(); });
+document.getElementById("lb-next").addEventListener("click", function(){ state.lbIndex++; updateLightbox(); });
+document.getElementById("lightbox").addEventListener("click", function(e){ if(e.target === this) closeLightbox(); });
+document.addEventListener("keydown", function(e){
+  if(!document.getElementById("lightbox").classList.contains("open")) return;
+  if(e.key === "Escape") closeLightbox();
+  if(e.key === "ArrowLeft"){ state.lbIndex--; updateLightbox(); }
+  if(e.key === "ArrowRight"){ state.lbIndex++; updateLightbox(); }
+});
+document.getElementById("lb-book").addEventListener("click", function(){
+  closeLightbox();
+  state.service = state.filter;
+  renderPackages();
+  syncBookSide();
+  showView("book");
+  goStep(2);
+});
+
+/* ---------- prices: image beside every package ---------- */
+function renderPriceRows(service, boxId){
+  var box = document.getElementById(boxId);
+  box.innerHTML = "";
+  PACKAGES[service].forEach(function(p, i){
+    var row = document.createElement("article");
+    row.className = "pkg-row" + (i % 2 === 1 ? " flip" : "") + (p.pop ? " pop" : "");
+    var priceHtml = p.was
+      ? "<span class='was'>" + p.was + "</span>" + p.price + " <small>with 2027 offer</small>"
+      : p.price;
+    row.innerHTML =
+      "<div class='pimg'>" + (p.tag ? "<span class='pop-tag'>" + p.tag + "</span>" : "") +
+        "<img src='" + p.img + "' alt='" + p.alt + "' loading='lazy'><span class='ph-tag'></span></div>" +
+      "<div class='pbody'><h3>" + p.name + "</h3><p class='who'>" + p.who + "</p>" +
+        "<p class='price'>" + priceHtml + "</p><ul>" +
+        p.includes.map(function(x){ return "<li>" + x + "</li>"; }).join("") +
+        "</ul><button class='btn " + (p.pop ? "btn-gold" : service === "photobooth" ? "btn-gold" : "btn-dark") + "'>Book this — " + p.price + "</button></div>";
+    row.querySelector("button").addEventListener("click", function(){
+      startBooking(service, p.name + " — " + p.price + (p.was ? " (2027 offer, reg. " + p.was + ")" : ""));
+    });
+    box.appendChild(row);
+  });
+}
+renderPriceRows("photography", "photo-pkgs");
+renderPriceRows("photobooth", "booth-pkgs");
+renderGallery();
+
+/* ---------- booking wizard ---------- */
+function syncBookSide(){
+  var img = document.getElementById("book-side-img");
+  if(state.service === "photobooth"){
+    img.src = "/images/photo-3a579833.svg";
+    img.alt = "Guests laughing together in the photo booth";
+  } else {
+    img.src = "/images/photo-0d48c7d6.svg";
+    img.alt = "Photographer ready to take your photos";
+  }
+  document.getElementById("backdrop-field").style.display = state.service === "photobooth" ? "block" : "none";
+}
+function goStep(n){
+  document.querySelectorAll(".wstep").forEach(function(el){
+    el.classList.toggle("active", el.getAttribute("data-step") == n);
+  });
+  document.querySelectorAll(".progress .dot").forEach(function(el){
+    el.classList.toggle("on", +el.getAttribute("data-dot") <= n);
+  });
+  if(n === 4) renderSummary();
+  var wiz = document.getElementById("wizard");
+  if(wiz) wiz.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function renderPackages(){
+  var box = document.getElementById("package-picks");
+  box.innerHTML = "";
+  PACKAGES[state.service].forEach(function(p){
+    var b = document.createElement("button");
+    b.className = "pick";
+    b.innerHTML = "<img src='" + p.img + "' alt=''><span>" + p.name + "<small>" + p.detail + "</small></span><span class='p-price'>" + p.price + "</span>";
+    b.addEventListener("click", function(){
+      state.pkg = p.name + " — " + p.price + (p.was ? " (2027 offer, reg. " + p.was + ")" : "");
+      syncBookSide();
+      goStep(3);
+    });
+    box.appendChild(b);
+  });
+}
+function startBooking(service, pkg){
+  state.service = service;
+  state.pkg = pkg;
+  syncBookSide();
+  showView("book");
+  goStep(3);
+}
+document.querySelectorAll("#service-picks .pick").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.service = b.getAttribute("data-service");
+    renderPackages();
+    syncBookSide();
+    goStep(2);
+  });
+});
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click", function(){ goStep(+b.getAttribute("data-back")); });
+});
+document.querySelectorAll(".book-service").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.service = b.getAttribute("data-service");
+    renderPackages();
+    syncBookSide();
+    showView("book");
+    goStep(2);
+  });
+});
+document.getElementById("contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var need = document.getElementById("c-need").value;
+  var name = document.getElementById("c-name").value.trim();
+  var msg = document.getElementById("c-msg").value.trim();
+  var body = "Hi Sor & Mai Lee!\n\nI need: " + need + (name ? "\nName: " + name : "") + (msg ? "\n\n" + msg : "");
+  window.location.href = "mailto:xmcaptures@gmail.com?subject=" + encodeURIComponent("XMCaptures — " + need) + "&body=" + encodeURIComponent(body);
+});
+document.querySelectorAll(".book-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    startBooking(b.getAttribute("data-service"), b.getAttribute("data-package"));
+  });
+});
+document.getElementById("to-step4").addEventListener("click", function(){
+  var d = document.getElementById("f-date").value;
+  var err = document.getElementById("err3");
+  if(!d){ err.style.display = "block"; return; }
+  err.style.display = "none";
+  goStep(4);
+});
+function prettyDate(v){
+  if(!v) return "—";
+  var parts = v.split("-");
+  var dt = new Date(+parts[0], +parts[1]-1, +parts[2]);
+  return dt.toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric", year:"numeric"});
+}
+function renderSummary(){
+  var rows = [
+    ["Service", SERVICE_NAMES[state.service] || "—"],
+    ["Package", state.pkg || "—"],
+    ["Date", prettyDate(document.getElementById("f-date").value)]
+  ];
+  if(state.service === "photobooth") rows.push(["Backdrop", document.getElementById("f-backdrop").value]);
+  var place = document.getElementById("f-place").value.trim();
+  if(place) rows.push(["Where", place]);
+  document.getElementById("summary").innerHTML = rows.map(function(r){
+    return "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>";
+  }).join("");
+}
+document.getElementById("send-email").addEventListener("click", function(){
+  var name = document.getElementById("f-name").value.trim();
+  var phone = document.getElementById("f-phone").value.trim();
+  var err = document.getElementById("err4");
+  if(!name || !phone){ err.style.display = "block"; return; }
+  err.style.display = "none";
+  var lines = [
+    "Hi Sor & Mai Lee! I would like to book with XMCaptures.",
+    "",
+    "Service: " + (SERVICE_NAMES[state.service] || ""),
+    "Package: " + (state.pkg || ""),
+    "Date: " + prettyDate(document.getElementById("f-date").value)
+  ];
+  if(state.service === "photobooth") lines.push("Backdrop: " + document.getElementById("f-backdrop").value);
+  var place = document.getElementById("f-place").value.trim();
+  if(place) lines.push("Where: " + place);
+  lines.push("Name: " + name);
+  lines.push("Phone: " + phone);
+  var notes = document.getElementById("f-notes").value.trim();
+  if(notes) lines.push("Notes: " + notes);
+  lines.push("", "Please let me know if my date is available. Thank you!");
+  var subject = "Booking request: " + (state.pkg || SERVICE_NAMES[state.service] || "XMCaptures");
+  window.location.href = "mailto:xmcaptures@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+});
+
+/* open on the tab named in the address, if any */
+(function(){
+  var h = (location.hash || "").replace("#", "");
+  var map = {home:"home", work:"work", prices:"prices", book:"book",
+             photography:"prices", photobooth:"prices", about:"home", visit:"home", faq:"book"};
+  if(map[h]) showView(map[h]);
+})();
+</script>
+
+<script>
+(function(){
+ fetch('/content.json').then(r=>r.json()).then(c=>{
+  window.__content=c;
+  const q=(sel,i=0)=>document.querySelectorAll(sel)[i];
+  const setImg=(sel,src,i=0)=>{const e=q(sel,i); if(e&&src)e.src=src;};
+  const setText=(sel,txt,i=0)=>{const e=q(sel,i); if(e&&txt)e.textContent=txt;};
+  function apply(){
+   setImg('.hero-photo img',c.hero&&c.hero.image);
+   setImg('.choice .cimg img',c.hero&&c.hero.photographyImage,0);
+   setImg('.choice .cimg img',c.hero&&c.hero.photoboothImage,1);
+   setImg('.offer .oimg img',c.offer&&c.offer.image,0);
+   setImg('#about .imgbox img',c.about&&c.about.image);
+   setImg('.visit img',c.visit&&c.visit.image,0);
+   // gallery by active filter
+   const active=document.querySelector('.filter-btn.active');
+   const isBooth=active&&/photobooth/i.test(active.dataset.filterBtn||active.textContent);
+   const gal=isBooth?c.galleryPhotobooth:c.galleryPhotography;
+   if(gal){document.querySelectorAll('#gallery-grid img, .gallery-grid img, .work-grid img').forEach((img,i)=>{if(gal[i]){img.src=gal[i].image; img.alt=gal[i].caption||''; const cap=img.closest('button,figure,div')?.querySelector('.cap,figcaption,span:last-child'); if(cap&&gal[i].caption)cap.textContent=gal[i].caption;}});}
+   // package images in prices/book cards by order if present
+   const pkgs=[...(c.photographyPackages||[]),...(c.photoboothPackages||[])];
+   document.querySelectorAll('.pkg img, .package img, .pack-card img').forEach((img,i)=>{const p=pkgs[i%Math.max(pkgs.length,1)]; if(p&&p.image)img.src=p.image;});
+   // links
+   document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(c.site&&c.site.email){a.href='mailto:'+c.site.email; if(a.textContent.includes('@'))a.textContent=c.site.email;}});
+   document.querySelectorAll('a[href*="facebook.com"]').forEach(a=>{if(c.site&&c.site.facebook)a.href=c.site.facebook;});
+   document.querySelectorAll('a[href*="pixieset.com/booking/Photography"]').forEach(a=>{if(c.site&&c.site.bookingPhotography)a.href=c.site.bookingPhotography;});
+   document.querySelectorAll('a[href*="photobooth-booking"]').forEach(a=>{if(c.site&&c.site.bookingPhotobooth)a.href=c.site.bookingPhotobooth;});
+  }
+  apply();
+  new MutationObserver(()=>{clearTimeout(window.__ct);window.__ct=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ }).catch(()=>{});
+})();
+</script>
+</body>
+</html>
