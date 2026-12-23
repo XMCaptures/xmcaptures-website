@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XMCaptures — Photography & PhotoBooth in Saint Paul</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#171717;color:#fff}a{color:#f5c86b}header{position:sticky;top:0;background:#111;border-bottom:3px solid #c9a24b;z-index:9;padding:12px}.brand{font-size:28px;font-weight:800}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tabs button{flex:1;min-width:120px;padding:16px;font-size:20px;font-weight:700;border:2px solid #c9a24b;background:#222;color:#fff;border-radius:14px;cursor:pointer}.tabs button.active{background:#c9a24b;color:#111}main{max-width:1100px;margin:auto;padding:20px 16px 110px}.tab{display:none}.tab.active{display:block}.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:#222;border:1px solid #444;border-radius:20px;padding:20px;margin:22px 0}@media(max-width:760px){.row{grid-template-columns:1fr}}img{width:100%;border-radius:16px;display:block}h1{font-size:44px;line-height:1.05}h2{font-size:34px}.price{font-size:30px;color:#f5c86b;font-weight:800}.btn{display:inline-block;background:#c9a24b;color:#111;padding:16px 24px;border-radius:14px;font-weight:800;text-decoration:none;font-size:20px;margin:8px 8px 8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:#222;border-radius:16px;padding:12px}.sticky{position:fixed;left:0;right:0;bottom:0;background:#111;border-top:3px solid #c9a24b;padding:12px;text-align:center;z-index:10}footer{padding:30px 16px 120px;text-align:center;color:#ddd}.filter button{padding:14px 22px;font-size:20px;font-weight:700;border-radius:999px;border:2px solid #c9a24b;background:#222;color:#fff;margin-right:8px;cursor:pointer}.filter button.active{background:#c9a24b;color:#111}dialog{max-width:92vw;background:#222;color:#fff;border:2px solid #c9a24b;border-radius:18px}input,select,textarea{width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:10px}
+</style></head><body>
+<header><div class="brand" id="brand">XMCaptures</div><nav class="tabs">
+<button data-tab="home" class="active">🏠 Home</button><button data-tab="work">🖼️ Work</button><button data-tab="prices">💲 Prices</button><button data-tab="book">📅 Book</button></nav></header>
+<main id="app">Loading…</main><footer id="footer"></footer>
+<div class="sticky"><a class="btn" href="#" onclick="show('book');return false">📅 Book Now</a></div>
+<dialog id="light"><img id="lightImg"><p id="lightCap"></p><a class="btn" href="#" onclick="document.getElementById('light').close();show('book');return false">Book this look</a> <button class="btn" onclick="document.getElementById('light').close()">Close</button></dialog>
+<script>
+let C=null;
+function show(id){document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function row(img,title,text,extra=''){return `<section class="row"><img src="${esc(img)}" alt="${esc(title)}"><div><h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}</div></section>`}
+function pkg(p,link){return `<section class="row"><img src="${esc(p.image)}" alt="${esc(p.name)}"><div><h2>${esc(p.name)}</h2><p class="price">${esc(p.price)}</p><p>${esc(p.details)}</p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Book this</a></div></section>`}
+function gallery(list){return `<div class="grid">${list.map(g=>`<div class="card"><img src="${esc(g.image)}" alt="${esc(g.caption)}" onclick="openLight('${esc(g.image)}','${esc(g.caption)}')"><p>${esc(g.caption)}</p></div>`).join('')}</div>`}
+function openLight(src,cap){lightImg.src=src;lightCap.textContent=cap;light.showModal()}
+function render(c){C=c;brand.textContent=c.site.name;
+app.innerHTML=`
+<div class="tab active" id="home">${row(c.hero.image,c.hero.heading,c.hero.text,`<a class="btn" href="#" onclick="show('prices');return false">${esc(c.hero.photographyFrom)}</a><a class="btn" href="#" onclick="show('prices');return false">${esc(c.hero.photoboothFrom)}</a>`)}
+${row(c.hero.photographyImage,'Photography',c.hero.photographyFrom,`<a class="btn" href="${esc(c.site.bookingPhotography)}" target="_blank">Book Photography</a>`)}
+${row(c.hero.photoboothImage,'PhotoBooth',c.hero.photoboothFrom,`<a class="btn" href="${esc(c.site.bookingPhotobooth)}" target="_blank">Book PhotoBooth</a>`)}
+${row(c.offer.image,c.offer.heading,c.offer.text,`<a class="btn" href="${esc(c.site.bookingPhotobooth)}" target="_blank">Book PhotoBooth</a>`)}
+${row(c.about.image,c.about.heading,c.about.text)}
+${row(c.visit.image,c.visit.heading,`${c.visit.text} · ${c.site.hours} · ${c.site.email}`)}
+<h2>Quick Questions</h2>${c.faq.map(f=>`<section class="row"><div><h3>${esc(f.q)}</h3></div><p>${esc(f.a)}</p></section>`).join('')}</div>
+<div class="tab" id="work"><h1>Our Work</h1><div class="filter"><button id="fPhoto" class="active" onclick="filterWork('photo')">Photography</button><button id="fBooth" onclick="filterWork('booth')">PhotoBooth</button></div><div id="gPhoto">${gallery(c.galleryPhotography)}</div><div id="gBooth" style="display:none">${gallery(c.galleryPhotobooth)}</div></div>
+<div class="tab" id="prices"><h1>Prices</h1><h2>Photography</h2>${c.photographyPackages.map(p=>pkg(p,c.site.bookingPhotography)).join('')}<h2>PhotoBooth</h2>${c.photoboothPackages.map(p=>pkg(p,c.site.bookingPhotobooth)).join('')}${row(c.offer.image,c.offer.heading,c.offer.text)}<p><strong>Backdrops:</strong> ${esc(c.backdrops)}</p></div>
+<div class="tab" id="book"><h1>Book</h1><p>${esc(c.book.steps)}</p>
+${row(c.book.photographyImage,'Book Photography','Pick a package and date. We confirm.',`<a class="btn" href="${esc(c.site.bookingPhotography)}" target="_blank">Book Photography</a>`)}
+${row(c.book.photoboothImage,'Book PhotoBooth','Pick Digital or Print, hours, date and backdrop. We confirm.',`<a class="btn" href="${esc(c.site.bookingPhotobooth)}" target="_blank">Book PhotoBooth</a>`)}
+<form onsubmit="event.preventDefault();location.href='mailto:${esc(c.site.email)}?subject='+encodeURIComponent('Booking: '+this.service.value)+'&body='+encodeURIComponent(this.name.value+' '+this.phone.value+' '+this.msg.value)">
+<label>What do you need?<select name="service"><option>Photography</option><option>PhotoBooth</option><option>Both</option><option>Question</option></select></label>
+<input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" required><textarea name="msg" placeholder="Date, place, package"></textarea><button class="btn">Send by Email</button></form></div>`;
+footer.innerHTML=`${esc(c.site.name)} · <a href="mailto:${esc(c.site.email)}">${esc(c.site.email)}</a><br>${esc(c.site.address)}<br>${esc(c.site.hours)}<br><a href="${esc(c.site.facebook)}" target="_blank">Facebook</a>`;}
+function filterWork(t){gPhoto.style.display=t==='photo'?'block':'none';gBooth.style.display=t==='booth'?'block':'none';fPhoto.classList.toggle('active',t==='photo');fBooth.classList.toggle('active',t==='booth')}
+fetch('content.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>{app.innerHTML='<h1>XMCaptures</h1><p>Photography & PhotoBooth in Saint Paul. Email xmcaptures@gmail.com</p>'});
+</script></body></html>

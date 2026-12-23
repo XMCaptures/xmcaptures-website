@@ -1,0 +1,102 @@
+backend:
+  name: github
+  repo: XMCaptures/xmcaptures-website
+  branch: main
+  base_url: https://xmcaptures.pages.dev
+  auth_endpoint: api/auth
+media_folder: images
+public_folder: /images
+collections:
+  - name: site
+    label: Website Content
+    files:
+      - name: content
+        label: All Text, Prices, Links & Photos
+        file: content.json
+        fields:
+          - label: Site / Contact / Links
+            name: site
+            widget: object
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Tagline, name: tagline, widget: string}
+              - {label: Email, name: email, widget: string}
+              - {label: Address, name: address, widget: string}
+              - {label: Hours, name: hours, widget: string}
+              - {label: Facebook Link, name: facebook, widget: string}
+              - {label: Photography Booking Link, name: bookingPhotography, widget: string}
+              - {label: PhotoBooth Booking Link, name: bookingPhotobooth, widget: string}
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - {label: Hero Image, name: image, widget: image}
+              - {label: Heading, name: heading, widget: string}
+              - {label: Text, name: text, widget: text}
+              - {label: Photography From, name: photographyFrom, widget: string}
+              - {label: PhotoBooth From, name: photoboothFrom, widget: string}
+              - {label: Photography Image, name: photographyImage, widget: image}
+              - {label: PhotoBooth Image, name: photoboothImage, widget: image}
+          - label: Offer
+            name: offer
+            widget: object
+            fields:
+              - {label: Heading, name: heading, widget: string}
+              - {label: Text, name: text, widget: text}
+              - {label: Image, name: image, widget: image}
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - {label: Heading, name: heading, widget: string}
+              - {label: Text, name: text, widget: text}
+              - {label: Image, name: image, widget: image}
+          - label: Visit
+            name: visit
+            widget: object
+            fields:
+              - {label: Heading, name: heading, widget: string}
+              - {label: Text, name: text, widget: text}
+              - {label: Image, name: image, widget: image}
+          - label: Photography Packages
+            name: photographyPackages
+            widget: list
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Price, name: price, widget: string}
+              - {label: Details, name: details, widget: text}
+              - {label: Image, name: image, widget: image}
+          - label: PhotoBooth Packages
+            name: photoboothPackages
+            widget: list
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Price, name: price, widget: string}
+              - {label: Details, name: details, widget: text}
+              - {label: Image, name: image, widget: image}
+          - {label: Backdrops, name: backdrops, widget: string}
+          - label: FAQ
+            name: faq
+            widget: list
+            fields:
+              - {label: Question, name: q, widget: string}
+              - {label: Answer, name: a, widget: text}
+          - label: Work Gallery — Photography
+            name: galleryPhotography
+            widget: list
+            fields:
+              - {label: Image, name: image, widget: image}
+              - {label: Caption, name: caption, widget: string}
+          - label: Work Gallery — PhotoBooth
+            name: galleryPhotobooth
+            widget: list
+            fields:
+              - {label: Image, name: image, widget: image}
+              - {label: Caption, name: caption, widget: string}
+          - label: Book Page
+            name: book
+            widget: object
+            fields:
+              - {label: Photography Image, name: photographyImage, widget: image}
+              - {label: PhotoBooth Image, name: photoboothImage, widget: image}
+              - {label: Steps Text, name: steps, widget: string}

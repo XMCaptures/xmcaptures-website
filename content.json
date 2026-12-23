@@ -1,0 +1,200 @@
+{
+  "site": {
+    "name": "XMCaptures",
+    "tagline": "Photography & PhotoBooth in Saint Paul",
+    "email": "xmcaptures@gmail.com",
+    "address": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
+    "hours": "Mon\u2013Fri 3pm\u20136pm \u00b7 Sat\u2013Sun 11:30am\u20136:30pm",
+    "facebook": "https://www.facebook.com/XMCaptures",
+    "bookingPhotography": "https://xmcaptures.pixieset.com/booking/Photography",
+    "bookingPhotobooth": "https://xmcaptures.pixieset.com/booking/photobooth-booking"
+  },
+  "hero": {
+    "image": "/images/hero.svg",
+    "heading": "XMCaptures \u2014 Photography & PhotoBooth in Saint Paul",
+    "text": "Simple prices. Beautiful photos. Easy booking.",
+    "photographyFrom": "Photography from $100",
+    "photoboothFrom": "PhotoBooth from $200",
+    "photographyImage": "/images/photography.svg",
+    "photoboothImage": "/images/photobooth.svg"
+  },
+  "offer": {
+    "heading": "$100 OFF 2027 Print PhotoBooth",
+    "text": "Print 3 hours $400 (reg. $500) \u00b7 Print 4 hours $550 (reg. $650). Book by January 15 \u2014 $100 deposit locks your date.",
+    "image": "/images/photobooth.svg"
+  },
+  "about": {
+    "heading": "Meet Sor (Xob) & Mai Lee",
+    "text": "We help families and events keep their best moments \u2014 studio photos, celebrations, and photobooth fun.",
+    "image": "/images/about.svg"
+  },
+  "visit": {
+    "heading": "Visit Us",
+    "text": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
+    "image": "/images/visit.svg"
+  },
+  "photographyPackages": [
+    {
+      "name": "Studio Package",
+      "price": "$100",
+      "details": "20 min \u00b7 1 outfit \u00b7 1 backdrop \u00b7 up to 5 people \u00b7 10 edited digital images \u00b7 online gallery",
+      "image": "/images/photography.svg"
+    },
+    {
+      "name": "Special Package",
+      "price": "$250",
+      "details": "1 hour \u00b7 2 outfits \u00b7 20 edited images \u00b7 online gallery",
+      "image": "/images/photography.svg"
+    },
+    {
+      "name": "Big Family Package",
+      "price": "$500",
+      "details": "Large / extended family session \u00b7 more edited images \u00b7 online gallery",
+      "image": "/images/photography.svg"
+    },
+    {
+      "name": "Event Package",
+      "price": "$1,500",
+      "details": "Multi-hour event coverage \u00b7 large edited gallery",
+      "image": "/images/photography.svg"
+    }
+  ],
+  "photoboothPackages": [
+    {
+      "name": "Digital Booth",
+      "price": "2 hrs $200 \u00b7 3 hrs $350 \u00b7 4 hrs $500",
+      "details": "Text/email sharing \u00b7 props \u00b7 backdrop \u00b7 setup \u00b7 online gallery",
+      "image": "/images/photobooth.svg"
+    },
+    {
+      "name": "Print Booth",
+      "price": "2 hrs $350 \u00b7 3 hrs $500 \u00b7 4 hrs $650",
+      "details": "Unlimited prints + sharing \u00b7 props \u00b7 backdrop \u00b7 setup \u00b7 online gallery",
+      "image": "/images/photobooth.svg"
+    }
+  ],
+  "backdrops": "Silver Sequins \u00b7 Gold Sequins \u00b7 Pink Sequins \u00b7 White 3D Floral",
+  "faq": [
+    {
+      "q": "How do I book?",
+      "a": "Pick Photography or PhotoBooth, choose a package and date, then we confirm."
+    },
+    {
+      "q": "Is there a deposit?",
+      "a": "Yes \u2014 deposit secures your date and goes toward your balance. Confirm current deposit when booking."
+    },
+    {
+      "q": "Where are you?",
+      "a": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106."
+    },
+    {
+      "q": "Can I reschedule?",
+      "a": "Message us as soon as possible and we will help. Confirm policy when booking."
+    }
+  ],
+  "galleryPhotography": [
+    {
+      "image": "/images/work-photo-1.svg",
+      "caption": "Photography 1 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-2.svg",
+      "caption": "Photography 2 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-3.svg",
+      "caption": "Photography 3 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-4.svg",
+      "caption": "Photography 4 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-5.svg",
+      "caption": "Photography 5 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-6.svg",
+      "caption": "Photography 6 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-7.svg",
+      "caption": "Photography 7 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-8.svg",
+      "caption": "Photography 8 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-9.svg",
+      "caption": "Photography 9 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-10.svg",
+      "caption": "Photography 10 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-11.svg",
+      "caption": "Photography 11 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-photo-12.svg",
+      "caption": "Photography 12 \u2014 placeholder, replace with real photo"
+    }
+  ],
+  "galleryPhotobooth": [
+    {
+      "image": "/images/work-booth-1.svg",
+      "caption": "PhotoBooth 1 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-2.svg",
+      "caption": "PhotoBooth 2 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-3.svg",
+      "caption": "PhotoBooth 3 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-4.svg",
+      "caption": "PhotoBooth 4 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-5.svg",
+      "caption": "PhotoBooth 5 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-6.svg",
+      "caption": "PhotoBooth 6 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-7.svg",
+      "caption": "PhotoBooth 7 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-8.svg",
+      "caption": "PhotoBooth 8 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-9.svg",
+      "caption": "PhotoBooth 9 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-10.svg",
+      "caption": "PhotoBooth 10 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-11.svg",
+      "caption": "PhotoBooth 11 \u2014 placeholder, replace with real photo"
+    },
+    {
+      "image": "/images/work-booth-12.svg",
+      "caption": "PhotoBooth 12 \u2014 placeholder, replace with real photo"
+    }
+  ],
+  "book": {
+    "photographyImage": "/images/book-photo.svg",
+    "photoboothImage": "/images/book-booth.svg",
+    "steps": "1 Pick service \u2192 2 Pick package \u2192 3 Pick date \u2192 4 We confirm"
+  }
+}
