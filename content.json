@@ -134,7 +134,130 @@
       "zoom": 100
     }
   ],
-  "backdrops": "Silver Sequins · Gold Sequins · Pink Sequins · White 3D Floral",
+  "backdrops": [
+    {
+      "name": "Gold Sequins",
+      "note": "Classic wedding sparkle",
+      "image": "/images/photo-f2608391.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Silver Sequins",
+      "note": "Bright party shine",
+      "image": "/images/photo-7717776a.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Pink Sequins",
+      "note": "Fun & colorful",
+      "image": "/images/photo-81438d62.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "White 3D Floral Roses",
+      "note": "Soft & elegant",
+      "image": "/images/photo-3af3aa16.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    }
+  ],
+  "print_templates_2x6": [
+    {
+      "name": "Classic Gold (sample — replace in /admin)",
+      "image": "/images/template-print_2x6-classic-gold.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Blush Floral (sample — replace in /admin)",
+      "image": "/images/template-print_2x6-blush-floral.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Modern Black (sample — replace in /admin)",
+      "image": "/images/template-print_2x6-modern-black.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Garden Green (sample — replace in /admin)",
+      "image": "/images/template-print_2x6-garden-green.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    }
+  ],
+  "digital_templates_2x6": [
+    {
+      "name": "Birthday Pop (sample — replace in /admin)",
+      "image": "/images/template-digital_2x6-birthday-pop.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Winter Sparkle (sample — replace in /admin)",
+      "image": "/images/template-digital_2x6-winter-sparkle.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Retro Film (sample — replace in /admin)",
+      "image": "/images/template-digital_2x6-retro-film.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Royal Purple (sample — replace in /admin)",
+      "image": "/images/template-digital_2x6-royal-purple.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    }
+  ],
+  "digital_templates_4x6": [
+    {
+      "name": "Classic Gold (sample — replace in /admin)",
+      "image": "/images/template-digital_4x6-classic-gold.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Blush Floral (sample — replace in /admin)",
+      "image": "/images/template-digital_4x6-blush-floral.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Modern Black (sample — replace in /admin)",
+      "image": "/images/template-digital_4x6-modern-black.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Garden Green (sample — replace in /admin)",
+      "image": "/images/template-digital_4x6-garden-green.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    }
+  ],
   "faq": [
     {
       "q": "How do I book?",

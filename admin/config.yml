@@ -193,7 +193,51 @@ collections:
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-          - {label: Backdrops, name: backdrops, widget: string}
+          - label: "✦ Backdrops — photo choices customers tap (included free)"
+            name: backdrops
+            widget: list
+            hint: "Upload a photo of each backdrop. Customers tap the picture in Book step 3 and on Prices. Add, remove, or drag to reorder."
+            summary: "{{name}}"
+            fields:
+              - {label: Name customers see, name: name, widget: string}
+              - {label: "Short note (optional)", name: note, widget: string, required: false}
+              - {label: Image customers see, name: image, widget: image}
+              - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
+              - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
+              - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
+          - label: "🎞 Print Booth Templates — 2x6 strips"
+            name: print_templates_2x6
+            widget: list
+            hint: "Upload your real 2x6 template designs here to replace the samples. Print Booth customers choose one of these."
+            summary: "{{name}}"
+            fields:
+              - {label: Name customers see, name: name, widget: string}
+              - {label: Image customers see, name: image, widget: image}
+              - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
+              - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
+              - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
+          - label: "📱 Digital Booth Templates — 2x6 strips"
+            name: digital_templates_2x6
+            widget: list
+            hint: "Upload your real digital 2x6 theme templates here to replace the samples. Digital Booth customers can pick 2x6 or 4x6."
+            summary: "{{name}}"
+            fields:
+              - {label: Name customers see, name: name, widget: string}
+              - {label: Image customers see, name: image, widget: image}
+              - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
+              - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
+              - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
+          - label: "📱 Digital Booth Templates — 4x6 postcards"
+            name: digital_templates_4x6
+            widget: list
+            hint: "Upload your real digital 4x6 theme templates here to replace the samples. Digital Booth customers can pick 2x6 or 4x6."
+            summary: "{{name}}"
+            fields:
+              - {label: Name customers see, name: name, widget: string}
+              - {label: Image customers see, name: image, widget: image}
+              - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
+              - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
+              - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
           - label: FAQ
             name: faq
             widget: list

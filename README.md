@@ -84,3 +84,18 @@ Templates in `docs/`: photography agreement, photobooth agreement, website terms
 2. **Buffer before/after** default to **60/60 minutes** (1 hour each side). Change them in the same section anytime. Example: paid 2:00–6:00 PM + 60/60 blocks new requests touching 1:00–7:00 PM.
 3. Days off: **Blocked full days** (Owner block). Also editable: advance notice needed (days, default 7 — blocks that many days from today; 0=same day, 14=two weeks), earliest/latest times, unavailable message.
 4. True auto-sync (Pixieset Studio Manager + Google Calendar recommended; Cal.com/Calendly/Google Appointment Schedules compared, all gated on paid deposit): see `docs/calendar-sync-guide.md`. Paste a Cal.com/Calendly link in /admin → Availability to show a live-calendar button on the Book page.
+
+## Backdrops & photobooth templates (customers pick by picture)
+In Book step 3, PhotoBooth customers tap a backdrop photo (included free), then a template design:
+- **Print Booth** → chooses a **2x6** strip template only.
+- **Digital Booth** → chooses **2x6 strip or 4x6 postcard**, then a theme template.
+- Photography bookings do not show backdrop/template pickers.
+- The chosen backdrop + template name/size are included in the booking summary and email.
+
+Upload your real designs in /admin → Website Content:
+1. **✦ Backdrops** — name, short note, backdrop photo (Silver/Gold/Pink Sequins, White 3D Floral Roses). These photos also show on Prices.
+2. **🎞 Print Booth Templates — 2x6 strips** — replace each sample image/name with your real 2x6 template.
+3. **📱 Digital Booth Templates — 2x6 strips** and **📱 Digital Booth Templates — 4x6 postcards** — replace samples with your real theme templates.
+4. Add/remove designs with Add/Delete, drag to reorder (first design is pre-selected), set focus/zoom if needed, Publish. Site updates in about a minute.
+
+Samples are labeled "SAMPLE" / "sample — replace in /admin" until you upload yours.

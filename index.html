@@ -303,6 +303,25 @@ table.hours td:last-child{text-align:right;font-weight:700;color:var(--ink)}
 .pay-box p{margin:10px 0 0;color:var(--ink2);font-size:15px}
 .dark-sec .pay-box{color:var(--ink)}
 .alt-book a{font-weight:800;color:var(--gold)}
+/* backdrop + template visual pickers */
+.choice-label{font-weight:800;margin:0 0 4px;font-size:18px}
+.choice-hint{color:var(--ink2);font-size:15px;margin:0 0 12px}
+.visual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.visual-card{position:relative;text-align:left;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:0;overflow:hidden;font-family:inherit;cursor:pointer;color:var(--ink)}
+.visual-card img{width:100%;height:150px;object-fit:cover;display:block}
+.visual-card.tpl-2x6 img{height:240px;object-fit:contain;background:#fff;padding:8px;box-sizing:border-box}
+.visual-card.tpl-4x6 img{height:190px;object-fit:contain;background:#fff;padding:8px;box-sizing:border-box}
+.visual-card .vc-name{display:block;font-weight:800;font-size:16px;padding:10px 12px 2px}
+.visual-card .vc-note{display:block;color:var(--ink2);font-size:14px;padding:0 12px 12px}
+.visual-card .vc-check{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-weight:900;display:none;place-items:center;font-size:19px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.visual-card:hover{border-color:var(--gold)}
+.visual-card.sel{border-color:var(--gold);background:#fbf3df;box-shadow:0 0 0 3px #ecd9a8}
+.visual-card.sel .vc-check{display:grid}
+.size-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.size-tabs button{font-family:inherit;font-size:17px;font-weight:800;padding:14px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:56px}
+.size-tabs button.sel{border-color:var(--gold);background:#fbf3df}
+.size-tabs small{display:block;font-size:13px;color:var(--ink2);font-weight:600}
+@media(max-width:480px){.visual-card img{height:120px}.visual-card.tpl-2x6 img{height:200px}}
 
 /* faq split */
 .faq-grid{display:grid;grid-template-columns:360px 1fr;gap:34px;align-items:start}
@@ -757,7 +776,7 @@ img[data-focal]{object-fit:cover}
           <h2 style="font-size:clamp(26px,4vw,36px)">Pick your backdrop — all included free</h2>
           <p>Every booth package includes one backdrop. This is what each one looks like:</p>
         </div>
-        <div class="backdrop-grid">
+        <div class="backdrop-grid" id="backdrop-grid">
           <div class="backdrop-card"><img loading="lazy" decoding="async" src="/images/photo-f2608391.svg" alt="Gold sequin backdrop"><p>✦ Gold Sequins<small>Classic wedding sparkle</small></p></div>
           <div class="backdrop-card"><img loading="lazy" decoding="async" src="/images/photo-7717776a.svg" alt="Silver sequin backdrop"><p>✦ Silver Sequins<small>Bright party shine</small></p></div>
           <div class="backdrop-card"><img loading="lazy" decoding="async" src="/images/photo-81438d62.svg" alt="Pink sequin backdrop"><p>✦ Pink Sequins<small>Fun &amp; colorful</small></p></div>
@@ -822,15 +841,19 @@ img[data-focal]{object-fit:cover}
             </div>
             <div class="avail-status" id="avail-status" role="status" aria-live="polite"></div>
             <div class="external-book" id="external-book"></div>
-            <div class="field" id="backdrop-field" style="display:none">
-              <label for="f-backdrop">✦ Pick your backdrop (free)</label>
-              <select id="f-backdrop">
-                <option>Gold Sequins</option>
-                <option>Silver Sequins</option>
-                <option>Pink Sequins</option>
-                <option>White 3D Floral Roses</option>
-                <option>Not sure yet — help me pick</option>
-              </select>
+            <div id="backdrop-field" style="display:none">
+              <p class="choice-label">✦ Pick your backdrop — included free</p>
+              <p class="choice-hint">Tap the color you like. This is what will be behind your guests.</p>
+              <div class="visual-grid" id="backdrop-picks" role="radiogroup" aria-label="Backdrop choices"></div>
+            </div>
+            <div id="template-field" style="display:none">
+              <p class="choice-label" id="template-label">🎞 Pick your template design</p>
+              <p class="choice-hint" id="template-hint">Tap the design you like — this is how your photos will look.</p>
+              <div class="size-tabs" id="template-size-tabs" style="display:none">
+                <button type="button" data-tpl-size="2x6">2x6<small>Tall photo strip</small></button>
+                <button type="button" data-tpl-size="4x6">4x6<small>Postcard size</small></button>
+              </div>
+              <div class="visual-grid" id="template-picks" role="radiogroup" aria-label="Template choices"></div>
             </div>
             <div class="field">
               <label for="f-place">📍 Where is it? (venue or city)</label>
@@ -1083,7 +1106,31 @@ var GALLERY = {
   ]
 };
 var SERVICE_NAMES = {photography:"Photography", photobooth:"PhotoBooth"};
-var state = {service:null, pkg:null, duration:null, view:"home", filter:"photography", lbIndex:0};
+var state = {service:null, pkg:null, duration:null, view:"home", filter:"photography", lbIndex:0,
+  backdrop:"Gold Sequins", template:null, templateSize:"2x6", templateKind:null};
+var BACKDROPS = [
+  {name:"Gold Sequins", note:"Classic wedding sparkle", img:"/images/photo-f2608391.svg"},
+  {name:"Silver Sequins", note:"Bright party shine", img:"/images/photo-7717776a.svg"},
+  {name:"Pink Sequins", note:"Fun & colorful", img:"/images/photo-81438d62.svg"},
+  {name:"White 3D Floral Roses", note:"Soft & elegant", img:"/images/photo-3af3aa16.svg"}
+];
+var TEMPLATES = {
+  print_2x6:[
+    {name:"Classic Gold (sample — replace in /admin)", img:"/images/template-print_2x6-classic-gold.svg"},
+    {name:"Blush Floral (sample — replace in /admin)", img:"/images/template-print_2x6-blush-floral.svg"},
+    {name:"Modern Black (sample — replace in /admin)", img:"/images/template-print_2x6-modern-black.svg"},
+    {name:"Garden Green (sample — replace in /admin)", img:"/images/template-print_2x6-garden-green.svg"}],
+  digital_2x6:[
+    {name:"Birthday Pop (sample — replace in /admin)", img:"/images/template-digital_2x6-birthday-pop.svg"},
+    {name:"Winter Sparkle (sample — replace in /admin)", img:"/images/template-digital_2x6-winter-sparkle.svg"},
+    {name:"Retro Film (sample — replace in /admin)", img:"/images/template-digital_2x6-retro-film.svg"},
+    {name:"Royal Purple (sample — replace in /admin)", img:"/images/template-digital_2x6-royal-purple.svg"}],
+  digital_4x6:[
+    {name:"Classic Gold (sample — replace in /admin)", img:"/images/template-digital_4x6-classic-gold.svg"},
+    {name:"Blush Floral (sample — replace in /admin)", img:"/images/template-digital_4x6-blush-floral.svg"},
+    {name:"Modern Black (sample — replace in /admin)", img:"/images/template-digital_4x6-modern-black.svg"},
+    {name:"Garden Green (sample — replace in /admin)", img:"/images/template-digital_4x6-garden-green.svg"}]
+};
 
 /* ---------- availability / blocked dates + buffers ----------
    Data comes from content.json > availability (edited in /admin).
@@ -1348,6 +1395,7 @@ function renderPriceRows(service, boxId){
 renderPriceRows("photography", "photo-pkgs");
 renderPriceRows("photobooth", "booth-pkgs");
 renderGallery();
+renderBackdropPicks();
 
 /* ---------- booking wizard ---------- */
 function syncBookSide(){
@@ -1359,8 +1407,93 @@ function syncBookSide(){
     img.src = "/images/photo-0d48c7d6.svg";
     img.alt = "Photographer ready to take your photos";
   }
-  document.getElementById("backdrop-field").style.display = state.service === "photobooth" ? "block" : "none";
+  var isBooth = state.service === "photobooth";
+  document.getElementById("backdrop-field").style.display = isBooth ? "block" : "none";
+  document.getElementById("template-field").style.display = isBooth ? "block" : "none";
+  if(isBooth){ renderBackdropPicks(); renderTemplatePicks(); }
 }
+function escHtml(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];}); }
+function safeImgSrc(v){ v=String(v||"").trim(); return (/^(\/images\/|https?:\/\/)/i.test(v)) ? v : ""; }
+function renderBackdropPicks(){
+  var box=document.getElementById("backdrop-picks"); if(!box) return;
+  var grid=document.getElementById("backdrop-grid");
+  if(grid && BACKDROPS.length){
+    grid.innerHTML=BACKDROPS.map(function(b){
+      return "<div class='backdrop-card'><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.name)+" backdrop' style='"+focalStyle(b)+"'><p>✦ "+escHtml(b.name)+(b.note?"<small>"+escHtml(b.note)+"</small>":"")+"</p></div>";
+    }).join("");
+  }
+  if(!BACKDROPS.some(function(b){return b.name===state.backdrop;})) state.backdrop=BACKDROPS.length?BACKDROPS[0].name:"Not sure yet — help me pick";
+  box.innerHTML="";
+  BACKDROPS.forEach(function(b){
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="visual-card"+(state.backdrop===b.name?" sel":"");
+    btn.setAttribute("role","radio"); btn.setAttribute("aria-checked", state.backdrop===b.name?"true":"false");
+    btn.innerHTML="<span class='vc-check'>✓</span><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.name)+" backdrop' style='"+focalStyle(b)+"'><span class='vc-name'>"+escHtml(b.name)+"</span>"+(b.note?"<span class='vc-note'>"+escHtml(b.note)+"</span>":"<span class='vc-note'>Included free</span>");
+    btn.addEventListener("click",function(){ state.backdrop=b.name; renderBackdropPicks(); });
+    box.appendChild(btn);
+  });
+  var unsure=document.createElement("button");
+  unsure.type="button"; unsure.className="visual-card"+(state.backdrop==="Not sure yet — help me pick"?" sel":"");
+  unsure.setAttribute("role","radio"); unsure.setAttribute("aria-checked", state.backdrop==="Not sure yet — help me pick"?"true":"false");
+  unsure.innerHTML="<span class='vc-check'>✓</span><span class='vc-name' style='padding-top:22px'>Not sure yet</span><span class='vc-note'>Help me pick — we will suggest one</span>";
+  unsure.addEventListener("click",function(){ state.backdrop="Not sure yet — help me pick"; renderBackdropPicks(); });
+  box.appendChild(unsure);
+}
+function templateKindForPackage(){
+  var pkg=String(state.pkg||"");
+  if(/print/i.test(pkg)) return "print";
+  if(/digital/i.test(pkg)) return "digital";
+  return null;
+}
+function currentTemplateList(){
+  var kind=templateKindForPackage();
+  if(kind==="print") return {kind:kind,size:"2x6",list:TEMPLATES.print_2x6||[]};
+  if(kind==="digital") return {kind:kind,size:state.templateSize,list:(state.templateSize==="4x6"?TEMPLATES.digital_4x6:TEMPLATES.digital_2x6)||[]};
+  return {kind:null,size:state.templateSize,list:[]};
+}
+function renderTemplatePicks(){
+  var box=document.getElementById("template-picks"); if(!box) return;
+  var cur=currentTemplateList();
+  var tabs=document.getElementById("template-size-tabs");
+  var label=document.getElementById("template-label");
+  var hint=document.getElementById("template-hint");
+  if(cur.kind==="print"){
+    tabs.style.display="none";
+    label.textContent="🎞 Pick your 2x6 print template";
+    hint.textContent="Print Booth prints tall 2x6 strips. Tap the design you like — this is how your strips will look.";
+  } else if(cur.kind==="digital"){
+    tabs.style.display="grid";
+    label.textContent="📱 Pick your template design";
+    hint.textContent="Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.";
+    tabs.querySelectorAll("[data-tpl-size]").forEach(function(b){
+      b.classList.toggle("sel", b.getAttribute("data-tpl-size")===state.templateSize);
+    });
+  } else {
+    label.textContent="🎞 Pick your template design";
+    hint.textContent="Pick a Print or Digital package first and template designs will show here.";
+  }
+  if(state.templateKind!==cur.kind || !state.template || !cur.list.some(function(t){return t.name===state.template.name && t.size===cur.size;})){
+    state.template=cur.list.length?{name:cur.list[0].name,size:cur.size,kind:cur.kind}:null;
+    state.templateKind=cur.kind;
+  }
+  box.innerHTML="";
+  cur.list.forEach(function(t){
+    var btn=document.createElement("button");
+    var sel=state.template && state.template.name===t.name && state.template.size===cur.size;
+    btn.type="button"; btn.className="visual-card tpl-"+cur.size+(sel?" sel":"");
+    btn.setAttribute("role","radio"); btn.setAttribute("aria-checked", sel?"true":"false");
+    btn.innerHTML="<span class='vc-check'>✓</span><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(t.img))+"' alt='"+escHtml(t.name)+" "+cur.size+" template' style='"+focalStyle(t)+";object-fit:contain;transform:none'><span class='vc-name'>"+escHtml(t.name)+"</span><span class='vc-note'>"+cur.size+(cur.kind==="print"?" printed strip":cur.size==="4x6"?" digital postcard":" digital strip")+"</span>";
+    btn.addEventListener("click",function(){ state.template={name:t.name,size:cur.size,kind:cur.kind}; state.templateKind=cur.kind; renderTemplatePicks(); });
+    box.appendChild(btn);
+  });
+}
+document.querySelectorAll("[data-tpl-size]").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.templateSize=b.getAttribute("data-tpl-size");
+    state.template=null; /* pick first of the new size */
+    renderTemplatePicks();
+  });
+});
 function goStep(n){
   document.querySelectorAll(".wstep").forEach(function(el){
     el.classList.toggle("active", el.getAttribute("data-step") == n);
@@ -1469,11 +1602,14 @@ function renderSummary(){
     ["Time", fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"]
   ];
   if(leadDays() > 0) rows.push(["Advance notice", "At least " + leadDays() + (leadDays()===1 ? " day" : " days") + " ahead"]);
-  if(state.service === "photobooth") rows.push(["Backdrop", document.getElementById("f-backdrop").value]);
+  if(state.service === "photobooth"){
+    rows.push(["Backdrop", state.backdrop || "Not sure yet — help me pick"]);
+    if(state.template) rows.push(["Template", state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")"]);
+  }
   var place = document.getElementById("f-place").value.trim();
   if(place) rows.push(["Where", place]);
   document.getElementById("summary").innerHTML = rows.map(function(r){
-    return "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>";
+    return "<div><span>" + escHtml(r[0]) + "</span><b>" + escHtml(r[1]) + "</b></div>";
   }).join("");
 }
 document.getElementById("send-email").addEventListener("click", function(){
@@ -1497,7 +1633,10 @@ document.getElementById("send-email").addEventListener("click", function(){
     "Date: " + prettyDate(document.getElementById("f-date").value),
     "Time: " + fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"
   ];
-  if(state.service === "photobooth") lines.push("Backdrop: " + document.getElementById("f-backdrop").value);
+  if(state.service === "photobooth"){
+    lines.push("Backdrop: " + (state.backdrop || "Not sure yet — help me pick"));
+    if(state.template) lines.push("Template: " + state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")");
+  }
   var place = document.getElementById("f-place").value.trim();
   if(place) lines.push("Where: " + place);
   lines.push("Name: " + name);
@@ -1678,6 +1817,19 @@ document.getElementById("send-email").addEventListener("click", function(){
     }
     if(window.applyLeadDays) applyLeadDays();
     if(window.refreshAvailability) refreshAvailability();
+  })();
+  // Backdrops + photobooth templates from /admin
+  (function renderChoices(){
+    const mapList=list=>(Array.isArray(list)?list:[]).filter(x=>x&&x.name).map(x=>({name:String(x.name),note:x.note?String(x.note):"",img:x.image||"",focal_x:x.focal_x,focal_y:x.focal_y,zoom:x.zoom}));
+    if(Array.isArray(c.backdrops)&&c.backdrops.length&&window.BACKDROPS!==undefined) window.BACKDROPS=mapList(c.backdrops);
+    if(window.TEMPLATES!==undefined){
+      const p=mapList(c.print_templates_2x6), d2=mapList(c.digital_templates_2x6), d4=mapList(c.digital_templates_4x6);
+      if(p.length) TEMPLATES.print_2x6=p;
+      if(d2.length) TEMPLATES.digital_2x6=d2;
+      if(d4.length) TEMPLATES.digital_4x6=d4;
+    }
+    if(window.renderBackdropPicks) renderBackdropPicks();
+    if(window.state&&state.service==="photobooth"&&window.renderTemplatePicks) renderTemplatePicks();
   })();
   apply();
   new MutationObserver(()=>{clearTimeout(window.__ct);window.__ct=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
