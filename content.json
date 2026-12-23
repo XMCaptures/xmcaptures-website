@@ -21,6 +21,19 @@
     "payment_button_text": "Pay Deposit",
     "payment_note": "Secure payment opens in a new tab. Your deposit goes toward your balance."
   },
+  "availability": {
+    "buffer_before_minutes": 60,
+    "buffer_after_minutes": 60,
+    "booking_lead_days": 0,
+    "earliest_start_time": "",
+    "latest_end_time": "",
+    "unavailable_message": "Sorry, that date and time is already locked in by a paid deposit. Please pick another time, or email xmcaptures@gmail.com and we will help you find a spot.",
+    "blocked_dates": [],
+    "blocked_slots": [],
+    "calcom_booking_link": "",
+    "calendly_booking_link": "",
+    "external_booking_button_text": "Book on our live calendar"
+  },
   "hero": {
     "image": "/images/photo-007b3279.svg",
     "heading": "XMCaptures — Photography & PhotoBooth in Saint Paul",
@@ -125,7 +138,7 @@
   "faq": [
     {
       "q": "How do I book?",
-      "a": "Pick Photography or PhotoBooth, choose a package and date, then we confirm in writing. Your date is reserved once your deposit is received."
+      "a": "Pick Photography or PhotoBooth, choose a package, date and time, and send your request. A request alone does not reserve your date — your date is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
     },
     {
       "q": "Is there a deposit?",
@@ -377,7 +390,7 @@
   "terms": {
     "heading": "Terms & Booking Policies",
     "intro": "Summary only — your signed agreement and invoice for your date control if anything differs. Draft standard policies, updated Dec 2026.",
-    "depositPolicy": "Photography deposit to reserve: $100. PhotoBooth deposit to reserve: $200. Your date is reserved only after we confirm in writing and your deposit is received. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below).",
+    "depositPolicy": "Photography deposit to reserve: $100. PhotoBooth deposit to reserve: $200. A booking request alone does not reserve your date — your date is locked in only after we confirm in writing and your deposit is received. First paid deposit gets the date; unpaid requests stay open. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below).",
     "balancePolicy": "Balance is due 7 days before your session or event. Late balances may incur a 5% late fee and may release the date. Extra PhotoBooth hour $100 if available; idle time $50/hour.",
     "travelPolicy": "Travel included within 25 miles of Hmong Village, Saint Paul. Beyond that, $1.00 per mile for extra round-trip miles. Parking and tolls are the client's cost.",
     "turnaroundPolicy": "Photography: sneak peek in 3–5 days, full gallery in 2–3 weeks (events 3–4 weeks), online gallery for 6 months. PhotoBooth digital copies within 3 days; Print package includes unlimited prints during booked hours.",

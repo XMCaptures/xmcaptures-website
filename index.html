@@ -285,6 +285,17 @@ table.hours td:last-child{text-align:right;font-weight:700;color:var(--ink)}
 .summary div:last-child{border-bottom:none}
 .summary b{text-align:right}
 .err{color:#b03a2e;font-weight:700;font-size:15px;margin-top:10px;display:none}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.field-row{grid-template-columns:1fr}}
+.avail-status{display:none;border-radius:14px;padding:16px 18px;font-size:16px;font-weight:700;margin:4px 0 16px;line-height:1.45}
+.avail-status.show{display:block}
+.avail-status.ok{background:#eef7e8;border:2px solid #7fb069;color:#2f5d23}
+.avail-status.blocked{background:#fdecea;border:2px solid #d98880;color:#7b241c}
+.avail-status a{color:inherit;text-decoration:underline}
+.external-book{display:none;text-align:center;margin:18px 0 4px;padding:20px;border:2px solid var(--gold);border-radius:18px;background:#fff8ea}
+.external-book.on{display:block}
+.external-book .btn{width:100%;padding:16px;font-size:18px;min-height:58px}
+.external-book p{margin:10px 0 0;color:var(--ink2);font-size:15px}
 .alt-book{text-align:center;margin-top:18px;font-size:16px;color:var(--ink2)}
 .pay-box{display:none;text-align:center;margin:22px auto 4px;padding:20px;border:2px solid var(--gold);border-radius:18px;background:#fff8ea;max-width:560px}
 .pay-box.on{display:block}
@@ -767,7 +778,7 @@ img[data-focal]{object-fit:cover}
       <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
         <p class="eyebrow">Book now</p>
         <h2>Book in 4 easy taps</h2>
-        <p>Answer 4 quick questions. We reply to confirm your date — no payment needed right now.</p>
+        <p>Answer 4 quick questions and send your request. A request alone does not reserve your date — your deposit locks it in. First paid deposit gets the date.</p>
       </div>
 
       <div class="book-grid">
@@ -797,11 +808,33 @@ img[data-focal]{object-fit:cover}
 
           <div class="wstep" data-step="3">
             <h3>When and where?</h3>
-            <p class="hint">Pick your date. Not sure yet? Pick your best guess — we can adjust.</p>
-            <div class="field">
-              <label for="f-date">📅 Your date</label>
-              <input type="date" id="f-date">
+            <p class="hint">Pick your date and start time. We check right away if that time is free.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-date">📅 Your date</label>
+                <input type="date" id="f-date">
+              </div>
+              <div class="field">
+                <label for="f-time">🕐 Start time</label>
+                <input type="time" id="f-time" step="900">
+              </div>
             </div>
+            <div class="field">
+              <label for="f-duration">⏱ How long do you need us?</label>
+              <select id="f-duration">
+                <option value="20">20 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">1 hour</option>
+                <option value="120">2 hours</option>
+                <option value="180">3 hours</option>
+                <option value="240">4 hours</option>
+                <option value="300">5 hours</option>
+                <option value="360">6 hours</option>
+                <option value="480">8 hours</option>
+              </select>
+            </div>
+            <div class="avail-status" id="avail-status" role="status" aria-live="polite"></div>
+            <div class="external-book" id="external-book"></div>
             <div class="field" id="backdrop-field" style="display:none">
               <label for="f-backdrop">✦ Pick your backdrop (free)</label>
               <select id="f-backdrop">
@@ -816,7 +849,7 @@ img[data-focal]{object-fit:cover}
               <label for="f-place">📍 Where is it? (venue or city)</label>
               <input type="text" id="f-place" placeholder="Example: Saint Paul, or our studio at Hmong Village">
             </div>
-            <p class="err" id="err3">Please pick a date so we can check if we are free.</p>
+            <p class="err" id="err3">Please pick a date and start time so we can check if we are free.</p>
             <div class="wiz-nav">
               <button class="btn btn-outline back" data-back="2">← Back</button>
               <button class="btn btn-gold" id="to-step4">Next →</button>
@@ -857,8 +890,8 @@ img[data-focal]{object-fit:cover}
           <div class="next">
             <h3>What happens next?</h3>
             <ul>
-              <li><i>1</i><b>We reply fast</b> to confirm your date is free.</li>
-              <li><i>2</i><b>We explain the deposit</b> simply, before you pay anything.</li>
+              <li><i>1</i><b>We reply fast</b> — your date stays open until your deposit is paid.</li>
+              <li><i>2</i><b>Pay the deposit to lock it in</b> — first paid deposit gets the date.</li>
               <li><i>3</i><b>You smile</b> — we handle the photos.</li>
             </ul>
             <p style="margin-top:14px;color:var(--ink2);font-size:15px">Questions first? Email <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a> or visit Booth #49 at Hmong Village.</p>
@@ -879,7 +912,7 @@ img[data-focal]{object-fit:cover}
         <div class="faq">
           <details>
             <summary>How do I save my date?</summary>
-            <p>Send a booking above or message us. For PhotoBooth 2027 offer dates, a $100 deposit locks your date. We reply to confirm everything before you pay anything.</p>
+            <p>Send a booking request above or message us. A request alone does not reserve your date — it is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date.</p>
           </details>
           <details>
             <summary>Where are you located?</summary>
@@ -1059,7 +1092,126 @@ var GALLERY = {
   ]
 };
 var SERVICE_NAMES = {photography:"Photography", photobooth:"PhotoBooth"};
-var state = {service:null, pkg:null, view:"home", filter:"photography", lbIndex:0};
+var state = {service:null, pkg:null, duration:null, view:"home", filter:"photography", lbIndex:0};
+
+/* ---------- availability / blocked dates + buffers ----------
+   Data comes from content.json > availability (edited in /admin).
+   A confirmed booking added as a blocked slot blocks that time plus
+   buffer_before_minutes before it and buffer_after_minutes after it. */
+var AVAILABILITY = {buffer_before_minutes:60, buffer_after_minutes:60, booking_lead_days:0,
+  earliest_start_time:"", latest_end_time:"", unavailable_message:"",
+  blocked_dates:[], blocked_slots:[], calcom_booking_link:"", calendly_booking_link:"",
+  external_booking_button_text:"Book on our live calendar"};
+function availNum(v, d){ v = (v==null ? d : +v); return isNaN(v) ? d : v; }
+function parseHHMM(v){
+  var m = /^([01]?[0-9]|2[0-3]):([0-5][0-9])$/.exec(String(v||"").trim());
+  return m ? (+m[1])*60 + (+m[2]) : null;
+}
+function fmtTime(mins){
+  mins = ((mins % 1440) + 1440) % 1440;
+  var h = Math.floor(mins/60), m = mins % 60, ap = h >= 12 ? "PM" : "AM";
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return h12 + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+}
+function fmtDuration(mins){
+  if(mins < 60) return mins + " minutes";
+  var h = Math.floor(mins/60), m = mins % 60;
+  return h + (h === 1 ? " hour" : " hours") + (m ? " " + m + " minutes" : "");
+}
+function isLockedIn(entry){
+  // Only a PAID deposit locks a date. Pending/unpaid requests stay open.
+  // Entries with no payment_status (owner full-day blocks like vacation) still block.
+  var st = String((entry && entry.payment_status) || "").toLowerCase();
+  return st === "" || st === "paid" || st === "owner_block";
+}
+function serviceMatches(blockService){
+  var b = String(blockService || "all").toLowerCase();
+  return b === "all" || !state.service || b === state.service;
+}
+function checkAvailability(){
+  var date = document.getElementById("f-date").value;
+  var time = document.getElementById("f-time").value;
+  var dur = +(document.getElementById("f-duration").value || 60);
+  var a = AVAILABILITY || {};
+  var msg = a.unavailable_message || "Sorry, that date and time is already booked. Please pick another time, or email xmcaptures@gmail.com and we will help you find a spot.";
+  if(!date || !time) return {ok:false, ready:false, message:""};
+  var start = parseHHMM(time);
+  if(start == null) return {ok:false, ready:false, message:""};
+  var end = start + dur;
+  var parts = date.split("-");
+  var picked = new Date(+parts[0], +parts[1]-1, +parts[2]);
+  var today = new Date(); today.setHours(0,0,0,0);
+  var lead = Math.max(0, availNum(a.booking_lead_days, 0));
+  var earliest = new Date(today.getTime() + lead*86400000);
+  if(picked < earliest){
+    return {ok:false, ready:true, message: lead > 0
+      ? "We need at least " + lead + (lead === 1 ? " day" : " days") + " notice to book. Please pick a later date, or email xmcaptures@gmail.com to ask about a rush booking."
+      : "That date has already passed. Please pick a future date."};
+  }
+  if(picked.getTime() === today.getTime()){
+    var now = new Date();
+    if(start <= now.getHours()*60 + now.getMinutes())
+      return {ok:false, ready:true, message:"That start time today has already passed. Please pick a later time or another date."};
+  }
+  var early = parseHHMM(a.earliest_start_time), late = parseHHMM(a.latest_end_time);
+  if(early != null && start < early)
+    return {ok:false, ready:true, message:"Our earliest start time is " + fmtTime(early) + ". Please pick a later start time, or email xmcaptures@gmail.com to ask."};
+  if(late != null && end > late)
+    return {ok:false, ready:true, message:"We need to finish by " + fmtTime(late) + ". Please pick an earlier start time or a shorter package, or email xmcaptures@gmail.com to ask."};
+  var blockedDates = a.blocked_dates || [];
+  for(var i=0;i<blockedDates.length;i++){
+    var bd = blockedDates[i] || {};
+    if(String(bd.date||"").slice(0,10) === date && serviceMatches(bd.service) && isLockedIn(bd))
+      return {ok:false, ready:true, message:msg};
+  }
+  var bufBefore = Math.max(0, availNum(a.buffer_before_minutes, 60));
+  var bufAfter = Math.max(0, availNum(a.buffer_after_minutes, 60));
+  var slots = a.blocked_slots || [];
+  for(var j=0;j<slots.length;j++){
+    var sl = slots[j] || {};
+    if(String(sl.date||"").slice(0,10) !== date || !serviceMatches(sl.service) || !isLockedIn(sl)) continue;
+    var bs = parseHHMM(sl.start_time), be = parseHHMM(sl.end_time);
+    if(bs == null || be == null || be <= bs) continue;
+    if(start < be + bufAfter && end > bs - bufBefore)
+      return {ok:false, ready:true, message:msg};
+  }
+  return {ok:true, ready:true, start:start, end:end, duration:dur,
+    message:"Good news — " + prettyDate(date) + " at " + fmtTime(start) + " (" + fmtDuration(dur) + ", until " + fmtTime(end) + ") looks available. Sending a request does not reserve it — your date is locked in only when your deposit is paid. First paid deposit gets the date."};
+}
+function refreshAvailability(){
+  var box = document.getElementById("avail-status");
+  if(!box) return null;
+  var r = checkAvailability();
+  if(!r.ready){ box.className = "avail-status"; box.textContent = ""; return r; }
+  box.className = "avail-status show " + (r.ok ? "ok" : "blocked");
+  box.textContent = (r.ok ? "✓ " : "✕ ") + r.message;
+  return r;
+}
+function durationForPackage(service, pkgName){
+  var t = String(pkgName || "").toLowerCase();
+  var m = /(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/.exec(t);
+  if(m) return Math.round(parseFloat(m[1]) * 60);
+  if(t.indexOf("studio package") > -1) return 20;
+  if(t.indexOf("special package") > -1) return 60;
+  if(t.indexOf("big family") > -1) return 120;
+  if(t.indexOf("event package") > -1) return 240;
+  return service === "photobooth" ? 180 : 60;
+}
+function setDuration(mins){
+  var sel = document.getElementById("f-duration");
+  if(!sel) return;
+  var best = null;
+  for(var i=0;i<sel.options.length;i++){
+    if(+sel.options[i].value === mins) best = sel.options[i].value;
+  }
+  if(best == null){
+    var o = document.createElement("option");
+    o.value = mins; o.textContent = fmtDuration(mins);
+    sel.appendChild(o); best = String(mins);
+  }
+  sel.value = best;
+  state.duration = mins;
+}
 
 /* ---------- tabs / views ---------- */
 function showView(name, scrollId){
@@ -1231,7 +1383,9 @@ function renderPackages(){
     b.innerHTML = "<img loading='lazy' decoding='async' data-focal='package' src='" + p.img + "' alt='' style='" + focalStyle(p) + "'><span>" + p.name + "<small>" + p.detail + "</small></span><span class='p-price'>" + p.price + "</span>";
     b.addEventListener("click", function(){
       state.pkg = p.name + " — " + p.price + (p.was ? " (2027 offer, reg. " + p.was + ")" : "");
+      setDuration(durationForPackage(state.service, p.name));
       syncBookSide();
+      refreshAvailability();
       goStep(3);
     });
     box.appendChild(b);
@@ -1240,7 +1394,9 @@ function renderPackages(){
 function startBooking(service, pkg){
   state.service = service;
   state.pkg = pkg;
+  setDuration(durationForPackage(service, pkg));
   syncBookSide();
+  refreshAvailability();
   showView("book");
   goStep(3);
 }
@@ -1278,10 +1434,27 @@ document.querySelectorAll(".book-btn").forEach(function(b){
     startBooking(b.getAttribute("data-service"), b.getAttribute("data-package"));
   });
 });
+["f-date","f-time","f-duration"].forEach(function(id){
+  var el = document.getElementById(id);
+  if(el){ el.addEventListener("change", refreshAvailability); el.addEventListener("input", refreshAvailability); }
+});
+(function(){
+  var d = document.getElementById("f-date");
+  if(d){ var t = new Date(); d.min = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0"); }
+})();
 document.getElementById("to-step4").addEventListener("click", function(){
   var d = document.getElementById("f-date").value;
+  var t = document.getElementById("f-time").value;
   var err = document.getElementById("err3");
-  if(!d){ err.style.display = "block"; return; }
+  if(!d || !t){
+    err.textContent = "Please pick a date and start time so we can check if we are free.";
+    err.style.display = "block"; return;
+  }
+  var r = refreshAvailability();
+  if(r && !r.ok){
+    err.textContent = r.message;
+    err.style.display = "block"; return;
+  }
   err.style.display = "none";
   goStep(4);
 });
@@ -1295,7 +1468,9 @@ function renderSummary(){
   var rows = [
     ["Service", SERVICE_NAMES[state.service] || "—"],
     ["Package", state.pkg || "—"],
-    ["Date", prettyDate(document.getElementById("f-date").value)]
+    ["Date", prettyDate(document.getElementById("f-date").value)],
+    ["Start time", fmtTime(parseHHMM(document.getElementById("f-time").value) || 0)],
+    ["How long", fmtDuration(+(document.getElementById("f-duration").value || 60)) + " (until " + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + +(document.getElementById("f-duration").value || 60)) + ")"]
   ];
   if(state.service === "photobooth") rows.push(["Backdrop", document.getElementById("f-backdrop").value]);
   var place = document.getElementById("f-place").value.trim();
@@ -1309,13 +1484,22 @@ document.getElementById("send-email").addEventListener("click", function(){
   var phone = document.getElementById("f-phone").value.trim();
   var err = document.getElementById("err4");
   if(!name || !phone){ err.style.display = "block"; return; }
+  var avail = refreshAvailability();
+  if(avail && avail.ready && !avail.ok){
+    err.textContent = avail.message;
+    err.style.display = "block";
+    goStep(3);
+    return;
+  }
   err.style.display = "none";
   var lines = [
     "Hi Sor & Mai Lee! I would like to book with XMCaptures.",
     "",
     "Service: " + (SERVICE_NAMES[state.service] || ""),
     "Package: " + (state.pkg || ""),
-    "Date: " + prettyDate(document.getElementById("f-date").value)
+    "Date: " + prettyDate(document.getElementById("f-date").value),
+    "Start time: " + fmtTime(parseHHMM(document.getElementById("f-time").value) || 0),
+    "How long: " + fmtDuration(+(document.getElementById("f-duration").value || 60)) + " (until " + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + +(document.getElementById("f-duration").value || 60)) + ")"
   ];
   if(state.service === "photobooth") lines.push("Backdrop: " + document.getElementById("f-backdrop").value);
   var place = document.getElementById("f-place").value.trim();
@@ -1324,7 +1508,7 @@ document.getElementById("send-email").addEventListener("click", function(){
   lines.push("Phone: " + phone);
   var notes = document.getElementById("f-notes").value.trim();
   if(notes) lines.push("Notes: " + notes);
-  lines.push("", "Please let me know if my date is available. Thank you!");
+  lines.push("", "Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!");
   var subject = "Booking request: " + (state.pkg || SERVICE_NAMES[state.service] || "XMCaptures");
   window.location.href = "mailto:xmcaptures@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
 });
@@ -1479,6 +1663,24 @@ document.getElementById("send-email").addEventListener("click", function(){
         +(note?`<p>${esc(note)}</p>`:"");
       box.classList.add("on");
     });
+  })();
+  // Availability: blocked dates/slots + buffers from /admin; live-calendar link override
+  (function renderAvailability(){
+    const a=c.availability||{};
+    if(window.AVAILABILITY!==undefined) window.AVAILABILITY=Object.assign({}, window.AVAILABILITY, a);
+    const esc=v=>String(v==null?"":v).replace(/[&<>\"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const https=v=>{v=String(v||"").trim(); try{return new URL(v).protocol==="https:"?v:"";}catch(e){return "";}};
+    const box=document.getElementById("external-book");
+    if(box){
+      const links=[["Cal.com",https(a.calcom_booking_link)],["Calendly",https(a.calendly_booking_link)]].filter(x=>x[1]);
+      if(links.length){
+        const label=String(a.external_booking_button_text||"Book on our live calendar").trim()||"Book on our live calendar";
+        box.innerHTML=links.map(([name,url])=>`<a class="btn btn-gold" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} (${esc(name)})</a>`).join('<div style="height:10px"></div>')
+          +"<p>Live calendar — booked times and buffer time are blocked automatically there.</p>";
+        box.classList.add("on");
+      }
+    }
+    if(window.refreshAvailability) refreshAvailability();
   })();
   apply();
   new MutationObserver(()=>{clearTimeout(window.__ct);window.__ct=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});

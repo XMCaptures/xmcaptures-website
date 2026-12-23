@@ -17,7 +17,7 @@ Bill to: Example Client · Wedding June 12, 2027, Saint Paul (within 25 miles)
 Print PhotoBooth 4 hours $650 · $100-off 2027 offer −$100 · Travel $0 · Subtotal $550 (+ tax if applicable) · Deposit paid −$200 · **Balance due $350**
 
 ## Deposit vs balance invoices
-1. **Deposit invoice** at booking ($100 photography / $200 booth) — "Deposit to reserve [date] — applies toward total, non-refundable on client cancel, reschedule credit per agreement." Date held only when paid + confirmed in writing.
+1. **Deposit invoice** at booking ($100 photography / $200 booth) — "Deposit to reserve [date] — applies toward total, non-refundable on client cancel, reschedule credit per agreement." Date held only when paid + confirmed in writing; unpaid requests/inquiries do not block the date (first paid deposit gets it).
 2. **Balance invoice** due **7 days before** — show total, deposit credit, tax if applicable, balance due. Reminders: **10 days and 3 days before** the event (so the 7-day due date is not missed). Extra hour booth $100/hr, idle $50/hr, photography extra time pro-rated — invoice add-ons in writing before service when possible.
 3. **Final/receipt** after payment — mark paid, keep for taxes/records.
 4. Cancellation invoices per agreement: <14 days 50% of total due, <72 hours full balance due, deposit already paid credited.

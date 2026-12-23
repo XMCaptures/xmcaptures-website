@@ -9,7 +9,7 @@ XMCaptures — Sor (Xob) & Mai Lee, Hmong Village Booth #49, 1001 Johnson Pkwy, 
 - Photography: Studio $100 · Special $250 · Big Family $500 · Event $1,500. Deposit to reserve: **$100**.
 - PhotoBooth: Digital 2/3/4 hrs $200/$350/$500 · Print 2/3/4 hrs $350/$500/$650. Deposit to reserve: **$200**.
 - $100 off Print Booth 2027 dates booked by January 15 (3 hrs $400, 4 hrs $550).
-- A date is reserved only after we confirm in writing and your deposit is received. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below). **Balance is due 7 days before** your session/event; late balances may incur a 5% late fee and may release the date.
+- A date is reserved only after we confirm in writing and your deposit is received. A booking request alone does not reserve or hold a date — first paid deposit gets the date, and unpaid requests stay open. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below). **Balance is due 7 days before** your session/event; late balances may incur a 5% late fee and may release the date.
 
 ## Reschedule & cancellation
 Reschedule free once with 14+ days' notice, new date within 6 months subject to availability, deposit transfers. Less than 14 days: $50 reschedule fee. Cancel less than 14 days before: 50% of total due. Cancel less than 72 hours before: full balance due. Severe weather: we reschedule in good faith. Late arrival cuts session time; no-show after 30 minutes forfeits the deposit.

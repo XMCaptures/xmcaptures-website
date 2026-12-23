@@ -41,6 +41,71 @@ collections:
               - {label: "PhotoBooth deposit — paste Stripe/Square payment link here ($200)", name: photobooth_deposit_payment_link, widget: string, required: false, hint: "Paste the https:// payment link from Stripe or Square. Leave blank to hide."}
               - {label: "Payment button text", name: payment_button_text, widget: string, required: false, default: "Pay Deposit"}
               - {label: "Payment note (shown under button)", name: payment_note, widget: text, required: false, hint: "Example: Secure payment opens in a new tab. Your deposit goes toward your balance."}
+          - label: "📅 Availability / Blocked Dates & Buffer Time"
+            name: availability
+            widget: object
+            hint: "ONLY a paid deposit locks a date. When deposit is PAID, add/mark it Paid below and Publish — the Book page then refuses that date/time including buffers. Pending/unpaid requests do NOT block and stay open. This list is manual until calendar sync is connected (docs/calendar-sync-guide.md). Private notes are never shown to customers."
+            fields:
+              - {label: "Buffer BEFORE each booking (minutes)", name: buffer_before_minutes, widget: number, default: 60, min: 0, max: 720, step: 15, value_type: int, hint: "60 = block 1 hour before a booked slot (travel/setup). Change anytime: 0, 30, 60, 90, 120..."}
+              - {label: "Buffer AFTER each booking (minutes)", name: buffer_after_minutes, widget: number, default: 60, min: 0, max: 720, step: 15, value_type: int, hint: "60 = block 1 hour after a booked slot (teardown/travel). Example: booked 2:00-6:00 PM with 60/60 buffers blocks new requests that touch 1:00-7:00 PM."}
+              - {label: "Minimum lead time (days)", name: booking_lead_days, widget: number, default: 0, min: 0, max: 365, step: 1, value_type: int, hint: "0 = same-day requests allowed. 1 = tomorrow or later. 7 = at least a week ahead."}
+              - {label: "Earliest start time (optional, 24h HH:MM)", name: earliest_start_time, widget: string, required: false, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', "Use 24-hour HH:MM, example 08:00 — or leave blank"], hint: "Leave blank for no earliest limit. Example: 08:00"}
+              - {label: "Latest end time (optional, 24h HH:MM)", name: latest_end_time, widget: string, required: false, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', "Use 24-hour HH:MM, example 23:00 — or leave blank"], hint: "Leave blank for no latest limit. Example: 23:00"}
+              - {label: "Message when time is unavailable", name: unavailable_message, widget: text, required: false, hint: "Shown on the Book page when a customer picks a blocked date/time."}
+              - label: "🚫 Blocked full days (paid/locked or vacation only)"
+                name: blocked_dates
+                widget: list
+                hint: "Only add/mark Paid after deposit received, or Owner block for vacation/days off. Pending requests stay open and do not block. Delete the item to open the day again."
+                summary: "{{date}} — {{service}}"
+                fields:
+                  - {label: "Date (YYYY-MM-DD)", name: date, widget: string, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', "Use YYYY-MM-DD, example 2027-06-26"], hint: "Example: 2027-06-26"}
+                  - label: "Block which service?"
+                    name: service
+                    widget: select
+                    default: all
+                    options:
+                      - {label: "Both Photography + PhotoBooth", value: all}
+                      - {label: "Photography only", value: photography}
+                      - {label: "PhotoBooth only", value: photobooth}
+                  - label: "Payment status — only PAID locks the date"
+                    name: payment_status
+                    widget: select
+                    default: owner_block
+                    hint: "Paid = deposit received. Owner block = your day off/vacation. Pending requests stay open and do not block."
+                    options:
+                      - {label: "Owner block — day off / vacation (blocks)", value: owner_block}
+                      - {label: "Paid — deposit received, date locked (blocks)", value: paid}
+                      - {label: "Pending — deposit NOT paid yet (does NOT block)", value: pending}
+                  - {label: "Your private note (customers never see this)", name: label, widget: string, required: false, hint: "Example: Booked — wedding, or Vacation. Publicly it only says unavailable."}
+              - label: "🚫 Blocked time slots (PAID/locked bookings only)"
+                name: blocked_slots
+                widget: list
+                hint: "Only add/mark Paid after deposit received — pending requests stay open and do not block. Date + start + end; buffer before/after is added automatically. Delete the item to open the time again."
+                summary: "{{date}} {{start_time}}-{{end_time}} — {{service}}"
+                fields:
+                  - {label: "Date (YYYY-MM-DD)", name: date, widget: string, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', "Use YYYY-MM-DD, example 2027-06-26"], hint: "Example: 2027-06-26"}
+                  - {label: "Start time (24h HH:MM)", name: start_time, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', "Use 24-hour HH:MM, example 14:00 = 2 PM"], hint: "24-hour time. 14:00 = 2:00 PM, 17:30 = 5:30 PM"}
+                  - {label: "End time (24h HH:MM, same day)", name: end_time, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', "Use 24-hour HH:MM, example 18:00 = 6 PM"], hint: "When the booking ends, before buffer. Example: 18:00 = 6:00 PM"}
+                  - label: "Block which service?"
+                    name: service
+                    widget: select
+                    default: all
+                    options:
+                      - {label: "Both Photography + PhotoBooth (recommended — you can only be in one place)", value: all}
+                      - {label: "Photography only", value: photography}
+                      - {label: "PhotoBooth only", value: photobooth}
+                  - label: "Payment status — only PAID locks the date"
+                    name: payment_status
+                    widget: select
+                    default: pending
+                    hint: "Only mark Paid after the deposit is received. Pending = request only, date stays open for others."
+                    options:
+                      - {label: "Pending — deposit NOT paid yet (does NOT block)", value: pending}
+                      - {label: "Paid — deposit received, date locked (blocks + buffers)", value: paid}
+                  - {label: "Your private note (customers never see this)", name: label, widget: string, required: false, hint: "Example: Booked. Publicly it only says unavailable."}
+              - {label: "Cal.com booking link (optional — true calendar sync)", name: calcom_booking_link, widget: string, required: false, hint: "Paste your https://cal.com/... link after you create a Cal.com account and connect Google Calendar. A live-calendar button then appears on the Book page. Leave blank until then."}
+              - {label: "Calendly booking link (optional — true calendar sync)", name: calendly_booking_link, widget: string, required: false, hint: "Paste your https://calendly.com/... link if you choose Calendly instead. Leave blank until then."}
+              - {label: "Live calendar button text", name: external_booking_button_text, widget: string, required: false, default: "Book on our live calendar"}
           - label: "📜 Terms & Policies (public page — standard policies filled in, edit anytime)"
             name: terms
             widget: object

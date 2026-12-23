@@ -10,7 +10,7 @@
 **Travel:** Included within **25 miles** of Hmong Village, Saint Paul. Beyond that, **$1.00 per mile** for the extra round-trip miles. Parking/tolls are the client's cost.
 
 ## 1. Booking & payment
-Date reserved only when XMCaptures confirms in writing **and** deposit received. Deposit applies toward total and is **non-refundable if you cancel** (reschedule credit in §4). Balance due **7 days before**; unpaid balance may cancel/release the date. Late balances may incur a **5% late fee** after the due date. Payment: Pixieset, Stripe/Square link or invoice. Extra booth time, if available: **$100/hour**, agreed in writing. Idle time (booth set up but not running, e.g. during dinner): **$50/hour**. Prices plus applicable Minnesota sales tax where required, shown on invoice.
+Date reserved only when XMCaptures confirms in writing **and** deposit received. A booking request/inquiry alone does not reserve or hold the date — first paid deposit gets the date. Deposit applies toward total and is **non-refundable if you cancel** (reschedule credit in §4). Balance due **7 days before**; unpaid balance may cancel/release the date. Late balances may incur a **5% late fee** after the due date. Payment: Pixieset, Stripe/Square link or invoice. Extra booth time, if available: **$100/hour**, agreed in writing. Idle time (booth set up but not running, e.g. during dinner): **$50/hour**. Prices plus applicable Minnesota sales tax where required, shown on invoice.
 
 ## 2. Setup needs (client provides)
 - Flat indoor (or covered, dry, shaded outdoor) space about **8×8 ft** with ceiling height for the backdrop.
