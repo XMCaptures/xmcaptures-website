@@ -58,3 +58,19 @@ Honest limit: this is form-based blocks in set spots (top/middle/bottom), not a 
 
 ## Backup / undo (GitHub history)
 Every Publish in /admin is saved as a version in GitHub (XMCaptures/xmcaptures-website → Commits). To undo a bad edit: open the repo Commits list, find the version before the mistake, and ask Genie to revert to it — or restore the old text/photo in /admin and Publish again. Nothing is lost.
+
+## Direct payment later (Stripe / Square) — ready, off by default
+Yes, you can turn this on later (next week or anytime) without rebuilding the site. No card details ever touch this website — the button opens Stripe/Square checkout in a new tab.
+
+When you're ready:
+1. Create a free **Stripe** account (stripe.com) or **Square** account (squareup.com) and connect your bank. This is your account — only you should create it.
+2. Make two payment links:
+   - **Stripe:** Dashboard → Payment Links → Create → name "XMCaptures Photography Deposit", price **$100** → create a second one "XMCaptures PhotoBooth Deposit", **$200**. Copy each link.
+   - **Square:** Dashboard → Payment Links / Online Checkout → Create link → same names and amounts ($100 / $200). Copy each link.
+3. Go to https://xmcaptures-site.pages.dev/admin → Website Content → **💳 Direct Payment**.
+4. Paste the photography link and photobooth link, set button text/note if you want, turn **"Turn direct payment ON?"** to ON, Publish.
+5. Wait ~1 minute, refresh Prices + Book — "Pay Deposit" buttons appear. Turn it OFF anytime to hide them (Pixieset booking stays either way).
+
+Test first: make a temporary $1 payment link, paste it in, pay yourself $1, confirm it lands, then refund it in Stripe/Square and swap in the real $100/$200 links.
+
+Fees: Stripe/Square typically charge about **2.9% + 30¢** per card payment (e.g. about $3.20 on $100). No monthly fee for payment links. Confirm current fees in your account — they can change.

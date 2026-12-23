@@ -286,6 +286,11 @@ table.hours td:last-child{text-align:right;font-weight:700;color:var(--ink)}
 .summary b{text-align:right}
 .err{color:#b03a2e;font-weight:700;font-size:15px;margin-top:10px;display:none}
 .alt-book{text-align:center;margin-top:18px;font-size:16px;color:var(--ink2)}
+.pay-box{display:none;text-align:center;margin:22px auto 4px;padding:20px;border:2px solid var(--gold);border-radius:18px;background:#fff8ea;max-width:560px}
+.pay-box.on{display:block}
+.pay-box .btn{padding:16px 30px;font-size:18px;min-height:58px;width:100%}
+.pay-box p{margin:10px 0 0;color:var(--ink2);font-size:15px}
+.dark-sec .pay-box{color:var(--ink)}
 .alt-book a{font-weight:800;color:var(--gold)}
 
 /* faq split */
@@ -688,6 +693,7 @@ img[data-focal]{object-fit:cover}
         <p>Pick the one that fits you. Every package includes edited photos in an online gallery you can download and share.</p>
       </div>
       <div class="pkg-list" id="photo-pkgs"></div>
+      <div class="pay-box" data-pay-service="photography"></div>
       <p class="alt-book">Not sure which one? <button data-goto="book" style="background:none;border:none;font:inherit;font-weight:800;color:var(--gold);cursor:pointer;text-decoration:underline">Start booking</button> and tell us about your day — we will help you choose.</p>
     </div>
   </section>
@@ -733,6 +739,7 @@ img[data-focal]{object-fit:cover}
       </div>
 
       <div class="pkg-list" id="booth-pkgs"></div>
+      <div class="pay-box" data-pay-service="photobooth"></div>
 
       <div style="margin-top:40px">
         <div class="sec-head" style="margin-bottom:20px">
@@ -841,6 +848,7 @@ img[data-focal]{object-fit:cover}
               <a href="https://xmcaptures.pixieset.com/booking/Photography" target="_blank" rel="noopener">Book Photography on Pixieset</a> ·
               <a href="https://xmcaptures.pixieset.com/booking/photobooth-booking" target="_blank" rel="noopener">Book PhotoBooth on Pixieset</a>
             </p>
+            <div class="pay-box" data-pay-service="both"></div>
           </div>
         </div>
 
@@ -1434,6 +1442,27 @@ document.getElementById("send-email").addEventListener("click", function(){
       else if(type==="button") el.innerHTML=btn||copy;
       else el.innerHTML=copy;
       zone.appendChild(el);
+    });
+  })();
+
+  // Direct payment slots: hidden unless enabled + https Stripe/Square link pasted in /admin
+  (function renderPayment(){
+    const p=c.payment||{};
+    const esc=v=>String(v==null?"":v).replace(/[&<>\"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const https=v=>{v=String(v||"").trim(); try{return new URL(v).protocol==="https:"?v:"";}catch(e){return "";}};
+    if(p.enable_direct_payment!==true) return;
+    const links={photography:https(p.photography_deposit_payment_link),photobooth:https(p.photobooth_deposit_payment_link)};
+    const label=String(p.payment_button_text||"Pay Deposit").trim()||"Pay Deposit";
+    const note=String(p.payment_note||"").trim();
+    document.querySelectorAll("[data-pay-service]").forEach(box=>{
+      const svc=box.getAttribute("data-pay-service");
+      const items=svc==="both"
+        ? [["photography","Photography"],["photobooth","PhotoBooth"]].filter(([k])=>links[k])
+        : (links[svc]?[[svc,svc==="photography"?"Photography":"PhotoBooth"]]:[]);
+      if(!items.length) return;
+      box.innerHTML=items.map(([k,name])=>`<a class="btn btn-gold" href="${esc(links[k])}" target="_blank" rel="noopener noreferrer">${esc(label)} — ${name}</a>`).join('<div style="height:10px"></div>')
+        +(note?`<p>${esc(note)}</p>`:"");
+      box.classList.add("on");
     });
   })();
   apply();

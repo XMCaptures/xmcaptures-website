@@ -14,6 +14,13 @@
     "analyticsGa4": "",
     "analyticsPlausibleDomain": ""
   },
+  "payment": {
+    "enable_direct_payment": false,
+    "photography_deposit_payment_link": "",
+    "photobooth_deposit_payment_link": "",
+    "payment_button_text": "Pay Deposit",
+    "payment_note": "Secure payment opens in a new tab. Your deposit goes toward your balance."
+  },
   "hero": {
     "image": "/images/photo-007b3279.svg",
     "heading": "XMCaptures — Photography & PhotoBooth in Saint Paul",

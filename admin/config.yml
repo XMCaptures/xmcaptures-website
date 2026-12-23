@@ -31,6 +31,16 @@ collections:
               - {label: "Share Photo (Facebook/text preview)", name: shareImage, widget: image, required: false}
               - {label: "Google Analytics ID (optional, e.g. G-XXXX)", name: analyticsGa4, widget: string, required: false, hint: "Leave blank until you have a GA4 account. Nothing loads while blank."}
               - {label: "Plausible Domain (optional)", name: analyticsPlausibleDomain, widget: string, required: false, hint: "Leave blank unless you use Plausible. Nothing loads while blank."}
+          - label: "💳 Direct Payment (Stripe / Square) — optional, off by default"
+            name: payment
+            widget: object
+            hint: "Leave OFF until you paste a payment link. Nothing charges on this website — the button opens Stripe/Square in a new tab."
+            fields:
+              - {label: "Turn direct payment ON?", name: enable_direct_payment, widget: boolean, default: false, hint: "OFF = current Pixieset booking only. ON + a link below = Pay Deposit button appears on Prices + Book."}
+              - {label: "Photography deposit — paste Stripe/Square payment link here ($100)", name: photography_deposit_payment_link, widget: string, required: false, hint: "Paste the https:// payment link from Stripe or Square. Leave blank to hide."}
+              - {label: "PhotoBooth deposit — paste Stripe/Square payment link here ($200)", name: photobooth_deposit_payment_link, widget: string, required: false, hint: "Paste the https:// payment link from Stripe or Square. Leave blank to hide."}
+              - {label: "Payment button text", name: payment_button_text, widget: string, required: false, default: "Pay Deposit"}
+              - {label: "Payment note (shown under button)", name: payment_note, widget: text, required: false, hint: "Example: Secure payment opens in a new tab. Your deposit goes toward your balance."}
           - label: Hero
             name: hero
             widget: object
