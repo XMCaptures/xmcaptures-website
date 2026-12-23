@@ -1,26 +1,30 @@
 # XMCaptures — Terms & Booking Policies (Website Text)
+> **DRAFT FOR SOR REVIEW** — standard booking-friendly policies filled in 2026-12-23 at Sor's request. Plain English, not legal advice. Have a Minnesota attorney review before relying on it, and confirm tax treatment with a CPA.
 
-> Website summary only. Your signed agreement/invoice for your date controls if anything differs. Not legal advice; Minnesota attorney review recommended.
+> Website summary only. Your signed agreement/invoice for your date controls if anything differs.
 
 XMCaptures — Sor (Xob) & Mai Lee, Hmong Village Booth #49, 1001 Johnson Pkwy, Saint Paul, MN 55106. Studio hours Mon–Fri 3–6 PM, Sat–Sun 11:30 AM–6:30 PM. xmcaptures@gmail.com
 
 ## Booking & deposits
-- Photography packages: Studio $100 · Special $250 · Big Family $500 · Event $1,500. Deposit to reserve: **$100**.
+- Photography: Studio $100 · Special $250 · Big Family $500 · Event $1,500. Deposit to reserve: **$100**.
 - PhotoBooth: Digital 2/3/4 hrs $200/$350/$500 · Print 2/3/4 hrs $350/$500/$650. Deposit to reserve: **$200**.
 - $100 off Print Booth 2027 dates booked by January 15 (3 hrs $400, 4 hrs $550).
-- A date is reserved only after we confirm in writing and your deposit is received. Deposits go toward your balance. Balance timing, travel, turnaround, and reschedule/cancellation terms are confirmed in your agreement before you pay the balance. [TO CONFIRM final policies, then replace this sentence with them.]
+- A date is reserved only after we confirm in writing and your deposit is received. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below). **Balance is due 7 days before** your session/event; late balances may incur a 5% late fee and may release the date.
+
+## Reschedule & cancellation
+Reschedule free once with 14+ days' notice, new date within 6 months subject to availability, deposit transfers. Less than 14 days: $50 reschedule fee. Cancel less than 14 days before: 50% of total due. Cancel less than 72 hours before: full balance due. Severe weather: we reschedule in good faith. Late arrival cuts session time; no-show after 30 minutes forfeits the deposit.
 
 ## Travel & setup
-Travel included area/fee: [TO CONFIRM]. PhotoBooth needs flat covered space and one standard outlet; exact space/power/load-in details are in your agreement.
+Travel included within **25 miles** of Hmong Village, Saint Paul; beyond that **$1.00/mile** extra round-trip, parking/tolls client's cost. PhotoBooth needs about **8×8 ft** flat indoor or covered outdoor space, one standard outlet within **25 ft**, and load-in access **60–90 minutes** before start. Attendant, setup, and takedown included. Extra booth hour $100 if available; idle time $50/hour.
 
 ## Delivery
-Photography edited images are delivered by online gallery; turnaround [TO CONFIRM]. PhotoBooth digital copies/print details [TO CONFIRM].
+Photography: sneak peek 3–5 days, full gallery 2–3 weeks (events 3–4 weeks), online gallery for 6 months. PhotoBooth digital copies within 3 days; Print package includes unlimited prints during booked hours.
 
 ## Photos & privacy
-We only post client images with permission (opt-in in your agreement). You get personal-use rights to your delivered images; commercial use needs written permission.
+We only post client images with permission (opt-in in your agreement; blank = no). You get personal-use rights to delivered images; commercial use needs written permission.
 
 ## Payments & invoices
-We accept Pixieset booking payments and, when enabled, Stripe/Square payment links/invoices. Card details are handled by the payment provider, never stored on this website. Tax, if any, is shown on your invoice [TO CONFIRM with CPA].
+Pixieset booking payments and, when enabled, Stripe/Square payment links/invoices. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.
 
 ## Changes
 Policies may update for future bookings; the version in your signed agreement applies to your booking.

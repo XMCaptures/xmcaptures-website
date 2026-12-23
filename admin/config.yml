@@ -41,18 +41,18 @@ collections:
               - {label: "PhotoBooth deposit — paste Stripe/Square payment link here ($200)", name: photobooth_deposit_payment_link, widget: string, required: false, hint: "Paste the https:// payment link from Stripe or Square. Leave blank to hide."}
               - {label: "Payment button text", name: payment_button_text, widget: string, required: false, default: "Pay Deposit"}
               - {label: "Payment note (shown under button)", name: payment_note, widget: text, required: false, hint: "Example: Secure payment opens in a new tab. Your deposit goes toward your balance."}
-          - label: "📜 Terms & Policies (public page — confirm policies before making them specific)"
+          - label: "📜 Terms & Policies (public page — standard policies filled in, edit anytime)"
             name: terms
             widget: object
-            hint: "Shown on Terms page (footer link). Keep generic 'confirmed in your agreement' until you decide each policy."
+            hint: "Shown on Terms page (footer link). Standard policies filled in Dec 2026 — edit any line and publish."
             fields:
               - {label: Heading, name: heading, widget: string, required: false}
               - {label: Intro, name: intro, widget: text, required: false}
               - {label: "Deposit policy ($100 photo / $200 booth)", name: depositPolicy, widget: text, required: false}
-              - {label: "Balance policy — TO CONFIRM timing", name: balancePolicy, widget: text, required: false, hint: "Decide: day of, or days before event?"}
-              - {label: "Travel policy — TO CONFIRM radius/fee", name: travelPolicy, widget: text, required: false}
-              - {label: "Turnaround — TO CONFIRM delivery time", name: turnaroundPolicy, widget: text, required: false}
-              - {label: "Reschedule/cancel — TO CONFIRM window", name: reschedulePolicy, widget: text, required: false}
+              - {label: "Balance policy (standard: due 7 days before)", name: balancePolicy, widget: text, required: false, hint: "Standard: balance due 7 days before, 5% late fee."}
+              - {label: "Travel policy (standard: 25 miles included, then $1/mile)", name: travelPolicy, widget: text, required: false}
+              - {label: "Turnaround (standard: sneak peek 3–5 days, gallery 2–3 weeks)", name: turnaroundPolicy, widget: text, required: false}
+              - {label: "Reschedule/cancel (standard: free once 14+ days)", name: reschedulePolicy, widget: text, required: false}
               - {label: "PhotoBooth setup space/power", name: setupPolicy, widget: text, required: false}
               - {label: "Image use / model release opt-in", name: imageUsePolicy, widget: text, required: false}
               - {label: "Payments & invoices", name: paymentPolicy, widget: text, required: false}

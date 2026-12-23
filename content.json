@@ -125,19 +125,27 @@
   "faq": [
     {
       "q": "How do I book?",
-      "a": "Pick Photography or PhotoBooth, choose a package and date, then we confirm."
+      "a": "Pick Photography or PhotoBooth, choose a package and date, then we confirm in writing. Your date is reserved once your deposit is received."
     },
     {
       "q": "Is there a deposit?",
-      "a": "Yes — deposit secures your date and goes toward your balance. Confirm current deposit when booking."
+      "a": "Yes — $100 for photography, $200 for PhotoBooth. It goes toward your total. Balance is due 7 days before your session or event."
     },
     {
-      "q": "Where are you?",
-      "a": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106."
+      "q": "Where are you? Do you travel?",
+      "a": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106. Travel is included within 25 miles; beyond that it's $1.00 per extra round-trip mile."
     },
     {
       "q": "Can I reschedule?",
-      "a": "Message us as soon as possible and we will help. Confirm policy when booking."
+      "a": "Yes — free once with 14+ days' notice, new date within 6 months if available, deposit transfers. Less than 14 days is a $50 fee. Message us as soon as plans change."
+    },
+    {
+      "q": "When do I get my photos?",
+      "a": "Photography sneak peek in 3–5 days, full gallery in 2–3 weeks (events 3–4 weeks). PhotoBooth digital copies within 3 days."
+    },
+    {
+      "q": "What does the PhotoBooth need?",
+      "a": "About 8×8 ft of flat indoor or covered outdoor space, a standard outlet within 25 ft, and load-in 60–90 minutes before start. Attendant, setup, props, and backdrop are included."
     }
   ],
   "galleryPhotography": [
@@ -368,14 +376,14 @@
   ],
   "terms": {
     "heading": "Terms & Booking Policies",
-    "intro": "Summary only — your signed agreement and invoice for your date control if anything differs.",
-    "depositPolicy": "Photography deposit to reserve: $100. PhotoBooth deposit to reserve: $200. Your date is reserved only after we confirm in writing and your deposit is received. Deposits go toward your balance.",
-    "balancePolicy": "Balance timing is confirmed in your agreement before you pay the balance.",
-    "travelPolicy": "Travel area and any travel fee are confirmed in your agreement before booking is final.",
-    "turnaroundPolicy": "Delivery turnaround for edited photos and booth copies is confirmed in your agreement.",
-    "reschedulePolicy": "Reschedule and cancellation terms are confirmed in your agreement. Message us as soon as possible if plans change.",
-    "setupPolicy": "PhotoBooth needs flat covered space and one standard power outlet. Exact space, power, and load-in details are in your agreement.",
-    "imageUsePolicy": "We only post client images with permission, opt-in in your agreement. You receive personal-use rights to delivered images; commercial use needs written permission.",
-    "paymentPolicy": "We accept Pixieset booking payments and, when enabled, Stripe/Square payment links or invoices. Card details are handled by the payment provider, never stored on this website."
+    "intro": "Summary only — your signed agreement and invoice for your date control if anything differs. Draft standard policies, updated Dec 2026.",
+    "depositPolicy": "Photography deposit to reserve: $100. PhotoBooth deposit to reserve: $200. Your date is reserved only after we confirm in writing and your deposit is received. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below).",
+    "balancePolicy": "Balance is due 7 days before your session or event. Late balances may incur a 5% late fee and may release the date. Extra PhotoBooth hour $100 if available; idle time $50/hour.",
+    "travelPolicy": "Travel included within 25 miles of Hmong Village, Saint Paul. Beyond that, $1.00 per mile for extra round-trip miles. Parking and tolls are the client's cost.",
+    "turnaroundPolicy": "Photography: sneak peek in 3–5 days, full gallery in 2–3 weeks (events 3–4 weeks), online gallery for 6 months. PhotoBooth digital copies within 3 days; Print package includes unlimited prints during booked hours.",
+    "reschedulePolicy": "Reschedule free once with 14+ days' notice, new date within 6 months subject to availability, deposit transfers. Less than 14 days: $50 reschedule fee. Cancel less than 14 days before: 50% of total due. Cancel less than 72 hours before: full balance due. Severe weather: we reschedule in good faith. Late arrival cuts session time; no-show after 30 minutes forfeits the deposit.",
+    "setupPolicy": "PhotoBooth needs about 8×8 ft flat indoor or covered outdoor space, one standard power outlet within 25 ft, and load-in access 60–90 minutes before start. Attendant, setup, and takedown are included.",
+    "imageUsePolicy": "We only post client images with permission — opt-in in your agreement, blank means no. You receive personal-use rights to delivered images; commercial use needs written permission.",
+    "paymentPolicy": "We accept Pixieset booking payments and, when enabled, Stripe/Square payment links or invoices. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice."
   }
 }
