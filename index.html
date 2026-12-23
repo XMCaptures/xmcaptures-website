@@ -296,6 +296,10 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
 .bottom-bar .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
 @media(min-width:821px){body{padding-bottom:0}.bottom-bar{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* focal-point framing (Decap /admin focus controls) */
+img[data-focal]{object-fit:cover}
+.gimg,.pimg,.oimg,.cimg,.imgbox,.hero-photo,.work-preview,.backdrop-card,.review,.visit .imgbox{overflow:hidden}
+.lb-img img{object-fit:contain !important;transform:none !important;object-position:center !important}
 </style>
 </head>
 <body>
@@ -334,7 +338,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
         </div>
       </div>
       <div class="hero-photo">
-        <img src="/images/photo-007b3279.svg" alt="A happy family posing together for a portrait">
+        <img data-focal="hero.image" src="/images/photo-007b3279.svg" alt="A happy family posing together for a portrait">
         
       </div>
     </div>
@@ -343,7 +347,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
   <div class="wrap">
     <div class="choices">
       <div class="choice">
-        <span class="cimg"><img src="/images/photo-9dc77eb4.svg" alt="A family smiling together for a portrait"></span>
+        <span class="cimg"><img data-focal="hero.photographyImage" src="/images/photo-9dc77eb4.svg" alt="A family smiling together for a portrait"></span>
         <span class="cbody">
           <h3><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Photography</h3>
           <p>Portraits for you, your family, graduation, or your big event. We take the photos, you get beautiful edited pictures.</p>
@@ -355,7 +359,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
         </span>
       </div>
       <div class="choice">
-        <span class="cimg"><img src="/images/photo-3a579833.svg" alt="Guests laughing together in a photo booth with props"></span>
+        <span class="cimg"><img data-focal="hero.photoboothImage" src="/images/photo-3a579833.svg" alt="Guests laughing together in a photo booth with props"></span>
         <span class="cbody">
           <h3><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>PhotoBooth</h3>
           <p>A fun booth for weddings and parties. Guests pose, laugh, and get photos sent to their phone — or printed on the spot.</p>
@@ -372,7 +376,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
   <section>
     <div class="wrap">
       <div class="offer">
-        <div class="oimg"><img src="/images/photo-64f1b6bb.svg" alt="Wedding guests posing and laughing in the photo booth"></div>
+        <div class="oimg"><img data-focal="offer.image" src="/images/photo-64f1b6bb.svg" alt="Wedding guests posing and laughing in the photo booth"></div>
         <div class="obody">
           <p class="big">$100 OFF Print Booth</p>
           <p>For 2027 wedding &amp; party dates booked by <b>January 15</b>. Unlimited printed strips, props, backdrop, and attendant included. A $100 deposit locks your date.</p>
@@ -468,7 +472,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
     <div class="wrap">
       <div class="split">
         <div class="imgbox">
-          <img src="/images/photo-159fb1af.svg" alt="Sor and Mai Lee of XMCaptures">
+          <img data-focal="about.image" src="/images/photo-159fb1af.svg" alt="Sor and Mai Lee of XMCaptures">
           
         </div>
         <div>
@@ -491,7 +495,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
       </div>
       <div class="visit-grid">
         <div class="visit">
-          <img src="/images/photo-54e4a7d4.svg" alt="Inside a photo studio">
+          <img data-focal="visit.image" src="/images/photo-54e4a7d4.svg" alt="Inside a photo studio">
           <div class="vbody">
             <h3>📍 Our studio</h3>
             <p>Hmong Village, Booth #49<br>1001 Johnson Pkwy<br>Saint Paul, MN 55106</p>
@@ -571,11 +575,11 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
       </div>
       <div class="filter-row" role="tablist" aria-label="Choose gallery">
         <button class="filter-btn active" data-filter-btn="photography">
-          <img src="/images/photo-9dc77eb4.svg" alt="">
+          <img data-focal="hero.photographyImage" src="/images/photo-9dc77eb4.svg" alt="">
           <span><b>📷 Photography</b><small>Families, graduation, weddings</small></span>
         </button>
         <button class="filter-btn" data-filter-btn="photobooth">
-          <img src="/images/photo-3a579833.svg" alt="">
+          <img data-focal="hero.photoboothImage" src="/images/photo-3a579833.svg" alt="">
           <span><b>🎉 PhotoBooth</b><small>Guests laughing, strips &amp; backdrops</small></span>
         </button>
       </div>
@@ -642,7 +646,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
       </div>
 
       <div class="offer" style="margin-bottom:34px">
-        <div class="oimg"><img src="/images/photo-09b81fbf.svg" alt="Hands holding printed photo booth strips"></div>
+        <div class="oimg"><img data-focal="offer.image" data-focal-only="1" src="/images/photo-09b81fbf.svg" alt="Hands holding printed photo booth strips"></div>
         <div class="obody">
           <p class="big">$100 OFF Print Booth</p>
           <p>For 2027 wedding &amp; party dates booked by <b>January 15</b>. A $100 deposit locks your date.</p>
@@ -715,8 +719,8 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
             <h3>What do you need?</h3>
             <p class="hint">Tap one:</p>
             <div class="pick-grid" id="service-picks">
-              <button class="pick" data-service="photography"><img src="/images/photo-9dc77eb4.svg" alt=""><span>Photography<small>Portraits, family, graduation, events</small></span><span class="p-price">from $100</span></button>
-              <button class="pick" data-service="photobooth"><img src="/images/photo-3a579833.svg" alt=""><span>PhotoBooth<small>Fun booth for weddings &amp; parties</small></span><span class="p-price">from $200</span></button>
+              <button class="pick" data-service="photography"><img data-focal="book.photographyImage" src="/images/photo-9dc77eb4.svg" alt=""><span>Photography<small>Portraits, family, graduation, events</small></span><span class="p-price">from $100</span></button>
+              <button class="pick" data-service="photobooth"><img data-focal="book.photoboothImage" src="/images/photo-3a579833.svg" alt=""><span>PhotoBooth<small>Fun booth for weddings &amp; parties</small></span><span class="p-price">from $200</span></button>
             </div>
           </div>
 
@@ -784,7 +788,7 @@ footer a,footer button{color:var(--gold-bright);font-weight:700;background:none;
         </div>
 
         <aside class="book-side">
-          <div class="imgbox"><img id="book-side-img" src="/images/photo-0d48c7d6.svg" alt="Photographer ready to take your photos"></div>
+          <div class="imgbox"><img data-focal="book.side" id="book-side-img" src="/images/photo-0d48c7d6.svg" alt="Photographer ready to take your photos"></div>
           <div class="next">
             <h3>What happens next?</h3>
             <ul>
@@ -1015,6 +1019,22 @@ document.querySelectorAll("[data-scroll-to]").forEach(function(el){
   });
 });
 
+/* ---------- focal-point framing ---------- */
+function focalVals(o){
+  o=o||{};
+  var x=(o.focal_x==null?50:+o.focal_x), y=(o.focal_y==null?50:+o.focal_y), z=(o.zoom==null?100:+o.zoom);
+  if(isNaN(x))x=50; if(isNaN(y))y=50; if(isNaN(z))z=100;
+  x=Math.max(0,Math.min(100,x)); y=Math.max(0,Math.min(100,y)); z=Math.max(100,Math.min(200,z));
+  return {x:x,y:y,z:z};
+}
+function focalStyle(o){ var f=focalVals(o);
+  return "object-fit:cover;object-position:"+f.x+"% "+f.y+"%;transform:scale("+(f.z/100)+");transform-origin:"+f.x+"% "+f.y+"%";
+}
+function applyFocal(img,o){ if(!img)return; var f=focalVals(o);
+  img.style.objectFit="cover"; img.style.objectPosition=f.x+"% "+f.y+"%";
+  img.style.transform="scale("+(f.z/100)+")"; img.style.transformOrigin=f.x+"% "+f.y+"%";
+}
+
 /* ---------- gallery + lightbox ---------- */
 function renderGallery(){
   var box = document.getElementById("gallery");
@@ -1022,7 +1042,7 @@ function renderGallery(){
   GALLERY[state.filter].forEach(function(item, i){
     var b = document.createElement("button");
     b.className = "gitem";
-    b.innerHTML = "<span class='gimg' style='display:block'><img src='" + item.img + "' alt='" + item.alt + "' loading='lazy'></span>" +
+    b.innerHTML = "<span class='gimg' style='display:block'><img data-focal='gallery' src='" + item.img + "' alt='" + item.alt + "' loading='lazy' style='" + focalStyle(item) + "'></span>" +
       "<span class='gcap'>" + item.cap + "<small>Tap to enlarge ⤢</small></span>";
     b.addEventListener("click", function(){ openLightbox(i); });
     box.appendChild(b);
@@ -1055,7 +1075,7 @@ function updateLightbox(){
   state.lbIndex = (state.lbIndex + items.length) % items.length;
   var item = items[state.lbIndex];
   var img = document.getElementById("lb-img");
-  img.src = item.img; img.alt = item.alt;
+  img.src = item.img; img.alt = item.alt; img.style.objectFit="contain"; img.style.objectPosition="center"; img.style.transform="none";
   document.getElementById("lb-cap").textContent = item.cap + "  ·  " + (state.lbIndex + 1) + " of " + items.length;
 }
 document.getElementById("lb-close").addEventListener("click", closeLightbox);
@@ -1089,7 +1109,7 @@ function renderPriceRows(service, boxId){
       : p.price;
     row.innerHTML =
       "<div class='pimg'>" + (p.tag ? "<span class='pop-tag'>" + p.tag + "</span>" : "") +
-        "<img src='" + p.img + "' alt='" + p.alt + "' loading='lazy'><span class='ph-tag'></span></div>" +
+        "<img data-focal='package' src='" + p.img + "' alt='" + p.alt + "' loading='lazy' style='" + focalStyle(p) + "'><span class='ph-tag'></span></div>" +
       "<div class='pbody'><h3>" + p.name + "</h3><p class='who'>" + p.who + "</p>" +
         "<p class='price'>" + priceHtml + "</p><ul>" +
         p.includes.map(function(x){ return "<li>" + x + "</li>"; }).join("") +
@@ -1133,7 +1153,7 @@ function renderPackages(){
   PACKAGES[state.service].forEach(function(p){
     var b = document.createElement("button");
     b.className = "pick";
-    b.innerHTML = "<img src='" + p.img + "' alt=''><span>" + p.name + "<small>" + p.detail + "</small></span><span class='p-price'>" + p.price + "</span>";
+    b.innerHTML = "<img data-focal='package' src='" + p.img + "' alt='' style='" + focalStyle(p) + "'><span>" + p.name + "<small>" + p.detail + "</small></span><span class='p-price'>" + p.price + "</span>";
     b.addEventListener("click", function(){
       state.pkg = p.name + " — " + p.price + (p.was ? " (2027 offer, reg. " + p.was + ")" : "");
       syncBookSide();
@@ -1246,24 +1266,76 @@ document.getElementById("send-email").addEventListener("click", function(){
 (function(){
  fetch('/content.json').then(r=>r.json()).then(c=>{
   window.__content=c;
-  const q=(sel,i=0)=>document.querySelectorAll(sel)[i];
-  const setImg=(sel,src,i=0)=>{const e=q(sel,i); if(e&&src)e.src=src;};
-  const setText=(sel,txt,i=0)=>{const e=q(sel,i); if(e&&txt)e.textContent=txt;};
+  const clamp=(v,d,lo,hi)=>{v=(v==null?d:+v); if(isNaN(v))v=d; return Math.max(lo,Math.min(hi,v));};
+  const focalOf=(obj,field)=>{
+    if(!obj) return {focal_x:50,focal_y:50,zoom:100};
+    if(field) return {focal_x:clamp(obj[field+"_focal_x"],50,0,100),focal_y:clamp(obj[field+"_focal_y"],50,0,100),zoom:clamp(obj[field+"_zoom"],100,100,200)};
+    return {focal_x:clamp(obj.focal_x,50,0,100),focal_y:clamp(obj.focal_y,50,0,100),zoom:clamp(obj.zoom,100,100,200)};
+  };
+  const frame=(img,src,f)=>{
+    if(!img)return;
+    if(src && img.getAttribute("src")!==src) img.src=src;
+    if(window.applyFocal) applyFocal(img,f);
+  };
+  const byPath={
+    "hero.image":[c.hero,"image"],
+    "hero.photographyImage":[c.hero,"photographyImage"],
+    "hero.photoboothImage":[c.hero,"photoboothImage"],
+    "offer.image":[c.offer,"image"],
+    "about.image":[c.about,"image"],
+    "visit.image":[c.visit,"image"],
+    "book.photographyImage":[c.book,"photographyImage"],
+    "book.photoboothImage":[c.book,"photoboothImage"]
+  };
+  // 1) Gallery data (1:1) — update internal GALLERY then re-render once
+  let galleryChanged=false;
+  [["photography",c.galleryPhotography],["photobooth",c.galleryPhotobooth]].forEach(([key,list])=>{
+    if(!list||!window.GALLERY||!GALLERY[key])return;
+    list.forEach((g,i)=>{
+      const item=GALLERY[key][i]; if(!item||!g)return;
+      const f=focalOf(g);
+      if(g.image&&item.img!==g.image){item.img=g.image;galleryChanged=true;}
+      if(g.caption&&item.cap!==g.caption){item.cap=g.caption;item.alt=g.caption;galleryChanged=true;}
+      if(item.focal_x!==f.focal_x||item.focal_y!==f.focal_y||item.zoom!==f.zoom){Object.assign(item,f);galleryChanged=true;}
+    });
+  });
+  // 2) Package data — photography 1:1; photobooth Digital/Print groups share focal
+  //    (image only overrides group rows if Sor changed it from the shipped default,
+  //     so the 2/3/4-hour rows keep their distinct Mockup 4 photos by default)
+  let pkgsChanged=false;
+  const setPkg=(p,src,f,forceSrc)=>{
+    if(!p)return;
+    if(src&&(forceSrc||p.img!==src)&&forceSrc){p.img=src;pkgsChanged=true;}
+    if(p.focal_x!==f.focal_x||p.focal_y!==f.focal_y||p.zoom!==f.zoom){Object.assign(p,f);pkgsChanged=true;}
+  };
+  if(window.PACKAGES){
+    (c.photographyPackages||[]).forEach((g,i)=>setPkg(PACKAGES.photography[i],g.image,focalOf(g),true));
+    const boothDefaults=["/images/photo-9dbf25a0.svg","/images/photo-64f1b6bb.svg"];
+    (c.photoboothPackages||[]).forEach((g,gi)=>{
+      const rows=gi===0?[0,1,2]:[3,4,5];
+      const changed=g.image&&g.image!==boothDefaults[gi];
+      rows.forEach(ri=>setPkg(PACKAGES.photobooth[ri],changed?g.image:null,focalOf(g),!!changed));
+    });
+  }
+  if(galleryChanged&&window.renderGallery)renderGallery();
+  if(pkgsChanged&&window.renderPriceRows){renderPriceRows("photography","photo-pkgs");renderPriceRows("photobooth","booth-pkgs");}
+
   function apply(){
-   setImg('.hero-photo img',c.hero&&c.hero.image);
-   setImg('.choice .cimg img',c.hero&&c.hero.photographyImage,0);
-   setImg('.choice .cimg img',c.hero&&c.hero.photoboothImage,1);
-   setImg('.offer .oimg img',c.offer&&c.offer.image,0);
-   setImg('#about .imgbox img',c.about&&c.about.image);
-   setImg('.visit img',c.visit&&c.visit.image,0);
-   // gallery by active filter
-   const active=document.querySelector('.filter-btn.active');
-   const isBooth=active&&/photobooth/i.test(active.dataset.filterBtn||active.textContent);
-   const gal=isBooth?c.galleryPhotobooth:c.galleryPhotography;
-   if(gal){document.querySelectorAll('#gallery-grid img, .gallery-grid img, .work-grid img').forEach((img,i)=>{if(gal[i]){img.src=gal[i].image; img.alt=gal[i].caption||''; const cap=img.closest('button,figure,div')?.querySelector('.cap,figcaption,span:last-child'); if(cap&&gal[i].caption)cap.textContent=gal[i].caption;}});}
-   // package images in prices/book cards by order if present
-   const pkgs=[...(c.photographyPackages||[]),...(c.photoboothPackages||[])];
-   document.querySelectorAll('.pkg img, .package img, .pack-card img').forEach((img,i)=>{const p=pkgs[i%Math.max(pkgs.length,1)]; if(p&&p.image)img.src=p.image;});
+   document.querySelectorAll("img[data-focal]").forEach(img=>{
+     const key=img.getAttribute("data-focal");
+     if(key==="gallery"||key==="package")return; // handled in render functions
+     if(key==="book.side"){
+       const svc=(window.state&&state.service==="photobooth")?"photoboothImage":"photographyImage";
+       // keep shipped side photo until Sor changes book image in /admin
+       const def=svc==="photoboothImage"?"/images/photo-84f78767.svg":"/images/photo-9dc77eb4.svg";
+       const src=c.book&&c.book[svc];
+       frame(img,(src&&src!==def)?src:null,focalOf(c.book,svc));
+       return;
+     }
+     const entry=byPath[key]; if(!entry)return;
+     const [obj,field]=entry;
+     frame(img,img.dataset.focalOnly?null:(obj&&obj[field]),focalOf(obj,field));
+   });
    // links
    document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(c.site&&c.site.email){a.href='mailto:'+c.site.email; if(a.textContent.includes('@'))a.textContent=c.site.email;}});
    document.querySelectorAll('a[href*="facebook.com"]').forEach(a=>{if(c.site&&c.site.facebook)a.href=c.site.facebook;});
