@@ -74,3 +74,6 @@ When you're ready:
 Test first: make a temporary $1 payment link, paste it in, pay yourself $1, confirm it lands, then refund it in Stripe/Square and swap in the real $100/$200 links.
 
 Fees: Stripe/Square typically charge about **2.9% + 30¢** per card payment (e.g. about $3.20 on $100). No monthly fee for payment links. Confirm current fees in your account — they can change.
+
+## Contracts, terms & invoices
+Templates in `docs/`: photography agreement, photobooth agreement, website terms, invoice template/guide. Public Terms page is editable in /admin → Terms & Policies (footer link). Decide TO CONFIRM policies and get Minnesota attorney review before sending agreements. No invoice/e-sign account is created by these templates.

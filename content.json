@@ -365,5 +365,17 @@
       "background": "gold",
       "text_size": "normal"
     }
-  ]
+  ],
+  "terms": {
+    "heading": "Terms & Booking Policies",
+    "intro": "Summary only — your signed agreement and invoice for your date control if anything differs.",
+    "depositPolicy": "Photography deposit to reserve: $100. PhotoBooth deposit to reserve: $200. Your date is reserved only after we confirm in writing and your deposit is received. Deposits go toward your balance.",
+    "balancePolicy": "Balance timing is confirmed in your agreement before you pay the balance.",
+    "travelPolicy": "Travel area and any travel fee are confirmed in your agreement before booking is final.",
+    "turnaroundPolicy": "Delivery turnaround for edited photos and booth copies is confirmed in your agreement.",
+    "reschedulePolicy": "Reschedule and cancellation terms are confirmed in your agreement. Message us as soon as possible if plans change.",
+    "setupPolicy": "PhotoBooth needs flat covered space and one standard power outlet. Exact space, power, and load-in details are in your agreement.",
+    "imageUsePolicy": "We only post client images with permission, opt-in in your agreement. You receive personal-use rights to delivered images; commercial use needs written permission.",
+    "paymentPolicy": "We accept Pixieset booking payments and, when enabled, Stripe/Square payment links or invoices. Card details are handled by the payment provider, never stored on this website."
+  }
 }

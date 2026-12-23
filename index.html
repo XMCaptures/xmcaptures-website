@@ -951,8 +951,16 @@ img[data-focal]{object-fit:cover}
       </div>
     </div>
   </section>
+<p class="wrap" style="text-align:center;padding:18px"><button data-goto="terms" style="background:none;border:none;text-decoration:underline;font-weight:700;cursor:pointer;font-family:inherit">Read Terms &amp; Booking Policies</button></p>
 <div class="custom-zone wrap" id="custom-book_bottom" data-custom-placement="book_bottom"></div>
 </div>
+<div class="view" id="view-terms"><section><div class="wrap" style="max-width:860px">
+<p style="font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">XMCaptures</p>
+<h1 id="terms-heading">Terms &amp; Booking Policies</h1>
+<p id="terms-intro">Summary only — your signed agreement and invoice for your date control if anything differs.</p>
+<div id="terms-body" style="display:grid;gap:18px;margin-top:24px"></div>
+<p style="margin-top:28px"><button class="btn btn-gold" data-goto="book">Book Photography or PhotoBooth</button></p>
+</div></section></div>
 </main>
 
 <footer>
@@ -961,7 +969,7 @@ img[data-focal]{object-fit:cover}
       Hmong Village Booth #49<br><a href="https://www.google.com/maps/search/?api=1&query=Hmong+Village+1001+Johnson+Pkwy+Saint+Paul+MN+55106" target="_blank" rel="noopener">1001 Johnson Pkwy, Saint Paul, MN 55106</a><br>
       Studio hours: Mon–Fri 3–6 PM · Sat–Sun 11:30 AM–6:30 PM</div>
     <div>
-      <button data-goto="home">Home</button> · <button data-goto="work">Work</button> · <button data-goto="prices">Prices</button> · <button data-goto="book">Book</button><br>
+      <button data-goto="home">Home</button> · <button data-goto="work">Work</button> · <button data-goto="prices">Prices</button> · <button data-goto="book">Book</button> · <button data-goto="terms">Terms &amp; Policies</button><br>
       <a href="mailto:xmcaptures@gmail.com">xmcaptures@gmail.com</a> ·
       <a href="https://www.facebook.com/XMCaptures" target="_blank" rel="noopener">Facebook</a> ·
       <a href="https://instagram.com/sorherstudio" target="_blank" rel="noopener">Instagram</a>
@@ -1418,6 +1426,13 @@ document.getElementById("send-email").addEventListener("click", function(){
    document.querySelectorAll('a[href*="photobooth-booking"]').forEach(a=>{if(c.site&&c.site.bookingPhotobooth)a.href=c.site.bookingPhotobooth;});
   }
 
+  (function renderTerms(){const t=c.terms||{};const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+   const head=document.getElementById("terms-heading"); if(head&&t.heading)head.textContent=t.heading;
+   const intro=document.getElementById("terms-intro"); if(intro&&t.intro)intro.textContent=t.intro;
+   const body=document.getElementById("terms-body"); if(!body)return;
+   const rows=[["Deposits",t.depositPolicy],["Balance",t.balancePolicy],["Travel",t.travelPolicy],["Delivery turnaround",t.turnaroundPolicy],["Reschedule & cancellation",t.reschedulePolicy],["PhotoBooth setup",t.setupPolicy],["Photos & privacy",t.imageUsePolicy],["Payments & invoices",t.paymentPolicy]];
+   body.innerHTML=rows.filter(r=>r[1]).map(r=>`<div style="background:var(--card,#fff);border:1px solid var(--border,#e5dcc4);border-radius:16px;padding:20px"><h2 style="margin:0 0 8px">${esc(r[0])}</h2><p style="margin:0;white-space:pre-line">${esc(r[1])}</p></div>`).join("");
+  })();
   // Custom layout blocks: add/move/resize text boxes from /admin
   (function renderCustomBlocks(){
     const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
