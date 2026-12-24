@@ -34,7 +34,7 @@ iframe{flex:1;border:0;background:#fff;min-width:0}
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
 <iframe id="site" src="/?edit=1#home" title="Draft preview of your website"></iframe>
 </main>
-<div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p></div></div>
+<div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null;
@@ -195,13 +195,13 @@ window.addEventListener('message',e=>{
  }
  if(d.kind==='block'){status('Edit that text box in the list below.');document.querySelectorAll('.card')[d.index+1]?.scrollIntoView({behavior:'smooth'});}
 });
-function login(){
- const w=window.open('/api/auth','xm-auth','width=640,height=760');status('Finish GitHub login…');
- const onMsg=e=>{if(e.origin!==location.origin)return;
-  if(e.data==='authorizing:github'){w?.postMessage('authorizing:github',location.origin);return;}
-  if(typeof e.data==='string'&&e.data.startsWith('authorization:github:success:')){token=JSON.parse(e.data.slice(31)).token;sessionStorage.setItem('xm_gh_token',token);removeEventListener('message',onMsg);w?.close();verify();}};
- addEventListener('message',onMsg);
-}
+function login(){status('Going to GitHub login…');location.href='/api/auth?mode=redirect&return=/edit';}
+// Same-tab OAuth return: token/error arrives in hash, store then clear it from address bar.
+(function(){try{const h=new URLSearchParams(location.hash.slice(1));const t=h.get('token'),err=h.get('error');
+ if(t){token=t;sessionStorage.setItem('xm_gh_token',t);}
+ if(t||err)history.replaceState(null,'',location.pathname+location.search);
+ if(err)setTimeout(()=>status('Login failed: '+err+' Tap Login with GitHub to try again.'),50);
+}catch(e){}})();
 async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,160));return r.json();}
 async function verify(){
  try{const u=await(await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+token}})).json();
