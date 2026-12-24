@@ -520,33 +520,33 @@ img[data-focal]{object-fit:cover}
   <section style="padding-top:0">
     <div class="wrap">
       <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
-        <p class="eyebrow">Happy customers</p>
+        <p class="eyebrow" data-edit="visual.reviewsEyebrow">Happy customers</p>
         <h2 data-edit="visual.reviewsHeading">What people say about us</h2>
-        <p>What customers say about us.</p>
+        <p data-edit="visual.reviewsSub">What customers say about us.</p>
       </div>
       <div class="reviews" id="reviews-list">
-        <article class="review">
-          <img loading="lazy" decoding="async" src="/images/photo-64f1b6bb.svg" alt="Wedding guests enjoying the photo booth">
+        <article class="review" data-review-index="0">
+          <img loading="lazy" decoding="async" data-focal="reviews.0.image" src="/images/photo-64f1b6bb.svg" alt="Wedding guests enjoying the photo booth">
           <div class="rbody">
-            <p class="stars">★★★★★</p>
-            <blockquote>“The photobooth was the hit of our wedding. Guests are still talking about it!”</blockquote>
-            <p class="who"><b>— XMCaptures customer</b><br>Thank you for trusting us</p>
+            <p class="stars" data-edit="reviews.0.stars">★★★★★</p>
+            <blockquote data-edit="reviews.0.text">“The photobooth was the hit of our wedding. Guests are still talking about it!”</blockquote>
+            <p class="who"><b data-edit="reviews.0.name">— XMCaptures customer</b><br><span data-edit="reviews.0.note">Thank you for trusting us</span></p>
           </div>
         </article>
-        <article class="review">
-          <img loading="lazy" decoding="async" src="/images/photo-dd4cba0b.svg" alt="A graduate smiling in cap and gown">
+        <article class="review" data-review-index="1">
+          <img loading="lazy" decoding="async" data-focal="reviews.1.image" src="/images/photo-dd4cba0b.svg" alt="A graduate smiling in cap and gown">
           <div class="rbody">
-            <p class="stars">★★★★★</p>
-            <blockquote>“Our graduation photos turned out amazing — booking was easy and the price was fair.”</blockquote>
-            <p class="who"><b>— XMCaptures customer</b><br>Thank you for trusting us</p>
+            <p class="stars" data-edit="reviews.1.stars">★★★★★</p>
+            <blockquote data-edit="reviews.1.text">“Our graduation photos turned out amazing — booking was easy and the price was fair.”</blockquote>
+            <p class="who"><b data-edit="reviews.1.name">— XMCaptures customer</b><br><span data-edit="reviews.1.note">Thank you for trusting us</span></p>
           </div>
         </article>
-        <article class="review">
-          <img loading="lazy" decoding="async" src="/images/photo-4338a845.svg" alt="A happy multi-generation family together">
+        <article class="review" data-review-index="2">
+          <img loading="lazy" decoding="async" data-focal="reviews.2.image" src="/images/photo-4338a845.svg" alt="A happy multi-generation family together">
           <div class="rbody">
-            <p class="stars">★★★★★</p>
-            <blockquote>“Easy to book, fair price, and our family photos came out beautiful.”</blockquote>
-            <p class="who"><b>— XMCaptures customer</b><br>Thank you for trusting us</p>
+            <p class="stars" data-edit="reviews.2.stars">★★★★★</p>
+            <blockquote data-edit="reviews.2.text">“Easy to book, fair price, and our family photos came out beautiful.”</blockquote>
+            <p class="who"><b data-edit="reviews.2.name">— XMCaptures customer</b><br><span data-edit="reviews.2.note">Thank you for trusting us</span></p>
           </div>
         </article>
       </div>
@@ -1666,7 +1666,7 @@ document.getElementById("send-email").addEventListener("click", function(){
 
 <script>
 (function(){
- (function(){var edit=new URLSearchParams(location.search).get('edit')==='1';if(edit){try{var d=localStorage.getItem('xm_draft_content');if(d)return Promise.resolve(JSON.parse(d));}catch(e){}}return fetch('/content.json').then(r=>r.json());})().then(c=>{
+ (function(){var edit=new URLSearchParams(location.search).get('edit')==='1';var liveP=fetch('/content.json').then(r=>r.json());if(!edit)return liveP;try{var d=localStorage.getItem('xm_draft_content');if(!d)return liveP;var over=JSON.parse(d);return liveP.then(function(base){var merge=function(b,o){if(Array.isArray(b)||Array.isArray(o))return o===undefined?b:o;if(b&&o&&typeof b==='object'&&typeof o==='object'){var out=Object.assign({},b);Object.keys(o).forEach(function(k){out[k]=merge(b[k],o[k]);});return out;}return o===undefined?b:o;};var m=merge(base,over);if(!Array.isArray(m.reviews)||!m.reviews.length)m.reviews=base.reviews;(m.reviews||[]).forEach(function(r,i){var s=(base.reviews||[])[i]||{};['stars','text','name','note','image','alt'].forEach(function(k){if(!r[k])r[k]=s[k]||'';});if(r.focal_x===undefined)r.focal_x=50;if(r.focal_y===undefined)r.focal_y=50;if(r.zoom===undefined)r.zoom=100;});return m;}).catch(function(){return over;});}catch(e){return liveP;}})().then(c=>{
   window.__content=c;
   (function(){try{var s=c.site||{};
     if(s.seoTitle){document.title=s.seoTitle;var og=document.querySelector('meta[property="og:title"]');if(og)og.content=s.seoTitle;var tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=s.seoTitle;}
@@ -1725,7 +1725,7 @@ document.getElementById("send-email").addEventListener("click", function(){
     const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const box=document.getElementById("reviews-list");
     if(box&&Array.isArray(c.reviews)&&c.reviews.length){
-      box.innerHTML=c.reviews.map((r,i)=>{const f=focalOf(r);return `<article class="review"><img loading="lazy" decoding="async" data-focal="reviews.${i}.image" src="${esc(r.image||"")}" alt="${esc(r.alt||"")}" style="object-fit:cover;object-position:${f.focal_x}% ${f.focal_y}%;transform:scale(${f.zoom/100});transform-origin:${f.focal_x}% ${f.focal_y}%"><div class="rbody"><p class="stars" data-edit="reviews.${i}.stars">${esc(r.stars||"★★★★★")}</p><blockquote data-edit="reviews.${i}.text">${esc(r.text||"")}</blockquote><p class="who"><b data-edit="reviews.${i}.name">${esc(r.name||"")}</b><br><span data-edit="reviews.${i}.note">${esc(r.note||"")}</span></p></div></article>`;}).join("");
+      box.innerHTML=c.reviews.map((r,i)=>{const f=focalOf(r);return `<article class="review" data-review-index="${i}"><img loading="lazy" decoding="async" data-focal="reviews.${i}.image" src="${esc(r.image||"")}" alt="${esc(r.alt||"")}" style="object-fit:cover;object-position:${f.focal_x}% ${f.focal_y}%;transform:scale(${f.zoom/100});transform-origin:${f.focal_x}% ${f.focal_y}%"><div class="rbody"><p class="stars" data-edit="reviews.${i}.stars">${esc(r.stars||"★★★★★")}</p><blockquote data-edit="reviews.${i}.text">${esc(r.text||"")}</blockquote><p class="who"><b data-edit="reviews.${i}.name">${esc(r.name||"")}</b><br><span data-edit="reviews.${i}.note">${esc(r.note||"")}</span></p></div></article>`;}).join("");
     }
     const faq=(id,list)=>{const el=document.getElementById(id);if(!el||!Array.isArray(list)||!list.length)return;
       el.innerHTML=list.map((f,i)=>`<details><summary data-edit="${id==="home-faq"?"homeFaq":"bookFaq"}.${i}.q">${esc(f.q||"")}</summary><p data-edit="${id==="home-faq"?"homeFaq":"bookFaq"}.${i}.a">${esc(String(f.a||"").replace("{leadDays}",(c.availability&&c.availability.booking_lead_days)??7))}</p></details>`).join("");};
@@ -1887,15 +1887,17 @@ document.getElementById("send-email").addEventListener("click", function(){
   };
   (function applyVisual(){document.querySelectorAll('[data-edit]').forEach(el=>{const v=getPath(el.dataset.edit);if(v!=null&&String(v).trim()!=='')setText(el,el.dataset.edit,v);});})();
   if(new URLSearchParams(location.search).get('edit')==='1'){
-    const st=document.createElement('style');st.textContent='[data-edit],img[data-focal],.cblock{cursor:pointer!important;outline:2px dashed rgba(201,162,39,.0);outline-offset:3px;transition:outline-color .15s}[data-edit]:hover,img[data-focal]:hover,.cblock:hover{outline-color:#c9a227}';document.head.appendChild(st);
+    const st=document.createElement('style');st.textContent='[data-edit],img[data-focal],.cblock,.review{cursor:pointer!important;outline:2px dashed rgba(201,162,39,.0);outline-offset:3px;transition:outline-color .15s}[data-edit]:hover,img[data-focal]:hover,.cblock:hover,.review:hover{outline-color:#c9a227}';document.head.appendChild(st);
     document.addEventListener('click',e=>{
       const block=e.target.closest('.cblock');
       const ph=e.target.closest('[data-placeholder-key]');
       const img=e.target.closest('img[data-focal]');
       const txt=e.target.closest('[data-edit]');
       const list=e.target.closest('[data-edit-list]');
-      if(!block&&!ph&&!img&&!txt&&!list)return;
+      const rev=e.target.closest('[data-review-index]');
+      if(!block&&!ph&&!img&&!txt&&!list&&!rev)return;
       e.preventDefault();e.stopPropagation();
+      if(rev){const field=img?'image':(txt?(txt.dataset.edit||'').split('.').pop():'text');parent.postMessage({type:'xm-edit',kind:'review',index:+rev.dataset.reviewIndex,field:field},location.origin);return;}
       if(block)parent.postMessage({type:'xm-edit',kind:'block',index:+block.dataset.blockIndex},location.origin);
       else if(ph&&!txt)parent.postMessage({type:'xm-edit',kind:'placeholder',path:'placeholders.'+ph.dataset.placeholderKey,value:ph.placeholder},location.origin);
       else if(img&&img.dataset.focal!=='gallery'&&img.dataset.focal!=='package')parent.postMessage({type:'xm-edit',kind:'image',path:img.dataset.focal,src:img.getAttribute('src')},location.origin);

@@ -52,6 +52,9 @@ async function load(){
  try{const d=localStorage.getItem('xm_draft_content');draft=d?merge(live,JSON.parse(d)):clone(live);}catch(e){draft=clone(live);}
  // old 2-group booth draft -> new 6 editable rows
  if(Array.isArray(draft.photoboothPackages)&&draft.photoboothPackages.length<=2&&Array.isArray(live.photoboothPackages)&&live.photoboothPackages.length>2)draft.photoboothPackages=clone(live.photoboothPackages);
+ if(!Array.isArray(draft.reviews)||!draft.reviews.length)draft.reviews=clone(live.reviews||[]);
+ draft.reviews.forEach((r,i)=>{const s=(live.reviews||[])[i]||{};['stars','text','name','note','image','alt'].forEach(k=>{if(!r[k])r[k]=s[k]||'';});if(r.focal_x===undefined)r.focal_x=50;if(r.focal_y===undefined)r.focal_y=50;if(r.zoom===undefined)r.zoom=100;});
+ try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){}
  renderTabs();render();updateBadge();
 }
 function isDirty(){return JSON.stringify(draft)!==JSON.stringify(live);}
@@ -62,7 +65,7 @@ function saveDraft(reload=true){
  if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{frame.src='/?edit=1&ts='+Date.now()+'#'+page;},650);}
 }
 function preview(d){frame.contentWindow?.postMessage({type:'xm-preview',...d},location.origin);}
-const TABS=[['page','📄 Page'],['photos','🖼 Photos'],['prices','💲 Prices'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
+const TABS=[['page','📄 Page'],['reviews','⭐ Happy Customers'],['photos','🖼 Photos'],['prices','💲 Prices'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
 function renderTabs(){$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();render();});}
 function field(label,path,type='text',hint=''){
  const v=getP(draft,path)??'';
@@ -81,7 +84,7 @@ function listEditor(title,path,fields,newItem){
  const list=getP(draft,path)||[];
  let h=`<h3>${title}</h3>`;
  list.forEach((item,i)=>{
-  h+=`<div class="card">${item.image?`<img src="${esc(item.image)}">`:''}`;
+  h+=`<div class="card" id="card-${path.replace(/[^a-z0-9]/gi,'-')}-${i}">${item.image?`<img src="${esc(item.image)}">`:''}`;
   fields.forEach(([label,key,type])=>{
    if(type==='image')h+=imgField(label,`${path}.${i}.${key}`);
    else h+=field(label,`${path}.${i}.${key}`,type||'text');
@@ -116,6 +119,12 @@ function render(){
   <div class="row"><button class="gold" data-add="custom_blocks">＋ Add text box</button></div>
   ${listEditor('Text boxes','custom_blocks',[['Photo (image types)','image','image'],['Heading','heading'],['Text','text','textarea'],['Type text/image_text/image/button/spacer/divider','type'],['Where (home_top, home_middle, home_bottom, work_top, work_bottom, prices_top, prices_bottom, book_top, book_bottom, everywhere_top)','placement'],['Button text','button_text'],['Button link','button_link'],['Size small/medium/large/full','size'],['Align left/center/right','align'],['Background light/dark/gold/none','background'],['Text size small/normal/large/huge','text_size'],['Show it','enabled','checkbox']])}`;
  }
+ if(tab==='reviews'){
+  p.innerHTML=`<h2>⭐ Happy Customers</h2><p>These are the review cards on your Home page. Change the photo, stars, words, name and event/service here — or tap a card in the preview and it opens here. Draft until Publish.</p>
+  ${field('Small heading above','visual.reviewsEyebrow')}${field('Big heading','visual.reviewsHeading')}${field('Line under heading','visual.reviewsSub')}
+  ${listEditor('Happy Customers — review cards','reviews',[['Customer photo','image','image'],['Stars (★★★★★)','stars'],['Review words','text','textarea'],['Customer name','name'],['Event / service (e.g. Wedding PhotoBooth)','note'],['Photo description (alt text)','alt']])}
+  <p class="small">Use ↑ Up / ↓ Down to reorder, Delete to remove, ＋ Add for a new customer.</p>`;
+ }
  if(tab==='photos'){
   p.innerHTML=`<h2>Photos & galleries</h2><p>Replace photos, captions and focus. Preview updates as draft.</p>
   ${imgField('Hero photo','hero.image')}${field('Hero focus left-right','hero.image_focal_x','number')}${field('Hero focus up-down (faces 20–35)','hero.image_focal_y','number')}${field('Hero zoom','hero.image_zoom','number')}
@@ -124,7 +133,7 @@ function render(){
   ${imgField('Book — Photography choice photo','book.photographyImage')}${imgField('Book — PhotoBooth choice photo','book.photoboothImage')}
   ${imgField('Book side photo (Photography)','book.sideImage')}${imgField('Book side photo (PhotoBooth)','book.sideBoothImage')}
   <p class="small">Tip: any other photo on the site (steps, work teaser, visit cards, logo…) — just tap it in the preview to replace it and set focus/zoom.</p>
-  ${listEditor('Reviews','reviews',[['Photo','image','image'],['Stars','stars'],['Review text','text','textarea'],['Name','name'],['Note','note'],['Alt text','alt']])}
+  <p class="small">⭐ Customer review photos/words live in the <b>Happy Customers</b> tab above.</p>
   ${listEditor('Work — Photography','galleryPhotography',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
   ${listEditor('Work — PhotoBooth','galleryPhotobooth',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}`;
  }
@@ -189,6 +198,8 @@ async function compress(file){
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.data?.type!=='xm-edit')return;
  if(!token){status('Login first.');return;}
+ if(e.data.kind==='review'){tab='reviews';renderTabs();render();status('Happy Customers — edit this card here. Publish when ready.');
+  setTimeout(()=>{const card=$('card-reviews-'+e.data.index);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');const f=card.querySelector(e.data.field==='image'?'input[type=file]':'[data-bind="reviews.'+e.data.index+'.'+e.data.field+'"]')||card.querySelector('textarea,input');f?.focus({preventScroll:true});}},60);return;}
  if(e.data.kind==='tab'){tab=e.data.tab;renderTabs();render();status('Edit here — draft preview updates. Publish when ready.');return;}
  tab='page';renderTabs();render();
  const d=e.data,box=$('clickEditor');if(!box)return;

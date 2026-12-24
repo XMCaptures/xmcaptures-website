@@ -381,7 +381,7 @@ collections:
                   - {label: "Large", value: large}
                   - {label: "Huge", value: huge}
 
-          - label: Reviews
+          - label: "⭐ Happy Customers (reviews)"
             name: reviews
             widget: list
             required: false
@@ -389,7 +389,7 @@ collections:
               - {label: Stars, name: stars, widget: string, required: false}
               - {label: Review Text, name: text, widget: text}
               - {label: Name, name: name, widget: string, required: false}
-              - {label: Note, name: note, widget: string, required: false}
+              - {label: "Event / service", name: note, widget: string, required: false}
               - {label: Image, name: image, widget: image, required: false}
               - {label: Alt Text, name: alt, widget: string, required: false}
               - {label: Focus Left-Right, name: focal_x, widget: number, required: false, default: 50, min: 0, max: 100, value_type: int}
