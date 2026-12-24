@@ -24,6 +24,9 @@ collections:
               - {label: Address, name: address, widget: string}
               - {label: Hours, name: hours, widget: string}
               - {label: Facebook Link, name: facebook, widget: string}
+              - {label: Instagram Link, name: instagram, widget: string, required: false}
+              - {label: Instagram Handle, name: instagramHandle, widget: string, required: false}
+              - {label: Google Maps Link, name: mapsLink, widget: string, required: false}
               - {label: Photography Booking Link, name: bookingPhotography, widget: string}
               - {label: PhotoBooth Booking Link, name: bookingPhotobooth, widget: string}
               - {label: "Google / Share Title (SEO)", name: seoTitle, widget: string, required: false, hint: "Title shown on Google and when sharing the link."}
@@ -113,6 +116,14 @@ collections:
             fields:
               - {label: Heading, name: heading, widget: string, required: false}
               - {label: Intro, name: intro, widget: text, required: false}
+              - {label: Deposits Heading, name: depositHeading, widget: string, required: false}
+              - {label: Balance Heading, name: balanceHeading, widget: string, required: false}
+              - {label: Travel Heading, name: travelHeading, widget: string, required: false}
+              - {label: Turnaround Heading, name: turnaroundHeading, widget: string, required: false}
+              - {label: Reschedule Heading, name: rescheduleHeading, widget: string, required: false}
+              - {label: Setup Heading, name: setupHeading, widget: string, required: false}
+              - {label: Privacy Heading, name: imageUseHeading, widget: string, required: false}
+              - {label: Payments Heading, name: paymentHeading, widget: string, required: false}
               - {label: "Deposit policy ($100 photo / $200 booth)", name: depositPolicy, widget: text, required: false}
               - {label: "Balance policy (standard: due 7 days before)", name: balancePolicy, widget: text, required: false, hint: "Standard: balance due 7 days before, 5% late fee."}
               - {label: "Travel policy (standard: 25 miles included, then $1/mile)", name: travelPolicy, widget: text, required: false}
@@ -177,7 +188,14 @@ collections:
             fields:
               - {label: Name, name: name, widget: string}
               - {label: Price, name: price, widget: string}
-              - {label: Details, name: details, widget: text}
+              - {label: Who It Is For, name: who, widget: text, required: false}
+              - {label: Short Detail Line, name: detail, widget: string, required: false}
+              - {label: Details, name: details, widget: text, required: false}
+              - {label: "Included (one per line)", name: includesText, widget: text, required: false}
+              - {label: Tag, name: tag, widget: string, required: false}
+              - {label: Was Price, name: was, widget: string, required: false}
+              - {label: Alt Text, name: alt, widget: string, required: false}
+              - {label: Highlight Gold, name: pop, widget: boolean, required: false, default: false}
               - {label: Image, name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
@@ -188,7 +206,14 @@ collections:
             fields:
               - {label: Name, name: name, widget: string}
               - {label: Price, name: price, widget: string}
-              - {label: Details, name: details, widget: text}
+              - {label: Who It Is For, name: who, widget: text, required: false}
+              - {label: Short Detail Line, name: detail, widget: string, required: false}
+              - {label: Details, name: details, widget: text, required: false}
+              - {label: "Included (one per line)", name: includesText, widget: text, required: false}
+              - {label: Tag, name: tag, widget: string, required: false}
+              - {label: Was Price, name: was, widget: string, required: false}
+              - {label: Alt Text, name: alt, widget: string, required: false}
+              - {label: Highlight Gold, name: pop, widget: boolean, required: false, default: false}
               - {label: Image, name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
@@ -277,6 +302,8 @@ collections:
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: photoboothImage_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: photoboothImage_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
               - {label: Steps Text, name: steps, widget: string}
+              - {label: Side Image (Photography), name: sideImage, widget: image, required: false}
+              - {label: Side Image (PhotoBooth), name: sideBoothImage, widget: image, required: false}
           - label: "✏️ Custom Text Boxes / Layout Blocks — add, move, resize"
             name: custom_blocks
             widget: list
@@ -353,3 +380,37 @@ collections:
                   - {label: "Normal", value: normal}
                   - {label: "Large", value: large}
                   - {label: "Huge", value: huge}
+
+          - label: Reviews
+            name: reviews
+            widget: list
+            required: false
+            fields:
+              - {label: Stars, name: stars, widget: string, required: false}
+              - {label: Review Text, name: text, widget: text}
+              - {label: Name, name: name, widget: string, required: false}
+              - {label: Note, name: note, widget: string, required: false}
+              - {label: Image, name: image, widget: image, required: false}
+              - {label: Alt Text, name: alt, widget: string, required: false}
+              - {label: Focus Left-Right, name: focal_x, widget: number, required: false, default: 50, min: 0, max: 100, value_type: int}
+              - {label: Focus Up-Down, name: focal_y, widget: number, required: false, default: 50, min: 0, max: 100, value_type: int}
+              - {label: Zoom, name: zoom, widget: number, required: false, default: 100, min: 100, max: 200, value_type: int}
+          - label: Home FAQ
+            name: homeFaq
+            widget: list
+            required: false
+            fields:
+              - {label: Question, name: q, widget: string}
+              - {label: Answer, name: a, widget: text}
+          - label: Book Page FAQ
+            name: bookFaq
+            widget: list
+            required: false
+            fields:
+              - {label: Question, name: q, widget: string}
+              - {label: Answer, name: a, widget: text}
+          - {label: Visual Editor Text (edit in /edit), name: visual, widget: hidden, required: false}
+          - {label: All Page Text (edit in /edit), name: texts, widget: hidden, required: false}
+          - {label: All Page Photos (edit in /edit), name: images, widget: hidden, required: false}
+          - {label: Form Hint Text (edit in /edit), name: placeholders, widget: hidden, required: false}
+          - {label: Button And Booking Labels (edit in /edit), name: labels, widget: hidden, required: false}

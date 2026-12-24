@@ -524,7 +524,7 @@ img[data-focal]{object-fit:cover}
         <h2 data-edit="visual.reviewsHeading">What people say about us</h2>
         <p>What customers say about us.</p>
       </div>
-      <div class="reviews">
+      <div class="reviews" id="reviews-list">
         <article class="review">
           <img loading="lazy" decoding="async" src="/images/photo-64f1b6bb.svg" alt="Wedding guests enjoying the photo booth">
           <div class="rbody">
@@ -623,7 +623,7 @@ img[data-focal]{object-fit:cover}
       </div>
       <div class="faq-grid">
         <div class="imgbox"><img loading="lazy" decoding="async" src="/images/photo-fbca06d6.svg" alt="Friends posing with fun photo booth props"></div>
-        <div class="faq">
+        <div class="faq" id="home-faq">
           <details>
             <summary>How much does it cost?</summary>
             <p>Photography starts at $100. PhotoBooth starts at $200. Every package price is on the Prices tab — the price you see is the price you pay.</p>
@@ -896,7 +896,7 @@ img[data-focal]{object-fit:cover}
         </div>
 
         <aside class="book-side">
-          <div class="imgbox"><img loading="lazy" decoding="async" data-focal="book.side" id="book-side-img" src="/images/photo-0d48c7d6.svg" alt="Photographer ready to take your photos"></div>
+          <div class="imgbox"><img loading="lazy" decoding="async" data-focal="book.sideImage" id="book-side-img" src="/images/photo-0d48c7d6.svg" alt="Photographer ready to take your photos"></div>
           <div class="next">
             <h3>What happens next?</h3>
             <ul>
@@ -919,7 +919,7 @@ img[data-focal]{object-fit:cover}
       </div>
       <div class="faq-grid">
         <div class="imgbox"><img loading="lazy" decoding="async" src="/images/photo-fbca06d6.svg" alt="Friends posing with fun photo booth props"></div>
-        <div class="faq">
+        <div class="faq" id="book-faq">
           <details>
             <summary>How do I save my date?</summary>
             <p>Send a booking request above or message us. A request alone does not reserve your date — it is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date.</p>
@@ -977,10 +977,10 @@ img[data-focal]{object-fit:cover}
             <div class="field" style="margin:0">
               <label for="c-need">What do you need?</label>
               <select id="c-need">
-                <option>Photography</option>
-                <option>PhotoBooth</option>
-                <option>Both</option>
-                <option>Question</option>
+                <option data-edit="labels.contactOption1">Photography</option>
+                <option data-edit="labels.contactOption2">PhotoBooth</option>
+                <option data-edit="labels.contactOption3">Both</option>
+                <option data-edit="labels.contactOption4">Question</option>
               </select>
             </div>
             <div class="field" style="margin:0">
@@ -1003,8 +1003,8 @@ img[data-focal]{object-fit:cover}
 </div>
 <div class="view" id="view-terms"><section><div class="wrap" style="max-width:860px">
 <p style="font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">XMCaptures</p>
-<h1 id="terms-heading">Terms &amp; Booking Policies</h1>
-<p id="terms-intro">Summary only — your signed agreement and invoice for your date control if anything differs.</p>
+<h1 id="terms-heading" data-edit="terms.heading">Terms &amp; Booking Policies</h1>
+<p id="terms-intro" data-edit="terms.intro">Summary only — your signed agreement and invoice for your date control if anything differs.</p>
 <div id="terms-body" style="display:grid;gap:18px;margin-top:24px"></div>
 <p style="margin-top:28px"><button class="btn btn-gold" data-goto="book">Book Photography or PhotoBooth</button></p>
 </div></section></div>
@@ -1106,6 +1106,8 @@ var GALLERY = {
   ]
 };
 var SERVICE_NAMES = {photography:"Photography", photobooth:"PhotoBooth"};
+var LABELS = {tapToEnlarge:"Tap to enlarge ⤢",bookThis:"Book this",withOffer:"with 2027 offer",includedFree:"Included free",notSureBackdrop:"Not sure yet",notSureBackdropNote:"Help me pick — we will suggest one",notSureBackdropFull:"Not sure yet — help me pick",templatePrintLabel:"🎞 Pick your 2x6 print template",templatePrintHint:"Print Booth prints tall 2x6 strips. Tap the design you like — this is how your strips will look.",templateDigitalLabel:"📱 Pick your template design",templateDigitalHint:"Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.",templateNoneLabel:"🎞 Pick your template design",templateNoneHint:"Pick a Print or Digital package first and template designs will show here.",summaryService:"Service",summaryPackage:"Package",summaryDate:"Date",summaryTime:"Time",summaryAdvance:"Advance notice",summaryBackdrop:"Backdrop",summaryTemplate:"Template",summaryWhere:"Where",availableMessage:"",leadHint:"",sameDayHint:"",emailGreeting:"Hi Sor & Mai Lee! I would like to book with XMCaptures.",emailClosing:"Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!"};
+function L(k){ return (window.__content&&window.__content.labels&&window.__content.labels[k])||LABELS[k]||""; }
 var state = {service:null, pkg:null, duration:null, view:"home", filter:"photography", lbIndex:0,
   backdrop:"Gold Sequins", template:null, templateSize:"2x6", templateKind:null};
 var BACKDROPS = [
@@ -1155,8 +1157,8 @@ function applyLeadDays(){
   if(input) input.min = chicagoDateStr(lead);
   var hint = document.getElementById("lead-hint");
   if(hint) hint.textContent = lead > 0
-    ? "Please book at least " + lead + (lead===1 ? " day" : " days") + " ahead — the earliest date you can pick is " + prettyDate(chicagoDateStr(lead)) + "."
-    : "Same-day requests are open when a time is still available.";
+    ? (L("leadHint") ? L("leadHint").replace("{days}",lead).replace("{dayWord}",lead===1?"day":"days").replace("{date}",prettyDate(chicagoDateStr(lead))) : "Please book at least " + lead + (lead===1 ? " day" : " days") + " ahead — the earliest date you can pick is " + prettyDate(chicagoDateStr(lead)) + ".")
+    : (L("sameDayHint") || "Same-day requests are open when a time is still available.");
   document.querySelectorAll("[data-lead-days]").forEach(function(el){ el.textContent = lead; });
 }
 function parseHHMM(v){
@@ -1198,20 +1200,20 @@ function checkAvailability(){
   var earliest = chicagoDateStr(lead);
   if(date < earliest){
     return {ok:false, ready:true, message: lead > 0
-      ? "Please choose a date at least " + lead + (lead === 1 ? " day" : " days") + " from today. The earliest bookable date is " + prettyDate(earliest) + ". For a rush request, email xmcaptures@gmail.com."
-      : "That date has already passed. Please pick a future date."};
+      ? (L("tooSoonMessage") ? L("tooSoonMessage").replace("{days}",lead).replace("{dayWord}",lead===1?"day":"days").replace("{date}",prettyDate(earliest)) : "Please choose a date at least " + lead + (lead === 1 ? " day" : " days") + " from today. The earliest bookable date is " + prettyDate(earliest) + ".")
+      : (L("pastDateMessage")||"That date has already passed. Please pick a future date.")};
   }
   if(date === chicagoDateStr(0)){
     var tp = new Intl.DateTimeFormat("en-US", {timeZone:"America/Chicago", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
     var hh=0, mm=0; tp.forEach(function(p){ if(p.type==="hour")hh=+p.value%24; if(p.type==="minute")mm=+p.value; });
     if(start <= hh*60 + mm)
-      return {ok:false, ready:true, message:"That start time today has already passed. Please pick a later time or another date."};
+      return {ok:false, ready:true, message:(L("pastTimeMessage")||"That start time today has already passed. Please pick a later time or another date.")};
   }
   var early = parseHHMM(a.earliest_start_time), late = parseHHMM(a.latest_end_time);
   if(early != null && start < early)
-    return {ok:false, ready:true, message:"Our earliest start time is " + fmtTime(early) + ". Please pick a later start time, or email xmcaptures@gmail.com to ask."};
+    return {ok:false, ready:true, message:(L("earliestMessage")?L("earliestMessage").replace("{time}",fmtTime(early)):"Our earliest start time is " + fmtTime(early) + ". Please pick a later start time.")};
   if(late != null && end > late)
-    return {ok:false, ready:true, message:"We need to finish by " + fmtTime(late) + ". Please pick an earlier start time or a shorter package, or email xmcaptures@gmail.com to ask."};
+    return {ok:false, ready:true, message:(L("latestMessage")?L("latestMessage").replace("{time}",fmtTime(late)):"We need to finish by " + fmtTime(late) + ". Please pick an earlier start time or a shorter package.")};
   var blockedDates = a.blocked_dates || [];
   for(var i=0;i<blockedDates.length;i++){
     var bd = blockedDates[i] || {};
@@ -1230,7 +1232,7 @@ function checkAvailability(){
       return {ok:false, ready:true, message:msg};
   }
   return {ok:true, ready:true, start:start, end:end, duration:dur,
-    message:"Good news — " + prettyDate(date) + ", " + fmtTime(start) + "–" + fmtTime(end) + " (" + fmtDuration(dur) + " package) looks available. Sending a request does not reserve it — your date is locked in only when your deposit is paid. First paid deposit gets the date."};
+    message:(L("availableMessage") ? L("availableMessage").replace("{date}",prettyDate(date)).replace("{time}",fmtTime(start)+"–"+fmtTime(end)).replace("{duration}",fmtDuration(dur)) : "Good news — " + prettyDate(date) + ", " + fmtTime(start) + "–" + fmtTime(end) + " (" + fmtDuration(dur) + " package) looks available. Sending a request does not reserve it — your date is locked in only when your deposit is paid. First paid deposit gets the date.")};
 }
 function refreshAvailability(){
   var box = document.getElementById("avail-status");
@@ -1314,8 +1316,9 @@ function renderGallery(){
   GALLERY[state.filter].forEach(function(item, i){
     var b = document.createElement("button");
     b.className = "gitem";
-    b.innerHTML = "<span class='gimg' style='display:block'><img data-focal='gallery' src='" + item.img + "' alt='" + item.alt + "' loading='lazy' style='" + focalStyle(item) + "'></span>" +
-      "<span class='gcap'>" + item.cap + "<small>Tap to enlarge ⤢</small></span>";
+    b.setAttribute("data-edit-list","photos");
+    b.innerHTML = "<span class='gimg' style='display:block'><img data-focal='gallery' src='" + escHtml(item.img) + "' alt='" + escHtml(item.alt) + "' loading='lazy' style='" + focalStyle(item) + "'></span>" +
+      "<span class='gcap'>" + escHtml(item.cap) + "<small>" + escHtml(L("tapToEnlarge")) + "</small></span>";
     b.addEventListener("click", function(){ openLightbox(i); });
     box.appendChild(b);
   });
@@ -1377,15 +1380,16 @@ function renderPriceRows(service, boxId){
     var row = document.createElement("article");
     row.className = "pkg-row" + (i % 2 === 1 ? " flip" : "") + (p.pop ? " pop" : "");
     var priceHtml = p.was
-      ? "<span class='was'>" + p.was + "</span>" + p.price + " <small>with 2027 offer</small>"
-      : p.price;
+      ? "<span class='was'>" + escHtml(p.was) + "</span>" + escHtml(p.price) + " <small>" + escHtml(L("withOffer")) + "</small>"
+      : escHtml(p.price);
+    row.setAttribute("data-edit-list","prices");
     row.innerHTML =
-      "<div class='pimg'>" + (p.tag ? "<span class='pop-tag'>" + p.tag + "</span>" : "") +
-        "<img data-focal='package' src='" + p.img + "' alt='" + p.alt + "' loading='lazy' style='" + focalStyle(p) + "'><span class='ph-tag'></span></div>" +
-      "<div class='pbody'><h3>" + p.name + "</h3><p class='who'>" + p.who + "</p>" +
+      "<div class='pimg'>" + (p.tag ? "<span class='pop-tag'>" + escHtml(p.tag) + "</span>" : "") +
+        "<img data-focal='package' src='" + escHtml(p.img) + "' alt='" + escHtml(p.alt) + "' loading='lazy' style='" + focalStyle(p) + "'><span class='ph-tag'></span></div>" +
+      "<div class='pbody'><h3>" + escHtml(p.name) + "</h3><p class='who'>" + escHtml(p.who) + "</p>" +
         "<p class='price'>" + priceHtml + "</p><ul>" +
-        p.includes.map(function(x){ return "<li>" + x + "</li>"; }).join("") +
-        "</ul><button class='btn " + (p.pop ? "btn-gold" : service === "photobooth" ? "btn-gold" : "btn-dark") + "'>Book this — " + p.price + "</button></div>";
+        (p.includes||[]).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("") +
+        "</ul><button class='btn " + (p.pop ? "btn-gold" : service === "photobooth" ? "btn-gold" : "btn-dark") + "'>" + escHtml(L("bookThis")) + " — " + escHtml(p.price) + "</button></div>";
     row.querySelector("button").addEventListener("click", function(){
       startBooking(service, p.name + " — " + p.price + (p.was ? " (2027 offer, reg. " + p.was + ")" : ""));
     });
@@ -1400,12 +1404,15 @@ renderBackdropPicks();
 /* ---------- booking wizard ---------- */
 function syncBookSide(){
   var img = document.getElementById("book-side-img");
+  var bc = (window.__content && window.__content.book) || {};
   if(state.service === "photobooth"){
-    img.src = "/images/photo-3a579833.svg";
-    img.alt = "Guests laughing together in the photo booth";
+    img.src = bc.sideBoothImage || "/images/photo-84f78767.svg";
+    img.alt = bc.sideBoothImage_alt || "Guests laughing together in the photo booth";
+    img.setAttribute("data-focal","book.sideBoothImage");
   } else {
-    img.src = "/images/photo-0d48c7d6.svg";
-    img.alt = "Photographer ready to take your photos";
+    img.src = bc.sideImage || "/images/photo-0d48c7d6.svg";
+    img.alt = bc.sideImage_alt || "Photographer ready to take your photos";
+    img.setAttribute("data-focal","book.sideImage");
   }
   var isBooth = state.service === "photobooth";
   document.getElementById("backdrop-field").style.display = isBooth ? "block" : "none";
@@ -1419,24 +1426,24 @@ function renderBackdropPicks(){
   var grid=document.getElementById("backdrop-grid");
   if(grid && BACKDROPS.length){
     grid.innerHTML=BACKDROPS.map(function(b){
-      return "<div class='backdrop-card'><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.name)+" backdrop' style='"+focalStyle(b)+"'><p>✦ "+escHtml(b.name)+(b.note?"<small>"+escHtml(b.note)+"</small>":"")+"</p></div>";
+      return "<div class='backdrop-card' data-edit-list='booth'><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.name)+" backdrop' style='"+focalStyle(b)+"'><p>✦ "+escHtml(b.name)+(b.note?"<small>"+escHtml(b.note)+"</small>":"")+"</p></div>";
     }).join("");
   }
-  if(!BACKDROPS.some(function(b){return b.name===state.backdrop;})) state.backdrop=BACKDROPS.length?BACKDROPS[0].name:"Not sure yet — help me pick";
+  if(!BACKDROPS.some(function(b){return b.name===state.backdrop;})) state.backdrop=BACKDROPS.length?BACKDROPS[0].name:L("notSureBackdropFull");
   box.innerHTML="";
   BACKDROPS.forEach(function(b){
     var btn=document.createElement("button");
-    btn.type="button"; btn.className="visual-card"+(state.backdrop===b.name?" sel":"");
+    btn.type="button"; btn.className="visual-card"+(state.backdrop===b.name?" sel":""); btn.setAttribute("data-edit-list","booth");
     btn.setAttribute("role","radio"); btn.setAttribute("aria-checked", state.backdrop===b.name?"true":"false");
-    btn.innerHTML="<span class='vc-check'>✓</span><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.name)+" backdrop' style='"+focalStyle(b)+"'><span class='vc-name'>"+escHtml(b.name)+"</span>"+(b.note?"<span class='vc-note'>"+escHtml(b.note)+"</span>":"<span class='vc-note'>Included free</span>");
+    btn.innerHTML="<span class='vc-check'>✓</span><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.name)+" backdrop' style='"+focalStyle(b)+"'><span class='vc-name'>"+escHtml(b.name)+"</span>"+(b.note?"<span class='vc-note'>"+escHtml(b.note)+"</span>":"<span class='vc-note'>"+escHtml(L("includedFree"))+"</span>");
     btn.addEventListener("click",function(){ state.backdrop=b.name; renderBackdropPicks(); });
     box.appendChild(btn);
   });
   var unsure=document.createElement("button");
-  unsure.type="button"; unsure.className="visual-card"+(state.backdrop==="Not sure yet — help me pick"?" sel":"");
-  unsure.setAttribute("role","radio"); unsure.setAttribute("aria-checked", state.backdrop==="Not sure yet — help me pick"?"true":"false");
-  unsure.innerHTML="<span class='vc-check'>✓</span><span class='vc-name' style='padding-top:22px'>Not sure yet</span><span class='vc-note'>Help me pick — we will suggest one</span>";
-  unsure.addEventListener("click",function(){ state.backdrop="Not sure yet — help me pick"; renderBackdropPicks(); });
+  unsure.type="button"; unsure.className="visual-card"+(state.backdrop===L("notSureBackdropFull")?" sel":"");
+  unsure.setAttribute("role","radio"); unsure.setAttribute("aria-checked", state.backdrop===L("notSureBackdropFull")?"true":"false");
+  unsure.innerHTML="<span class='vc-check'>✓</span><span class='vc-name' style='padding-top:22px'>"+escHtml(L("notSureBackdrop"))+"</span><span class='vc-note'>"+escHtml(L("notSureBackdropNote"))+"</span>";
+  unsure.addEventListener("click",function(){ state.backdrop=L("notSureBackdropFull"); renderBackdropPicks(); });
   box.appendChild(unsure);
 }
 function templateKindForPackage(){
@@ -1459,18 +1466,18 @@ function renderTemplatePicks(){
   var hint=document.getElementById("template-hint");
   if(cur.kind==="print"){
     tabs.style.display="none";
-    label.textContent="🎞 Pick your 2x6 print template";
-    hint.textContent="Print Booth prints tall 2x6 strips. Tap the design you like — this is how your strips will look.";
+    label.textContent=L("templatePrintLabel");
+    hint.textContent=L("templatePrintHint");
   } else if(cur.kind==="digital"){
     tabs.style.display="grid";
-    label.textContent="📱 Pick your template design";
-    hint.textContent="Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.";
+    label.textContent=L("templateDigitalLabel");
+    hint.textContent=L("templateDigitalHint");
     tabs.querySelectorAll("[data-tpl-size]").forEach(function(b){
       b.classList.toggle("sel", b.getAttribute("data-tpl-size")===state.templateSize);
     });
   } else {
-    label.textContent="🎞 Pick your template design";
-    hint.textContent="Pick a Print or Digital package first and template designs will show here.";
+    label.textContent=L("templateNoneLabel");
+    hint.textContent=L("templateNoneHint");
   }
   if(state.templateKind!==cur.kind || !state.template || !cur.list.some(function(t){return t.name===state.template.name && t.size===cur.size;})){
     state.template=cur.list.length?{name:cur.list[0].name,size:cur.size,kind:cur.kind}:null;
@@ -1480,7 +1487,7 @@ function renderTemplatePicks(){
   cur.list.forEach(function(t){
     var btn=document.createElement("button");
     var sel=state.template && state.template.name===t.name && state.template.size===cur.size;
-    btn.type="button"; btn.className="visual-card tpl-"+cur.size+(sel?" sel":"");
+    btn.type="button"; btn.className="visual-card tpl-"+cur.size+(sel?" sel":""); btn.setAttribute("data-edit-list","booth");
     btn.setAttribute("role","radio"); btn.setAttribute("aria-checked", sel?"true":"false");
     btn.innerHTML="<span class='vc-check'>✓</span><img loading='lazy' decoding='async' src='"+escHtml(safeImgSrc(t.img))+"' alt='"+escHtml(t.name)+" "+cur.size+" template' style='"+focalStyle(t)+";object-fit:contain;transform:none'><span class='vc-name'>"+escHtml(t.name)+"</span><span class='vc-note'>"+cur.size+(cur.kind==="print"?" printed strip":cur.size==="4x6"?" digital postcard":" digital strip")+"</span>";
     btn.addEventListener("click",function(){ state.template={name:t.name,size:cur.size,kind:cur.kind}; state.templateKind=cur.kind; renderTemplatePicks(); });
@@ -1511,7 +1518,7 @@ function renderPackages(){
   PACKAGES[state.service].forEach(function(p){
     var b = document.createElement("button");
     b.className = "pick";
-    b.innerHTML = "<img loading='lazy' decoding='async' data-focal='package' src='" + p.img + "' alt='' style='" + focalStyle(p) + "'><span>" + p.name + "<small>" + p.detail + "</small></span><span class='p-price'>" + p.price + "</span>";
+    b.setAttribute("data-edit-list","prices"); b.innerHTML = "<img loading='lazy' decoding='async' data-focal='package' src='" + escHtml(p.img) + "' alt='' style='" + focalStyle(p) + "'><span>" + escHtml(p.name) + "<small>" + escHtml(p.detail) + "</small></span><span class='p-price'>" + escHtml(p.price) + "</span>";
     b.addEventListener("click", function(){
       state.pkg = p.name + " — " + p.price + (p.was ? " (2027 offer, reg. " + p.was + ")" : "");
       setDuration(durationForPackage(state.service, p.name));
@@ -1558,7 +1565,7 @@ document.getElementById("contact-form").addEventListener("submit", function(e){
   var name = document.getElementById("c-name").value.trim();
   var msg = document.getElementById("c-msg").value.trim();
   var body = "Hi Sor & Mai Lee!\n\nI need: " + need + (name ? "\nName: " + name : "") + (msg ? "\n\n" + msg : "");
-  window.location.href = "mailto:xmcaptures@gmail.com?subject=" + encodeURIComponent("XMCaptures — " + need) + "&body=" + encodeURIComponent(body);
+  window.location.href = "mailto:" + ((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com") + "?subject=" + encodeURIComponent("XMCaptures — " + need) + "&body=" + encodeURIComponent(body);
 });
 document.querySelectorAll(".book-btn").forEach(function(b){
   b.addEventListener("click", function(){
@@ -1577,7 +1584,7 @@ document.getElementById("to-step4").addEventListener("click", function(){
   var t = document.getElementById("f-time").value;
   var err = document.getElementById("err3");
   if(!d || !t){
-    err.textContent = "Please pick a date and start time so we can check if we are free.";
+    err.textContent = L("pickDateError") || "Please pick a date and start time so we can check if we are free.";
     err.style.display = "block"; return;
   }
   var r = refreshAvailability();
@@ -1596,18 +1603,18 @@ function prettyDate(v){
 }
 function renderSummary(){
   var rows = [
-    ["Service", SERVICE_NAMES[state.service] || "—"],
-    ["Package", state.pkg || "—"],
-    ["Date", prettyDate(document.getElementById("f-date").value)],
-    ["Time", fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"]
+    [L("summaryService"), SERVICE_NAMES[state.service] || "—"],
+    [L("summaryPackage"), state.pkg || "—"],
+    [L("summaryDate"), prettyDate(document.getElementById("f-date").value)],
+    [L("summaryTime"), fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"]
   ];
-  if(leadDays() > 0) rows.push(["Advance notice", "At least " + leadDays() + (leadDays()===1 ? " day" : " days") + " ahead"]);
+  if(leadDays() > 0) rows.push([L("summaryAdvance"), "At least " + leadDays() + (leadDays()===1 ? " day" : " days") + " ahead"]);
   if(state.service === "photobooth"){
-    rows.push(["Backdrop", state.backdrop || "Not sure yet — help me pick"]);
-    if(state.template) rows.push(["Template", state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")"]);
+    rows.push([L("summaryBackdrop"), state.backdrop || L("notSureBackdropFull")]);
+    if(state.template) rows.push([L("summaryTemplate"), state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")"]);
   }
   var place = document.getElementById("f-place").value.trim();
-  if(place) rows.push(["Where", place]);
+  if(place) rows.push([L("summaryWhere"), place]);
   document.getElementById("summary").innerHTML = rows.map(function(r){
     return "<div><span>" + escHtml(r[0]) + "</span><b>" + escHtml(r[1]) + "</b></div>";
   }).join("");
@@ -1626,7 +1633,7 @@ document.getElementById("send-email").addEventListener("click", function(){
   }
   err.style.display = "none";
   var lines = [
-    "Hi Sor & Mai Lee! I would like to book with XMCaptures.",
+    L("emailGreeting"),
     "",
     "Service: " + (SERVICE_NAMES[state.service] || ""),
     "Package: " + (state.pkg || ""),
@@ -1634,7 +1641,7 @@ document.getElementById("send-email").addEventListener("click", function(){
     "Time: " + fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"
   ];
   if(state.service === "photobooth"){
-    lines.push("Backdrop: " + (state.backdrop || "Not sure yet — help me pick"));
+    lines.push("Backdrop: " + (state.backdrop || L("notSureBackdropFull")));
     if(state.template) lines.push("Template: " + state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")");
   }
   var place = document.getElementById("f-place").value.trim();
@@ -1643,9 +1650,9 @@ document.getElementById("send-email").addEventListener("click", function(){
   lines.push("Phone: " + phone);
   var notes = document.getElementById("f-notes").value.trim();
   if(notes) lines.push("Notes: " + notes);
-  lines.push("", "Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!");
+  lines.push("", L("emailClosing"));
   var subject = "Booking request: " + (state.pkg || SERVICE_NAMES[state.service] || "XMCaptures");
-  window.location.href = "mailto:xmcaptures@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  window.location.href = "mailto:" + ((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
 });
 
 /* open on the tab named in the address, if any */
@@ -1687,70 +1694,68 @@ document.getElementById("send-email").addEventListener("click", function(){
     "about.image":[c.about,"image"],
     "visit.image":[c.visit,"image"],
     "book.photographyImage":[c.book,"photographyImage"],
-    "book.photoboothImage":[c.book,"photoboothImage"]
+    "book.photoboothImage":[c.book,"photoboothImage"],
+    "book.sideImage":[c.book,"sideImage"],
+    "book.sideBoothImage":[c.book,"sideBoothImage"]
   };
-  // 1) Gallery data (1:1) — update internal GALLERY then re-render once
+  // 1) Gallery data — full replace so add/delete/reorder in editor works
   let galleryChanged=false;
   [["photography",c.galleryPhotography],["photobooth",c.galleryPhotobooth]].forEach(([key,list])=>{
-    if(!list||!window.GALLERY||!GALLERY[key])return;
-    list.forEach((g,i)=>{
-      const item=GALLERY[key][i]; if(!item||!g)return;
-      const f=focalOf(g);
-      if(g.image&&item.img!==g.image){item.img=g.image;galleryChanged=true;}
-      if(g.caption&&item.cap!==g.caption){item.cap=g.caption;galleryChanged=true;} if(g.alt&&item.alt!==g.alt){item.alt=g.alt;galleryChanged=true;}
-      if(item.focal_x!==f.focal_x||item.focal_y!==f.focal_y||item.zoom!==f.zoom){Object.assign(item,f);galleryChanged=true;}
-    });
+    if(!Array.isArray(list)||!window.GALLERY)return;
+    GALLERY[key]=list.filter(g=>g&&(g.image||g.caption)).map(g=>({img:g.image||"",cap:g.caption||"",alt:g.alt||g.caption||"",...focalOf(g)}));
+    galleryChanged=true;
   });
-  // 2) Package data — photography 1:1; photobooth Digital/Print groups share focal
-  //    (image only overrides group rows if Sor changed it from the shipped default,
-  //     so the 2/3/4-hour rows keep their distinct Mockup 4 photos by default)
+  // 2) Package data — full fields from editor (name/price/who/detail/includes/tag/was/image)
   let pkgsChanged=false;
-  const setPkg=(p,src,f,forceSrc)=>{
-    if(!p)return;
-    if(src&&(forceSrc||p.img!==src)&&forceSrc){p.img=src;pkgsChanged=true;}
-    if(p.focal_x!==f.focal_x||p.focal_y!==f.focal_y||p.zoom!==f.zoom){Object.assign(p,f);pkgsChanged=true;}
-  };
+  const mapPkg=g=>({name:g.name||"",who:g.who||"",detail:g.detail||g.details||"",price:g.price||"",was:g.was||"",tag:g.tag||"",pop:!!g.pop,img:g.image||"",alt:g.alt||g.name||"",
+    includes:String(g.includesText||"").split("\n").map(s=>s.trim()).filter(Boolean),...focalOf(g)});
   if(window.PACKAGES){
-    (c.photographyPackages||[]).forEach((g,i)=>setPkg(PACKAGES.photography[i],g.image,focalOf(g),true));
-    const boothDefaults=["/images/photo-9dbf25a0.svg","/images/photo-64f1b6bb.svg"];
-    (c.photoboothPackages||[]).forEach((g,gi)=>{
-      const rows=gi===0?[0,1,2]:[3,4,5];
-      const changed=g.image&&g.image!==boothDefaults[gi];
-      rows.forEach(ri=>setPkg(PACKAGES.photobooth[ri],changed?g.image:null,focalOf(g),!!changed));
-    });
+    if(Array.isArray(c.photographyPackages)&&c.photographyPackages.length){PACKAGES.photography=c.photographyPackages.map(mapPkg);pkgsChanged=true;}
+    if(Array.isArray(c.photoboothPackages)&&c.photoboothPackages.length>2){PACKAGES.photobooth=c.photoboothPackages.map(mapPkg);pkgsChanged=true;}
+    else if(Array.isArray(c.photoboothPackages)){ // old 2-group draft: keep rows, apply focal only
+      c.photoboothPackages.forEach((g,gi)=>{(gi===0?[0,1,2]:[3,4,5]).forEach(ri=>{if(PACKAGES.photobooth[ri])Object.assign(PACKAGES.photobooth[ri],focalOf(g));});});
+      pkgsChanged=true;
+    }
   }
+  if(c.labels){if(c.labels.photographyName)SERVICE_NAMES.photography=c.labels.photographyName;if(c.labels.photoboothName)SERVICE_NAMES.photobooth=c.labels.photoboothName;}
   if(galleryChanged&&window.renderGallery)renderGallery();
   if(pkgsChanged&&window.renderPriceRows){renderPriceRows("photography","photo-pkgs");renderPriceRows("photobooth","booth-pkgs");}
+  // Reviews + FAQs from editor lists
+  (function renderReviewsFaq(){
+    const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const box=document.getElementById("reviews-list");
+    if(box&&Array.isArray(c.reviews)&&c.reviews.length){
+      box.innerHTML=c.reviews.map((r,i)=>{const f=focalOf(r);return `<article class="review"><img loading="lazy" decoding="async" data-focal="reviews.${i}.image" src="${esc(r.image||"")}" alt="${esc(r.alt||"")}" style="object-fit:cover;object-position:${f.focal_x}% ${f.focal_y}%;transform:scale(${f.zoom/100});transform-origin:${f.focal_x}% ${f.focal_y}%"><div class="rbody"><p class="stars" data-edit="reviews.${i}.stars">${esc(r.stars||"★★★★★")}</p><blockquote data-edit="reviews.${i}.text">${esc(r.text||"")}</blockquote><p class="who"><b data-edit="reviews.${i}.name">${esc(r.name||"")}</b><br><span data-edit="reviews.${i}.note">${esc(r.note||"")}</span></p></div></article>`;}).join("");
+    }
+    const faq=(id,list)=>{const el=document.getElementById(id);if(!el||!Array.isArray(list)||!list.length)return;
+      el.innerHTML=list.map((f,i)=>`<details><summary data-edit="${id==="home-faq"?"homeFaq":"bookFaq"}.${i}.q">${esc(f.q||"")}</summary><p data-edit="${id==="home-faq"?"homeFaq":"bookFaq"}.${i}.a">${esc(String(f.a||"").replace("{leadDays}",(c.availability&&c.availability.booking_lead_days)??7))}</p></details>`).join("");};
+    faq("home-faq",c.homeFaq); faq("book-faq",c.bookFaq);
+  })();
 
   function apply(){
+   const resolve=path=>{const ks=path.split(".");let o=c;for(const k of ks.slice(0,-1)){o=o&&o[k];}return [o,ks[ks.length-1]];};
    document.querySelectorAll("img[data-focal]").forEach(img=>{
      const key=img.getAttribute("data-focal");
-     if(key==="gallery"||key==="package")return; // handled in render functions
-     if(key==="book.side"){
-       const svc=(window.state&&state.service==="photobooth")?"photoboothImage":"photographyImage";
-       // keep shipped side photo until Sor changes book image in /admin
-       const def=svc==="photoboothImage"?"/images/photo-84f78767.svg":"/images/photo-9dc77eb4.svg";
-       const src=c.book&&c.book[svc];
-       frame(img,(src&&src!==def)?src:null,focalOf(c.book,svc));
-       return;
-     }
-     const entry=byPath[key]; if(!entry)return;
-     const [obj,field]=entry;
-     frame(img,img.dataset.focalOnly?null:(obj&&obj[field]),focalOf(obj,field));
+     if(key==="gallery"||key==="package")return;
+     const [obj,field]=resolve(key); if(!obj)return;
+     const f=(obj.focal_x!==undefined)?focalOf(obj):focalOf(obj,field);
+     frame(img,img.dataset.focalOnly?null:obj[field],f);
+     const alt=obj.alt||obj[field+"_alt"]; if(alt)img.alt=alt;
    });
-   // links
    document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(c.site&&c.site.email){a.href='mailto:'+c.site.email; if(a.textContent.includes('@'))a.textContent=c.site.email;}});
    document.querySelectorAll('a[href*="facebook.com"]').forEach(a=>{if(c.site&&c.site.facebook)a.href=c.site.facebook;});
    document.querySelectorAll('a[href*="pixieset.com/booking/Photography"]').forEach(a=>{if(c.site&&c.site.bookingPhotography)a.href=c.site.bookingPhotography;});
    document.querySelectorAll('a[href*="photobooth-booking"]').forEach(a=>{if(c.site&&c.site.bookingPhotobooth)a.href=c.site.bookingPhotobooth;});
+   document.querySelectorAll('a[href*="instagram.com"]').forEach(a=>{if(c.site&&c.site.instagram)a.href=c.site.instagram;});
+   document.querySelectorAll('a[href*="google.com/maps"]').forEach(a=>{if(c.site&&c.site.mapsLink)a.href=c.site.mapsLink;});
   }
 
   (function renderTerms(){const t=c.terms||{};const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
    const head=document.getElementById("terms-heading"); if(head&&t.heading)head.textContent=t.heading;
    const intro=document.getElementById("terms-intro"); if(intro&&t.intro)intro.textContent=t.intro;
    const body=document.getElementById("terms-body"); if(!body)return;
-   const rows=[["Deposits",t.depositPolicy],["Balance",t.balancePolicy],["Travel",t.travelPolicy],["Delivery turnaround",t.turnaroundPolicy],["Reschedule & cancellation",t.reschedulePolicy],["PhotoBooth setup",t.setupPolicy],["Photos & privacy",t.imageUsePolicy],["Payments & invoices",t.paymentPolicy]];
-   body.innerHTML=rows.filter(r=>r[1]).map(r=>`<div style="background:var(--card,#fff);border:1px solid var(--border,#e5dcc4);border-radius:16px;padding:20px"><h2 style="margin:0 0 8px">${esc(r[0])}</h2><p style="margin:0;white-space:pre-line">${esc(r[1])}</p></div>`).join("");
+   const rows=[[t.depositHeading||"Deposits",t.depositPolicy,"terms.depositHeading","terms.depositPolicy"],[t.balanceHeading||"Balance",t.balancePolicy,"terms.balanceHeading","terms.balancePolicy"],[t.travelHeading||"Travel",t.travelPolicy,"terms.travelHeading","terms.travelPolicy"],[t.turnaroundHeading||"Delivery turnaround",t.turnaroundPolicy,"terms.turnaroundHeading","terms.turnaroundPolicy"],[t.rescheduleHeading||"Reschedule & cancellation",t.reschedulePolicy,"terms.rescheduleHeading","terms.reschedulePolicy"],[t.setupHeading||"PhotoBooth setup",t.setupPolicy,"terms.setupHeading","terms.setupPolicy"],[t.imageUseHeading||"Photos & privacy",t.imageUsePolicy,"terms.imageUseHeading","terms.imageUsePolicy"],[t.paymentHeading||"Payments & invoices",t.paymentPolicy,"terms.paymentHeading","terms.paymentPolicy"]];
+   body.innerHTML=rows.filter(r=>r[1]).map(r=>`<div style="background:var(--card,#fff);border:1px solid var(--border,#e5dcc4);border-radius:16px;padding:20px"><h2 style="margin:0 0 8px" data-edit="${r[2]}">${esc(r[0])}</h2><p style="margin:0;white-space:pre-line" data-edit="${r[3]}">${esc(r[1])}</p></div>`).join("");
   })();
   // Custom layout blocks: add/move/resize text boxes from /admin
   (function renderCustomBlocks(){
@@ -1818,6 +1823,9 @@ document.getElementById("send-email").addEventListener("click", function(){
     if(window.applyLeadDays) applyLeadDays();
     if(window.refreshAvailability) refreshAvailability();
   })();
+  // Offer claim buttons follow edited Print 3/4hr package name+price
+  (function syncClaim(){const rows=c.photoboothPackages||[];const picks=[rows[4],rows[5]];
+    document.querySelectorAll(".book-btn").forEach((b,i)=>{const r=picks[i%2];if(r&&r.name)b.setAttribute("data-package",r.name+" — "+r.price+(r.was?" (2027 offer, reg. "+r.was+")":""));});})();
   // Backdrops + photobooth templates from /admin
   (function renderChoices(){
     const mapList=list=>(Array.isArray(list)?list:[]).filter(x=>x&&x.name).map(x=>({name:String(x.name),note:x.note?String(x.note):"",img:x.image||"",focal_x:x.focal_x,focal_y:x.focal_y,zoom:x.zoom}));
@@ -1832,22 +1840,72 @@ document.getElementById("send-email").addEventListener("click", function(){
     if(window.state&&state.service==="photobooth"&&window.renderTemplatePicks) renderTemplatePicks();
   })();
 
-  // Visual editor text fields (exact current wording seeded in content.json > visual)
-  (function applyVisual(){const v=c.visual||{};document.querySelectorAll('[data-edit]').forEach(el=>{const k=el.dataset.edit.split('.')[1];if(v[k]!=null&&String(v[k]).trim()!==''){if(k==='heroTitle'){const p=String(v[k]).split('\n');el.innerHTML=p.map((x,i)=>{const s=x.replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));return i===1?'<span>'+s+'</span>':s}).join('<br>');}else el.textContent=v[k];}});})();
+  // Every remaining static text/photo/placeholder is click-editable in /edit.
+  // Deterministic index keys (texts.t001 / images.i001 / placeholders.p001);
+  // dynamic list areas are excluded so adding gallery/FAQ items never shifts keys.
+  const DYN="#reviews-list,#home-faq,#book-faq,#gallery,#photo-pkgs,#booth-pkgs,#backdrop-grid,#backdrop-picks,#template-picks,#package-picks,#terms-body,#summary,#avail-status,#external-book,#lead-hint,.custom-zone,.cblock,[data-pay-service]";
+  const inDyn=el=>el&&el.closest&&el.closest(DYN);
+  (function autoWire(){
+    const editMode=new URLSearchParams(location.search).get('edit')==='1';
+    // images
+    let ii=0;
+    document.querySelectorAll("img").forEach(img=>{
+      if(img.id==="lb-img"||inDyn(img))return;
+      if(!img.getAttribute("data-focal")){ii++;img.setAttribute("data-focal","images.i"+String(ii).padStart(3,"0"));}
+    });
+    // placeholders
+    let pi=0;
+    document.querySelectorAll("[placeholder]").forEach(el=>{
+      if(el.id==="c-website")return; pi++;
+      const key="p"+String(pi).padStart(3,"0"); el.setAttribute("data-placeholder-key",key);
+      if(c.placeholders&&c.placeholders[key]!=null)el.placeholder=c.placeholders[key];
+    });
+    // text nodes
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+      if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      const el=n.parentElement; if(!el)return NodeFilter.FILTER_REJECT;
+      if(el.closest("script,style,textarea,select,[data-edit]")||inDyn(el)||el.id==="lb-cap"||el.hasAttribute("data-lead-days"))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    const nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach((n,idx)=>{
+      const key="t"+String(idx+1).padStart(3,"0");
+      if(c.texts&&c.texts[key]!=null){
+        const lead=(n.nodeValue.match(/^\s*/)||[""])[0], trail=(n.nodeValue.match(/\s*$/)||[""])[0];
+        n.nodeValue=lead+c.texts[key]+trail;
+      }
+      if(editMode){
+        const s=document.createElement("span"); s.setAttribute("data-edit","texts."+key);
+        n.parentNode.insertBefore(s,n); s.appendChild(n);
+      }
+    });
+  })();
+  const getPath=path=>path.split(".").reduce((o,k)=>o&&o[k],c);
+  const setText=(el,path,value)=>{
+    if(path==="visual.heroTitle"){el.innerHTML=String(value).split("\n").map((x,i)=>{const s=x.replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));return i===1?'<span>'+s+'</span>':s}).join('<br>');}
+    else el.textContent=value;
+  };
+  (function applyVisual(){document.querySelectorAll('[data-edit]').forEach(el=>{const v=getPath(el.dataset.edit);if(v!=null&&String(v).trim()!=='')setText(el,el.dataset.edit,v);});})();
   if(new URLSearchParams(location.search).get('edit')==='1'){
     const st=document.createElement('style');st.textContent='[data-edit],img[data-focal],.cblock{cursor:pointer!important;outline:2px dashed rgba(201,162,39,.0);outline-offset:3px;transition:outline-color .15s}[data-edit]:hover,img[data-focal]:hover,.cblock:hover{outline-color:#c9a227}';document.head.appendChild(st);
     document.addEventListener('click',e=>{
-      const block=e.target.closest('.cblock');const img=e.target.closest('img[data-focal]');const txt=e.target.closest('[data-edit]');
-      if(!block&&!img&&!txt)return;
+      const block=e.target.closest('.cblock');
+      const ph=e.target.closest('[data-placeholder-key]');
+      const img=e.target.closest('img[data-focal]');
+      const txt=e.target.closest('[data-edit]');
+      const list=e.target.closest('[data-edit-list]');
+      if(!block&&!ph&&!img&&!txt&&!list)return;
       e.preventDefault();e.stopPropagation();
       if(block)parent.postMessage({type:'xm-edit',kind:'block',index:+block.dataset.blockIndex},location.origin);
-      else if(img)parent.postMessage({type:'xm-edit',kind:'image',path:img.dataset.focal,src:img.getAttribute('src')},location.origin);
-      else parent.postMessage({type:'xm-edit',kind:'text',path:txt.dataset.edit,value:txt.innerText},location.origin);
+      else if(ph&&!txt)parent.postMessage({type:'xm-edit',kind:'placeholder',path:'placeholders.'+ph.dataset.placeholderKey,value:ph.placeholder},location.origin);
+      else if(img&&img.dataset.focal!=='gallery'&&img.dataset.focal!=='package')parent.postMessage({type:'xm-edit',kind:'image',path:img.dataset.focal,src:img.getAttribute('src')},location.origin);
+      else if(txt)parent.postMessage({type:'xm-edit',kind:'text',path:txt.dataset.edit,value:txt.innerText.trim()},location.origin);
+      else if(list)parent.postMessage({type:'xm-edit',kind:'tab',tab:list.dataset.editList},location.origin);
     },true);
     window.addEventListener('message',e=>{
       if(e.origin!==location.origin||!e.data||e.data.type!=='xm-preview')return;
       const d=e.data;
-      if(d.kind==='text'){document.querySelectorAll('[data-edit="'+d.path+'"]').forEach(el=>{if(d.path==='visual.heroTitle')el.innerHTML=String(d.value).split('\n').map((x,i)=>{const s=x.replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));return i===1?'<span>'+s+'</span>':s}).join('<br>');else el.textContent=d.value;});}
+      if(d.kind==='text'){document.querySelectorAll('[data-edit="'+d.path+'"]').forEach(el=>setText(el,d.path,d.value));}
       if(d.kind==='image'){document.querySelectorAll('img[data-focal="'+d.path+'"]').forEach(el=>{if(d.src)el.src=d.src;el.style.objectFit='cover';el.style.objectPosition=d.focal_x+'% '+d.focal_y+'%';el.style.transform='scale('+(d.zoom/100)+')';el.style.transformOrigin=d.focal_x+'% '+d.focal_y+'%';});}
       if(d.kind==='reload')location.reload();
     });

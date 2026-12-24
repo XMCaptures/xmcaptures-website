@@ -12,7 +12,10 @@
     "seoDescription": "XMCaptures — Photography from $100 and PhotoBooth from $200 in Saint Paul, MN. Sor (Xob) & Mai Lee at Hmong Village, Booth #49. Prices up front, easy booking.",
     "shareImage": "/images/photo-007b3279.svg",
     "analyticsGa4": "",
-    "analyticsPlausibleDomain": ""
+    "analyticsPlausibleDomain": "",
+    "instagram": "https://instagram.com/sorherstudio",
+    "instagramHandle": "@sorherstudio",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Hmong+Village+1001+Johnson+Pkwy+Saint+Paul+MN+55106"
   },
   "payment": {
     "enable_direct_payment": false,
@@ -84,7 +87,14 @@
       "image": "/images/photo-a56e541c.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "Quick & simple — great for a small family or a headshot.",
+      "detail": "20 min · 1 outfit · up to 5 people · 10 edited photos",
+      "includesText": "20 minutes of photos\n1 outfit\n1 backdrop\nUp to 5 people\n10 edited digital photos\nOnline gallery",
+      "tag": "",
+      "was": "",
+      "alt": "A studio portrait session with professional lighting",
+      "pop": false
     },
     {
       "name": "Special Package",
@@ -93,7 +103,14 @@
       "image": "/images/photo-dd4cba0b.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "More time, more looks — great for graduation & couples.",
+      "detail": "1 hour · 2 outfits · 20 edited photos",
+      "includesText": "1 hour of photos\n2 outfits\nMore backdrops to choose from\n20 edited digital photos\nOnline gallery",
+      "tag": "MOST POPULAR",
+      "was": "",
+      "alt": "A graduate smiling in cap and gown",
+      "pop": true
     },
     {
       "name": "Big Family Package",
@@ -102,7 +119,14 @@
       "image": "/images/photo-a3b8fce6.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "For large and extended families — bring everybody!",
+      "detail": "Large / extended family · more edited photos",
+      "includesText": "Room for the whole family\nGroup photos + smaller groups\nMore edited digital photos\nOnline gallery",
+      "tag": "",
+      "was": "",
+      "alt": "A large extended family group portrait outdoors",
+      "pop": false
     },
     {
       "name": "Event Package",
@@ -111,24 +135,109 @@
       "image": "/images/photo-86f1a71d.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "Weddings, birthdays, and big celebrations.",
+      "detail": "Multi-hour event coverage · large gallery",
+      "includesText": "Multi-hour event coverage\nWe capture the whole day\nLarge edited photo gallery\nOnline gallery to share",
+      "tag": "",
+      "was": "",
+      "alt": "Guests celebrating on a wedding dance floor",
+      "pop": false
     }
   ],
   "photoboothPackages": [
     {
-      "name": "Digital Booth",
-      "price": "2 hrs $200 · 3 hrs $350 · 4 hrs $500",
-      "details": "Text/email sharing · props · backdrop · setup · online gallery",
+      "name": "Digital Booth · 2 hours",
+      "price": "$200",
+      "who": "Good for small parties. Photos go to guests' phones.",
+      "detail": "Photos to guests' phones · props + backdrop",
+      "details": "Photos to guests' phones · props + backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "tag": "",
+      "was": "",
+      "alt": "Guests getting photo booth photos on their phones",
+      "pop": false,
       "image": "/images/photo-9dbf25a0.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Print Booth",
-      "price": "2 hrs $350 · 3 hrs $500 · 4 hrs $650",
-      "details": "Unlimited prints + sharing · props · backdrop · setup · online gallery",
+      "name": "Digital Booth · 3 hours",
+      "price": "$350",
+      "who": "More time for more guests.",
+      "detail": "Photos to guests' phones · props + backdrop",
+      "details": "Photos to guests' phones · props + backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "tag": "",
+      "was": "",
+      "alt": "Friends posing with photo booth props",
+      "pop": false,
+      "image": "/images/photo-fbca06d6.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Digital Booth · 4 hours",
+      "price": "$500",
+      "who": "For big parties that go all night.",
+      "detail": "Photos to guests' phones · props + backdrop",
+      "details": "Photos to guests' phones · props + backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "tag": "",
+      "was": "",
+      "alt": "Guests gathered around an outdoor photo booth",
+      "pop": false,
+      "image": "/images/photo-4a64f8e1.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Print Booth · 2 hours",
+      "price": "$350",
+      "who": "Paper strips guests take home.",
+      "detail": "Digital + unlimited printed strips",
+      "details": "Digital + unlimited printed strips",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "tag": "",
+      "was": "",
+      "alt": "Hands holding printed photo booth strips",
+      "pop": false,
+      "image": "/images/photo-09b81fbf.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Print Booth · 3 hours",
+      "price": "$400",
+      "who": "Our best wedding pick.",
+      "detail": "Digital + unlimited printed strips · 2027 offer",
+      "details": "Digital + unlimited printed strips · 2027 offer",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "tag": "$100 OFF 2027 DATES",
+      "was": "$500",
+      "alt": "Wedding guests laughing in the photo booth",
+      "pop": true,
       "image": "/images/photo-64f1b6bb.svg",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "name": "Print Booth · 4 hours",
+      "price": "$550",
+      "who": "The full celebration, covered.",
+      "detail": "Digital + unlimited printed strips · 2027 offer",
+      "details": "Digital + unlimited printed strips · 2027 offer",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "tag": "$100 OFF 2027 DATES",
+      "was": "$650",
+      "alt": "A big group laughing in the photo booth",
+      "pop": true,
+      "image": "/images/photo-3a579833.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
@@ -489,7 +598,15 @@
     "photographyImage_zoom": 100,
     "photoboothImage_focal_x": 50,
     "photoboothImage_focal_y": 50,
-    "photoboothImage_zoom": 100
+    "photoboothImage_zoom": 100,
+    "sideImage": "/images/photo-0d48c7d6.svg",
+    "sideImage_focal_x": 50,
+    "sideImage_focal_y": 50,
+    "sideImage_zoom": 100,
+    "sideBoothImage": "/images/photo-84f78767.svg",
+    "sideBoothImage_focal_x": 50,
+    "sideBoothImage_focal_y": 50,
+    "sideBoothImage_zoom": 100
   },
   "custom_blocks": [
     {
@@ -520,7 +637,15 @@
     "reschedulePolicy": "Reschedule free once with 14+ days' notice, new date within 6 months subject to availability, deposit transfers. Less than 14 days: $50 reschedule fee. Cancel less than 14 days before: 50% of total due. Cancel less than 72 hours before: full balance due. Severe weather: we reschedule in good faith. Late arrival cuts session time; no-show after 30 minutes forfeits the deposit.",
     "setupPolicy": "PhotoBooth needs about 8×8 ft flat indoor or covered outdoor space, one standard power outlet within 25 ft, and load-in access 60–90 minutes before start. Attendant, setup, and takedown are included.",
     "imageUsePolicy": "We only post client images with permission — opt-in in your agreement, blank means no. You receive personal-use rights to delivered images; commercial use needs written permission.",
-    "paymentPolicy": "We accept Pixieset booking payments and, when enabled, Stripe/Square payment links or invoices. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice."
+    "paymentPolicy": "We accept Pixieset booking payments and, when enabled, Stripe/Square payment links or invoices. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.",
+    "depositHeading": "Deposits",
+    "balanceHeading": "Balance",
+    "travelHeading": "Travel",
+    "turnaroundHeading": "Delivery turnaround",
+    "rescheduleHeading": "Reschedule & cancellation",
+    "setupHeading": "PhotoBooth setup",
+    "imageUseHeading": "Photos & privacy",
+    "paymentHeading": "Payments & invoices"
   },
   "visual": {
     "heroTitle": "We take your photos.\nYou keep the memories.",
@@ -541,5 +666,143 @@
     "boothHeading": "The booth your guests will love",
     "bookHeading": "Book in 4 easy taps",
     "bookText": "Answer 4 quick questions and send your request. A request alone does not reserve your date — your deposit locks it in. First paid deposit gets the date."
-  }
+  },
+  "texts": {},
+  "images": {},
+  "placeholders": {},
+  "labels": {
+    "photographyName": "Photography",
+    "photoboothName": "PhotoBooth",
+    "tapToEnlarge": "Tap to enlarge ⤢",
+    "bookThis": "Book this",
+    "withOffer": "with 2027 offer",
+    "includedFree": "Included free",
+    "notSureBackdrop": "Not sure yet",
+    "notSureBackdropNote": "Help me pick — we will suggest one",
+    "notSureBackdropFull": "Not sure yet — help me pick",
+    "templatePrintLabel": "🎞 Pick your 2x6 print template",
+    "templatePrintHint": "Print Booth prints tall 2x6 strips. Tap the design you like — this is how your strips will look.",
+    "templateDigitalLabel": "📱 Pick your template design",
+    "templateDigitalHint": "Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.",
+    "templateNoneLabel": "🎞 Pick your template design",
+    "templateNoneHint": "Pick a Print or Digital package first and template designs will show here.",
+    "summaryService": "Service",
+    "summaryPackage": "Package",
+    "summaryDate": "Date",
+    "summaryTime": "Time",
+    "summaryAdvance": "Advance notice",
+    "summaryBackdrop": "Backdrop",
+    "summaryTemplate": "Template",
+    "summaryWhere": "Where",
+    "availableMessage": "Good news — {date}, {time} ({duration} package) looks available. Sending a request does not reserve it — your date is locked in only when your deposit is paid. First paid deposit gets the date.",
+    "leadHint": "Please book at least {days} {dayWord} ahead — the earliest date you can pick is {date}.",
+    "sameDayHint": "Same-day requests are open when a time is still available.",
+    "emailGreeting": "Hi Sor & Mai Lee! I would like to book with XMCaptures.",
+    "emailClosing": "Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!",
+    "contactOption1": "Photography",
+    "contactOption2": "PhotoBooth",
+    "contactOption3": "Both",
+    "contactOption4": "Question",
+    "tooSoonMessage": "Please choose a date at least {days} {dayWord} from today. The earliest bookable date is {date}. For a rush request, email xmcaptures@gmail.com.",
+    "pastDateMessage": "That date has already passed. Please pick a future date.",
+    "pastTimeMessage": "That start time today has already passed. Please pick a later time or another date.",
+    "earliestMessage": "Our earliest start time is {time}. Please pick a later start time, or email xmcaptures@gmail.com to ask.",
+    "latestMessage": "We need to finish by {time}. Please pick an earlier start time or a shorter package, or email xmcaptures@gmail.com to ask.",
+    "pickDateError": "Please pick a date and start time so we can check if we are free."
+  },
+  "reviews": [
+    {
+      "stars": "★★★★★",
+      "text": "“The photobooth was the hit of our wedding. Guests are still talking about it!”",
+      "name": "— XMCaptures customer",
+      "note": "Thank you for trusting us",
+      "image": "/images/photo-64f1b6bb.svg",
+      "alt": "Wedding guests enjoying the photo booth",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "stars": "★★★★★",
+      "text": "“Our graduation photos turned out amazing — booking was easy and the price was fair.”",
+      "name": "— XMCaptures customer",
+      "note": "Thank you for trusting us",
+      "image": "/images/photo-dd4cba0b.svg",
+      "alt": "A graduate smiling in cap and gown",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    },
+    {
+      "stars": "★★★★★",
+      "text": "“Easy to book, fair price, and our family photos came out beautiful.”",
+      "name": "— XMCaptures customer",
+      "note": "Thank you for trusting us",
+      "image": "/images/photo-4338a845.svg",
+      "alt": "A happy multi-generation family together",
+      "focal_x": 50,
+      "focal_y": 50,
+      "zoom": 100
+    }
+  ],
+  "homeFaq": [
+    {
+      "q": "How much does it cost?",
+      "a": "Photography starts at $100. PhotoBooth starts at $200. Every package price is on the Prices tab — the price you see is the price you pay."
+    },
+    {
+      "q": "How do I save my date?",
+      "a": "Tap Book and answer 4 quick questions. We reply to confirm your date is free before you pay anything. For the 2027 Print Booth offer, a $200 deposit locks your date."
+    },
+    {
+      "q": "Where are you located?",
+      "a": "Hmong Village, Booth #49 — 1001 Johnson Pkwy, Saint Paul, MN 55106. For weddings and parties, we bring the booth to your venue."
+    },
+    {
+      "q": "Digital or Print booth — what is the difference?",
+      "a": "Digital sends photos to guests' phones by text, email, or QR code. Print does all of that plus unlimited paper photo strips printed on the spot."
+    },
+    {
+      "q": "How do I get my photos?",
+      "a": "Your edited photos go into a private online gallery. You can download them and share the link with family and friends."
+    }
+  ],
+  "bookFaq": [
+    {
+      "q": "How do I save my date?",
+      "a": "Send a booking request above or message us. A request alone does not reserve your date — it is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
+    },
+    {
+      "q": "Where are you located?",
+      "a": "We are at Hmong Village, Booth #49 — 1001 Johnson Pkwy, Saint Paul, MN 55106. Come say hi! For events, we travel to your venue in the Saint Paul / Twin Cities area — message us if you are farther away."
+    },
+    {
+      "q": "How far ahead do I need to book?",
+      "a": "Please book at least {leadDays} days ahead. Dates sooner than that are blocked in the booking form — email xmcaptures@gmail.com to ask about a rush request."
+    },
+    {
+      "q": "What should I bring to my photo session?",
+      "a": "Just yourself and your smile. If your package includes 2 outfits, bring both. Arrive a few minutes early so we can start on time."
+    },
+    {
+      "q": "How do I get my photos?",
+      "a": "Your edited photos go into a private online gallery. You can download them and share the link with family and friends."
+    },
+    {
+      "q": "What is the difference between Digital and Print booth?",
+      "a": "Digital sends photos to guests' phones by text, email, or QR code. Print does all of that plus unlimited paper photo strips printed on the spot."
+    },
+    {
+      "q": "Do I pay a deposit for photography?",
+      "a": "Booking starts with a message — no payment right away. We confirm your date first, then explain the deposit simply before you pay anything. For the PhotoBooth 2027 offer, a $200 deposit locks your date."
+    },
+    {
+      "q": "How soon do I get my photos?",
+      "a": "We edit every photo by hand, so it takes a little time to make them beautiful. When you book, we tell you exactly when your gallery will be ready."
+    },
+    {
+      "q": "What if I need to change my date?",
+      "a": "Life happens! Message us as soon as you can and we will do our best to move your booking to a new date."
+    }
+  ]
 }

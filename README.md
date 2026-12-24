@@ -120,3 +120,14 @@ Open https://xmcaptures-site.pages.dev/edit — login with GitHub (XMCaptures).
 - **Publish to live** commits the draft; live in about a minute.
 - **Discard draft** returns to the live version.
 - /admin remains as backup form editor.
+
+## Every text & photo is editable (audit 2026-12-24)
+In /edit, tap **any** heading, paragraph, button, label, price, or photo in the
+draft preview to change it — including header/footer/sticky bar, steps, work
+teaser, visit cards, FAQ, reviews, Terms, and booking labels. Tap a gallery
+photo, package, backdrop, or template to open its tab (Photos/Prices/Booth),
+where name, price, who/detail, included list (one per line), tag, was-price,
+caption, alt text, focus and zoom are editable; add/delete/reorder works for
+galleries, packages, reviews, FAQs, backdrops and templates. Form hint text
+(placeholders) is tap-to-edit too. Only structural items stay fixed: tab order,
+icons, step numbers, and the lightbox caption counter.
