@@ -1,139 +1,234 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XMCaptures Visual Editor</title>
+<title>XMCaptures Editor — Draft & Publish</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#171512;color:#f5efe2}
-header{position:fixed;inset:0 0 auto 0;height:58px;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#211d16;border-bottom:2px solid #c9a227;z-index:10;overflow-x:auto;white-space:nowrap}
-header b{font-size:17px;margin-right:4px}button,select{font:inherit;font-weight:700;border-radius:999px;border:1px solid #c9a227;padding:9px 14px;background:#2c2619;color:#f5efe2;cursor:pointer}
-button.gold{background:#c9a227;color:#171512}button:disabled{opacity:.45}
-#status{font-size:13px;color:#d8c99a;overflow:hidden;text-overflow:ellipsis}
-iframe{position:fixed;inset:58px 0 0 0;width:100%;height:calc(100% - 58px);border:0;background:#fff}
-#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,94vw);max-height:72vh;overflow:auto;background:#fffdf6;color:#211d16;border:2px solid #c9a227;border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:20;display:none}
-#panel h2{margin:0 36px 4px 0;font-size:20px}#panel p{margin:4px 0 12px;color:#5b5340;font-size:14px}
-#close{position:absolute;right:12px;top:12px;border-radius:50%;width:36px;height:36px;padding:0;background:#eee}
-textarea,input[type=text],select.field{width:100%;font:inherit;padding:12px;border:1.5px solid #d8c99a;border-radius:12px;background:#fff;margin:6px 0 12px}
-label{font-weight:700;font-size:14px;display:block;margin-top:10px}
-input[type=range]{width:100%;accent-color:#c9a227;height:32px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row button{flex:1}
-#loginGate{position:fixed;inset:58px 0 0 0;background:rgba(23,21,18,.88);z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
-#loginGate .card{background:#fffdf6;color:#211d16;border-radius:22px;padding:28px;max-width:440px}
-#loginGate h1{margin:0 0 8px;font-size:26px}#loginGate p{color:#5b5340;line-height:1.5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#171512;color:#f5efe2;height:100dvh;display:flex;flex-direction:column}
+header{min-height:58px;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#211d16;border-bottom:2px solid #c9a227;overflow-x:auto;white-space:nowrap;z-index:30}
+header b{font-size:17px}button{font:inherit;font-weight:700;border-radius:999px;border:1px solid #c9a227;padding:9px 14px;background:#2c2619;color:#f5efe2;cursor:pointer}
+button.gold{background:#c9a227;color:#171512}button.danger{border-color:#b66;color:#ffb3b3}button:disabled{opacity:.45}
+#badge{padding:6px 11px;border-radius:999px;background:#234d2a;font-weight:800;font-size:13px}#badge.draft{background:#7a5410}
+#status{font-size:13px;color:#d8c99a}
+main{flex:1;display:flex;min-height:0}
+aside{width:380px;max-width:92vw;background:#fffdf6;color:#211d16;display:flex;flex-direction:column;border-right:2px solid #c9a227;z-index:20}
+nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#f3ead2;border-bottom:1px solid #d8c99a}
+nav button{background:#fff;color:#211d16;padding:8px 11px;font-size:14px}nav button.on{background:#c9a227}
+#panel{overflow:auto;padding:16px;flex:1}
+#panel h2{margin:2px 0 6px;font-size:21px}#panel h3{margin:20px 0 4px;font-size:16px}#panel p{color:#5b5340;line-height:1.45;font-size:14px}
+label{font-weight:700;font-size:14px;display:block;margin-top:12px}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;font:inherit;padding:11px;border:1.5px solid #d8c99a;border-radius:12px;background:#fff;margin-top:5px;color:#211d16}
+input[type=range]{width:100%;accent-color:#c9a227;height:30px}input[type=file]{width:100%;margin-top:6px}
+.card{border:1.5px solid #e2d3a5;border-radius:16px;padding:12px;margin:12px 0;background:#fff}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:12px;background:#eee}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1;background:#fff;color:#211d16}.row button.gold{background:#c9a227}
+.pages{display:flex;gap:6px;flex-wrap:wrap}.pages button{background:#fff;color:#211d16}.pages button.on{background:#c9a227}
+iframe{flex:1;border:0;background:#fff;min-width:0}
+#gate{position:fixed;inset:0;background:rgba(23,21,18,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+#gate .card{max-width:460px;padding:28px}#gate h1{margin:0 0 8px}
+.small{font-size:13px;color:#5b5340}.changed{outline:2px solid #c9a227}
+@media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}iframe{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
-<header>
-<b>✏️ Visual Editor</b>
-<button data-page="home">Home</button><button data-page="work">Work</button><button data-page="prices">Prices</button><button data-page="book">Book</button>
-<button id="addBlock">＋ Add text box</button>
-<button id="loginBtn">Login with GitHub</button>
-<button id="saveBtn" class="gold" disabled>Publish changes</button>
-<span id="status">Login, then tap any text or photo.</span>
-</header>
-<iframe id="site" src="/?edit=1#home" title="Your website"></iframe>
-<div id="loginGate"><div class="card"><h1>Edit your website visually</h1><p>Tap text or a photo on your real site, change it, then Publish. Login with your GitHub account <b>XMCaptures</b> — only you can save.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p style="font-size:13px">Free editor. Your old form editor stays at /admin.</p></div></div>
-<section id="panel" aria-live="polite"><button id="close" aria-label="Close">✕</button><div id="panelBody"></div></section>
+<header><b>✏️ XMCaptures Editor</b><span id="badge">● Live</span>
+<button id="discardBtn" class="danger" disabled>Discard draft</button>
+<button id="publishBtn" class="gold" disabled>Publish to live</button>
+<button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
+<main>
+<aside><nav id="tabs"></nav><section id="panel"></section></aside>
+<iframe id="site" src="/?edit=1#home" title="Draft preview of your website"></iframe>
+</main>
+<div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p></div></div>
 <script>
-const REPO='XMCaptures/xmcaptures-website', API='https://api.github.com/repos/'+REPO;
-let token=sessionStorage.getItem('xm_gh_token')||'', content=null, dirty=false, pendingImages=[];
-const $=id=>document.getElementById(id), frame=$('site'), status=t=>$('status').textContent=t;
+const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
+let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null;
+const $=id=>document.getElementById(id),frame=$('site');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const getPath=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
-const setPath=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>a=a[k]??={});a[ks.at(-1)]=v;};
-async function loadContent(){content=await (await fetch('/content.json?ts='+Date.now())).json();}
-loadContent();
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{frame.src='/?edit=1#'+b.dataset.page;});
-function login(){
-  const w=window.open('/api/auth','xm-auth','width=640,height=760');
-  status('Finish GitHub login in the popup…');
-  const onMsg=e=>{
-    if(e.origin!==location.origin)return;
-    if(e.data==='authorizing:github'){w?.postMessage('authorizing:github',location.origin);return;}
-    if(typeof e.data==='string'&&e.data.startsWith('authorization:github:success:')){
-      token=JSON.parse(e.data.slice('authorization:github:success:'.length)).token;
-      sessionStorage.setItem('xm_gh_token',token);window.removeEventListener('message',onMsg);w?.close();verify();
-    }
-  };
-  window.addEventListener('message',onMsg);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>a=a[k]??={});a[ks.at(-1)]=v;};
+const status=t=>$('status').textContent=t;
+async function load(){
+ live=await(await fetch('/content.json?ts='+Date.now())).json();
+ try{const d=localStorage.getItem('xm_draft_content');draft=d?JSON.parse(d):clone(live);}catch(e){draft=clone(live);}
+ renderTabs();render();updateBadge();
 }
-async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,180));return r.json();}
+function isDirty(){return JSON.stringify(draft)!==JSON.stringify(live);}
+function updateBadge(){const d=isDirty();$('badge').textContent=d?'● Draft — not live yet':'● Live';$('badge').className=d?'draft':'';$('badge').id='badge';$('discardBtn').disabled=!d;$('publishBtn').disabled=!token||!d;if(d)status('Draft autosaved on this device. Publish when it looks good.');}
+function saveDraft(reload=true){
+ try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){status('Draft too large to autosave — publish soon.');}
+ updateBadge();
+ if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{frame.src='/?edit=1&ts='+Date.now()+'#'+page;},650);}
+}
+function preview(d){frame.contentWindow?.postMessage({type:'xm-preview',...d},location.origin);}
+const TABS=[['page','📄 Page'],['photos','🖼 Photos'],['prices','💲 Prices'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
+function renderTabs(){$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();render();});}
+function field(label,path,type='text',hint=''){
+ const v=getP(draft,path)??'';
+ if(type==='textarea')return `<label>${label}</label><textarea data-bind="${path}" rows="4">${esc(v)}</textarea>${hint?`<div class="small">${hint}</div>`:''}`;
+ if(type==='checkbox')return `<label><input type="checkbox" data-bind="${path}" data-type="checkbox" ${v?'checked':''} style="width:22px;height:22px;vertical-align:middle"> ${label}</label>`;
+ return `<label>${label}</label><input type="${type}" data-bind="${path}" data-type="${type}" value="${esc(v)}">${hint?`<div class="small">${hint}</div>`:''}`;
+}
+function imgField(label,path){
+ const v=getP(draft,path)||'';
+ return `<label>${label}</label>${v?`<img src="${esc(v)}" style="width:100%;height:140px;object-fit:cover;border-radius:12px">`:''}<input type="file" accept="image/*" data-upload="${path}">`;
+}
+function focal(prefix){ // prefix ends before focal_x or _focal_x handled by caller paths
+ return '';
+}
+function listEditor(title,path,fields,newItem){
+ const list=getP(draft,path)||[];
+ let h=`<h3>${title}</h3>`;
+ list.forEach((item,i)=>{
+  h+=`<div class="card">${item.image?`<img src="${esc(item.image)}">`:''}`;
+  fields.forEach(([label,key,type])=>{
+   if(type==='image')h+=imgField(label,`${path}.${i}.${key}`);
+   else h+=field(label,`${path}.${i}.${key}`,type||'text');
+  });
+  if(item.focal_x!==undefined)h+=`<label>Focus left-right ${item.focal_x}</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_x" data-type="number" value="${item.focal_x}"><label>Focus up-down ${item.focal_y} (faces 20–35)</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_y" data-type="number" value="${item.focal_y}"><label>Zoom ${item.zoom}</label><input type="range" min="100" max="200" step="5" data-bind="${path}.${i}.zoom" data-type="number" value="${item.zoom}">`;
+  h+=`<div class="row"><button data-move="${path}|${i}|-1">↑ Up</button><button data-move="${path}|${i}|1">↓ Down</button><button data-del="${path}|${i}">Delete</button></div></div>`;
+ });
+ h+=`<div class="row"><button class="gold" data-add="${path}">＋ Add</button></div>`;
+ return h;
+}
+const NEW={
+ galleryPhotography:{image:'',caption:'New photo',alt:'New photo',focal_x:50,focal_y:50,zoom:100},
+ galleryPhotobooth:{image:'',caption:'New photo',alt:'New photo',focal_x:50,focal_y:50,zoom:100},
+ photographyPackages:{name:'New package',price:'$0',details:'',image:'',focal_x:50,focal_y:50,zoom:100},
+ photoboothPackages:{name:'New booth package',price:'',details:'',image:'',focal_x:50,focal_y:50,zoom:100},
+ backdrops:{name:'New backdrop',note:'Included free',image:'',focal_x:50,focal_y:50,zoom:100},
+ print_templates_2x6:{name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
+ digital_templates_2x6:{name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
+ digital_templates_4x6:{name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
+ faq:{q:'New question?',a:''},
+ 'availability.blocked_slots':{date:'',start_time:'14:00',end_time:'18:00',payment_status:'pending',service:'both',label:'',private_note:''},
+ 'availability.blocked_dates':{date:'',payment_status:'owner',service:'both',label:'Day off',private_note:''},
+ custom_blocks:{enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Write here.',image:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'}
+};
+function render(){
+ const p=$('panel');if(!draft)return;
+ if(tab==='page'){
+  p.innerHTML=`<h2>Draft preview</h2><p>This is your <b>draft</b>. Tap any text or photo in the preview to edit it here. Customers still see the live site until you Publish.</p>
+  <div class="pages">${['home','work','prices','book','terms'].map(x=>`<button data-page="${x}" class="${page===x?'on':''}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>
+  <div id="clickEditor"><div class="card"><b>Tap something in the preview →</b><p>Headings, paragraphs and main photos are click-to-edit. Everything else is in the tabs above.</p></div></div>
+  <div class="row"><button class="gold" data-add="custom_blocks">＋ Add text box</button></div>
+  ${listEditor('Text boxes','custom_blocks',[['Heading','heading'],['Text','text','textarea'],['Where (home_top, home_middle…)','placement'],['Size small/medium/large/full','size'],['Text size','text_size'],['Show it','enabled','checkbox']])}`;
+ }
+ if(tab==='photos'){
+  p.innerHTML=`<h2>Photos & galleries</h2><p>Replace photos, captions and focus. Preview updates as draft.</p>
+  ${imgField('Hero photo','hero.image')}${field('Hero focus left-right','hero.image_focal_x','number')}${field('Hero focus up-down (faces 20–35)','hero.image_focal_y','number')}${field('Hero zoom','hero.image_zoom','number')}
+  ${imgField('About photo','about.image')}${imgField('Visit photo','visit.image')}
+  ${listEditor('Work — Photography','galleryPhotography',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
+  ${listEditor('Work — PhotoBooth','galleryPhotobooth',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}`;
+ }
+ if(tab==='prices'){
+  p.innerHTML=`<h2>Prices & packages</h2><p>Change names, prices and details. Draft preview shows Prices page.</p>
+  ${field('Offer heading','offer.heading')}${field('Offer text','offer.text','textarea')}
+  ${listEditor('Photography packages','photographyPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Details','details','textarea']])}
+  ${listEditor('PhotoBooth packages','photoboothPackages',[['Photo','image','image'],['Name','name'],['Prices','price'],['Details','details','textarea']])}`;
+ }
+ if(tab==='booth'){
+  p.innerHTML=`<h2>Backdrops & templates</h2><p>Customers pick these by picture. Print = 2x6 only. Digital = 2x6 or 4x6.</p>
+  ${listEditor('Backdrops','backdrops',[['Photo','image','image'],['Name','name'],['Note','note']])}
+  ${listEditor('Print templates 2x6','print_templates_2x6',[['Template image','image','image'],['Name','name']])}
+  ${listEditor('Digital templates 2x6','digital_templates_2x6',[['Template image','image','image'],['Name','name']])}
+  ${listEditor('Digital templates 4x6','digital_templates_4x6',[['Template image','image','image'],['Name','name']])}`;
+ }
+ if(tab==='avail'){
+  p.innerHTML=`<h2>Availability</h2><p><b>Only paid deposit blocks.</b> Pending stays open. Buffers and advance notice apply automatically.</p>
+  ${field('Buffer before (minutes)','availability.buffer_before_minutes','number')}${field('Buffer after (minutes)','availability.buffer_after_minutes','number')}
+  ${field('Advance notice needed (days)','availability.booking_lead_days','number','7 blocks the next 7 days from today. 0 = same day, 14 = two weeks.')}
+  ${field('Earliest start time','availability.earliest_start_time','time')}${field('Latest end time','availability.latest_end_time','time')}
+  ${field('Unavailable message','availability.unavailable_message','textarea')}
+  ${listEditor('Blocked time slots','availability.blocked_slots',[['Date','date','date'],['Start','start_time','time'],['End','end_time','time'],['Payment: pending or paid','payment_status'],['Service: both/photography/photobooth','service'],['Private note','private_note']])}
+  ${listEditor('Blocked full days','availability.blocked_dates',[['Date','date','date'],['Status: owner/paid/pending','payment_status'],['Label','label']])}
+  ${field('Cal.com link (optional)','availability.calcom_booking_link')}${field('Calendly link (optional)','availability.calendly_booking_link')}`;
+ }
+ if(tab==='settings'){
+  p.innerHTML=`<h2>Settings</h2><p>Contact, booking links, payment, policies and Google/share info.</p>
+  <h3>Contact & links</h3>${field('Email','site.email')}${field('Address','site.address')}${field('Hours','site.hours')}${field('Facebook','site.facebook')}${field('Photography booking link','site.bookingPhotography')}${field('PhotoBooth booking link','site.bookingPhotobooth')}
+  <h3>Direct payment</h3>${field('Turn direct payment ON','payment.enable_direct_payment','checkbox')}${field('Photography deposit link ($100)','payment.photography_deposit_payment_link')}${field('PhotoBooth deposit link ($200)','payment.photobooth_deposit_payment_link')}${field('Button text','payment.payment_button_text')}${field('Payment note','payment.payment_note','textarea')}
+  <h3>Policies</h3>${field('Terms heading','terms.heading')}${field('Intro','terms.intro','textarea')}${field('Deposits','terms.depositPolicy','textarea')}${field('Balance','terms.balancePolicy','textarea')}${field('Travel','terms.travelPolicy','textarea')}${field('Turnaround','terms.turnaroundPolicy','textarea')}${field('Reschedule & cancel','terms.reschedulePolicy','textarea')}${field('Setup','terms.setupPolicy','textarea')}${field('Photos & privacy','terms.imageUsePolicy','textarea')}${field('Payments','terms.paymentPolicy','textarea')}
+  ${listEditor('FAQ','faq',[['Question','q'],['Answer','a','textarea']])}
+  <h3>Google / share / analytics</h3>${field('Google title','site.seoTitle')}${field('Google description','site.seoDescription','textarea')}${imgField('Share photo','site.shareImage')}${field('GA4 ID (blank = off)','site.analyticsGa4')}${field('Plausible domain (blank = off)','site.analyticsPlausibleDomain')}
+  <p class="small">Backup form editor: <a href="/admin" target="_blank">/admin</a></p>`;
+ }
+ bindPanel();
+}
+function bindPanel(){
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;frame.src='/?edit=1&ts='+Date.now()+'#'+page;render();});
+ document.querySelectorAll('[data-bind]').forEach(el=>{
+  el.oninput=()=>{
+   let v=el.type==='checkbox'?el.checked:el.value;
+   if(el.dataset.type==='number')v=+v||0;
+   setP(draft,el.dataset.bind,v);saveDraft(true);
+  };
+ });
+ document.querySelectorAll('[data-upload]').forEach(el=>el.onchange=async()=>{
+  const f=el.files[0];if(!f)return;status('Preparing photo…');
+  const data=await compress(f);setP(draft,el.dataset.upload,data);saveDraft(true);render();status('Photo added to draft. Publish to upload it.');
+ });
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;const list=getP(draft,path);list.push(clone(NEW[path]||{}));saveDraft(true);render();});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.del.split('|');getP(draft,path).splice(+i,1);saveDraft(true);render();});
+ document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const[path,i,d]=b.dataset.move.split('|');const list=getP(draft,path),j=+i+(+d);if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];saveDraft(true);render();});
+}
+async function compress(file){
+ const bmp=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+ const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
+ c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',.82);
+}
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.data?.type!=='xm-edit')return;
+ if(!token){status('Login first.');return;}
+ tab='page';renderTabs();render();
+ const d=e.data,box=$('clickEditor');if(!box)return;
+ if(d.kind==='text'){
+  box.innerHTML=`<div class="card"><h3>Edit text</h3><textarea id="ct" rows="4">${esc(getP(draft,d.path)??d.value)}</textarea><p class="small">Draft only until Publish.</p></div>`;
+  $('ct').oninput=ev=>{setP(draft,d.path,ev.target.value);preview({kind:'text',path:d.path,value:ev.target.value});saveDraft(false);};
+ }
+ if(d.kind==='image'){
+  const[obj,fieldName]=d.path.split('.'),o=draft[obj]||{};
+  box.innerHTML=`<div class="card"><h3>Change photo</h3><img src="${esc(o[fieldName]||d.src||'')}"><label>New photo</label><input type="file" id="cf" accept="image/*">
+  <label>Focus left-right <span id="vx">${o[fieldName+'_focal_x']??50}</span></label><input type="range" id="cx" min="0" max="100" value="${o[fieldName+'_focal_x']??50}">
+  <label>Focus up-down <span id="vy">${o[fieldName+'_focal_y']??50}</span></label><input type="range" id="cy" min="0" max="100" value="${o[fieldName+'_focal_y']??50}">
+  <label>Zoom <span id="vz">${o[fieldName+'_zoom']??100}</span></label><input type="range" id="cz" min="100" max="200" step="5" value="${o[fieldName+'_zoom']??100}"></div>`;
+  const upd=()=>{o[fieldName+'_focal_x']=+$('cx').value;o[fieldName+'_focal_y']=+$('cy').value;o[fieldName+'_zoom']=+$('cz').value;$('vx').textContent=$('cx').value;$('vy').textContent=$('cy').value;$('vz').textContent=$('cz').value;preview({kind:'image',path:d.path,focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false);};
+  ['cx','cy','cz'].forEach(id=>$(id).oninput=upd);
+  $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;o[fieldName]=await compress(f);preview({kind:'image',path:d.path,src:o[fieldName],focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false);};
+ }
+ if(d.kind==='block'){status('Edit that text box in the list below.');document.querySelectorAll('.card')[d.index+1]?.scrollIntoView({behavior:'smooth'});}
+});
+function login(){
+ const w=window.open('/api/auth','xm-auth','width=640,height=760');status('Finish GitHub login…');
+ const onMsg=e=>{if(e.origin!==location.origin)return;
+  if(e.data==='authorizing:github'){w?.postMessage('authorizing:github',location.origin);return;}
+  if(typeof e.data==='string'&&e.data.startsWith('authorization:github:success:')){token=JSON.parse(e.data.slice(31)).token;sessionStorage.setItem('xm_gh_token',token);removeEventListener('message',onMsg);w?.close();verify();}};
+ addEventListener('message',onMsg);
+}
+async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,160));return r.json();}
 async function verify(){
-  try{const u=await (await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+token}})).json();
-    if(u.login!=='XMCaptures'){status('Logged in as '+u.login+' — please use XMCaptures account.');token='';sessionStorage.removeItem('xm_gh_token');return;}
-    $('loginGate').style.display='none';$('loginBtn').textContent='✓ '+u.login;$('saveBtn').disabled=false;
-    status('Tap any text or photo to edit it.');
-  }catch(e){status('Login check failed: '+e.message);}
+ try{const u=await(await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+token}})).json();
+  if(u.login!=='XMCaptures'){status('Please login as XMCaptures.');token='';sessionStorage.removeItem('xm_gh_token');return;}
+  $('gate').style.display='none';$('loginBtn').textContent='✓ '+u.login;updateBadge();status(isDirty()?'Draft restored — not live yet.':'Tap text/photos or use tabs. Publish when ready.');
+ }catch(e){status('Login check failed: '+e.message);}
 }
 $('loginBtn').onclick=login;$('gateLogin').onclick=login;
-if(token)verify();
-function markDirty(msg){dirty=true;$('saveBtn').textContent='Publish changes •';status(msg||'Unsaved changes — tap Publish when ready.');}
-function openPanel(html){$('panelBody').innerHTML=html;$('panel').style.display='block';}
-$('close').onclick=()=>$('panel').style.display='none';
-function preview(d){frame.contentWindow.postMessage({type:'xm-preview',...d},location.origin);}
-window.addEventListener('message',e=>{
-  if(e.origin!==location.origin||e.data?.type!=='xm-edit')return;
-  if(!token){status('Login first, then tap to edit.');return;}
-  const d=e.data;
-  if(d.kind==='text'){
-    const val=getPath(content,d.path)??d.value;
-    openPanel(`<h2>Edit text</h2><p>Changes show on the site right away. Publish to make them live for customers.</p><textarea id="fText" rows="4">${esc(val)}</textarea><div class="row"><button class="gold" id="fDone">Done</button></div>`);
-    $('fText').oninput=ev=>{setPath(content,d.path,ev.target.value);preview({kind:'text',path:d.path,value:ev.target.value});markDirty();};
-    $('fDone').onclick=()=>$('panel').style.display='none';
+$('discardBtn').onclick=()=>{if(!confirm('Discard draft and go back to live version?'))return;localStorage.removeItem('xm_draft_content');draft=clone(live);saveDraft(true);localStorage.removeItem('xm_draft_content');render();updateBadge();status('Draft discarded. Showing live version.');};
+$('publishBtn').onclick=async()=>{
+ if(!token||!isDirty())return;$('publishBtn').disabled=true;status('Publishing draft to live…');
+ try{
+  const uploads=[];
+  (function scan(o){if(Array.isArray(o))o.forEach(scan);else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(typeof o[k]==='string'&&o[k].startsWith('data:image/'))uploads.push([o,k]);else scan(o[k]);});})(draft);
+  for(const[o,k]of uploads){
+   const name='images/upload-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+   await gh('/contents/'+name,{method:'PUT',body:JSON.stringify({message:'Upload photo via editor',content:o[k].split(',')[1],branch:'main'})});
+   o[k]='/'+name;
   }
-  if(d.kind==='image'){
-    const [obj,field]=d.path.split('.');const o=content[obj]||{};
-    let fx=o[field+'_focal_x']??50, fy=o[field+'_focal_y']??50, zm=o[field+'_zoom']??100;
-    openPanel(`<h2>Change photo</h2><p>Upload a new photo, or drag the sliders to reframe. Faces: up-down 20–35.</p>
-    <label>New photo</label><input type="file" id="fFile" accept="image/*" style="width:100%">
-    <label>Focus left ↔ right <span id="vx">${fx}</span></label><input type="range" id="fX" min="0" max="100" value="${fx}">
-    <label>Focus up ↕ down <span id="vy">${fy}</span></label><input type="range" id="fY" min="0" max="100" value="${fy}">
-    <label>Zoom <span id="vz">${zm}</span></label><input type="range" id="fZ" min="100" max="200" step="5" value="${zm}">
-    <div class="row"><button class="gold" id="fDone">Done</button></div>`);
-    const upd=()=>{o[field+'_focal_x']=+fx;o[field+'_focal_y']=+fy;o[field+'_zoom']=+zm;$('vx').textContent=fx;$('vy').textContent=fy;$('vz').textContent=zm;preview({kind:'image',path:d.path,focal_x:fx,focal_y:fy,zoom:zm});markDirty();};
-    $('fX').oninput=e=>{fx=e.target.value;upd();};$('fY').oninput=e=>{fy=e.target.value;upd();};$('fZ').oninput=e=>{zm=e.target.value;upd();};
-    $('fFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
-      const name='images/upload-'+Date.now()+'-'+f.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-');
-      const buf=new Uint8Array(await f.arrayBuffer());let bin='';buf.forEach(b=>bin+=String.fromCharCode(b));
-      pendingImages.push({path:name,content:btoa(bin)});o[field]='/'+name;
-      preview({kind:'image',path:d.path,src:URL.createObjectURL(f),focal_x:fx,focal_y:fy,zoom:zm});markDirty('New photo ready — Publish to upload it.');};
-    $('fDone').onclick=()=>$('panel').style.display='none';
-  }
-  if(d.kind==='block')editBlock(d.index);
-});
-function editBlock(i){
-  const b=content.custom_blocks[i];if(!b)return;
-  openPanel(`<h2>Edit text box</h2><p>Move it with ↑ ↓, resize with Size, or delete it.</p>
-  <label>Heading</label><input type="text" id="bHead" value="${esc(b.heading||'')}">
-  <label>Text</label><textarea id="bText" rows="3">${esc(b.text||'')}</textarea>
-  <label>Where</label><select id="bPlace" class="field">${['everywhere_top','home_top','home_middle','home_bottom','work_top','work_bottom','prices_top','prices_bottom','book_top','book_bottom'].map(p=>`<option ${p===b.placement?'selected':''} value="${p}">${p.replaceAll('_',' ')}</option>`).join('')}</select>
-  <label>Size</label><select id="bSize" class="field">${['small','medium','large','full'].map(s=>`<option ${s===b.size?'selected':''}>${s}</option>`).join('')}</select>
-  <label>Text size</label><select id="bTs" class="field">${['small','normal','large','huge'].map(s=>`<option ${s===(b.text_size||'normal')?'selected':''}>${s}</option>`).join('')}</select>
-  <div class="row"><button id="bUp">↑ Move up</button><button id="bDown">↓ Move down</button></div>
-  <div class="row"><button id="bDel">Delete box</button><button class="gold" id="bDone">Done</button></div>`);
-  const upd=()=>{b.heading=$('bHead').value;b.text=$('bText').value;b.placement=$('bPlace').value;b.size=$('bSize').value;b.text_size=$('bTs').value;b.enabled=true;markDirty('Text box changed — Publish, then it appears in its new spot.');};
-  ['bHead','bText','bPlace','bSize','bTs'].forEach(id=>$(id).oninput=upd);
-  $('bUp').onclick=()=>{if(i>0){[content.custom_blocks[i-1],content.custom_blocks[i]]=[content.custom_blocks[i],content.custom_blocks[i-1]];markDirty();editBlock(i-1);}};
-  $('bDown').onclick=()=>{if(i<content.custom_blocks.length-1){[content.custom_blocks[i+1],content.custom_blocks[i]]=[content.custom_blocks[i],content.custom_blocks[i+1]];markDirty();editBlock(i+1);}};
-  $('bDel').onclick=()=>{content.custom_blocks.splice(i,1);markDirty('Box deleted — Publish to confirm.');$('panel').style.display='none';};
-  $('bDone').onclick=()=>$('panel').style.display='none';
-}
-$('addBlock').onclick=()=>{
-  if(!token){status('Login first.');return;}
-  content.custom_blocks??=[];
-  content.custom_blocks.push({enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Tap this box after publishing to edit it here, or edit it now.',image:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'});
-  markDirty('New text box added to Home middle — edit it, then Publish.');
-  editBlock(content.custom_blocks.length-1);
+  const cur=await gh('/contents/content.json?ref=main');
+  const body=JSON.stringify(draft,null,2)+'\n';
+  await gh('/contents/content.json',{method:'PUT',body:JSON.stringify({message:'Publish website draft via editor',content:btoa(unescape(encodeURIComponent(body))),sha:cur.sha,branch:'main'})});
+  live=clone(draft);localStorage.removeItem('xm_draft_content');updateBadge();render();
+  status('✓ Published! Live for customers in about a minute.');
+  setTimeout(()=>frame.src='/?edit=1&ts='+Date.now()+'#'+page,5000);
+ }catch(e){status('Publish failed: '+e.message+' Draft is still saved here.');}
+ updateBadge();
 };
-$('saveBtn').onclick=async()=>{
-  if(!token)return;if(!dirty&&!pendingImages.length){status('Nothing to publish yet — tap text or a photo first.');return;}
-  $('saveBtn').disabled=true;status('Publishing…');
-  try{
-    for(const img of pendingImages){
-      await gh('/contents/'+img.path,{method:'PUT',body:JSON.stringify({message:'Upload photo via visual editor',content:img.content,branch:'main'})});
-    }
-    pendingImages=[];
-    const cur=await gh('/contents/content.json?ref=main');
-    const body=JSON.stringify(content,null,2)+'\n';
-    await gh('/contents/content.json',{method:'PUT',body:JSON.stringify({message:'Edit website via visual editor',content:btoa(unescape(encodeURIComponent(body))),sha:cur.sha,branch:'main'})});
-    dirty=false;$('saveBtn').textContent='Publish changes';status('✓ Published! Live for customers in about a minute.');
-    setTimeout(()=>frame.src=frame.src.split('#')[0]+'#'+(frame.src.split('#')[1]||'home'),4000);
-  }catch(e){status('Publish failed: '+e.message);}
-  $('saveBtn').disabled=false;
-};
+load().then(()=>{if(token)verify();});
 </script></body></html>

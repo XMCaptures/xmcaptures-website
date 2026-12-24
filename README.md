@@ -110,3 +110,13 @@ for prices, packages, galleries, backdrops/templates, availability, and policies
 Note: this is click-to-edit blocks, not free pixel-drag like Wix — that keeps the
 Mockup 4 layout clean and mobile-safe. TinaCMS was not used: its visual editing
 needs a React/framework rebuild that would risk changing the exact look.
+
+## One-page editor: draft preview + Publish (main way to edit)
+Open https://xmcaptures-site.pages.dev/edit — login with GitHub (XMCaptures).
+- Preview shows your **draft**; customers still see the live site.
+- Tap text/photos in the preview, or use tabs: Page, Photos, Prices, Booth
+  (backdrops/templates), Availability, Settings (contact/payment/policies/SEO).
+- Draft autosaves on that device. Badge shows "Draft — not live yet" or "Live".
+- **Publish to live** commits the draft; live in about a minute.
+- **Discard draft** returns to the live version.
+- /admin remains as backup form editor.

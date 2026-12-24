@@ -1659,7 +1659,7 @@ document.getElementById("send-email").addEventListener("click", function(){
 
 <script>
 (function(){
- fetch('/content.json').then(r=>r.json()).then(c=>{
+ (function(){var edit=new URLSearchParams(location.search).get('edit')==='1';if(edit){try{var d=localStorage.getItem('xm_draft_content');if(d)return Promise.resolve(JSON.parse(d));}catch(e){}}return fetch('/content.json').then(r=>r.json());})().then(c=>{
   window.__content=c;
   (function(){try{var s=c.site||{};
     if(s.seoTitle){document.title=s.seoTitle;var og=document.querySelector('meta[property="og:title"]');if(og)og.content=s.seoTitle;var tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=s.seoTitle;}
