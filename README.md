@@ -98,4 +98,15 @@ Upload your real designs in /admin → Website Content:
 3. **📱 Digital Booth Templates — 2x6 strips** and **📱 Digital Booth Templates — 4x6 postcards** — replace samples with your real theme templates.
 4. Add/remove designs with Add/Delete, drag to reorder (first design is pre-selected), set focus/zoom if needed, Publish. Site updates in about a minute.
 
-Samples are labeled "SAMPLE" / "sample — replace in /admin" until you upload yours.
+Samples are labeled "SAMPLE" / "(sample)" until you upload yours.
+
+## Visual editor (free, click-to-edit)
+Open https://xmcaptures-site.pages.dev/edit — login with GitHub (XMCaptures), tap any
+highlighted text or photo on the real site, change it in the pop-up panel, then
+**Publish changes**. Add text boxes with the ＋ button; move/resize/delete them by
+tapping the box. Photo upload + focus/zoom sliders included. Publishing commits to
+GitHub and auto-deploys in about a minute. The form editor at /admin still works
+for prices, packages, galleries, backdrops/templates, availability, and policies.
+Note: this is click-to-edit blocks, not free pixel-drag like Wix — that keeps the
+Mockup 4 layout clean and mobile-safe. TinaCMS was not used: its visual editing
+needs a React/framework rebuild that would risk changing the exact look.

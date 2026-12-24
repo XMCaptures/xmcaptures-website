@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XMCaptures Visual Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#171512;color:#f5efe2}
+header{position:fixed;inset:0 0 auto 0;height:58px;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#211d16;border-bottom:2px solid #c9a227;z-index:10;overflow-x:auto;white-space:nowrap}
+header b{font-size:17px;margin-right:4px}button,select{font:inherit;font-weight:700;border-radius:999px;border:1px solid #c9a227;padding:9px 14px;background:#2c2619;color:#f5efe2;cursor:pointer}
+button.gold{background:#c9a227;color:#171512}button:disabled{opacity:.45}
+#status{font-size:13px;color:#d8c99a;overflow:hidden;text-overflow:ellipsis}
+iframe{position:fixed;inset:58px 0 0 0;width:100%;height:calc(100% - 58px);border:0;background:#fff}
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,94vw);max-height:72vh;overflow:auto;background:#fffdf6;color:#211d16;border:2px solid #c9a227;border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:20;display:none}
+#panel h2{margin:0 36px 4px 0;font-size:20px}#panel p{margin:4px 0 12px;color:#5b5340;font-size:14px}
+#close{position:absolute;right:12px;top:12px;border-radius:50%;width:36px;height:36px;padding:0;background:#eee}
+textarea,input[type=text],select.field{width:100%;font:inherit;padding:12px;border:1.5px solid #d8c99a;border-radius:12px;background:#fff;margin:6px 0 12px}
+label{font-weight:700;font-size:14px;display:block;margin-top:10px}
+input[type=range]{width:100%;accent-color:#c9a227;height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row button{flex:1}
+#loginGate{position:fixed;inset:58px 0 0 0;background:rgba(23,21,18,.88);z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+#loginGate .card{background:#fffdf6;color:#211d16;border-radius:22px;padding:28px;max-width:440px}
+#loginGate h1{margin:0 0 8px;font-size:26px}#loginGate p{color:#5b5340;line-height:1.5}
+</style></head><body>
+<header>
+<b>✏️ Visual Editor</b>
+<button data-page="home">Home</button><button data-page="work">Work</button><button data-page="prices">Prices</button><button data-page="book">Book</button>
+<button id="addBlock">＋ Add text box</button>
+<button id="loginBtn">Login with GitHub</button>
+<button id="saveBtn" class="gold" disabled>Publish changes</button>
+<span id="status">Login, then tap any text or photo.</span>
+</header>
+<iframe id="site" src="/?edit=1#home" title="Your website"></iframe>
+<div id="loginGate"><div class="card"><h1>Edit your website visually</h1><p>Tap text or a photo on your real site, change it, then Publish. Login with your GitHub account <b>XMCaptures</b> — only you can save.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p style="font-size:13px">Free editor. Your old form editor stays at /admin.</p></div></div>
+<section id="panel" aria-live="polite"><button id="close" aria-label="Close">✕</button><div id="panelBody"></div></section>
+<script>
+const REPO='XMCaptures/xmcaptures-website', API='https://api.github.com/repos/'+REPO;
+let token=sessionStorage.getItem('xm_gh_token')||'', content=null, dirty=false, pendingImages=[];
+const $=id=>document.getElementById(id), frame=$('site'), status=t=>$('status').textContent=t;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getPath=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setPath=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>a=a[k]??={});a[ks.at(-1)]=v;};
+async function loadContent(){content=await (await fetch('/content.json?ts='+Date.now())).json();}
+loadContent();
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{frame.src='/?edit=1#'+b.dataset.page;});
+function login(){
+  const w=window.open('/api/auth','xm-auth','width=640,height=760');
+  status('Finish GitHub login in the popup…');
+  const onMsg=e=>{
+    if(e.origin!==location.origin)return;
+    if(e.data==='authorizing:github'){w?.postMessage('authorizing:github',location.origin);return;}
+    if(typeof e.data==='string'&&e.data.startsWith('authorization:github:success:')){
+      token=JSON.parse(e.data.slice('authorization:github:success:'.length)).token;
+      sessionStorage.setItem('xm_gh_token',token);window.removeEventListener('message',onMsg);w?.close();verify();
+    }
+  };
+  window.addEventListener('message',onMsg);
+}
+async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,180));return r.json();}
+async function verify(){
+  try{const u=await (await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+token}})).json();
+    if(u.login!=='XMCaptures'){status('Logged in as '+u.login+' — please use XMCaptures account.');token='';sessionStorage.removeItem('xm_gh_token');return;}
+    $('loginGate').style.display='none';$('loginBtn').textContent='✓ '+u.login;$('saveBtn').disabled=false;
+    status('Tap any text or photo to edit it.');
+  }catch(e){status('Login check failed: '+e.message);}
+}
+$('loginBtn').onclick=login;$('gateLogin').onclick=login;
+if(token)verify();
+function markDirty(msg){dirty=true;$('saveBtn').textContent='Publish changes •';status(msg||'Unsaved changes — tap Publish when ready.');}
+function openPanel(html){$('panelBody').innerHTML=html;$('panel').style.display='block';}
+$('close').onclick=()=>$('panel').style.display='none';
+function preview(d){frame.contentWindow.postMessage({type:'xm-preview',...d},location.origin);}
+window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.data?.type!=='xm-edit')return;
+  if(!token){status('Login first, then tap to edit.');return;}
+  const d=e.data;
+  if(d.kind==='text'){
+    const val=getPath(content,d.path)??d.value;
+    openPanel(`<h2>Edit text</h2><p>Changes show on the site right away. Publish to make them live for customers.</p><textarea id="fText" rows="4">${esc(val)}</textarea><div class="row"><button class="gold" id="fDone">Done</button></div>`);
+    $('fText').oninput=ev=>{setPath(content,d.path,ev.target.value);preview({kind:'text',path:d.path,value:ev.target.value});markDirty();};
+    $('fDone').onclick=()=>$('panel').style.display='none';
+  }
+  if(d.kind==='image'){
+    const [obj,field]=d.path.split('.');const o=content[obj]||{};
+    let fx=o[field+'_focal_x']??50, fy=o[field+'_focal_y']??50, zm=o[field+'_zoom']??100;
+    openPanel(`<h2>Change photo</h2><p>Upload a new photo, or drag the sliders to reframe. Faces: up-down 20–35.</p>
+    <label>New photo</label><input type="file" id="fFile" accept="image/*" style="width:100%">
+    <label>Focus left ↔ right <span id="vx">${fx}</span></label><input type="range" id="fX" min="0" max="100" value="${fx}">
+    <label>Focus up ↕ down <span id="vy">${fy}</span></label><input type="range" id="fY" min="0" max="100" value="${fy}">
+    <label>Zoom <span id="vz">${zm}</span></label><input type="range" id="fZ" min="100" max="200" step="5" value="${zm}">
+    <div class="row"><button class="gold" id="fDone">Done</button></div>`);
+    const upd=()=>{o[field+'_focal_x']=+fx;o[field+'_focal_y']=+fy;o[field+'_zoom']=+zm;$('vx').textContent=fx;$('vy').textContent=fy;$('vz').textContent=zm;preview({kind:'image',path:d.path,focal_x:fx,focal_y:fy,zoom:zm});markDirty();};
+    $('fX').oninput=e=>{fx=e.target.value;upd();};$('fY').oninput=e=>{fy=e.target.value;upd();};$('fZ').oninput=e=>{zm=e.target.value;upd();};
+    $('fFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+      const name='images/upload-'+Date.now()+'-'+f.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-');
+      const buf=new Uint8Array(await f.arrayBuffer());let bin='';buf.forEach(b=>bin+=String.fromCharCode(b));
+      pendingImages.push({path:name,content:btoa(bin)});o[field]='/'+name;
+      preview({kind:'image',path:d.path,src:URL.createObjectURL(f),focal_x:fx,focal_y:fy,zoom:zm});markDirty('New photo ready — Publish to upload it.');};
+    $('fDone').onclick=()=>$('panel').style.display='none';
+  }
+  if(d.kind==='block')editBlock(d.index);
+});
+function editBlock(i){
+  const b=content.custom_blocks[i];if(!b)return;
+  openPanel(`<h2>Edit text box</h2><p>Move it with ↑ ↓, resize with Size, or delete it.</p>
+  <label>Heading</label><input type="text" id="bHead" value="${esc(b.heading||'')}">
+  <label>Text</label><textarea id="bText" rows="3">${esc(b.text||'')}</textarea>
+  <label>Where</label><select id="bPlace" class="field">${['everywhere_top','home_top','home_middle','home_bottom','work_top','work_bottom','prices_top','prices_bottom','book_top','book_bottom'].map(p=>`<option ${p===b.placement?'selected':''} value="${p}">${p.replaceAll('_',' ')}</option>`).join('')}</select>
+  <label>Size</label><select id="bSize" class="field">${['small','medium','large','full'].map(s=>`<option ${s===b.size?'selected':''}>${s}</option>`).join('')}</select>
+  <label>Text size</label><select id="bTs" class="field">${['small','normal','large','huge'].map(s=>`<option ${s===(b.text_size||'normal')?'selected':''}>${s}</option>`).join('')}</select>
+  <div class="row"><button id="bUp">↑ Move up</button><button id="bDown">↓ Move down</button></div>
+  <div class="row"><button id="bDel">Delete box</button><button class="gold" id="bDone">Done</button></div>`);
+  const upd=()=>{b.heading=$('bHead').value;b.text=$('bText').value;b.placement=$('bPlace').value;b.size=$('bSize').value;b.text_size=$('bTs').value;b.enabled=true;markDirty('Text box changed — Publish, then it appears in its new spot.');};
+  ['bHead','bText','bPlace','bSize','bTs'].forEach(id=>$(id).oninput=upd);
+  $('bUp').onclick=()=>{if(i>0){[content.custom_blocks[i-1],content.custom_blocks[i]]=[content.custom_blocks[i],content.custom_blocks[i-1]];markDirty();editBlock(i-1);}};
+  $('bDown').onclick=()=>{if(i<content.custom_blocks.length-1){[content.custom_blocks[i+1],content.custom_blocks[i]]=[content.custom_blocks[i],content.custom_blocks[i+1]];markDirty();editBlock(i+1);}};
+  $('bDel').onclick=()=>{content.custom_blocks.splice(i,1);markDirty('Box deleted — Publish to confirm.');$('panel').style.display='none';};
+  $('bDone').onclick=()=>$('panel').style.display='none';
+}
+$('addBlock').onclick=()=>{
+  if(!token){status('Login first.');return;}
+  content.custom_blocks??=[];
+  content.custom_blocks.push({enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Tap this box after publishing to edit it here, or edit it now.',image:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'});
+  markDirty('New text box added to Home middle — edit it, then Publish.');
+  editBlock(content.custom_blocks.length-1);
+};
+$('saveBtn').onclick=async()=>{
+  if(!token)return;if(!dirty&&!pendingImages.length){status('Nothing to publish yet — tap text or a photo first.');return;}
+  $('saveBtn').disabled=true;status('Publishing…');
+  try{
+    for(const img of pendingImages){
+      await gh('/contents/'+img.path,{method:'PUT',body:JSON.stringify({message:'Upload photo via visual editor',content:img.content,branch:'main'})});
+    }
+    pendingImages=[];
+    const cur=await gh('/contents/content.json?ref=main');
+    const body=JSON.stringify(content,null,2)+'\n';
+    await gh('/contents/content.json',{method:'PUT',body:JSON.stringify({message:'Edit website via visual editor',content:btoa(unescape(encodeURIComponent(body))),sha:cur.sha,branch:'main'})});
+    dirty=false;$('saveBtn').textContent='Publish changes';status('✓ Published! Live for customers in about a minute.');
+    setTimeout(()=>frame.src=frame.src.split('#')[0]+'#'+(frame.src.split('#')[1]||'home'),4000);
+  }catch(e){status('Publish failed: '+e.message);}
+  $('saveBtn').disabled=false;
+};
+</script></body></html>

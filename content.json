@@ -54,7 +54,7 @@
   },
   "offer": {
     "heading": "$100 OFF 2027 Print PhotoBooth",
-    "text": "Print 3 hours $400 (reg. $500) · Print 4 hours $550 (reg. $650). Book by January 15 — $100 deposit locks your date.",
+    "text": "Print 3 hours $400 (reg. $500) · Print 4 hours $550 (reg. $650). Book by January 15 — $200 deposit locks your date.",
     "image": "/images/photo-64f1b6bb.svg",
     "image_focal_x": 50,
     "image_focal_y": 50,
@@ -170,28 +170,28 @@
   ],
   "print_templates_2x6": [
     {
-      "name": "Classic Gold (sample — replace in /admin)",
+      "name": "Classic Gold (sample)",
       "image": "/images/template-print_2x6-classic-gold.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Blush Floral (sample — replace in /admin)",
+      "name": "Blush Floral (sample)",
       "image": "/images/template-print_2x6-blush-floral.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Modern Black (sample — replace in /admin)",
+      "name": "Modern Black (sample)",
       "image": "/images/template-print_2x6-modern-black.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Garden Green (sample — replace in /admin)",
+      "name": "Garden Green (sample)",
       "image": "/images/template-print_2x6-garden-green.svg",
       "focal_x": 50,
       "focal_y": 50,
@@ -200,28 +200,28 @@
   ],
   "digital_templates_2x6": [
     {
-      "name": "Birthday Pop (sample — replace in /admin)",
+      "name": "Birthday Pop (sample)",
       "image": "/images/template-digital_2x6-birthday-pop.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Winter Sparkle (sample — replace in /admin)",
+      "name": "Winter Sparkle (sample)",
       "image": "/images/template-digital_2x6-winter-sparkle.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Retro Film (sample — replace in /admin)",
+      "name": "Retro Film (sample)",
       "image": "/images/template-digital_2x6-retro-film.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Royal Purple (sample — replace in /admin)",
+      "name": "Royal Purple (sample)",
       "image": "/images/template-digital_2x6-royal-purple.svg",
       "focal_x": 50,
       "focal_y": 50,
@@ -230,28 +230,28 @@
   ],
   "digital_templates_4x6": [
     {
-      "name": "Classic Gold (sample — replace in /admin)",
+      "name": "Classic Gold (sample)",
       "image": "/images/template-digital_4x6-classic-gold.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Blush Floral (sample — replace in /admin)",
+      "name": "Blush Floral (sample)",
       "image": "/images/template-digital_4x6-blush-floral.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Modern Black (sample — replace in /admin)",
+      "name": "Modern Black (sample)",
       "image": "/images/template-digital_4x6-modern-black.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100
     },
     {
-      "name": "Garden Green (sample — replace in /admin)",
+      "name": "Garden Green (sample)",
       "image": "/images/template-digital_4x6-garden-green.svg",
       "focal_x": 50,
       "focal_y": 50,
@@ -261,7 +261,7 @@
   "faq": [
     {
       "q": "How do I book?",
-      "a": "Pick Photography or PhotoBooth, choose a package, date and time, and send your request. Please book at least 7 days ahead (advance notice setting in /admin). A request alone does not reserve your date — your date is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
+      "a": "Pick Photography or PhotoBooth, choose a package, date and time, and send your request. Please book at least 7 days ahead. A request alone does not reserve your date — your date is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
     },
     {
       "q": "Is there a deposit?",
@@ -521,5 +521,25 @@
     "setupPolicy": "PhotoBooth needs about 8×8 ft flat indoor or covered outdoor space, one standard power outlet within 25 ft, and load-in access 60–90 minutes before start. Attendant, setup, and takedown are included.",
     "imageUsePolicy": "We only post client images with permission — opt-in in your agreement, blank means no. You receive personal-use rights to delivered images; commercial use needs written permission.",
     "paymentPolicy": "We accept Pixieset booking payments and, when enabled, Stripe/Square payment links or invoices. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice."
+  },
+  "visual": {
+    "heroTitle": "We take your photos.\nYou keep the memories.",
+    "heroText": "Hi! We are Sor (Xob) & Mai Lee. Pick what you need below — prices are shown up front, and booking takes about one minute.",
+    "photoCardText": "Portraits for you, your family, graduation, or your big event. We take the photos, you get beautiful edited pictures.",
+    "boothCardText": "A fun booth for weddings and parties. Guests pose, laugh, and get photos sent to their phone — or printed on the spot.",
+    "offerBig": "$100 OFF Print Booth",
+    "stepsHeading": "Booking is 3 simple steps",
+    "workTeaserHeading": "See what your photos could look like",
+    "reviewsHeading": "What people say about us",
+    "aboutHeading": "Hi, we are Sor (Xob) & Mai Lee",
+    "aboutText1": "XMCaptures is our family business here in Saint Paul, Minnesota. Sor's Hmong name is Xob — that is where the “XM” comes from: Xob & Mai Lee.",
+    "aboutText2": "We help families and couples keep their best moments — beautiful portraits, and a PhotoBooth that gets every guest laughing. Whether it is your wedding day, a family portrait, or a birthday party, we treat every booking with care.",
+    "visitHeading": "Come see us in person",
+    "workHeading": "See our work",
+    "pricesHeading": "Every price, right up front",
+    "photoPkgsHeading": "Photo packages",
+    "boothHeading": "The booth your guests will love",
+    "bookHeading": "Book in 4 easy taps",
+    "bookText": "Answer 4 quick questions and send your request. A request alone does not reserve your date — your deposit locks it in. First paid deposit gets the date."
   }
 }
