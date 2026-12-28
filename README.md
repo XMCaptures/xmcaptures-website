@@ -155,3 +155,13 @@ Core sections (hero, steps, reviews, about, visit, FAQ…) have
 **🙈 Hide section** in the preview and Show/Hide toggles in the Page tab —
 hidden, never deleted. Deletes/hides are draft-only until **Publish to live**;
 **↩ Undo** or **Discard draft** brings things back.
+
+
+## Add more Work example photos (2026-12-28)
+In /edit, open the **Work** preview and tap **Photography** or **PhotoBooth**
+to switch category — each shows its full example grid plus a dashed
+**＋ Add [category] photos** card at the end. Tapping that card opens the
+**Photos** tab at **Photography examples** / **PhotoBooth examples**.
+Tap **📷 Add many photos** to upload several at once (or ＋ Add one photo),
+check captions/focus, then **Publish to live**. There is no photo limit;
+clients see every photo in the grid and can tap one to view it bigger.

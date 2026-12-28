@@ -639,11 +639,11 @@ img[data-focal]{object-fit:cover}
       <div class="filter-row" role="tablist" aria-label="Choose gallery">
         <button class="filter-btn active" data-filter-btn="photography">
           <img loading="lazy" decoding="async" data-focal="hero.photographyImage" data-image-label="Home › Photography choice card + Work › Photography filter button (same photo, both places)" src="/images/photo-9dc77eb4.svg" alt="">
-          <span><b>📷 Photography</b><small>Families, graduation, weddings</small></span>
+          <span><b>📷 Photography</b><small>Families, graduation, weddings · <span data-gallery-count="photography">12 examples</span></small></span>
         </button>
         <button class="filter-btn" data-filter-btn="photobooth">
           <img loading="lazy" decoding="async" data-focal="hero.photoboothImage" data-image-label="Home › PhotoBooth choice card + Work › PhotoBooth filter button (same photo, both places)" src="/images/photo-3a579833.svg" alt="">
-          <span><b>🎉 PhotoBooth</b><small>Guests laughing, strips &amp; backdrops</small></span>
+          <span><b>🎉 PhotoBooth</b><small>Guests laughing, strips &amp; backdrops · <span data-gallery-count="photobooth">12 examples</span></small></span>
         </button>
       </div>
       <div class="gallery" id="gallery"></div>
@@ -1276,6 +1276,12 @@ function applyFocal(img,o){ if(!img)return; var f=focalVals(o);
 function renderGallery(){
   var box = document.getElementById("gallery");
   box.innerHTML = "";
+  ["photography","photobooth"].forEach(function(key){
+    document.querySelectorAll('[data-gallery-count="'+key+'"]').forEach(function(el){
+      var n=(GALLERY[key]||[]).length;
+      el.textContent=n+(n===1?" example":" examples");
+    });
+  });
   GALLERY[state.filter].forEach(function(item, i){
     var b = document.createElement("button");
     b.className = "gitem";
@@ -1288,6 +1294,19 @@ function renderGallery(){
     b.addEventListener("click", function(){ openLightbox(i); });
     box.appendChild(b);
   });
+  if(new URLSearchParams(location.search).get("edit")==="1"){
+    var add=document.createElement("button");
+    add.type="button";
+    add.className="gitem xm-add-photo";
+    add.dataset.xmUi="1";
+    add.dataset.xmAction="gallery-add";
+    add.dataset.gallery=state.filter==="photography"?"galleryPhotography":"galleryPhotobooth";
+    var cat=state.filter==="photography"?"Photography":"PhotoBooth";
+    var count=GALLERY[state.filter].length;
+    add.setAttribute("aria-label","Add more "+cat+" example photos");
+    add.innerHTML="<span class='xm-add-photo-plus'>＋</span><span class='xm-add-photo-title'>Add "+cat+" photos</span><span class='xm-add-photo-sub'>Tap to add more examples<br>Now showing "+count+(count===1?" photo":" photos")+"</span>";
+    box.appendChild(add);
+  }
 }
 function setFilter(f){
   state.filter = f;
@@ -1300,6 +1319,7 @@ document.querySelectorAll("[data-filter-btn]").forEach(function(b){
   b.addEventListener("click", function(){ setFilter(b.getAttribute("data-filter-btn")); });
 });
 function openLightbox(i){
+  if(!GALLERY[state.filter].length) return;
   state.lbIndex = i;
   updateLightbox();
   document.getElementById("lightbox").classList.add("open");
@@ -1313,6 +1333,7 @@ function closeLightbox(){
 }
 function updateLightbox(){
   var items = GALLERY[state.filter];
+  if(!items.length) return;
   state.lbIndex = (state.lbIndex + items.length) % items.length;
   var item = items[state.lbIndex];
   var img = document.getElementById("lb-img");
@@ -1862,7 +1883,12 @@ document.getElementById("send-email").addEventListener("click", function(){
     +'.xm-tools button.xm-del{background:#8f1d1d;border-color:#ffb3b3}'
     +'.cblock,[data-section]{position:relative}.xm-ghost{opacity:.45;outline:3px dashed #999!important}'
     +'.xm-hidden-bar{margin:14px auto;max-width:1100px;padding:16px;border:3px dashed #999;border-radius:16px;background:#eee;color:#333;font-weight:800;text-align:center}'
-    +'.xm-hidden-bar button{margin-left:10px;border:2px solid #c9a227;background:#c9a227;color:#171512;border-radius:999px;padding:9px 14px;font:inherit;font-weight:900;cursor:pointer}';
+    +'.xm-hidden-bar button{margin-left:10px;border:2px solid #c9a227;background:#c9a227;color:#171512;border-radius:999px;padding:9px 14px;font:inherit;font-weight:900;cursor:pointer}'
+    +'.xm-add-photo{min-height:300px;border:3px dashed #c9a227!important;background:#fff8df!important;color:#5b4300!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}'
+    +'.xm-add-photo-plus{font-size:64px;line-height:1;font-weight:900;color:#b98a2f}'
+    +'.xm-add-photo-title{font-size:24px;font-weight:900}'
+    +'.xm-add-photo-sub{font-size:16px;font-weight:700;line-height:1.45;color:#7a641f}'
+    +'@media(max-width:820px){.xm-add-photo{min-height:230px}}';
     document.head.appendChild(st);
     const PL={home_top:'Home top',home_middle:'Home middle',home_bottom:'Home bottom',work_top:'Work top',work_bottom:'Work bottom',prices_top:'Prices top',prices_bottom:'Prices bottom',book_top:'Book top',book_bottom:'Book bottom',everywhere_top:'Every page top'};
     document.querySelectorAll('[data-custom-placement]').forEach(z=>{
@@ -1898,7 +1924,8 @@ document.getElementById("send-email").addEventListener("click", function(){
     document.addEventListener('click',e=>{
       const act=e.target.closest('[data-xm-action]');
       if(act){e.preventDefault();e.stopPropagation();
-        parent.postMessage({type:'xm-edit',kind:'boxAction',action:act.dataset.xmAction,index:act.dataset.index!=null?+act.dataset.index:null,placement:act.dataset.placement||'',section:act.dataset.sectionKey||''},location.origin);return;}
+        parent.postMessage({type:'xm-edit',kind:'boxAction',action:act.dataset.xmAction,index:act.dataset.index!=null?+act.dataset.index:null,placement:act.dataset.placement||'',section:act.dataset.sectionKey||'',gallery:act.dataset.gallery||''},location.origin);return;}
+      if(e.target.closest('[data-filter-btn]'))return; // category buttons must switch galleries in draft preview
       const block=e.target.closest('.cblock');
       const ph=e.target.closest('[data-placeholder-key]');
       const img=e.target.closest('img[data-focal]');

@@ -23,7 +23,7 @@ input[type=range]{width:100%;accent-color:#c9a227;height:30px}input[type=file]{w
 iframe{flex:1;border:0;background:#fff;min-width:0}
 #gate{position:fixed;inset:0;background:rgba(23,21,18,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
 #gate .card{max-width:460px;padding:28px}#gate h1{margin:0 0 8px}
-.small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}
+.small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}.row .filebtn{flex:1}.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#c9a227;color:#171512;cursor:pointer;margin:0}.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.gallery-add-note{background:#fff8df;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0}.gallery-add-note b{font-size:17px}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}iframe{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
 <header><b>✏️ XMCaptures Editor</b><span id="badge">● Live</span>
@@ -128,7 +128,9 @@ function focal(prefix){ // prefix ends before focal_x or _focal_x handled by cal
 const ADD_LABEL={'custom_blocks':'＋ Add another box','reviews':'＋ Add customer review','galleryPhotography':'＋ Add Photography photo','galleryPhotobooth':'＋ Add PhotoBooth photo','photographyPackages':'＋ Add Photography package','photoboothPackages':'＋ Add PhotoBooth package','backdrops':'＋ Add backdrop','print_templates_2x6':'＋ Add Print 2x6 template','digital_templates_2x6':'＋ Add Digital 2x6 template','digital_templates_4x6':'＋ Add Digital 4x6 template','homeFaq':'＋ Add Home question','bookFaq':'＋ Add Book question','availability.blocked_slots':'＋ Add blocked time','availability.blocked_dates':'＋ Add blocked day'};
 function listEditor(title,path,fields,newItem){
  const list=getP(draft,path)||[];
- let h=`<h3>${title} (${list.length})</h3><div class="row"><button class="gold" data-add="${path}">${ADD_LABEL[path]||'＋ Add'}</button></div>`;
+ const isGallery=path==='galleryPhotography'||path==='galleryPhotobooth';
+ const multi=isGallery?`<label class="filebtn">📷 Add many photos<input type="file" accept="image/*" multiple data-multi-upload="${path}"></label>`:'';
+ let h=`<h3 id="list-${path}">${title} (${list.length})</h3>${isGallery?`<p><b>These are the example photos clients see in Work.</b> Add as many as you want — there is no limit. Use <b>📷 Add many photos</b> to pick several at once.</p>`:''}<div class="row"><button class="gold" data-add="${path}">${ADD_LABEL[path]||'＋ Add'}</button>${multi}</div>`;
  if(!list.length)h+=`<div class="card"><b>Nothing here yet.</b><p>Tap ${ADD_LABEL[path]||'＋ Add'} above to add the first one.</p></div>`;
  list.forEach((item,i)=>{
   const where=listWhere(path,i,item);
@@ -140,7 +142,7 @@ function listEditor(title,path,fields,newItem){
   if(item.focal_x!==undefined)h+=`<label>Focus left-right — ${esc(where)}: ${item.focal_x}</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_x" data-type="number" value="${item.focal_x}"><label>Focus up-down ${item.focal_y} (faces 20–35)</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_y" data-type="number" value="${item.focal_y}"><label>Zoom ${item.zoom}</label><input type="range" min="100" max="200" step="5" data-bind="${path}.${i}.zoom" data-type="number" value="${item.zoom}">`;
   h+=`<div class="row"><button data-move="${path}|${i}|-1">↑ Move up</button><button data-move="${path}|${i}|1">↓ Move down</button><button data-dup="${path}|${i}">⧉ Duplicate</button><button class="del" data-del="${path}|${i}">🗑 Delete this</button></div></div>`;
  });
- h+=`<div class="row"><button class="gold" data-add="${path}">${ADD_LABEL[path]||'＋ Add'}</button></div>`;
+ h+=`<div class="row"><button class="gold" data-add="${path}">${ADD_LABEL[path]||'＋ Add'}</button>${multi}</div>`;
  return h;
 }
 const NEW={
@@ -198,8 +200,11 @@ function render(){
   <p class="small">Every card has Move up/down, Duplicate and 🗑 Delete this. Tap ＋ Add customer review for a new one. Draft until Publish; ↩ Undo brings back a delete.</p>`;
  }
  if(tab==='photos'){
-  p.innerHTML=`<h2>Photos & galleries</h2><p>Replace photos, captions and focus. Preview updates as draft.</p>
-  <p>Every photo below says exactly where it shows. Uploading replaces that spot only (shared photos say both places).</p>
+  p.innerHTML=`<h2>Photos & Work examples</h2>
+  <div class="gallery-add-note"><b>＋ Add more Work examples here</b><p>Photography and PhotoBooth each have their own gallery below. Tap <b>📷 Add many photos</b> in that category, pick several photos, then Publish to live. Clients will see the whole grid and can tap any photo bigger.</p></div>
+  ${listEditor('Photography examples','galleryPhotography',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
+  ${listEditor('PhotoBooth examples','galleryPhotobooth',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
+  <h3>Main site photos</h3><p>Every photo below says exactly where it shows. Uploading replaces that spot only (shared photos say both places).</p>
   ${imgField('Home top hero photo','hero.image')}${focalFields('hero','image',IMAGE_WHERE['hero.image'])}
   ${imgField('Photography choice card photo','hero.photographyImage')}${focalFields('hero','photographyImage',IMAGE_WHERE['hero.photographyImage'])}
   ${imgField('PhotoBooth choice card photo','hero.photoboothImage')}${focalFields('hero','photoboothImage',IMAGE_WHERE['hero.photoboothImage'])}
@@ -211,8 +216,7 @@ function render(){
   ${imgField('Book side photo (PhotoBooth)','book.sideBoothImage')}${focalFields('book','sideBoothImage',IMAGE_WHERE['book.sideBoothImage'])}
   <p class="small">Tip: any other photo on the site (steps, work teaser, visit cards, logo…) — just tap it in the preview to replace it and set focus/zoom.</p>
   <p class="small">⭐ Customer review photos/words live in the <b>Happy Customers</b> tab above.</p>
-  ${listEditor('Work — Photography','galleryPhotography',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
-  ${listEditor('Work — PhotoBooth','galleryPhotobooth',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}`;
+  `;
  }
  if(tab==='prices'){
   p.innerHTML=`<h2>Prices & packages</h2><p>Change names, prices and details. Draft preview shows Prices page.</p>
@@ -261,7 +265,25 @@ function bindPanel(){
   const f=el.files[0];if(!f)return;status('Preparing photo…');
   const data=await compress(f);setP(draft,el.dataset.upload,data);resetZoomFor(el.dataset.upload);saveDraft(true);render();status('Photo added to draft for: '+imageWhere(el.dataset.upload)+'. Publish to upload it.');
  });
- document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);list.push(clone(NEW[path]||{}));saveDraft(true);render();status('✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');},80);});
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);list.push(clone(NEW[path]||{}));saveDraft(true);render();status(path.startsWith('gallery')?'✓ New example spot added — tap its Photo upload to choose the picture, then Publish.':'✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');if(path.startsWith('gallery'))card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);});
+ document.querySelectorAll('[data-multi-upload]').forEach(el=>el.onchange=async()=>{
+  const path=el.dataset.multiUpload,files=[...el.files];if(!files.length)return;
+  const cat=path==='galleryPhotography'?'Photography':'PhotoBooth';
+  snapshot();const list=getP(draft,path);const first=list.length;let added=0;
+  status('Preparing '+files.length+' '+cat+' photo'+(files.length===1?'':'s')+'…');
+  for(const f of files){
+   try{
+    const data=await compress(f);
+    const base=f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
+    const caption=base&&!/^(img|image|photo|dsc|pxl|screenshot)[ ]?\d*$/i.test(base)?base[0].toUpperCase()+base.slice(1):cat+' example '+(list.length+1);
+    list.push({image:data,caption,alt:caption,focal_x:50,focal_y:50,zoom:100});added++;
+   }catch(e){}
+  }
+  if(!added){undoStack.pop();$('undoBtn').disabled=!undoStack.length;status('Those photos could not be read. Try JPG or PNG photos.');return;}
+  saveDraft(true);render();
+  status('✓ Added '+added+' '+cat+' example photo'+(added===1?'':'s')+' to draft — now '+list.length+' total. Check captions/focus, then Publish to live.');
+  setTimeout(()=>{const card=$('card-'+path+'-'+first);card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');},80);
+ });
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.del.split('|');deleteItem(path,+i);});
  document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.dup.split('|');snapshot();const list=getP(draft,path);list.splice(+i+1,0,clone(list[+i]));saveDraft(true);render();status('⧉ Duplicated in draft. Publish when ready.');});
  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const[path,i,d]=b.dataset.move.split('|');const list=getP(draft,path),j=+i+(+d);if(j<0||j>=list.length)return;snapshot();[list[i],list[j]]=[list[j],list[i]];saveDraft(true);render();});
@@ -302,6 +324,19 @@ window.addEventListener('message',e=>{
  if(!token){status('Login first.');return;}
  if(e.data.kind==='boxAction'){
   const a=e.data.action,i=e.data.index;
+  if(a==='gallery-add'){
+   const path=e.data.gallery==='galleryPhotobooth'?'galleryPhotobooth':'galleryPhotography';
+   const cat=path==='galleryPhotography'?'Photography':'PhotoBooth';
+   tab='photos';renderTabs();render();
+   status('Add '+cat+' examples here — tap 📷 Add many photos, pick several, then Publish to live.');
+   setTimeout(()=>{
+    const head=$('list-'+path);head?.scrollIntoView({behavior:'smooth',block:'start'});head?.classList.add('changed');
+    const input=document.querySelector('[data-multi-upload="'+path+'"]');
+    input?.closest('.filebtn')?.classList.add('changed');
+    try{input?.click();}catch(err){}
+   },80);
+   return;
+  }
   if(a==='add'){addPlacement=e.data.placement||addPlacement;tab='page';renderTabs();render();status('Pick a box type, then tap ＋ Add box — it will go to '+(PLACEMENT_NAMES[addPlacement]||addPlacement)+'.');window.scrollTo(0,0);return;}
   if(a==='section-hide'||a==='section-show'){snapshot();draft.sections=draft.sections||{};draft.sections[e.data.section]=a==='section-show';tab='page';renderTabs();saveDraft(true);render();status((a==='section-show'?'👁 Section shown in draft.':'🙈 Section hidden in draft — turn it back on in Page tab.')+' Publish to make it live.');return;}
   const list=draft.custom_blocks||[];const b=list[i];if(!b)return;
