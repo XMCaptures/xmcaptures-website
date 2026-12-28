@@ -38,23 +38,22 @@
     "external_booking_button_text": "Book on our live calendar"
   },
   "hero": {
-    "image": "/images/upload-1798496866597-7rx4y.jpg",
+    "image": "/images/upload-1798496960660-v0rlj.jpg",
     "heading": "XMCaptures — Photography & PhotoBooth in Saint Paul",
     "text": "Simple prices. Beautiful photos. Easy booking.",
     "photographyFrom": "Photography from $100",
     "photoboothFrom": "PhotoBooth from $200",
     "photographyImage": "/images/photo-9dc77eb4.svg",
     "photoboothImage": "/images/photo-3a579833.svg",
-    "image_focal_x": 21,
+    "image_focal_x": 31,
     "image_focal_y": 50,
-    "image_zoom": 120,
+    "image_zoom": 100,
     "photographyImage_focal_x": 50,
-    "photographyImage_focal_y": 39,
+    "photographyImage_focal_y": 50,
     "photographyImage_zoom": 100,
     "photoboothImage_focal_x": 50,
     "photoboothImage_focal_y": 50,
-    "photoboothImage_zoom": 100,
-    "image_alt": ""
+    "photoboothImage_zoom": 100
   },
   "offer": {
     "heading": "$100 OFF 2027 Print PhotoBooth",
@@ -88,7 +87,14 @@
       "image": "/images/photo-a56e541c.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "Quick & simple — great for a small family or a headshot.",
+      "detail": "20 min · 1 outfit · up to 5 people · 10 edited photos",
+      "includesText": "20 minutes of photos\n1 outfit\n1 backdrop\nUp to 5 people\n10 edited digital photos\nOnline gallery",
+      "tag": "",
+      "was": "",
+      "alt": "A studio portrait session with professional lighting",
+      "pop": false
     },
     {
       "name": "Special Package",
@@ -97,16 +103,30 @@
       "image": "/images/photo-dd4cba0b.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "More time, more looks — great for graduation & couples.",
+      "detail": "1 hour · 2 outfits · 20 edited photos",
+      "includesText": "1 hour of photos\n2 outfits\nMore backdrops to choose from\n20 edited digital photos\nOnline gallery",
+      "tag": "MOST POPULAR",
+      "was": "",
+      "alt": "A graduate smiling in cap and gown",
+      "pop": true
     },
     {
       "name": "Big Family Package",
       "price": "$500",
       "details": "Large / extended family session · more edited images · online gallery",
-      "image": "/images/upload-1798496868369-nsfnr.jpg",
+      "image": "/images/photo-a3b8fce6.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "For large and extended families — bring everybody!",
+      "detail": "Large / extended family · more edited photos",
+      "includesText": "Room for the whole family\nGroup photos + smaller groups\nMore edited digital photos\nOnline gallery",
+      "tag": "",
+      "was": "",
+      "alt": "A large extended family group portrait outdoors",
+      "pop": false
     },
     {
       "name": "Event Package",
@@ -115,7 +135,14 @@
       "image": "/images/photo-86f1a71d.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "Weddings, birthdays, and big celebrations.",
+      "detail": "Multi-hour event coverage · large gallery",
+      "includesText": "Multi-hour event coverage\nWe capture the whole day\nLarge edited photo gallery\nOnline gallery to share",
+      "tag": "",
+      "was": "",
+      "alt": "Guests celebrating on a wedding dance floor",
+      "pop": false
     }
   ],
   "photoboothPackages": [
@@ -368,23 +395,23 @@
   ],
   "galleryPhotography": [
     {
-      "image": "/images/upload-1798496870201-mqrcb.jpg",
+      "image": "/images/photo-9dc77eb4.svg",
       "caption": "Family portrait",
-      "focal_x": 49,
+      "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
       "alt": "Family portrait"
     },
     {
-      "image": "/images/upload-1798496872471-9uf96.jpg",
+      "image": "/images/photo-7c2e64ee.svg",
       "caption": "Graduation",
       "focal_x": 50,
-      "focal_y": 67,
+      "focal_y": 50,
       "zoom": 100,
       "alt": "Graduation"
     },
     {
-      "image": "/images/upload-1798496874062-6c12t.jpg",
+      "image": "/images/photo-a3b8fce6.svg",
       "caption": "Big family",
       "focal_x": 50,
       "focal_y": 50,
@@ -590,7 +617,7 @@
       "text": "Write anything here. Move me up or down in the list, change my size, or delete me.",
       "image": "/images/photo-84f78767.svg",
       "focal_x": 50,
-      "focal_y": 48,
+      "focal_y": 50,
       "zoom": 100,
       "button_text": "Book now",
       "button_link": "#book",
@@ -643,14 +670,7 @@
     "reviewsSub": "What customers say about us."
   },
   "texts": {},
-  "images": {
-    "i013_focal_x": 50,
-    "i013_focal_y": 50,
-    "i013_zoom": 100,
-    "i001_focal_x": 50,
-    "i001_focal_y": 50,
-    "i001_zoom": 100
-  },
+  "images": {},
   "placeholders": {},
   "labels": {
     "photographyName": "Photography",
