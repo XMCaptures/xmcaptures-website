@@ -142,3 +142,16 @@ it. Shared photos say both places (choice cards = Work filter buttons, package
 photos = Prices row + Book pick, backdrops = Prices grid + Book picker).
 The $100-off 2027 Print Booth offer section was removed; regular prices are
 Print 2/3/4 hrs $350/$500/$650, Digital $200/$350/$500.
+
+## Add / delete boxes and hide sections (2026-12-28)
+In /edit Page tab: **＋ Add a box** (Text, Photo + text, Photo only, Button,
+Empty space, Line), pick where it goes, tap **＋ Add box**. Or tap
+**＋ Add box here** in the draft preview at any spot. Every added box in the
+preview has **Edit / Hide-Show / Duplicate / ↑ ↓ / Resize / 🗑 Delete box**
+buttons on it. Every list (reviews, galleries, packages, backdrops, templates,
+FAQ, blocked dates) has a labeled **＋ Add…** button at top and bottom, and
+each card has Move up/down, Duplicate, and **🗑 Delete this** (asks first).
+Core sections (hero, steps, reviews, about, visit, FAQ…) have
+**🙈 Hide section** in the preview and Show/Hide toggles in the Page tab —
+hidden, never deleted. Deletes/hides are draft-only until **Publish to live**;
+**↩ Undo** or **Discard draft** brings things back.

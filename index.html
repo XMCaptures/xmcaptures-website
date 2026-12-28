@@ -398,7 +398,7 @@ img[data-focal]{object-fit:cover}
 <!-- ============ HOME ============ -->
 <div class="view active" id="view-home">
 <div class="custom-zone wrap" id="custom-home_top" data-custom-placement="home_top"></div>
-  <section class="hero">
+  <section class="hero" data-section="hero" data-section-label="Home › Top hero">
     <div class="hero-grid">
       <div class="hero-copy">
         <h1 data-edit="visual.heroTitle">We take your photos.<br><span>You keep the memories.</span></h1>
@@ -420,7 +420,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
-  <div class="wrap">
+  <div class="wrap" data-section="choices" data-section-label="Home › Photography / PhotoBooth choice cards">
     <div class="choices">
       <div class="choice">
         <span class="cimg"><img loading="lazy" decoding="async" data-focal="hero.photographyImage" data-image-label="Home › Photography choice card + Work › Photography filter button (same photo, both places)" src="/images/photo-9dc77eb4.svg" alt="A family smiling together for a portrait"></span>
@@ -450,7 +450,7 @@ img[data-focal]{object-fit:cover}
   </div>
 
 
-  <section style="padding-top:0">
+  <section style="padding-top:0" data-section="steps" data-section-label="Home › Booking 3 steps">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Easy booking</p>
@@ -473,7 +473,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section style="padding-top:0" data-section="workTeaser" data-section-label="Home › See what your photos could look like">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Our work</p>
@@ -492,7 +492,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section style="padding-top:0" data-section="reviews" data-section-label="Home › Happy Customers reviews">
     <div class="wrap">
       <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
         <p class="eyebrow" data-edit="visual.reviewsEyebrow">Happy customers</p>
@@ -529,7 +529,7 @@ img[data-focal]{object-fit:cover}
   </section>
 
 <div class="custom-zone wrap" id="custom-home_middle" data-custom-placement="home_middle"></div>
-  <section id="about" style="background:var(--sand)">
+  <section id="about" data-section="about" data-section-label="Home › About us" style="background:var(--sand)">
     <div class="wrap">
       <div class="split">
         <div class="imgbox">
@@ -548,7 +548,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
-  <section id="visit">
+  <section id="visit" data-section="visit" data-section-label="Home › Visit us">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Visit us</p>
@@ -590,7 +590,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section style="padding-top:0" data-section="homeFaq" data-section-label="Home › Questions / FAQ">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Good questions</p>
@@ -650,7 +650,7 @@ img[data-focal]{object-fit:cover}
       <p class="alt-book" style="margin-top:22px">Like a look? Tap Book and tell us your date.</p>
     </div>
   </section>
-  <section style="padding-top:0">
+  <section style="padding-top:0" data-section="workCta" data-section-label="Work › Your event could look like this">
     <div class="wrap">
       <div class="split flip">
         <div class="imgbox"><img loading="lazy" decoding="async" src="/images/photo-84f78767.svg" alt="Guests laughing together in the photo booth"></div>
@@ -672,7 +672,7 @@ img[data-focal]{object-fit:cover}
 <!-- ============ PRICES ============ -->
 <div class="view" id="view-prices">
 <div class="custom-zone wrap" id="custom-prices_top" data-custom-placement="prices_top"></div>
-  <section style="padding-bottom:10px">
+  <section style="padding-bottom:10px" data-section="pricesIntro" data-section-label="Prices › Top intro">
     <div class="wrap">
       <div class="split">
         <div class="imgbox"><img loading="lazy" decoding="async" src="/images/photo-e92edd67.svg" alt="Printed photos spread out on a table"></div>
@@ -734,7 +734,7 @@ img[data-focal]{object-fit:cover}
       <div class="pkg-list" id="booth-pkgs"></div>
       <div class="pay-box" data-pay-service="photobooth"></div>
 
-      <div style="margin-top:40px">
+      <div style="margin-top:40px" data-section="backdrops" data-section-label="Prices › Backdrop pictures">
         <div class="sec-head" style="margin-bottom:20px">
           <h2 style="font-size:clamp(26px,4vw,36px)">Pick your backdrop — all included free</h2>
           <p>Every booth package includes one backdrop. This is what each one looks like:</p>
@@ -874,7 +874,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
-  <section id="faq">
+  <section id="faq" data-section="bookFaq" data-section-label="Book › Questions / FAQ">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Good questions</p>
@@ -924,7 +924,7 @@ img[data-focal]{object-fit:cover}
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section style="padding-top:0" data-section="contact" data-section-label="Book › Talk to us / contact form">
     <div class="wrap">
       <div class="split flip">
         <div class="imgbox"><img loading="lazy" decoding="async" src="/images/photo-7ddd48e0.svg" alt="Smiling while sending a message on a phone"></div>
@@ -1744,12 +1744,13 @@ document.getElementById("send-email").addEventListener("click", function(){
     const safeImg=v=>{v=String(v||"").trim(); return /^(\/images\/|https?:\/\/)/i.test(v)?v:"";};
     const pick=(v,list,d)=>list.includes(v)?v:d;
     document.querySelectorAll("[data-custom-placement]").forEach(z=>z.innerHTML="");
+    const editMode=new URLSearchParams(location.search).get('edit')==='1';
     (Array.isArray(c.custom_blocks)?c.custom_blocks:[]).forEach((b,bi)=>{
-      if(!b||b.enabled===false)return;
+      if(!b||(b.enabled===false&&!editMode))return;
       const zone=document.getElementById("custom-"+b.placement); if(!zone)return;
       const type=pick(b.type,["text","image_text","image","button","spacer","divider"],"text");
       const el=document.createElement(type==="spacer"||type==="divider"?"div":"section");
-      el.dataset.blockIndex=bi; el.className="cblock type-"+type+" size-"+pick(b.size,["small","medium","large","full"],"medium")+" align-"+pick(b.align,["left","center","right"],"left")+" bg-"+pick(b.background,["none","dark","gold","light"],"light")+" ts-"+pick(b.text_size,["small","normal","large","huge"],"normal");
+      el.dataset.blockIndex=bi; if(b.enabled===false)el.dataset.blockDisabled="1"; el.className="cblock"+(b.enabled===false?" xm-ghost":"")+" type-"+type+" size-"+pick(b.size,["small","medium","large","full"],"medium")+" align-"+pick(b.align,["left","center","right"],"left")+" bg-"+pick(b.background,["none","dark","gold","light"],"light")+" ts-"+pick(b.text_size,["small","normal","large","huge"],"normal");
       if(type==="spacer"){el.style.height=({small:24,medium:48,large:80,full:120}[b.size]||48)+"px";zone.appendChild(el);return;}
       if(type==="divider"){el.innerHTML="<hr>";zone.appendChild(el);return;}
       const f=focalOf(b);
@@ -1804,6 +1805,8 @@ document.getElementById("send-email").addEventListener("click", function(){
     if(window.refreshAvailability) refreshAvailability();
   })();
 
+  // Core sections can be hidden/shown from /edit Page tab (never deleted).
+  (function applySections(){const s=c.sections||{};document.querySelectorAll("[data-section]").forEach(el=>{if(s[el.dataset.section]===false)el.style.display="none";});})();
   // Every remaining static text/photo/placeholder is click-editable in /edit.
   // Deterministic index keys (texts.t001 / images.i001 / placeholders.p001);
   // dynamic list areas are excluded so adding gallery/FAQ items never shifts keys.
@@ -1852,8 +1855,50 @@ document.getElementById("send-email").addEventListener("click", function(){
   };
   (function applyVisual(){document.querySelectorAll('[data-edit]').forEach(el=>{const v=getPath(el.dataset.edit);if(v!=null&&String(v).trim()!=='')setText(el,el.dataset.edit,v);});})();
   if(new URLSearchParams(location.search).get('edit')==='1'){
-    const st=document.createElement('style');st.textContent='[data-edit],img[data-focal],.cblock,.review{cursor:pointer!important;outline:2px dashed rgba(201,162,39,.0);outline-offset:3px;transition:outline-color .15s}[data-edit]:hover,img[data-focal]:hover,.cblock:hover,.review:hover{outline-color:#c9a227}';document.head.appendChild(st);
+    const st=document.createElement('style');st.textContent='[data-edit],img[data-focal],.cblock,.review{cursor:pointer!important;outline:2px dashed rgba(201,162,39,.0);outline-offset:3px;transition:outline-color .15s}[data-edit]:hover,img[data-focal]:hover,.cblock:hover,.review:hover{outline-color:#c9a227}'
+    +'.xm-add{display:block;width:100%;margin:14px 0;padding:16px;border:3px dashed #c9a227;border-radius:16px;background:#fff8df;color:#5b4300;font:inherit;font-size:18px;font-weight:900;cursor:pointer}'
+    +'.xm-tools{position:absolute;top:8px;right:8px;z-index:60;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:96%}'
+    +'.xm-tools button{border:2px solid #c9a227;background:#171512;color:#fff;border-radius:999px;padding:8px 11px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}'
+    +'.xm-tools button.xm-del{background:#8f1d1d;border-color:#ffb3b3}'
+    +'.cblock,[data-section]{position:relative}.xm-ghost{opacity:.45;outline:3px dashed #999!important}'
+    +'.xm-hidden-bar{margin:14px auto;max-width:1100px;padding:16px;border:3px dashed #999;border-radius:16px;background:#eee;color:#333;font-weight:800;text-align:center}'
+    +'.xm-hidden-bar button{margin-left:10px;border:2px solid #c9a227;background:#c9a227;color:#171512;border-radius:999px;padding:9px 14px;font:inherit;font-weight:900;cursor:pointer}';
+    document.head.appendChild(st);
+    const PL={home_top:'Home top',home_middle:'Home middle',home_bottom:'Home bottom',work_top:'Work top',work_bottom:'Work bottom',prices_top:'Prices top',prices_bottom:'Prices bottom',book_top:'Book top',book_bottom:'Book bottom',everywhere_top:'Every page top'};
+    document.querySelectorAll('[data-custom-placement]').forEach(z=>{
+      const b=document.createElement('button');b.type='button';b.className='xm-add';b.dataset.xmUi='1';
+      b.dataset.xmAction='add';b.dataset.placement=z.dataset.customPlacement;
+      b.textContent='＋ Add box here — '+(PL[z.dataset.customPlacement]||z.dataset.customPlacement);
+      z.appendChild(b);
+    });
+    document.querySelectorAll('.cblock').forEach(el=>{
+      const i=el.dataset.blockIndex,off=el.dataset.blockDisabled==='1';
+      const bar=document.createElement('div');bar.className='xm-tools';bar.dataset.xmUi='1';
+      bar.innerHTML='<button data-xm-action="edit" data-index="'+i+'">✏️ Edit box</button>'
+        +(off?'<button data-xm-action="show" data-index="'+i+'">👁 Show box</button>':'<button data-xm-action="hide" data-index="'+i+'">🙈 Hide box</button>')
+        +'<button data-xm-action="duplicate" data-index="'+i+'">⧉ Duplicate</button>'
+        +'<button data-xm-action="up" data-index="'+i+'" aria-label="Move box up">↑</button>'
+        +'<button data-xm-action="down" data-index="'+i+'" aria-label="Move box down">↓</button>'
+        +'<button data-xm-action="resize" data-index="'+i+'">↔ Resize</button>'
+        +'<button class="xm-del" data-xm-action="delete" data-index="'+i+'">🗑 Delete box</button>';
+      el.appendChild(bar);
+      if(off){const t=document.createElement('div');t.dataset.xmUi='1';t.style.cssText='font-weight:900;text-align:center;padding:8px';t.textContent='🙈 Hidden box — customers do not see this';el.prepend(t);}
+    });
+    document.querySelectorAll('[data-section]').forEach(el=>{
+      const key=el.dataset.section,label=el.dataset.sectionLabel||key,hidden=(c.sections||{})[key]===false;
+      if(hidden){
+        const bar=document.createElement('div');bar.className='xm-hidden-bar wrap';bar.dataset.xmUi='1';
+        bar.innerHTML='🙈 Hidden section: '+label+' — customers do not see this <button data-xm-action="section-show" data-section-key="'+key+'">👁 Show section</button>';
+        el.parentNode.insertBefore(bar,el);return;
+      }
+      const bar=document.createElement('div');bar.className='xm-tools';bar.dataset.xmUi='1';
+      bar.innerHTML='<button data-xm-action="section-hide" data-section-key="'+key+'">🙈 Hide section</button>';
+      el.appendChild(bar);
+    });
     document.addEventListener('click',e=>{
+      const act=e.target.closest('[data-xm-action]');
+      if(act){e.preventDefault();e.stopPropagation();
+        parent.postMessage({type:'xm-edit',kind:'boxAction',action:act.dataset.xmAction,index:act.dataset.index!=null?+act.dataset.index:null,placement:act.dataset.placement||'',section:act.dataset.sectionKey||''},location.origin);return;}
       const block=e.target.closest('.cblock');
       const ph=e.target.closest('[data-placeholder-key]');
       const img=e.target.closest('img[data-focal]');

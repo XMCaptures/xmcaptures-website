@@ -830,5 +830,20 @@
       "q": "What if I need to change my date?",
       "a": "Life happens! Message us as soon as you can and we will do our best to move your booking to a new date."
     }
-  ]
+  ],
+  "sections": {
+    "hero": true,
+    "choices": true,
+    "steps": true,
+    "workTeaser": true,
+    "reviews": true,
+    "about": true,
+    "visit": true,
+    "homeFaq": true,
+    "workCta": true,
+    "pricesIntro": true,
+    "backdrops": true,
+    "bookFaq": true,
+    "contact": true
+  }
 }

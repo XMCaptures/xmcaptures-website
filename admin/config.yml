@@ -399,6 +399,7 @@ collections:
             fields:
               - {label: Question, name: q, widget: string}
               - {label: Answer, name: a, widget: text}
+          - {label: Show/Hide Sections (edit in /edit Page tab), name: sections, widget: hidden, required: false}
           - {label: Visual Editor Text (edit in /edit), name: visual, widget: hidden, required: false}
           - {label: All Page Text (edit in /edit), name: texts, widget: hidden, required: false}
           - {label: All Page Photos (edit in /edit), name: images, widget: hidden, required: false}
