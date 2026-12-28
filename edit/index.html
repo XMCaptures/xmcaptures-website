@@ -11,11 +11,11 @@ main{flex:1;display:flex;min-height:0}
 aside{width:380px;max-width:92vw;background:#fffdf6;color:#211d16;display:flex;flex-direction:column;border-right:2px solid #c9a227;z-index:20}
 nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#f3ead2;border-bottom:1px solid #d8c99a}
 nav button{background:#fff;color:#211d16;padding:8px 11px;font-size:14px}nav button.on{background:#c9a227}
-#panel{overflow:auto;padding:16px;flex:1}
+#panel{overflow:auto;padding:16px;flex:1;overscroll-behavior:contain;scrollbar-gutter:stable}
 #panel h2{margin:2px 0 6px;font-size:21px}#panel h3{margin:20px 0 4px;font-size:16px}#panel p{color:#5b5340;line-height:1.45;font-size:14px}
 label{font-weight:700;font-size:14px;display:block;margin-top:12px}
 input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;font:inherit;padding:11px;border:1.5px solid #d8c99a;border-radius:12px;background:#fff;margin-top:5px;color:#211d16}
-input[type=range]{width:100%;accent-color:#c9a227;height:30px}input[type=file]{width:100%;margin-top:6px}
+input[type=range]{width:100%;accent-color:#c9a227;height:30px;touch-action:pan-y;overscroll-behavior:contain}input[type=file]{width:100%;margin-top:6px}
 .card{border:1.5px solid #e2d3a5;border-radius:16px;padding:12px;margin:12px 0;background:#fff}
 .card img{width:100%;height:130px;object-fit:cover;border-radius:12px;background:#eee}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1;background:#fff;color:#211d16}.row button.gold{background:#c9a227}
@@ -71,11 +71,36 @@ async function load(){
  renderTabs();render();updateBadge();
 }
 function isDirty(){return JSON.stringify(draft)!==JSON.stringify(live);}
-function updateBadge(){const d=isDirty();$('badge').textContent=d?'● Draft — not live yet':'● Live';$('badge').className=d?'draft':'';$('badge').id='badge';$('discardBtn').disabled=!d;$('publishBtn').disabled=!token||!d;if(d)status('Draft autosaved on this device. Publish when it looks good.');}
-function saveDraft(reload=true){
+function updateBadge(quiet=false){const d=isDirty();$('badge').textContent=d?'● Draft — not live yet':'● Live';$('badge').className=d?'draft':'';$('badge').id='badge';$('discardBtn').disabled=!d;$('publishBtn').disabled=!token||!d;if(d&&!quiet)status('Draft autosaved on this device. Publish when it looks good.');}
+let previewScrollToRestore=null;
+frame.addEventListener('load',()=>{if(previewScrollToRestore==null)return;const y=previewScrollToRestore;previewScrollToRestore=null;try{frame.contentWindow.scrollTo(0,y);}catch(e){}setTimeout(()=>{try{frame.contentWindow.scrollTo(0,y);}catch(e){}},120);});
+function saveDraft(reload=true,quiet=false){
  try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){status('Draft too large to autosave — publish soon.');}
- updateBadge();
- if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{frame.src='/?edit=1&ts='+Date.now()+'#'+page;},650);}
+ updateBadge(quiet);
+ if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{try{previewScrollToRestore=frame.contentWindow.scrollY;}catch(e){previewScrollToRestore=null;}frame.src='/?edit=1&ts='+Date.now()+'#'+page;},650);}
+}
+// Focus/zoom sliders: update the photo in place. No preview reload, no panel
+// rebuild, no scroll/focus jump — the slider stays under Sor's finger.
+function focalPreview(imagePath,obj,fx,fy,fz){
+ if(!imagePath||!obj)return;
+ preview({kind:'image',path:imagePath,focal_x:obj[fx]??50,focal_y:obj[fy]??50,zoom:obj[fz]??100});
+}
+function focalForBind(path){
+ // hero.image_focal_x -> hero.image ; reviews.0.focal_x -> reviews.0.image ;
+ // workCategoriesPhotography.0.cover_focal_x -> ...0.cover
+ let m=path.match(/^(.*)\.(focal_x|focal_y|zoom)$/);
+ if(m){const o=getP(draft,m[1]);return{imagePath:m[1]+'.image',obj:o,fx:'focal_x',fy:'focal_y',fz:'zoom'};}
+ m=path.match(/^(.*)\.([^.]+)_(focal_x|focal_y|zoom)$/);
+ if(m){const o=getP(draft,m[1]);return{imagePath:m[1]+'.'+m[2],obj:o,fx:m[2]+'_focal_x',fy:m[2]+'_focal_y',fz:m[2]+'_zoom'};}
+ return null;
+}
+function updateRangeLabel(el){
+ const lab=el.previousElementSibling;
+ if(lab&&lab.tagName==='LABEL'){const span=lab.querySelector('span');if(span)span.textContent=el.value;}
+ // panel thumbnail in same card follows focus in place
+ const card=el.closest('.card,.catphoto');const img=card?.querySelector('img');
+ const f=el.dataset.bind?focalForBind(el.dataset.bind):null;
+ if(img&&f&&f.obj){img.style.objectPosition=(f.obj[f.fx]??50)+'% '+(f.obj[f.fy]??50)+'%';}
 }
 function preview(d){frame.contentWindow?.postMessage({type:'xm-preview',...d},location.origin);}
 const TABS=[['page','📄 Page'],['reviews','⭐ Happy Customers'],['photos','🖼 Photos'],['prices','💲 Prices'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
@@ -150,7 +175,7 @@ function listEditor(title,path,fields,newItem){
    if(type==='image')h+=imgField(label+' — '+where,`${path}.${i}.${key}`,where);
    else h+=field(label,`${path}.${i}.${key}`,type||'text');
   });
-  if(item.focal_x!==undefined)h+=`<label>Focus left-right — ${esc(where)}: ${item.focal_x}</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_x" data-type="number" value="${item.focal_x}"><label>Focus up-down ${item.focal_y} (faces 20–35)</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_y" data-type="number" value="${item.focal_y}"><label>Zoom ${item.zoom}</label><input type="range" min="100" max="200" step="5" data-bind="${path}.${i}.zoom" data-type="number" value="${item.zoom}">`;
+  if(item.focal_x!==undefined)h+=`<label>Focus left-right — ${esc(where)}: <span>${item.focal_x}</span></label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_x" data-type="number" value="${item.focal_x}"><label>Focus up-down <span>${item.focal_y}</span> (faces 20–35)</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_y" data-type="number" value="${item.focal_y}"><label>Zoom <span>${item.zoom}</span></label><input type="range" min="100" max="200" step="5" data-bind="${path}.${i}.zoom" data-type="number" value="${item.zoom}">`;
   h+=`<div class="row"><button data-move="${path}|${i}|-1">↑ Move up</button><button data-move="${path}|${i}|1">↓ Move down</button><button data-dup="${path}|${i}">⧉ Duplicate</button><button class="del" data-del="${path}|${i}">🗑 Delete this</button></div></div>`;
  });
  h+=`<div class="row"><button class="gold" data-add="${path}">${ADD_LABEL[path]||'＋ Add'}</button>${multi}</div>`;
@@ -221,9 +246,9 @@ function categoryEditor(service){
     ${imgField('Photo',`${path}.${ci}.photos.${pi}.image`,pwhere)}
     <label>Caption</label><input type="text" data-cat-photo-bind="${service}|${ci}|${pi}|caption" value="${esc(photo.caption||'')}">
     <label>Alt text</label><input type="text" data-cat-photo-bind="${service}|${ci}|${pi}|alt" value="${esc(photo.alt||'')}">
-    <label>Focus left-right: ${photo.focal_x??50}</label><input type="range" min="0" max="100" data-cat-photo-bind="${service}|${ci}|${pi}|focal_x" data-type="number" value="${photo.focal_x??50}">
-    <label>Focus up-down: ${photo.focal_y??50} (faces 20–35)</label><input type="range" min="0" max="100" data-cat-photo-bind="${service}|${ci}|${pi}|focal_y" data-type="number" value="${photo.focal_y??50}">
-    <label>Zoom: ${photo.zoom??100}</label><input type="range" min="100" max="200" step="5" data-cat-photo-bind="${service}|${ci}|${pi}|zoom" data-type="number" value="${photo.zoom??100}">
+    <label>Focus left-right: <span>${photo.focal_x??50}</span></label><input type="range" min="0" max="100" data-cat-photo-bind="${service}|${ci}|${pi}|focal_x" data-type="number" value="${photo.focal_x??50}">
+    <label>Focus up-down: <span>${photo.focal_y??50}</span> (faces 20–35)</label><input type="range" min="0" max="100" data-cat-photo-bind="${service}|${ci}|${pi}|focal_y" data-type="number" value="${photo.focal_y??50}">
+    <label>Zoom: <span>${photo.zoom??100}</span></label><input type="range" min="100" max="200" step="5" data-cat-photo-bind="${service}|${ci}|${pi}|zoom" data-type="number" value="${photo.zoom??100}">
     <div class="row"><button data-cat-photo-move="${service}|${ci}|${pi}|-1">↑ Move up</button><button data-cat-photo-move="${service}|${ci}|${pi}|1">↓ Move down</button><button data-cat-photo-dup="${service}|${ci}|${pi}">⧉ Duplicate</button><button class="del" data-cat-photo-del="${service}|${ci}|${pi}">🗑 Delete photo</button></div>
    </div>`;
   });
@@ -247,7 +272,8 @@ function scrollToCategory(service,ci,focusMulti=false){
 }
 function render(){
  const p=$('panel');if(!draft)return;
- try{renderInner(p);}catch(err){console.error(err);p.innerHTML='<div class="card"><h3>⚠️ Editor hit a problem</h3><p>'+esc(err&&err.message||err)+'</p><p>Your draft is saved. Refresh this page, or use the backup <a href="/admin" target="_blank">/admin</a> editor.</p></div>';status('⚠️ Editor problem: '+(err&&err.message||err)+' — refresh /edit. Draft is saved.');}
+ const keepScroll=p.scrollTop;
+ try{renderInner(p);p.scrollTop=keepScroll;}catch(err){console.error(err);p.innerHTML='<div class="card"><h3>⚠️ Editor hit a problem</h3><p>'+esc(err&&err.message||err)+'</p><p>Your draft is saved. Refresh this page, or use the backup <a href="/admin" target="_blank">/admin</a> editor.</p></div>';status('⚠️ Editor problem: '+(err&&err.message||err)+' — refresh /edit. Draft is saved.');}
 }
 function renderInner(p){
  if(tab==='page'){
@@ -331,7 +357,9 @@ function bindPanel(){
  document.querySelectorAll('[data-cat-photo-bind]').forEach(el=>el.oninput=()=>{
   const[service,ci,pi,key]=el.dataset.catPhotoBind.split('|');
   const photo=((getP(draft,CAT_PATH[service])||[])[+ci]?.photos||[])[+pi];if(!photo)return;
-  photo[key]=el.dataset.type==='number'?(+el.value||0):el.value;saveDraft(true);
+  photo[key]=el.dataset.type==='number'?(+el.value||0):el.value;
+  if(el.type==='range'){updateRangeLabel(el);const img=el.closest('.catphoto')?.querySelector('img');if(img)img.style.objectPosition=(photo.focal_x??50)+'% '+(photo.focal_y??50)+'%';focalPreview(CAT_PATH[service]+'.'+ci+'.photos.'+pi+'.image',photo,'focal_x','focal_y','zoom');saveDraft(false,true);return;}
+  saveDraft(true);
  });
  document.querySelectorAll('[data-cat-add]').forEach(b=>b.onclick=()=>{
   const service=b.dataset.catAdd;snapshot();
@@ -404,7 +432,9 @@ function bindPanel(){
   el.oninput=()=>{
    let v=el.type==='checkbox'?el.checked:el.value;
    if(el.dataset.type==='number')v=+v||0;
-   setP(draft,el.dataset.bind,v);saveDraft(true);
+   setP(draft,el.dataset.bind,v);
+   if(el.type==='range'){updateRangeLabel(el);const f=focalForBind(el.dataset.bind);if(f)focalPreview(f.imagePath,f.obj,f.fx,f.fy,f.fz);saveDraft(false,true);return;}
+   saveDraft(true);
   };
  });
  document.querySelectorAll('[data-upload]').forEach(el=>el.onchange=async()=>{
@@ -541,7 +571,7 @@ window.addEventListener('message',e=>{
   <label>Focus left-right <span id="vx">${o[fx]??50}</span></label><input type="range" id="cx" min="0" max="100" value="${o[fx]??50}">
   <label>Focus up-down <span id="vy">${o[fy]??50}</span></label><input type="range" id="cy" min="0" max="100" value="${o[fy]??50}">
   <label>Zoom <span id="vz">${o[fz]??100}</span></label><input type="range" id="cz" min="100" max="200" step="5" value="${o[fz]??100}"></div>`;
-  const upd=()=>{o[fx]=+$('cx').value;o[fy]=+$('cy').value;o[fz]=+$('cz').value;$('vx').textContent=$('cx').value;$('vy').textContent=$('cy').value;$('vz').textContent=$('cz').value;preview({kind:'image',path:d.path,focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false);};
+  const upd=()=>{o[fx]=+$('cx').value;o[fy]=+$('cy').value;o[fz]=+$('cz').value;$('vx').textContent=$('cx').value;$('vy').textContent=$('cy').value;$('vz').textContent=$('cz').value;preview({kind:'image',path:d.path,focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false,true);};
   ['cx','cy','cz'].forEach(id=>$(id).oninput=upd);
   $('calt').oninput=ev=>{o[altKey]=ev.target.value;saveDraft(false);};
   $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;o[fieldName]=await compress(f);o[fz]=100;$('cz').value=100;$('vz').textContent=100;preview({kind:'image',path:d.path,src:o[fieldName],focal_x:$('cx').value,focal_y:$('cy').value,zoom:100});saveDraft(false);render();};
