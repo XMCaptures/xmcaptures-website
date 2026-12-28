@@ -94,13 +94,26 @@ function focalForBind(path){
  if(m){const o=getP(draft,m[1]);return{imagePath:m[1]+'.'+m[2],obj:o,fx:m[2]+'_focal_x',fy:m[2]+'_focal_y',fz:m[2]+'_zoom'};}
  return null;
 }
+function applyThumb(img,x,y,z){
+ if(!img)return;
+ img.style.objectFit='cover';
+ img.style.objectPosition=x+'% '+y+'%';
+ img.style.transform=z>100?'scale('+(z/100)+')':'none';
+ img.style.transformOrigin=x+'% '+y+'%';
+}
 function updateRangeLabel(el){
  const lab=el.previousElementSibling;
  if(lab&&lab.tagName==='LABEL'){const span=lab.querySelector('span');if(span)span.textContent=el.value;}
- // panel thumbnail in same card follows focus in place
- const card=el.closest('.card,.catphoto');const img=card?.querySelector('img');
+ // Panel thumbnail follows focus+zoom in place. Find it by the upload field
+ // for this exact image path (main photos are not inside a .card), falling
+ // back to the thumbnail in the same card.
  const f=el.dataset.bind?focalForBind(el.dataset.bind):null;
- if(img&&f&&f.obj){img.style.objectPosition=(f.obj[f.fx]??50)+'% '+(f.obj[f.fy]??50)+'%';}
+ if(f&&f.obj){
+  const x=f.obj[f.fx]??50,y=f.obj[f.fy]??50,z=f.obj[f.fz]??100;
+  const up=document.querySelector('input[data-upload="'+f.imagePath+'"]');
+  applyThumb(up?.previousElementSibling?.tagName==='IMG'?up.previousElementSibling:null,x,y,z);
+  applyThumb(el.closest('.card,.catphoto')?.querySelector('img'),x,y,z);
+ }
 }
 function preview(d){frame.contentWindow?.postMessage({type:'xm-preview',...d},location.origin);}
 const TABS=[['page','📄 Page'],['reviews','⭐ Happy Customers'],['photos','🖼 Photos'],['prices','💲 Prices'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
@@ -358,7 +371,7 @@ function bindPanel(){
   const[service,ci,pi,key]=el.dataset.catPhotoBind.split('|');
   const photo=((getP(draft,CAT_PATH[service])||[])[+ci]?.photos||[])[+pi];if(!photo)return;
   photo[key]=el.dataset.type==='number'?(+el.value||0):el.value;
-  if(el.type==='range'){updateRangeLabel(el);const img=el.closest('.catphoto')?.querySelector('img');if(img)img.style.objectPosition=(photo.focal_x??50)+'% '+(photo.focal_y??50)+'%';focalPreview(CAT_PATH[service]+'.'+ci+'.photos.'+pi+'.image',photo,'focal_x','focal_y','zoom');saveDraft(false,true);return;}
+  if(el.type==='range'){updateRangeLabel(el);const img=el.closest('.catphoto')?.querySelector('img');applyThumb(img,photo.focal_x??50,photo.focal_y??50,photo.zoom??100);focalPreview(CAT_PATH[service]+'.'+ci+'.photos.'+pi+'.image',photo,'focal_x','focal_y','zoom');saveDraft(false,true);return;}
   saveDraft(true);
  });
  document.querySelectorAll('[data-cat-add]').forEach(b=>b.onclick=()=>{
@@ -566,12 +579,12 @@ window.addEventListener('message',e=>{
   const fx=listStyle?'focal_x':fieldName+'_focal_x',fy=listStyle?'focal_y':fieldName+'_focal_y',fz=listStyle?'zoom':fieldName+'_zoom';
   const altKey=listStyle?'alt':fieldName+'_alt';
   const where=d.label||imageWhere(d.path);
-  box.innerHTML=`<div class="card"><h3>Change photo — ${esc(where)}</h3><div class="where">📍 You are editing: ${esc(where)}</div><img src="${esc(o[fieldName]||d.src||'')}"><label>New photo for this spot</label><input type="file" id="cf" accept="image/*">
+  box.innerHTML=`<div class="card"><h3>Change photo — ${esc(where)}</h3><div class="where">📍 You are editing: ${esc(where)}</div><img id="cimg" src="${esc(o[fieldName]||d.src||'')}" style="object-fit:cover;object-position:${o[fx]??50}% ${o[fy]??50}%;transform:${(o[fz]??100)>100?'scale('+((o[fz]??100)/100)+')':'none'};transform-origin:${o[fx]??50}% ${o[fy]??50}%"><label>New photo for this spot</label><input type="file" id="cf" accept="image/*">
   <label>Alt text (describe photo)</label><input type="text" id="calt" value="${esc(o[altKey]||'')}">
   <label>Focus left-right <span id="vx">${o[fx]??50}</span></label><input type="range" id="cx" min="0" max="100" value="${o[fx]??50}">
   <label>Focus up-down <span id="vy">${o[fy]??50}</span></label><input type="range" id="cy" min="0" max="100" value="${o[fy]??50}">
   <label>Zoom <span id="vz">${o[fz]??100}</span></label><input type="range" id="cz" min="100" max="200" step="5" value="${o[fz]??100}"></div>`;
-  const upd=()=>{o[fx]=+$('cx').value;o[fy]=+$('cy').value;o[fz]=+$('cz').value;$('vx').textContent=$('cx').value;$('vy').textContent=$('cy').value;$('vz').textContent=$('cz').value;preview({kind:'image',path:d.path,focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false,true);};
+  const upd=()=>{o[fx]=+$('cx').value;o[fy]=+$('cy').value;o[fz]=+$('cz').value;$('vx').textContent=$('cx').value;$('vy').textContent=$('cy').value;$('vz').textContent=$('cz').value;applyThumb($('cimg'),+$('cx').value,+$('cy').value,+$('cz').value);preview({kind:'image',path:d.path,focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false,true);};
   ['cx','cy','cz'].forEach(id=>$(id).oninput=upd);
   $('calt').oninput=ev=>{o[altKey]=ev.target.value;saveDraft(false);};
   $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;o[fieldName]=await compress(f);o[fz]=100;$('cz').value=100;$('vz').textContent=100;preview({kind:'image',path:d.path,src:o[fieldName],focal_x:$('cx').value,focal_y:$('cy').value,zoom:100});saveDraft(false);render();};
