@@ -39,7 +39,7 @@
     "external_booking_button_text": "Book on our live calendar"
   },
   "hero": {
-    "image": "/images/upload-1798498437892-kb3lr.jpg",
+    "image": "/images/upload-1798498966161-m0pff.jpg",
     "heading": "XMCaptures — Photography & PhotoBooth in Saint Paul",
     "text": "Simple prices. Beautiful photos. Easy booking.",
     "photographyFrom": "Photography from $100",
@@ -48,7 +48,7 @@
     "photoboothImage": "/images/upload-1798498441357-5zlhq.jpg",
     "image_focal_x": 42,
     "image_focal_y": 24,
-    "image_zoom": 165,
+    "image_zoom": 100,
     "photographyImage_focal_x": 50,
     "photographyImage_focal_y": 50,
     "photographyImage_zoom": 100,
@@ -62,10 +62,10 @@
   "about": {
     "heading": "Meet Sor (Xob) & Mai Lee",
     "text": "We help families and events keep their best moments — studio photos, celebrations, and photobooth fun.",
-    "image": "/images/upload-1798498443201-7hbe2.jpg",
+    "image": "/images/upload-1798498968448-bmfc6.jpg",
     "image_focal_x": 46,
     "image_focal_y": 40,
-    "image_zoom": 130,
+    "image_zoom": 100,
     "image_alt": ""
   },
   "visit": {
@@ -689,12 +689,13 @@
   },
   "texts": {},
   "images": {
-    "i013_focal_x": 50,
-    "i013_focal_y": 50,
-    "i013_zoom": 100,
+    "i013_focal_x": 0,
+    "i013_focal_y": 45,
+    "i013_zoom": 110,
     "i001_focal_x": 50,
     "i001_focal_y": 50,
-    "i001_zoom": 100
+    "i001_zoom": 100,
+    "i013": "/images/upload-1798498971593-bafl0.jpg"
   },
   "placeholders": {},
   "labels": {
