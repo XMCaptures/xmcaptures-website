@@ -39,7 +39,7 @@
     "external_booking_button_text": "Book on our live calendar"
   },
   "hero": {
-    "image": "/images/upload-1798498966161-m0pff.jpg",
+    "image": "/images/upload-1798498437892-kb3lr.jpg",
     "heading": "XMCaptures — Photography & PhotoBooth in Saint Paul",
     "text": "Simple prices. Beautiful photos. Easy booking.",
     "photographyFrom": "Photography from $100",
@@ -48,7 +48,7 @@
     "photoboothImage": "/images/upload-1798498441357-5zlhq.jpg",
     "image_focal_x": 42,
     "image_focal_y": 24,
-    "image_zoom": 100,
+    "image_zoom": 165,
     "photographyImage_focal_x": 50,
     "photographyImage_focal_y": 50,
     "photographyImage_zoom": 100,
@@ -62,10 +62,10 @@
   "about": {
     "heading": "Meet Sor (Xob) & Mai Lee",
     "text": "We help families and events keep their best moments — studio photos, celebrations, and photobooth fun.",
-    "image": "/images/upload-1798498968448-bmfc6.jpg",
+    "image": "/images/upload-1798498443201-7hbe2.jpg",
     "image_focal_x": 46,
     "image_focal_y": 40,
-    "image_zoom": 100,
+    "image_zoom": 130,
     "image_alt": ""
   },
   "visit": {
@@ -689,9 +689,9 @@
   },
   "texts": {},
   "images": {
-    "i013_focal_x": 0,
-    "i013_focal_y": 45,
-    "i013_zoom": 110,
+    "i013_focal_x": 50,
+    "i013_focal_y": 50,
+    "i013_zoom": 100,
     "i001_focal_x": 50,
     "i001_focal_y": 50,
     "i001_zoom": 100,
@@ -854,7 +854,7 @@
       "note": "Families big and small",
       "cover": "/images/upload-1798496870201-mqrcb.jpg",
       "cover_alt": "Family portrait",
-      "cover_focal_x": 49,
+      "cover_focal_x": 50,
       "cover_focal_y": 50,
       "cover_zoom": 100,
       "photos": [
@@ -888,11 +888,11 @@
       "id": "graduation",
       "name": "Graduation",
       "note": "Caps, gowns & senior year",
-      "cover": "/images/upload-1798496872471-9uf96.jpg",
+      "cover": "/images/upload-1798501202239-pmjd8.jpg",
       "cover_alt": "Graduation",
       "cover_focal_x": 50,
-      "cover_focal_y": 67,
-      "cover_zoom": 100,
+      "cover_focal_y": 65,
+      "cover_zoom": 110,
       "photos": [
         {
           "image": "/images/upload-1798496872471-9uf96.jpg",
@@ -906,26 +906,6 @@
           "image": "/images/photo-eaeadeb3.svg",
           "caption": "Senior portraits",
           "alt": "Senior portraits",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
-    },
-    {
-      "id": "business-portraits",
-      "name": "Business Portraits",
-      "note": "Headshots that look professional",
-      "cover": "/images/photo-448cbdda.svg",
-      "cover_alt": "Headshots",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "/images/photo-448cbdda.svg",
-          "caption": "Headshots",
-          "alt": "Headshots",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
