@@ -24,6 +24,9 @@ iframe{flex:1;border:0;background:#fff;min-width:0}
 #gate{position:fixed;inset:0;background:rgba(23,21,18,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
 #gate .card{max-width:460px;padding:28px}#gate h1{margin:0 0 8px}
 .small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}.row .filebtn{flex:1}.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#c9a227;color:#171512;cursor:pointer;margin:0}.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.gallery-add-note{background:#fff8df;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0}.gallery-add-note b{font-size:17px}.catphoto{border:1px solid #e2d3a5;border-radius:14px;padding:10px;margin:10px 0;background:#fffdf6}.catphoto img{height:110px}.catmanager{background:#171512;color:#f5efe2;border:3px solid #c9a227;border-radius:18px;padding:16px;margin:12px 0}.catmanager h3{color:#fff;margin-top:0!important;font-size:20px!important}.catmanager p{color:#f3ead2!important}.catmanager .row button{font-size:16px;padding:13px 8px}.cathead{display:flex;justify-content:space-between;gap:10px;align-items:start}.cathead h4{margin:0}.countpill{background:#f3ead2;border:1px solid #d8c99a;border-radius:999px;padding:4px 10px;font-weight:900;font-size:13px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);z-index:80;max-width:92vw;background:#171512;color:#fff;border:2px solid #c9a227;border-radius:16px;padding:13px 18px;font-weight:800;font-size:15px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.changed{outline:3px solid #c9a227!important;outline-offset:2px;background:#fff8df!important}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}iframe{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
 <header><b>✏️ XMCaptures Editor</b><span id="badge">● Live</span>
@@ -34,6 +37,7 @@ iframe{flex:1;border:0;background:#fff;min-width:0}
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
 <iframe id="site" src="/?edit=1#home" title="Draft preview of your website"></iframe>
 </main>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
@@ -43,7 +47,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clone=o=>JSON.parse(JSON.stringify(o));
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>a=a[k]??={});a[ks.at(-1)]=v;};
-const status=t=>$('status').textContent=t;
+let toastTimer=null;
+const status=t=>{$('status').textContent=t;const el=$('toast');if(el&&t){el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),4200);}};
 async function load(){
  live=await(await fetch('/content.json?ts='+Date.now())).json();
  const merge=(base,over)=>{if(Array.isArray(base)||Array.isArray(over))return over===undefined?clone(base):over;
@@ -74,7 +79,7 @@ function saveDraft(reload=true){
 }
 function preview(d){frame.contentWindow?.postMessage({type:'xm-preview',...d},location.origin);}
 const TABS=[['page','📄 Page'],['reviews','⭐ Happy Customers'],['photos','🖼 Photos'],['prices','💲 Prices'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
-function renderTabs(){$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();render();});}
+function renderTabs(){$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();render();$('panel').scrollTop=0;status(b.textContent+' — edit below, draft until Publish.');});}
 function field(label,path,type='text',hint=''){
  const v=getP(draft,path)??'';
  if(type==='textarea')return `<label>${label}</label><textarea data-bind="${path}" rows="4">${esc(v)}</textarea>${hint?`<div class="small">${hint}</div>`:''}`;
@@ -121,12 +126,12 @@ function imgField(label,path,where){
  const v=getP(draft,path)||'';where=where||imageWhere(path);
  return `<label>${label}</label><div class="where">📍 Where this shows: ${esc(where)}</div>${v?`<img src="${esc(v)}" style="width:100%;height:140px;object-fit:cover;border-radius:12px">`:''}<input type="file" accept="image/*" data-upload="${path}">`;
 }
-function focalFields(objPath,field,where){
- const o=getP(draft,objPath)||{};const fx=field+'_focal_x',fy=field+'_focal_y',fz=field+'_zoom';
+function focalFields(objPath,fname,where){
+ const o=getP(draft,objPath)||{};const fx=fname+'_focal_x',fy=fname+'_focal_y',fz=fname+'_zoom';
  return `<label>Focus left-right — ${esc(where)}: <span>${o[fx]??50}</span></label><input type="range" min="0" max="100" data-bind="${objPath}.${fx}" data-type="number" value="${o[fx]??50}">
  <label>Focus up-down (faces 20–35): <span>${o[fy]??50}</span></label><input type="range" min="0" max="100" data-bind="${objPath}.${fy}" data-type="number" value="${o[fy]??50}">
  <label>Zoom: <span>${o[fz]??100}</span></label><input type="range" min="100" max="200" step="5" data-bind="${objPath}.${fz}" data-type="number" value="${o[fz]??100}">
- ${field(objPath+'.'+field+'_alt'==='x'?'':'Photo description (alt text) — '+where,objPath+'.'+field+'_alt')}`;
+ ${field('Photo description (alt text) — '+where,objPath+'.'+fname+'_alt')}`;
 }
 function focal(prefix){ // prefix ends before focal_x or _focal_x handled by caller paths
  return '';
@@ -235,13 +240,16 @@ function scrollToCategory(service,ci,focusMulti=false){
   if(focusMulti==='name'){const input=card?.querySelector('[data-cat-bind]');input?.focus({preventScroll:true});input?.select();}
   if(focusMulti===true){
    const input=document.querySelector('[data-cat-multi="'+service+'|'+ci+'"]');
-   input?.closest('.filebtn')?.classList.add('changed');
-   try{input?.click();}catch(e){}
+   const btn=input?.closest('.filebtn');btn?.classList.add('changed');
+   btn?.scrollIntoView({behavior:'smooth',block:'center'});
   }
  },80);
 }
 function render(){
  const p=$('panel');if(!draft)return;
+ try{renderInner(p);}catch(err){console.error(err);p.innerHTML='<div class="card"><h3>⚠️ Editor hit a problem</h3><p>'+esc(err&&err.message||err)+'</p><p>Your draft is saved. Refresh this page, or use the backup <a href="/admin" target="_blank">/admin</a> editor.</p></div>';status('⚠️ Editor problem: '+(err&&err.message||err)+' — refresh /edit. Draft is saved.');}
+}
+function renderInner(p){
  if(tab==='page'){
   p.innerHTML=`<h2>Draft preview</h2><p>This is your <b>draft</b>. Tap any text or photo in the preview to edit it here. Customers still see the live site until you Publish.</p>
   <div class="pages">${['home','work','prices','book','terms'].map(x=>`<button data-page="${x}" class="${page===x?'on':''}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>
@@ -343,7 +351,7 @@ function bindPanel(){
  });
  document.querySelectorAll('[data-cat-move]').forEach(b=>b.onclick=()=>{
   const[service,ci,d]=b.dataset.catMove.split('|');const cats=getP(draft,CAT_PATH[service]);const j=+ci+(+d);
-  if(j<0||j>=cats.length)return;snapshot();[cats[ci],cats[j]]=[cats[j],cats[ci]];saveDraft(true);render();scrollToCategory(service,j,false);
+  if(j<0||j>=cats.length){status('Already at the '+(+d<0?'top':'bottom')+'.');return;}snapshot();[cats[ci],cats[j]]=[cats[j],cats[ci]];saveDraft(true);render();status('Category moved in draft. Publish to make it live.');scrollToCategory(service,j,false);
  });
  document.querySelectorAll('[data-cat-add-photo]').forEach(b=>b.onclick=()=>{
   const[service,ci]=b.dataset.catAddPhoto.split('|');snapshot();
@@ -382,7 +390,7 @@ function bindPanel(){
  document.querySelectorAll('[data-cat-photo-dup]').forEach(b=>b.onclick=()=>{
   const[service,ci,pi]=b.dataset.catPhotoDup.split('|');snapshot();
   const cat=(getP(draft,CAT_PATH[service])||[])[+ci];cat.photos.splice(+pi+1,0,clone(cat.photos[+pi]));
-  saveDraft(true);render();status('⧉ Photo duplicated in draft.');
+  saveDraft(true);render();status('⧉ Photo duplicated in draft. Publish when ready.');
  });
  document.querySelectorAll('[data-cat-photo-move]').forEach(b=>b.onclick=()=>{
   const[service,ci,pi,d]=b.dataset.catPhotoMove.split('|');
@@ -391,7 +399,7 @@ function bindPanel(){
   saveDraft(true);render();
  });
 
- document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;frame.src='/?edit=1&ts='+Date.now()+'#'+page;render();});
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;frame.src='/?edit=1&ts='+Date.now()+'#'+page;render();status('Previewing '+page+' page in draft. Tap text or photos to edit.');});
  document.querySelectorAll('[data-bind]').forEach(el=>{
   el.oninput=()=>{
    let v=el.type==='checkbox'?el.checked:el.value;
@@ -424,8 +432,8 @@ function bindPanel(){
  });
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.del.split('|');deleteItem(path,+i);});
  document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.dup.split('|');snapshot();const list=getP(draft,path);list.splice(+i+1,0,clone(list[+i]));saveDraft(true);render();status('⧉ Duplicated in draft. Publish when ready.');});
- document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const[path,i,d]=b.dataset.move.split('|');const list=getP(draft,path),j=+i+(+d);if(j<0||j>=list.length)return;snapshot();[list[i],list[j]]=[list[j],list[i]];saveDraft(true);render();});
- document.querySelectorAll('[data-add-type]').forEach(b=>b.onclick=()=>{addType=b.dataset.addType;render();});
+ document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const[path,i,d]=b.dataset.move.split('|');const list=getP(draft,path),j=+i+(+d);if(j<0||j>=list.length){status('Already at the '+(+d<0?'top':'bottom')+'.');return;}snapshot();[list[i],list[j]]=[list[j],list[i]];saveDraft(true);render();status((+d<0?'↑ Moved up':'↓ Moved down')+' in draft. Publish to make it live.');});
+ document.querySelectorAll('[data-add-type]').forEach(b=>b.onclick=()=>{addType=b.dataset.addType;render();status('Box type picked — now choose where it goes and tap ＋ Add box.');});
  const ap=$('addPlacement');if(ap)ap.onchange=()=>{addPlacement=ap.value;};
  const ab=$('addBoxBtn');if(ab)ab.onclick=()=>addBox(addType,addPlacement);
  document.querySelectorAll('[data-section-toggle]').forEach(b=>b.onclick=()=>{snapshot();const k=b.dataset.sectionToggle;draft.sections=draft.sections||{};draft.sections[k]=draft.sections[k]===false?true:false;saveDraft(true);render();status((draft.sections[k]?'👁 Section shown in draft.':'🙈 Section hidden in draft.')+' Publish to make it live.');});
@@ -479,7 +487,7 @@ window.addEventListener('message',e=>{
    }
    tab='photos';renderTabs();render();
    if(a==='category-photos'&&cats[i]){
-    status('Add photos to '+cats[i].name+' here — tap 📷 Add many photos, pick several, then Publish to live.');
+    status('📷 Add photos to '+cats[i].name+': tap the gold 📷 Add many photos button in the panel below, pick several, then Publish.');
     scrollToCategory(service,i,true);
    }else if((a==='category-edit'||a==='category-cover')&&cats[i]){
     status('Editing '+cats[i].name+' category here — name, cover photo, photos, move/duplicate/delete. Publish when ready.');
