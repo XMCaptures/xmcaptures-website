@@ -179,3 +179,16 @@ duplicated or deleted, with its own cover photo and photo list
 the dashed card adds categories/photos and the category viewer has an
 "Add photos to this category" button. Existing gallery photos were migrated
 into categories; uploads keep the sharp 2400px pipeline.
+
+### Edit / add / delete Work categories in /edit
+Refresh /edit, open the **Work** draft preview, and tap **Photography** or
+**PhotoBooth**. A gold **＋ Add Photography category** / **＋ Add PhotoBooth
+category** button sits at the top of the grid (and a dashed add card at the
+end) — tapping it creates the category in your draft and opens it in the
+**Photos** tab with the name ready to type. Every category card in draft
+preview has **✏️ Edit category**, **📷 Add photos**, **👁 View** (tests the
+customer swipe viewer), and **🗑 Delete category** right on the card.
+Tapping the card itself opens that category's editor. The Photos tab also
+starts with a **Work category manager** with both Add buttons. Deletes ask
+first, are draft-only until **Publish to live**, and **↩ Undo** brings a
+deleted category back.

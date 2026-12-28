@@ -23,7 +23,7 @@ input[type=range]{width:100%;accent-color:#c9a227;height:30px}input[type=file]{w
 iframe{flex:1;border:0;background:#fff;min-width:0}
 #gate{position:fixed;inset:0;background:rgba(23,21,18,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
 #gate .card{max-width:460px;padding:28px}#gate h1{margin:0 0 8px}
-.small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}.row .filebtn{flex:1}.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#c9a227;color:#171512;cursor:pointer;margin:0}.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.gallery-add-note{background:#fff8df;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0}.gallery-add-note b{font-size:17px}.catphoto{border:1px solid #e2d3a5;border-radius:14px;padding:10px;margin:10px 0;background:#fffdf6}.catphoto img{height:110px}.cathead{display:flex;justify-content:space-between;gap:10px;align-items:start}.cathead h4{margin:0}.countpill{background:#f3ead2;border:1px solid #d8c99a;border-radius:999px;padding:4px 10px;font-weight:900;font-size:13px;white-space:nowrap}
+.small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}.row .filebtn{flex:1}.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#c9a227;color:#171512;cursor:pointer;margin:0}.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.gallery-add-note{background:#fff8df;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0}.gallery-add-note b{font-size:17px}.catphoto{border:1px solid #e2d3a5;border-radius:14px;padding:10px;margin:10px 0;background:#fffdf6}.catphoto img{height:110px}.catmanager{background:#171512;color:#f5efe2;border:3px solid #c9a227;border-radius:18px;padding:16px;margin:12px 0}.catmanager h3{color:#fff;margin-top:0!important;font-size:20px!important}.catmanager p{color:#f3ead2!important}.catmanager .row button{font-size:16px;padding:13px 8px}.cathead{display:flex;justify-content:space-between;gap:10px;align-items:start}.cathead h4{margin:0}.countpill{background:#f3ead2;border:1px solid #d8c99a;border-radius:999px;padding:4px 10px;font-weight:900;font-size:13px;white-space:nowrap}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}iframe{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
 <header><b>✏️ XMCaptures Editor</b><span id="badge">● Live</span>
@@ -55,8 +55,9 @@ async function load(){
  if(!Array.isArray(draft.reviews)||!draft.reviews.length)draft.reviews=clone(live.reviews||[]);
  draft.reviews.forEach((r,i)=>{const s=(live.reviews||[])[i]||{};['stars','text','name','note','image','alt'].forEach(k=>{if(!r[k])r[k]=s[k]||'';});if(r.focal_x===undefined)r.focal_x=50;if(r.focal_y===undefined)r.focal_y=50;if(r.zoom===undefined)r.zoom=100;});
  const seedCats=(gallery,defs)=>defs.map(([name,note,idx])=>{const photos=idx.map(i=>clone((gallery||[])[i]||{})).filter(x=>x.image);const cover=photos[0]||{};return{id:name.toLowerCase().replace(/ & /g,'-').replace(/\//g,'-').replace(/ /g,'-'),name,note,cover:cover.image||'',cover_alt:cover.alt||name,cover_focal_x:cover.focal_x??50,cover_focal_y:cover.focal_y??50,cover_zoom:cover.zoom??100,photos};});
- if(!Array.isArray(draft.workCategoriesPhotography))draft.workCategoriesPhotography=seedCats(draft.galleryPhotography,[['Family Portrait','Families big and small',[0,2,11]],['Graduation','Caps, gowns & senior year',[1,7]],['Business Portraits','Headshots that look professional',[6]],['Couples & Weddings','Love, laughter & your big day',[3,4]],['Maternity','Waiting for baby',[8]],['Kids & Baby','New babies, birthdays & milestones',[5,10]],['Self Portraits','Just you, looking your best',[6,9]],['Events','Birthdays, prom & celebrations',[10,9,4]]]);
- if(!Array.isArray(draft.workCategoriesPhotobooth))draft.workCategoriesPhotobooth=seedCats(draft.galleryPhotobooth,[['Wedding','Guests laughing all night',[0,3,9]],['Birthday','Party faces & fun props',[1,4,8]],['Graduation','Celebrate the big finish',[7,11,1]],['Corporate','Clean, fun & professional',[5,11,7]],['Parties & Events','Any celebration, any crowd',[6,1,4]],['Backdrops & Strips','See the looks guests take home',[2,9,10,11]]]);
+ if(!Array.isArray(draft.workCategoriesPhotography)||!draft.workCategoriesPhotography.length)draft.workCategoriesPhotography=(Array.isArray(live.workCategoriesPhotography)&&live.workCategoriesPhotography.length)?clone(live.workCategoriesPhotography):seedCats(draft.galleryPhotography,[['Family Portrait','Families big and small',[0,2,11]],['Graduation','Caps, gowns & senior year',[1,7]],['Business Portraits','Headshots that look professional',[6]],['Couples & Weddings','Love, laughter & your big day',[3,4]],['Maternity','Waiting for baby',[8]],['Kids & Baby','New babies, birthdays & milestones',[5,10]],['Self Portraits','Just you, looking your best',[6,9]],['Events','Birthdays, prom & celebrations',[10,9,4]]]);
+ if(!Array.isArray(draft.workCategoriesPhotobooth)||!draft.workCategoriesPhotobooth.length)draft.workCategoriesPhotobooth=(Array.isArray(live.workCategoriesPhotobooth)&&live.workCategoriesPhotobooth.length)?clone(live.workCategoriesPhotobooth):seedCats(draft.galleryPhotobooth,[['Wedding','Guests laughing all night',[0,3,9]],['Birthday','Party faces & fun props',[1,4,8]],['Graduation','Celebrate the big finish',[7,11,1]],['Corporate','Clean, fun & professional',[5,11,7]],['Parties & Events','Any celebration, any crowd',[6,1,4]],['Backdrops & Strips','See the looks guests take home',[2,9,10,11]]]);
+ ['workCategoriesPhotography','workCategoriesPhotobooth'].forEach(k=>draft[k].forEach((cat,ci)=>{cat.id=cat.id||('category-'+ci);cat.name=cat.name||'New category';cat.note=cat.note||'Tap to see examples';cat.cover=cat.cover||'';cat.cover_alt=cat.cover_alt||cat.name;cat.cover_focal_x??=50;cat.cover_focal_y??=50;cat.cover_zoom??=100;if(!Array.isArray(cat.photos))cat.photos=[];cat.photos.forEach(p=>{p.image=p.image||p.img||'';p.caption=p.caption||p.cap||cat.name;p.alt=p.alt||p.caption;p.focal_x??=50;p.focal_y??=50;p.zoom??=100;});if(!cat.cover&&cat.photos[0])cat.cover=cat.photos[0].image;}));
  draft.sections=Object.assign({hero:true,choices:true,steps:true,workTeaser:true,reviews:true,about:true,visit:true,homeFaq:true,workCta:true,pricesIntro:true,backdrops:true,bookFaq:true,contact:true},draft.sections||{});
  delete draft.offer;if(draft.visual)delete draft.visual.offerBig;if(draft.labels)delete draft.labels.withOffer;
  (draft.photoboothPackages||[]).forEach(p=>{if(p.name&&p.name.startsWith('Print Booth')){p.detail='Digital + unlimited printed strips';p.details=p.detail;p.tag='';p.was='';if(p.name.includes('3 hours')){p.price='$500';p.pop=true;}if(p.name.includes('4 hours')){p.price='$650';p.pop=false;}}});
@@ -231,7 +232,8 @@ function scrollToCategory(service,ci,focusMulti=false){
  setTimeout(()=>{
   const card=$('cat-'+service+'-'+ci)||$('cats-'+service);
   card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');
-  if(focusMulti){
+  if(focusMulti==='name'){const input=card?.querySelector('[data-cat-bind]');input?.focus({preventScroll:true});input?.select();}
+  if(focusMulti===true){
    const input=document.querySelector('[data-cat-multi="'+service+'|'+ci+'"]');
    input?.closest('.filebtn')?.classList.add('changed');
    try{input?.click();}catch(e){}
@@ -260,7 +262,8 @@ function render(){
  }
  if(tab==='photos'){
   p.innerHTML=`<h2>Photos & Work examples</h2>
-  <div class="gallery-add-note"><b>Work categories: Family, Graduation, Wedding, Birthday…</b><p>Clients tap a category, then swipe through only that category. Add/rename/reorder categories below, and tap <b>📷 Add many photos</b> inside a category to upload several examples at once. Publish to live when ready.</p></div>
+  <div class="catmanager"><h3>Work category manager</h3><p>Add, edit or delete Work categories here — or tap a category card in the draft preview. Each card also has <b>✏️ Edit category / 📷 Add photos / 👁 View / 🗑 Delete category</b>.</p><div class="row"><button class="gold" data-cat-add="photography">＋ Add Photography category</button><button class="gold" data-cat-add="photobooth">＋ Add PhotoBooth category</button></div><p>Photography: ${(draft.workCategoriesPhotography||[]).length} categories · PhotoBooth: ${(draft.workCategoriesPhotobooth||[]).length} categories. Draft until Publish; Undo brings back a delete.</p></div>
+  <div class="gallery-add-note"><b>Work categories: Family, Graduation, Wedding, Birthday…</b><p>Clients tap a category, then swipe through only that category. Rename/reorder/delete categories below, and tap <b>📷 Add many photos</b> inside a category to upload several examples at once. Publish to live when ready.</p></div>
   ${categoryEditor('photography')}
   ${categoryEditor('photobooth')}
   <h3>Main site photos</h3><p>Every photo below says exactly where it shows. Uploading replaces that spot only (shared photos say both places).</p>
@@ -326,7 +329,7 @@ function bindPanel(){
   const service=b.dataset.catAdd;snapshot();
   const cats=getP(draft,CAT_PATH[service]);cats.push(newCategory(service));
   saveDraft(true);render();status('✓ New '+CAT_LABEL[service]+' category added in draft. Name it, add a cover + photos, then Publish.');
-  scrollToCategory(service,cats.length-1,false);
+  scrollToCategory(service,cats.length-1,'name');
  });
  document.querySelectorAll('[data-cat-del]').forEach(b=>b.onclick=()=>{
   const[service,ci]=b.dataset.catDel.split('|');const cats=getP(draft,CAT_PATH[service]);const cat=cats[+ci];
@@ -459,18 +462,30 @@ window.addEventListener('message',e=>{
  if(!token){status('Login first.');return;}
  if(e.data.kind==='boxAction'){
   const a=e.data.action,i=e.data.index;
-  if(a==='gallery-add'||a==='category-add'||a==='category-photos'||a==='category-cover'){
+  if(a==='gallery-add'||a==='category-add'||a==='category-edit'||a==='category-delete'||a==='category-photos'||a==='category-cover'){
    const service=(e.data.gallery==='photobooth'||e.data.gallery==='galleryPhotobooth')?'photobooth':'photography';
-   const cats=getP(draft,CAT_PATH[service])||[];
+   if(!Array.isArray(getP(draft,CAT_PATH[service])))setP(draft,CAT_PATH[service],[]);
+   const cats=getP(draft,CAT_PATH[service]);
+   if(a==='category-add'||a==='gallery-add'){
+    snapshot();cats.push(newCategory(service));tab='photos';renderTabs();saveDraft(true);render();
+    status('✓ New '+CAT_LABEL[service]+' category added in draft below — name it, add a cover + photos, then Publish to live.');
+    scrollToCategory(service,cats.length-1,'name');return;
+   }
+   if(a==='category-delete'&&cats[i]){
+    if(!confirm('Delete category "'+(cats[i].name||'')+'" and its '+(cats[i].photos?.length||0)+' example photos from your draft?\n\nDraft only until Publish. Undo can bring it back.'))return;
+    snapshot();const removed=cats.splice(i,1)[0];tab='photos';renderTabs();saveDraft(true);render();
+    status('🗑 Deleted "'+(removed.name||'category')+'" from draft. Tap ↩ Undo to bring it back, or Publish to make it live.');
+    setTimeout(()=>{const head=$('cats-'+service);head?.scrollIntoView({behavior:'smooth',block:'start'});head?.classList.add('changed');},80);return;
+   }
    tab='photos';renderTabs();render();
    if(a==='category-photos'&&cats[i]){
     status('Add photos to '+cats[i].name+' here — tap 📷 Add many photos, pick several, then Publish to live.');
     scrollToCategory(service,i,true);
-   }else if(a==='category-cover'&&cats[i]){
-    status('Change the '+cats[i].name+' category cover photo here. Publish when ready.');
-    scrollToCategory(service,i,false);
+   }else if((a==='category-edit'||a==='category-cover')&&cats[i]){
+    status('Editing '+cats[i].name+' category here — name, cover photo, photos, move/duplicate/delete. Publish when ready.');
+    scrollToCategory(service,i,'name');
    }else{
-    status(CAT_LABEL[service]+' categories — add a category, or tap 📷 Add many photos inside one. Publish when ready.');
+    status(CAT_LABEL[service]+' categories — use ＋ Add category at the top, or tap a category card in preview.');
     setTimeout(()=>{const head=$('cats-'+service);head?.scrollIntoView({behavior:'smooth',block:'start'});head?.classList.add('changed');},80);
    }
    return;
