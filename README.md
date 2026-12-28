@@ -19,7 +19,7 @@ Every photo in /admin has three focus controls under it:
 - **Zoom / crop tighter** — 100 = normal, 200 = close-up
 
 How to use:
-1. /admin → Website Content → pick the section (Hero, Offer, About, Packages, Work Gallery, Book…)
+1. /admin → Website Content → pick the section (Hero, About, Packages, Work Gallery, Book…)
 2. Upload/choose the photo, then set the focus numbers
 3. Publish, wait ~1 minute, refresh the site to check
 
@@ -131,3 +131,14 @@ caption, alt text, focus and zoom are editable; add/delete/reorder works for
 galleries, packages, reviews, FAQs, backdrops and templates. Form hint text
 (placeholders) is tap-to-edit too. Only structural items stay fixed: tab order,
 icons, step numbers, and the lightbox caption counter.
+
+## Image locations in /edit (2026-12-28)
+Every photo field in /edit is labeled with exactly where it shows, e.g.
+"Home › top hero photo", "Work › Photography gallery photo #3 — Big family",
+"Prices + Book package photo › PhotoBooth › Print Booth · 3 hours",
+"Book › template picker › Print Booth 2x6 › Classic Gold".
+Tapping a photo in the draft preview opens that exact field/card and highlights
+it. Shared photos say both places (choice cards = Work filter buttons, package
+photos = Prices row + Book pick, backdrops = Prices grid + Book picker).
+The $100-off 2027 Print Booth offer section was removed; regular prices are
+Print 2/3/4 hrs $350/$500/$650, Digital $200/$350/$500.

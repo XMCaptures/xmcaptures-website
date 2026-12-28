@@ -31,7 +31,7 @@ collections:
               - {label: PhotoBooth Booking Link, name: bookingPhotobooth, widget: string}
               - {label: "Google / Share Title (SEO)", name: seoTitle, widget: string, required: false, hint: "Title shown on Google and when sharing the link."}
               - {label: "Google / Share Description (SEO)", name: seoDescription, widget: text, required: false, hint: "1-2 sentences shown on Google and when sharing."}
-              - {label: "Share Photo (Facebook/text preview)", name: shareImage, widget: image, required: false}
+              - {label: "📍 Google/Facebook/text share preview photo (not on site itself)", name: shareImage, widget: image, required: false}
               - {label: "Google Analytics ID (optional, e.g. G-XXXX)", name: analyticsGa4, widget: string, required: false, hint: "Leave blank until you have a GA4 account. Nothing loads while blank."}
               - {label: "Plausible Domain (optional)", name: analyticsPlausibleDomain, widget: string, required: false, hint: "Leave blank unless you use Plausible. Nothing loads while blank."}
           - label: "💳 Direct Payment (Stripe / Square) — optional, off by default"
@@ -132,11 +132,11 @@ collections:
               - {label: "PhotoBooth setup space/power", name: setupPolicy, widget: text, required: false}
               - {label: "Image use / model release opt-in", name: imageUsePolicy, widget: text, required: false}
               - {label: "Payments & invoices", name: paymentPolicy, widget: text, required: false}
-          - label: Hero
+          - label: "Home › hero + choice cards"
             name: hero
             widget: object
             fields:
-              - {label: Hero Image, name: image, widget: image}
+              - {label: "📍 Home › top hero photo (big photo beside headline)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: image_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: image_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: image_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
@@ -144,45 +144,35 @@ collections:
               - {label: Text, name: text, widget: text}
               - {label: Photography From, name: photographyFrom, widget: string}
               - {label: PhotoBooth From, name: photoboothFrom, widget: string}
-              - {label: Photography Image, name: photographyImage, widget: image}
+              - {label: "📍 Home › Photography choice card + Work filter button (same photo both places)", name: photographyImage, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: photographyImage_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: photographyImage_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: photographyImage_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-              - {label: PhotoBooth Image, name: photoboothImage, widget: image}
+              - {label: "📍 Home › PhotoBooth choice card + Work filter button (same photo both places)", name: photoboothImage, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: photoboothImage_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: photoboothImage_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: photoboothImage_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-          - label: Offer
-            name: offer
-            widget: object
-            fields:
-              - {label: Heading, name: heading, widget: string}
-              - {label: Text, name: text, widget: text}
-              - {label: Image, name: image, widget: image}
-              - {label: "Focus left-right (0=left, 50=center, 100=right)", name: image_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
-              - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: image_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
-              - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: image_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-          - label: About
+          - label: "Home › About us"
             name: about
             widget: object
             fields:
               - {label: Heading, name: heading, widget: string}
               - {label: Text, name: text, widget: text}
-              - {label: Image, name: image, widget: image}
+              - {label: "📍 Photo for this package (Prices row + Book package pick, same photo)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: image_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: image_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: image_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-          - label: Visit
+          - label: "Home › Visit us › Our studio card"
             name: visit
             widget: object
             fields:
               - {label: Heading, name: heading, widget: string}
               - {label: Text, name: text, widget: text}
-              - {label: Image, name: image, widget: image}
+              - {label: "📍 Photo for this package (Prices row + Book package pick, same photo)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: image_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: image_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: image_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-          - label: Photography Packages
+          - label: "Prices + Book › Photography packages (photo shows both places)"
             name: photographyPackages
             widget: list
             fields:
@@ -196,11 +186,11 @@ collections:
               - {label: Was Price, name: was, widget: string, required: false}
               - {label: Alt Text, name: alt, widget: string, required: false}
               - {label: Highlight Gold, name: pop, widget: boolean, required: false, default: false}
-              - {label: Image, name: image, widget: image}
+              - {label: "📍 Photo for this package (Prices row + Book package pick, same photo)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-          - label: PhotoBooth Packages
+          - label: "Prices + Book › PhotoBooth packages (photo shows both places)"
             name: photoboothPackages
             widget: list
             fields:
@@ -214,7 +204,7 @@ collections:
               - {label: Was Price, name: was, widget: string, required: false}
               - {label: Alt Text, name: alt, widget: string, required: false}
               - {label: Highlight Gold, name: pop, widget: boolean, required: false, default: false}
-              - {label: Image, name: image, widget: image}
+              - {label: "📍 Photo for this package (Prices row + Book package pick, same photo)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
@@ -226,7 +216,7 @@ collections:
             fields:
               - {label: Name customers see, name: name, widget: string}
               - {label: "Short note (optional)", name: note, widget: string, required: false}
-              - {label: Image customers see, name: image, widget: image}
+              - {label: "📍 Image customers see in this exact spot (see section title)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
@@ -237,7 +227,7 @@ collections:
             summary: "{{name}}"
             fields:
               - {label: Name customers see, name: name, widget: string}
-              - {label: Image customers see, name: image, widget: image}
+              - {label: "📍 Image customers see in this exact spot (see section title)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
@@ -248,7 +238,7 @@ collections:
             summary: "{{name}}"
             fields:
               - {label: Name customers see, name: name, widget: string}
-              - {label: Image customers see, name: image, widget: image}
+              - {label: "📍 Image customers see in this exact spot (see section title)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
@@ -259,7 +249,7 @@ collections:
             summary: "{{name}}"
             fields:
               - {label: Name customers see, name: name, widget: string}
-              - {label: Image customers see, name: image, widget: image}
+              - {label: "📍 Image customers see in this exact spot (see section title)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
@@ -273,7 +263,7 @@ collections:
             name: galleryPhotography
             widget: list
             fields:
-              - {label: Image, name: image, widget: image}
+              - {label: "📍 Photo for this package (Prices row + Book package pick, same photo)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
@@ -283,7 +273,7 @@ collections:
             name: galleryPhotobooth
             widget: list
             fields:
-              - {label: Image, name: image, widget: image}
+              - {label: "📍 Photo for this package (Prices row + Book package pick, same photo)", name: image, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
@@ -293,11 +283,11 @@ collections:
             name: book
             widget: object
             fields:
-              - {label: Photography Image, name: photographyImage, widget: image}
+              - {label: "📍 Home › Photography choice card + Work filter button (same photo both places)", name: photographyImage, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: photographyImage_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: photographyImage_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: photographyImage_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}
-              - {label: PhotoBooth Image, name: photoboothImage, widget: image}
+              - {label: "📍 Home › PhotoBooth choice card + Work filter button (same photo both places)", name: photoboothImage, widget: image}
               - {label: "Focus left-right (0=left, 50=center, 100=right)", name: photoboothImage_focal_x, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "50 = center. Lower keeps more of the left side, higher keeps more of the right side."}
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: photoboothImage_focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, hint: "For faces, try 20-35 so heads are not cut off."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: photoboothImage_zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, hint: "100 = normal framing. Higher zooms in around the focus point."}

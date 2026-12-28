@@ -15,7 +15,8 @@
     "analyticsPlausibleDomain": "",
     "instagram": "https://instagram.com/sorherstudio",
     "instagramHandle": "@sorherstudio",
-    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Hmong+Village+1001+Johnson+Pkwy+Saint+Paul+MN+55106"
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Hmong+Village+1001+Johnson+Pkwy+Saint+Paul+MN+55106",
+    "shareImage_alt": "XMCaptures photography and PhotoBooth in Saint Paul"
   },
   "payment": {
     "enable_direct_payment": false,
@@ -54,15 +55,9 @@
     "photoboothImage_focal_x": 50,
     "photoboothImage_focal_y": 50,
     "photoboothImage_zoom": 100,
-    "image_alt": ""
-  },
-  "offer": {
-    "heading": "$100 OFF 2027 Print PhotoBooth",
-    "text": "Print 3 hours $400 (reg. $500) · Print 4 hours $550 (reg. $650). Book by January 15 — $200 deposit locks your date.",
-    "image": "/images/photo-64f1b6bb.svg",
-    "image_focal_x": 50,
-    "image_focal_y": 50,
-    "image_zoom": 100
+    "image_alt": "",
+    "photographyImage_alt": "",
+    "photoboothImage_alt": ""
   },
   "about": {
     "heading": "Meet Sor (Xob) & Mai Lee",
@@ -70,7 +65,8 @@
     "image": "/images/photo-159fb1af.svg",
     "image_focal_x": 50,
     "image_focal_y": 50,
-    "image_zoom": 100
+    "image_zoom": 100,
+    "image_alt": ""
   },
   "visit": {
     "heading": "Visit Us",
@@ -78,7 +74,8 @@
     "image": "/images/photo-54e4a7d4.svg",
     "image_focal_x": 50,
     "image_focal_y": 50,
-    "image_zoom": 100
+    "image_zoom": 100,
+    "image_alt": ""
   },
   "photographyPackages": [
     {
@@ -88,7 +85,14 @@
       "image": "/images/photo-a56e541c.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "Quick & simple — great for a small family or a headshot.",
+      "detail": "20 min · 1 outfit · up to 5 people · 10 edited photos",
+      "includesText": "20 minutes of photos\n1 outfit\n1 backdrop\nUp to 5 people\n10 edited digital photos\nOnline gallery",
+      "tag": "",
+      "was": "",
+      "alt": "A studio portrait session with professional lighting",
+      "pop": false
     },
     {
       "name": "Special Package",
@@ -97,7 +101,14 @@
       "image": "/images/photo-dd4cba0b.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "More time, more looks — great for graduation & couples.",
+      "detail": "1 hour · 2 outfits · 20 edited photos",
+      "includesText": "1 hour of photos\n2 outfits\nMore backdrops to choose from\n20 edited digital photos\nOnline gallery",
+      "tag": "MOST POPULAR",
+      "was": "",
+      "alt": "A graduate smiling in cap and gown",
+      "pop": true
     },
     {
       "name": "Big Family Package",
@@ -106,7 +117,14 @@
       "image": "/images/upload-1798496868369-nsfnr.jpg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "For large and extended families — bring everybody!",
+      "detail": "Large / extended family · more edited photos",
+      "includesText": "Room for the whole family\nGroup photos + smaller groups\nMore edited digital photos\nOnline gallery",
+      "tag": "",
+      "was": "",
+      "alt": "A large extended family group portrait outdoors",
+      "pop": false
     },
     {
       "name": "Event Package",
@@ -115,7 +133,14 @@
       "image": "/images/photo-86f1a71d.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "who": "Weddings, birthdays, and big celebrations.",
+      "detail": "Multi-hour event coverage · large gallery",
+      "includesText": "Multi-hour event coverage\nWe capture the whole day\nLarge edited photo gallery\nOnline gallery to share",
+      "tag": "",
+      "was": "",
+      "alt": "Guests celebrating on a wedding dance floor",
+      "pop": false
     }
   ],
   "photoboothPackages": [
@@ -185,13 +210,13 @@
     },
     {
       "name": "Print Booth · 3 hours",
-      "price": "$400",
+      "price": "$500",
       "who": "Our best wedding pick.",
-      "detail": "Digital + unlimited printed strips · 2027 offer",
-      "details": "Digital + unlimited printed strips · 2027 offer",
+      "detail": "Digital + unlimited printed strips",
+      "details": "Digital + unlimited printed strips",
       "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "$100 OFF 2027 DATES",
-      "was": "$500",
+      "tag": "",
+      "was": "",
       "alt": "Wedding guests laughing in the photo booth",
       "pop": true,
       "image": "/images/photo-64f1b6bb.svg",
@@ -201,15 +226,15 @@
     },
     {
       "name": "Print Booth · 4 hours",
-      "price": "$550",
+      "price": "$650",
       "who": "The full celebration, covered.",
-      "detail": "Digital + unlimited printed strips · 2027 offer",
-      "details": "Digital + unlimited printed strips · 2027 offer",
+      "detail": "Digital + unlimited printed strips",
+      "details": "Digital + unlimited printed strips",
       "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "$100 OFF 2027 DATES",
-      "was": "$650",
+      "tag": "",
+      "was": "",
       "alt": "A big group laughing in the photo booth",
-      "pop": true,
+      "pop": false,
       "image": "/images/photo-3a579833.svg",
       "focal_x": 50,
       "focal_y": 50,
@@ -223,7 +248,8 @@
       "image": "/images/photo-f2608391.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Gold Sequins"
     },
     {
       "name": "Silver Sequins",
@@ -231,7 +257,8 @@
       "image": "/images/photo-7717776a.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Silver Sequins"
     },
     {
       "name": "Pink Sequins",
@@ -239,7 +266,8 @@
       "image": "/images/photo-81438d62.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Pink Sequins"
     },
     {
       "name": "White 3D Floral Roses",
@@ -247,7 +275,8 @@
       "image": "/images/photo-3af3aa16.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "White 3D Floral Roses"
     }
   ],
   "print_templates_2x6": [
@@ -256,28 +285,32 @@
       "image": "/images/template-print_2x6-classic-gold.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Classic Gold (sample)"
     },
     {
       "name": "Blush Floral (sample)",
       "image": "/images/template-print_2x6-blush-floral.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Blush Floral (sample)"
     },
     {
       "name": "Modern Black (sample)",
       "image": "/images/template-print_2x6-modern-black.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Modern Black (sample)"
     },
     {
       "name": "Garden Green (sample)",
       "image": "/images/template-print_2x6-garden-green.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Garden Green (sample)"
     }
   ],
   "digital_templates_2x6": [
@@ -286,28 +319,32 @@
       "image": "/images/template-digital_2x6-birthday-pop.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Birthday Pop (sample)"
     },
     {
       "name": "Winter Sparkle (sample)",
       "image": "/images/template-digital_2x6-winter-sparkle.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Winter Sparkle (sample)"
     },
     {
       "name": "Retro Film (sample)",
       "image": "/images/template-digital_2x6-retro-film.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Retro Film (sample)"
     },
     {
       "name": "Royal Purple (sample)",
       "image": "/images/template-digital_2x6-royal-purple.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Royal Purple (sample)"
     }
   ],
   "digital_templates_4x6": [
@@ -316,28 +353,32 @@
       "image": "/images/template-digital_4x6-classic-gold.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Classic Gold (sample)"
     },
     {
       "name": "Blush Floral (sample)",
       "image": "/images/template-digital_4x6-blush-floral.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Blush Floral (sample)"
     },
     {
       "name": "Modern Black (sample)",
       "image": "/images/template-digital_4x6-modern-black.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Modern Black (sample)"
     },
     {
       "name": "Garden Green (sample)",
       "image": "/images/template-digital_4x6-garden-green.svg",
       "focal_x": 50,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "alt": "Garden Green (sample)"
     }
   ],
   "faq": [
@@ -579,7 +620,11 @@
     "sideBoothImage": "/images/photo-84f78767.svg",
     "sideBoothImage_focal_x": 50,
     "sideBoothImage_focal_y": 50,
-    "sideBoothImage_zoom": 100
+    "sideBoothImage_zoom": 100,
+    "photographyImage_alt": "",
+    "photoboothImage_alt": "",
+    "sideImage_alt": "",
+    "sideBoothImage_alt": ""
   },
   "custom_blocks": [
     {
@@ -597,7 +642,8 @@
       "size": "medium",
       "align": "left",
       "background": "gold",
-      "text_size": "normal"
+      "text_size": "normal",
+      "alt": "Example text box (turn me on to show)"
     }
   ],
   "terms": {
@@ -625,7 +671,6 @@
     "heroText": "Hi! We are Sor (Xob) & Mai Lee. Pick what you need below — prices are shown up front, and booking takes about one minute.",
     "photoCardText": "Portraits for you, your family, graduation, or your big event. We take the photos, you get beautiful edited pictures.",
     "boothCardText": "A fun booth for weddings and parties. Guests pose, laugh, and get photos sent to their phone — or printed on the spot.",
-    "offerBig": "$100 OFF Print Booth",
     "stepsHeading": "Booking is 3 simple steps",
     "workTeaserHeading": "See what your photos could look like",
     "reviewsHeading": "What people say about us",
@@ -657,7 +702,6 @@
     "photoboothName": "PhotoBooth",
     "tapToEnlarge": "Tap to enlarge ⤢",
     "bookThis": "Book this",
-    "withOffer": "with 2027 offer",
     "includedFree": "Included free",
     "notSureBackdrop": "Not sure yet",
     "notSureBackdropNote": "Help me pick — we will suggest one",
@@ -734,7 +778,7 @@
     },
     {
       "q": "How do I save my date?",
-      "a": "Tap Book and answer 4 quick questions. We reply to confirm your date is free before you pay anything. For the 2027 Print Booth offer, a $200 deposit locks your date."
+      "a": "Tap Book and answer 4 quick questions. We reply to confirm your date is free before you pay anything. A $200 PhotoBooth deposit locks your date."
     },
     {
       "q": "Where are you located?",
@@ -776,7 +820,7 @@
     },
     {
       "q": "Do I pay a deposit for photography?",
-      "a": "Booking starts with a message — no payment right away. We confirm your date first, then explain the deposit simply before you pay anything. For the PhotoBooth 2027 offer, a $200 deposit locks your date."
+      "a": "Booking starts with a message — no payment right away. We confirm your date first, then explain the deposit simply before you pay anything. A $200 PhotoBooth deposit locks your date."
     },
     {
       "q": "How soon do I get my photos?",

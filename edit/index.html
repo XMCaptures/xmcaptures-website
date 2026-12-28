@@ -23,7 +23,7 @@ input[type=range]{width:100%;accent-color:#c9a227;height:30px}input[type=file]{w
 iframe{flex:1;border:0;background:#fff;min-width:0}
 #gate{position:fixed;inset:0;background:rgba(23,21,18,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
 #gate .card{max-width:460px;padding:28px}#gate h1{margin:0 0 8px}
-.small{font-size:13px;color:#5b5340}.changed{outline:2px solid #c9a227}
+.small{font-size:13px;color:#5b5340}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}iframe{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
 <header><b>✏️ XMCaptures Editor</b><span id="badge">● Live</span>
@@ -54,6 +54,9 @@ async function load(){
  if(Array.isArray(draft.photoboothPackages)&&draft.photoboothPackages.length<=2&&Array.isArray(live.photoboothPackages)&&live.photoboothPackages.length>2)draft.photoboothPackages=clone(live.photoboothPackages);
  if(!Array.isArray(draft.reviews)||!draft.reviews.length)draft.reviews=clone(live.reviews||[]);
  draft.reviews.forEach((r,i)=>{const s=(live.reviews||[])[i]||{};['stars','text','name','note','image','alt'].forEach(k=>{if(!r[k])r[k]=s[k]||'';});if(r.focal_x===undefined)r.focal_x=50;if(r.focal_y===undefined)r.focal_y=50;if(r.zoom===undefined)r.zoom=100;});
+ delete draft.offer;if(draft.visual)delete draft.visual.offerBig;if(draft.labels)delete draft.labels.withOffer;
+ (draft.photoboothPackages||[]).forEach(p=>{if(p.name&&p.name.startsWith('Print Booth')){p.detail='Digital + unlimited printed strips';p.details=p.detail;p.tag='';p.was='';if(p.name.includes('3 hours')){p.price='$500';p.pop=true;}if(p.name.includes('4 hours')){p.price='$650';p.pop=false;}}});
+ ['homeFaq','bookFaq','faq'].forEach(k=>(draft[k]||[]).forEach(f=>{if(f&&f.a)f.a=f.a.replace('For the 2027 Print Booth offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.').replace('For the PhotoBooth 2027 offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.');}));
  try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){}
  renderTabs();render();updateBadge();
 }
@@ -73,9 +76,49 @@ function field(label,path,type='text',hint=''){
  if(type==='checkbox')return `<label><input type="checkbox" data-bind="${path}" data-type="checkbox" ${v?'checked':''} style="width:22px;height:22px;vertical-align:middle"> ${label}</label>`;
  return `<label>${label}</label><input type="${type}" data-bind="${path}" data-type="${type}" value="${esc(v)}">${hint?`<div class="small">${hint}</div>`:''}`;
 }
-function imgField(label,path){
- const v=getP(draft,path)||'';
- return `<label>${label}</label>${v?`<img src="${esc(v)}" style="width:100%;height:140px;object-fit:cover;border-radius:12px">`:''}<input type="file" accept="image/*" data-upload="${path}">`;
+const IMAGE_WHERE={
+ 'hero.image':'Home › top hero photo (big photo beside headline)',
+ 'hero.photographyImage':'Home › Photography choice card + Work › Photography filter button (same photo, both places)',
+ 'hero.photoboothImage':'Home › PhotoBooth choice card + Work › PhotoBooth filter button (same photo, both places)',
+ 'about.image':'Home › About us › Sor & Mai Lee photo',
+ 'visit.image':'Home › Visit us › Our studio card photo',
+ 'book.photographyImage':'Book › Step 1 › Photography choice photo',
+ 'book.photoboothImage':'Book › Step 1 › PhotoBooth choice photo',
+ 'book.sideImage':'Book › side photo (Photography selected)',
+ 'book.sideBoothImage':'Book › side photo (PhotoBooth selected)',
+ 'site.shareImage':'Google / Facebook / text share preview photo (not shown on the site itself)'};
+const AUTO_WHERE=["Header logo (top of every page)","Home › Booking steps › Step 1: Pick a package photo","Home › Booking steps › Step 2: Pick your date photo","Home › Booking steps › Step 3: Smile! photo","Home › See what your photos could look like › Big family portraits tile","Home › See what your photos could look like › PhotoBooth fun tile","Home › See what your photos could look like › Graduation photos tile","Home › See what your photos could look like › Printed strips tile","Home › See what your photos could look like › Weddings & events tile","Home › See what your photos could look like › Wedding booths tile","Home › Visit us › Studio hours card photo","Home › Visit us › Talk to us card photo","Home › FAQ side photo","Work › bottom 'Your event could look like this' photo","Prices › top intro side photo","Prices › Digital Booth explain card photo","Prices › Print Booth explain card photo","Book › FAQ side photo","Book › Talk to us side photo"];
+const PLACEMENT_NAMES={home_top:'Home top',home_middle:'Home middle',home_bottom:'Home bottom',work_top:'Work top',work_bottom:'Work bottom',prices_top:'Prices top',prices_bottom:'Prices bottom',book_top:'Book top',book_bottom:'Book bottom',everywhere_top:'Every page top'};
+function listWhere(path,i,item){
+ item=item||{};const n=i+1;
+ if(path==='galleryPhotography')return `Work › Photography gallery photo #${n} — ${item.caption||'untitled'}`;
+ if(path==='galleryPhotobooth')return `Work › PhotoBooth gallery photo #${n} — ${item.caption||'untitled'}`;
+ if(path==='photographyPackages')return `Prices + Book package photo › Photography › ${item.name||'package '+n} (same photo both places)`;
+ if(path==='photoboothPackages')return `Prices + Book package photo › PhotoBooth › ${item.name||'package '+n} (same photo both places)`;
+ if(path==='backdrops')return `Prices backdrop grid + Book backdrop picker › ${item.name||'backdrop '+n} (same photo both places)`;
+ if(path==='print_templates_2x6')return `Book › template picker › Print Booth 2x6 › ${item.name||'template '+n}`;
+ if(path==='digital_templates_2x6')return `Book › template picker › Digital Booth 2x6 › ${item.name||'template '+n}`;
+ if(path==='digital_templates_4x6')return `Book › template picker › Digital Booth 4x6 › ${item.name||'template '+n}`;
+ if(path==='reviews')return `Home › Happy Customers › review ${n} photo${item.name?' — '+item.name:''}`;
+ if(path==='custom_blocks')return `Custom text box #${n} (${PLACEMENT_NAMES[item.placement]||item.placement||''})${item.heading?' › '+item.heading:''}`;
+ return `${path} #${n}`;
+}
+function imageWhere(path){
+ if(IMAGE_WHERE[path])return IMAGE_WHERE[path];
+ const m=path.match(/^images\.i(\d+)$/);if(m)return AUTO_WHERE[+m[1]-1]||'Site photo';
+ const lm=path.match(/^([a-zA-Z_]+)\.(\d+)\.image$/);if(lm)return listWhere(lm[1],+lm[2],getP(draft,lm[1]+'.'+lm[2]));
+ return path;
+}
+function imgField(label,path,where){
+ const v=getP(draft,path)||'';where=where||imageWhere(path);
+ return `<label>${label}</label><div class="where">📍 Where this shows: ${esc(where)}</div>${v?`<img src="${esc(v)}" style="width:100%;height:140px;object-fit:cover;border-radius:12px">`:''}<input type="file" accept="image/*" data-upload="${path}">`;
+}
+function focalFields(objPath,field,where){
+ const o=getP(draft,objPath)||{};const fx=field+'_focal_x',fy=field+'_focal_y',fz=field+'_zoom';
+ return `<label>Focus left-right — ${esc(where)}: <span>${o[fx]??50}</span></label><input type="range" min="0" max="100" data-bind="${objPath}.${fx}" data-type="number" value="${o[fx]??50}">
+ <label>Focus up-down (faces 20–35): <span>${o[fy]??50}</span></label><input type="range" min="0" max="100" data-bind="${objPath}.${fy}" data-type="number" value="${o[fy]??50}">
+ <label>Zoom: <span>${o[fz]??100}</span></label><input type="range" min="100" max="200" step="5" data-bind="${objPath}.${fz}" data-type="number" value="${o[fz]??100}">
+ ${field(objPath+'.'+field+'_alt'==='x'?'':'Photo description (alt text) — '+where,objPath+'.'+field+'_alt')}`;
 }
 function focal(prefix){ // prefix ends before focal_x or _focal_x handled by caller paths
  return '';
@@ -84,12 +127,13 @@ function listEditor(title,path,fields,newItem){
  const list=getP(draft,path)||[];
  let h=`<h3>${title}</h3>`;
  list.forEach((item,i)=>{
-  h+=`<div class="card" id="card-${path.replace(/[^a-z0-9]/gi,'-')}-${i}">${item.image?`<img src="${esc(item.image)}">`:''}`;
+  const where=listWhere(path,i,item);
+  h+=`<div class="card" id="card-${path.replace(/[^a-z0-9]/gi,'-')}-${i}"><h4>📍 ${esc(where)}</h4>${item.image&&!fields.some(f=>f[2]==='image')?`<img src="${esc(item.image)}">`:''}`;
   fields.forEach(([label,key,type])=>{
-   if(type==='image')h+=imgField(label,`${path}.${i}.${key}`);
+   if(type==='image')h+=imgField(label+' — '+where,`${path}.${i}.${key}`,where);
    else h+=field(label,`${path}.${i}.${key}`,type||'text');
   });
-  if(item.focal_x!==undefined)h+=`<label>Focus left-right ${item.focal_x}</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_x" data-type="number" value="${item.focal_x}"><label>Focus up-down ${item.focal_y} (faces 20–35)</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_y" data-type="number" value="${item.focal_y}"><label>Zoom ${item.zoom}</label><input type="range" min="100" max="200" step="5" data-bind="${path}.${i}.zoom" data-type="number" value="${item.zoom}">`;
+  if(item.focal_x!==undefined)h+=`<label>Focus left-right — ${esc(where)}: ${item.focal_x}</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_x" data-type="number" value="${item.focal_x}"><label>Focus up-down ${item.focal_y} (faces 20–35)</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_y" data-type="number" value="${item.focal_y}"><label>Zoom ${item.zoom}</label><input type="range" min="100" max="200" step="5" data-bind="${path}.${i}.zoom" data-type="number" value="${item.zoom}">`;
   h+=`<div class="row"><button data-move="${path}|${i}|-1">↑ Up</button><button data-move="${path}|${i}|1">↓ Down</button><button data-del="${path}|${i}">Delete</button></div></div>`;
  });
  h+=`<div class="row"><button class="gold" data-add="${path}">＋ Add</button></div>`;
@@ -100,15 +144,15 @@ const NEW={
  galleryPhotobooth:{image:'',caption:'New photo',alt:'New photo',focal_x:50,focal_y:50,zoom:100},
  photographyPackages:{name:'New package',price:'$0',who:'',detail:'',details:'',includesText:'',tag:'',was:'',alt:'',pop:false,image:'',focal_x:50,focal_y:50,zoom:100},
  photoboothPackages:{name:'New booth package',price:'',who:'',detail:'',details:'',includesText:'',tag:'',was:'',alt:'',pop:false,image:'',focal_x:50,focal_y:50,zoom:100},
- backdrops:{name:'New backdrop',note:'Included free',image:'',focal_x:50,focal_y:50,zoom:100},
- print_templates_2x6:{name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
- digital_templates_2x6:{name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
- digital_templates_4x6:{name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
+ backdrops:{alt:'',name:'New backdrop',note:'Included free',image:'',focal_x:50,focal_y:50,zoom:100},
+ print_templates_2x6:{alt:'',name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
+ digital_templates_2x6:{alt:'',name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
+ digital_templates_4x6:{alt:'',name:'New template',image:'',focal_x:50,focal_y:50,zoom:100},
  faq:{q:'New question?',a:''}, homeFaq:{q:'New question?',a:''}, bookFaq:{q:'New question?',a:''},
  reviews:{stars:'★★★★★',text:'New review',name:'— Customer',note:'',image:'',alt:'',focal_x:50,focal_y:50,zoom:100},
  'availability.blocked_slots':{date:'',start_time:'14:00',end_time:'18:00',payment_status:'pending',service:'both',label:'',private_note:''},
  'availability.blocked_dates':{date:'',payment_status:'owner',service:'both',label:'Day off',private_note:''},
- custom_blocks:{enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Write here.',image:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'}
+ custom_blocks:{enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Write here.',image:'',alt:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'}
 };
 function render(){
  const p=$('panel');if(!draft)return;
@@ -117,7 +161,7 @@ function render(){
   <div class="pages">${['home','work','prices','book','terms'].map(x=>`<button data-page="${x}" class="${page===x?'on':''}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>
   <div id="clickEditor"><div class="card"><b>Tap something in the preview →</b><p>Every heading, paragraph, button, label and photo on the page is click-to-edit. Galleries, packages, backdrops and templates open their tab when tapped.</p></div></div>
   <div class="row"><button class="gold" data-add="custom_blocks">＋ Add text box</button></div>
-  ${listEditor('Text boxes','custom_blocks',[['Photo (image types)','image','image'],['Heading','heading'],['Text','text','textarea'],['Type text/image_text/image/button/spacer/divider','type'],['Where (home_top, home_middle, home_bottom, work_top, work_bottom, prices_top, prices_bottom, book_top, book_bottom, everywhere_top)','placement'],['Button text','button_text'],['Button link','button_link'],['Size small/medium/large/full','size'],['Align left/center/right','align'],['Background light/dark/gold/none','background'],['Text size small/normal/large/huge','text_size'],['Show it','enabled','checkbox']])}`;
+  ${listEditor('Text boxes','custom_blocks',[['Photo (image types)','image','image'],['Photo description (alt text)','alt'],['Heading','heading'],['Text','text','textarea'],['Type text/image_text/image/button/spacer/divider','type'],['Where (home_top, home_middle, home_bottom, work_top, work_bottom, prices_top, prices_bottom, book_top, book_bottom, everywhere_top)','placement'],['Button text','button_text'],['Button link','button_link'],['Size small/medium/large/full','size'],['Align left/center/right','align'],['Background light/dark/gold/none','background'],['Text size small/normal/large/huge','text_size'],['Show it','enabled','checkbox']])}`;
  }
  if(tab==='reviews'){
   p.innerHTML=`<h2>⭐ Happy Customers</h2><p>These are the review cards on your Home page. Change the photo, stars, words, name and event/service here — or tap a card in the preview and it opens here. Draft until Publish.</p>
@@ -127,11 +171,16 @@ function render(){
  }
  if(tab==='photos'){
   p.innerHTML=`<h2>Photos & galleries</h2><p>Replace photos, captions and focus. Preview updates as draft.</p>
-  ${imgField('Hero photo','hero.image')}${field('Hero focus left-right','hero.image_focal_x','number')}${field('Hero focus up-down (faces 20–35)','hero.image_focal_y','number')}${field('Hero zoom','hero.image_zoom','number')}
-  ${imgField('Photography card photo','hero.photographyImage')}${imgField('PhotoBooth card photo','hero.photoboothImage')}
-  ${imgField('Offer photo','offer.image')}${imgField('About photo','about.image')}${imgField('Visit photo','visit.image')}
-  ${imgField('Book — Photography choice photo','book.photographyImage')}${imgField('Book — PhotoBooth choice photo','book.photoboothImage')}
-  ${imgField('Book side photo (Photography)','book.sideImage')}${imgField('Book side photo (PhotoBooth)','book.sideBoothImage')}
+  <p>Every photo below says exactly where it shows. Uploading replaces that spot only (shared photos say both places).</p>
+  ${imgField('Home top hero photo','hero.image')}${focalFields('hero','image',IMAGE_WHERE['hero.image'])}
+  ${imgField('Photography choice card photo','hero.photographyImage')}${focalFields('hero','photographyImage',IMAGE_WHERE['hero.photographyImage'])}
+  ${imgField('PhotoBooth choice card photo','hero.photoboothImage')}${focalFields('hero','photoboothImage',IMAGE_WHERE['hero.photoboothImage'])}
+  ${imgField('About us photo','about.image')}${focalFields('about','image',IMAGE_WHERE['about.image'])}
+  ${imgField('Visit — Our studio card photo','visit.image')}${focalFields('visit','image',IMAGE_WHERE['visit.image'])}
+  ${imgField('Book Step 1 Photography choice photo','book.photographyImage')}${focalFields('book','photographyImage',IMAGE_WHERE['book.photographyImage'])}
+  ${imgField('Book Step 1 PhotoBooth choice photo','book.photoboothImage')}${focalFields('book','photoboothImage',IMAGE_WHERE['book.photoboothImage'])}
+  ${imgField('Book side photo (Photography)','book.sideImage')}${focalFields('book','sideImage',IMAGE_WHERE['book.sideImage'])}
+  ${imgField('Book side photo (PhotoBooth)','book.sideBoothImage')}${focalFields('book','sideBoothImage',IMAGE_WHERE['book.sideBoothImage'])}
   <p class="small">Tip: any other photo on the site (steps, work teaser, visit cards, logo…) — just tap it in the preview to replace it and set focus/zoom.</p>
   <p class="small">⭐ Customer review photos/words live in the <b>Happy Customers</b> tab above.</p>
   ${listEditor('Work — Photography','galleryPhotography',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
@@ -139,16 +188,15 @@ function render(){
  }
  if(tab==='prices'){
   p.innerHTML=`<h2>Prices & packages</h2><p>Change names, prices and details. Draft preview shows Prices page.</p>
-  ${field('Offer heading','offer.heading')}${field('Offer text','offer.text','textarea')}
   ${listEditor('Photography packages','photographyPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (e.g. MOST POPULAR, blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Short detail line','detail'],['Included (one per line)','includesText','textarea'],['Alt text','alt']])}
   ${listEditor('PhotoBooth packages (each hour row)','photoboothPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Short detail line','detail'],['Included (one per line)','includesText','textarea'],['Alt text','alt']])}`;
  }
  if(tab==='booth'){
   p.innerHTML=`<h2>Backdrops & templates</h2><p>Customers pick these by picture. Print = 2x6 only. Digital = 2x6 or 4x6.</p>
-  ${listEditor('Backdrops','backdrops',[['Photo','image','image'],['Name','name'],['Note','note']])}
-  ${listEditor('Print templates 2x6','print_templates_2x6',[['Template image','image','image'],['Name','name']])}
-  ${listEditor('Digital templates 2x6','digital_templates_2x6',[['Template image','image','image'],['Name','name']])}
-  ${listEditor('Digital templates 4x6','digital_templates_4x6',[['Template image','image','image'],['Name','name']])}`;
+  ${listEditor('Backdrops','backdrops',[['Backdrop photo','image','image'],['Name','name'],['Note','note'],['Photo description (alt text)','alt']])}
+  ${listEditor('Print templates 2x6','print_templates_2x6',[['Template image','image','image'],['Name','name'],['Photo description (alt text)','alt']])}
+  ${listEditor('Digital templates 2x6','digital_templates_2x6',[['Template image','image','image'],['Name','name'],['Photo description (alt text)','alt']])}
+  ${listEditor('Digital templates 4x6','digital_templates_4x6',[['Template image','image','image'],['Name','name'],['Photo description (alt text)','alt']])}`;
  }
  if(tab==='avail'){
   p.innerHTML=`<h2>Availability</h2><p><b>Only paid deposit blocks.</b> Pending stays open. Buffers and advance notice apply automatically.</p>
@@ -166,8 +214,8 @@ function render(){
   <h3>Direct payment</h3>${field('Turn direct payment ON','payment.enable_direct_payment','checkbox')}${field('Photography deposit link ($100)','payment.photography_deposit_payment_link')}${field('PhotoBooth deposit link ($200)','payment.photobooth_deposit_payment_link')}${field('Button text','payment.payment_button_text')}${field('Payment note','payment.payment_note','textarea')}
   <h3>Policies</h3>${field('Terms heading','terms.heading')}${field('Deposits heading','terms.depositHeading')}${field('Balance heading','terms.balanceHeading')}${field('Travel heading','terms.travelHeading')}${field('Turnaround heading','terms.turnaroundHeading')}${field('Reschedule heading','terms.rescheduleHeading')}${field('Setup heading','terms.setupHeading')}${field('Privacy heading','terms.imageUseHeading')}${field('Payments heading','terms.paymentHeading')}${field('Intro','terms.intro','textarea')}${field('Deposits','terms.depositPolicy','textarea')}${field('Balance','terms.balancePolicy','textarea')}${field('Travel','terms.travelPolicy','textarea')}${field('Turnaround','terms.turnaroundPolicy','textarea')}${field('Reschedule & cancel','terms.reschedulePolicy','textarea')}${field('Setup','terms.setupPolicy','textarea')}${field('Photos & privacy','terms.imageUsePolicy','textarea')}${field('Payments','terms.paymentPolicy','textarea')}
   ${listEditor('Home FAQ','homeFaq',[['Question','q'],['Answer','a','textarea']])}${listEditor('Book page FAQ','bookFaq',[['Question','q'],['Answer','a','textarea']])}
-  <h3>Button & booking labels</h3>${field('Photography name','labels.photographyName')}${field('PhotoBooth name','labels.photoboothName')}${field('Gallery tap label','labels.tapToEnlarge')}${field('Book this button','labels.bookThis')}${field('Offer price note','labels.withOffer')}${field('Backdrop included note','labels.includedFree')}${field('Available message ({date} {time} {duration})','labels.availableMessage','textarea')}${field('Advance notice hint ({days} {dayWord} {date})','labels.leadHint','textarea')}${field('Email greeting','labels.emailGreeting','textarea')}${field('Email closing','labels.emailClosing','textarea')}
-  <h3>Google / share / analytics</h3>${field('Google title','site.seoTitle')}${field('Google description','site.seoDescription','textarea')}${imgField('Share photo','site.shareImage')}${field('GA4 ID (blank = off)','site.analyticsGa4')}${field('Plausible domain (blank = off)','site.analyticsPlausibleDomain')}
+  <h3>Button & booking labels</h3>${field('Photography name','labels.photographyName')}${field('PhotoBooth name','labels.photoboothName')}${field('Gallery tap label','labels.tapToEnlarge')}${field('Book this button','labels.bookThis')}${field('Backdrop included note','labels.includedFree')}${field('Available message ({date} {time} {duration})','labels.availableMessage','textarea')}${field('Advance notice hint ({days} {dayWord} {date})','labels.leadHint','textarea')}${field('Email greeting','labels.emailGreeting','textarea')}${field('Email closing','labels.emailClosing','textarea')}
+  <h3>Google / share / analytics</h3>${field('Google title','site.seoTitle')}${field('Google description','site.seoDescription','textarea')}${imgField('Share preview photo','site.shareImage')}${field('Share photo description (alt text)','site.shareImage_alt')}${field('GA4 ID (blank = off)','site.analyticsGa4')}${field('Plausible domain (blank = off)','site.analyticsPlausibleDomain')}
   <p class="small">Backup form editor: <a href="/admin" target="_blank">/admin</a></p>`;
  }
  bindPanel();
@@ -183,7 +231,7 @@ function bindPanel(){
  });
  document.querySelectorAll('[data-upload]').forEach(el=>el.onchange=async()=>{
   const f=el.files[0];if(!f)return;status('Preparing photo…');
-  const data=await compress(f);setP(draft,el.dataset.upload,data);saveDraft(true);render();status('Photo added to draft. Publish to upload it.');
+  const data=await compress(f);setP(draft,el.dataset.upload,data);saveDraft(true);render();status('Photo added to draft for: '+imageWhere(el.dataset.upload)+'. Publish to upload it.');
  });
  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;const list=getP(draft,path);list.push(clone(NEW[path]||{}));saveDraft(true);render();});
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.del.split('|');getP(draft,path).splice(+i,1);saveDraft(true);render();});
@@ -200,6 +248,10 @@ window.addEventListener('message',e=>{
  if(!token){status('Login first.');return;}
  if(e.data.kind==='review'){tab='reviews';renderTabs();render();status('Happy Customers — edit this card here. Publish when ready.');
   setTimeout(()=>{const card=$('card-reviews-'+e.data.index);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');const f=card.querySelector(e.data.field==='image'?'input[type=file]':'[data-bind="reviews.'+e.data.index+'.'+e.data.field+'"]')||card.querySelector('textarea,input');f?.focus({preventScroll:true});}},60);return;}
+ if(e.data.kind==='listImage'){const p=e.data.path,parts=p.split('.'),list=parts[0],idx=+parts[1];
+  tab=list==='reviews'?'reviews':(list.startsWith('gallery')?'photos':list.includes('Packages')?'prices':list==='custom_blocks'?'page':'booth');
+  renderTabs();render();const where=e.data.label||imageWhere(p);status('Editing photo: '+where);
+  setTimeout(()=>{const card=$('card-'+list.replace(/[^a-z0-9]/gi,'-')+'-'+idx);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');card.querySelector('input[type=file]')?.focus({preventScroll:true});}},60);return;}
  if(e.data.kind==='tab'){tab=e.data.tab;renderTabs();render();status('Edit here — draft preview updates. Publish when ready.');return;}
  tab='page';renderTabs();render();
  const d=e.data,box=$('clickEditor');if(!box)return;
@@ -216,7 +268,8 @@ window.addEventListener('message',e=>{
   const listStyle=o.focal_x!==undefined;
   const fx=listStyle?'focal_x':fieldName+'_focal_x',fy=listStyle?'focal_y':fieldName+'_focal_y',fz=listStyle?'zoom':fieldName+'_zoom';
   const altKey=listStyle?'alt':fieldName+'_alt';
-  box.innerHTML=`<div class="card"><h3>Change photo</h3><img src="${esc(o[fieldName]||d.src||'')}"><label>New photo</label><input type="file" id="cf" accept="image/*">
+  const where=d.label||imageWhere(d.path);
+  box.innerHTML=`<div class="card"><h3>Change photo — ${esc(where)}</h3><div class="where">📍 You are editing: ${esc(where)}</div><img src="${esc(o[fieldName]||d.src||'')}"><label>New photo for this spot</label><input type="file" id="cf" accept="image/*">
   <label>Alt text (describe photo)</label><input type="text" id="calt" value="${esc(o[altKey]||'')}">
   <label>Focus left-right <span id="vx">${o[fx]??50}</span></label><input type="range" id="cx" min="0" max="100" value="${o[fx]??50}">
   <label>Focus up-down <span id="vy">${o[fy]??50}</span></label><input type="range" id="cy" min="0" max="100" value="${o[fy]??50}">
@@ -226,7 +279,7 @@ window.addEventListener('message',e=>{
   $('calt').oninput=ev=>{o[altKey]=ev.target.value;saveDraft(false);};
   $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;o[fieldName]=await compress(f);preview({kind:'image',path:d.path,src:o[fieldName],focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false);render();};
  }
- if(d.kind==='block'){status('Edit that text box in the list below.');document.querySelectorAll('.card')[d.index+1]?.scrollIntoView({behavior:'smooth'});}
+ if(d.kind==='block'){status('Edit that text box here.');setTimeout(()=>{const card=$('card-custom_blocks-'+d.index);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');}},60);}
 });
 function login(){status('Going to GitHub login…');location.href='/api/auth?mode=redirect&return=/edit';}
 // Same-tab OAuth return: token/error arrives in hash, store then clear it from address bar.
