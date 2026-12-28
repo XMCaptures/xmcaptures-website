@@ -20,28 +20,58 @@ input[type=range]{width:100%;accent-color:#c9a227;height:30px;touch-action:pan-y
 .card img{width:100%;height:130px;object-fit:cover;border-radius:12px;background:#eee}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1;background:#fff;color:#211d16}.row button.gold{background:#c9a227}
 .pages{display:flex;gap:6px;flex-wrap:wrap}.pages button{background:#fff;color:#211d16}.pages button.on{background:#c9a227}
-iframe{flex:1;border:0;background:#fff;min-width:0}
+#previewWrap{flex:1;min-width:0;min-height:0;overflow:hidden;background:#2a251c;display:flex;align-items:flex-start;justify-content:center;position:relative}
+#previewFrame{position:relative;flex:none;transform-origin:top left;background:#fff;box-shadow:0 0 0 2px #c9a227,0 18px 50px rgba(0,0,0,.5)}
+iframe{border:0;background:#fff;display:block;width:100%;height:100%}
+#deviceBar{display:flex;gap:6px;align-items:center}
+#deviceBar button{padding:8px 12px;font-size:14px}
+#deviceBar button.on{background:#c9a227;color:#171512}
+#versionBadge{padding:5px 9px;border-radius:999px;border:1px solid #c9a227;color:#d8c99a;font-size:12px;font-weight:800}
 #gate{position:fixed;inset:0;background:rgba(23,21,18,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
 #gate .card{max-width:460px;padding:28px}#gate h1{margin:0 0 8px}
 .small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}.row .filebtn{flex:1}.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#c9a227;color:#171512;cursor:pointer;margin:0}.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.gallery-add-note{background:#fff8df;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0}.gallery-add-note b{font-size:17px}.catphoto{border:1px solid #e2d3a5;border-radius:14px;padding:10px;margin:10px 0;background:#fffdf6}.catphoto img{height:110px}.catmanager{background:#171512;color:#f5efe2;border:3px solid #c9a227;border-radius:18px;padding:16px;margin:12px 0}.catmanager h3{color:#fff;margin-top:0!important;font-size:20px!important}.catmanager p{color:#f3ead2!important}.catmanager .row button{font-size:16px;padding:13px 8px}.cathead{display:flex;justify-content:space-between;gap:10px;align-items:start}.cathead h4{margin:0}.countpill{background:#f3ead2;border:1px solid #d8c99a;border-radius:999px;padding:4px 10px;font-weight:900;font-size:13px;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);z-index:80;max-width:92vw;background:#171512;color:#fff;border:2px solid #c9a227;border-radius:16px;padding:13px 18px;font-weight:800;font-size:15px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .changed{outline:3px solid #c9a227!important;outline-offset:2px;background:#fff8df!important}
-@media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}iframe{height:48dvh;flex:none}header b{font-size:15px}}
+@media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}#previewWrap{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.28.2</span><span id="badge">● Live</span>
+<span id="deviceBar" role="group" aria-label="Preview device size">
+<button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
+<button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
+<button data-device="desktop" title="Desktop preview (1280px)">🖥 Desktop</button>
+</span>
 <button id="undoBtn" disabled>↩ Undo</button><button id="discardBtn" class="danger" disabled>Discard draft</button>
 <button id="publishBtn" class="gold" disabled>Publish to live</button>
 <button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
 <main>
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
-<iframe id="site" src="/?edit=1#home" title="Draft preview of your website"></iframe>
+<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.28.2#home" title="Draft preview of your website"></iframe></div></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
+const EDITOR_VERSION='2026.12.28.2';
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null,undoStack=[],addType='text',addPlacement='home_middle';
+let forceDirty=false;
+let deviceMode=localStorage.getItem('xm_device_mode')||(innerWidth<=760?'phone':'desktop');
+const DEVICE_W={phone:390,tablet:820,desktop:1280};
+function fitPreview(){
+ const wrap=$('previewWrap'),box=$('previewFrame');if(!wrap||!box)return;
+ const w=DEVICE_W[deviceMode]||1280,availW=wrap.clientWidth,availH=wrap.clientHeight;
+ if(!availW||!availH)return;
+ const scale=Math.min(1,availW/w);
+ box.style.width=w+'px';box.style.height=(availH/scale)+'px';
+ box.style.transform='scale('+scale+')';
+ box.style.marginLeft=((w-w*scale)/2)+'px';
+ box.style.borderRadius=deviceMode==='phone'?'28px':'0';
+ box.style.overflow='hidden';
+ document.querySelectorAll('[data-device]').forEach(b=>b.classList.toggle('on',b.dataset.device===deviceMode));
+}
+function setDevice(mode){deviceMode=mode;try{localStorage.setItem('xm_device_mode',mode);}catch(e){}fitPreview();
+ status('Previewing '+mode+' ('+DEVICE_W[mode]+'px wide). Editing works the same — Publish when ready.');}
+addEventListener('resize',fitPreview);
 const $=id=>document.getElementById(id),frame=$('site');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -68,16 +98,29 @@ async function load(){
  (draft.photoboothPackages||[]).forEach(p=>{if(p.name&&p.name.startsWith('Print Booth')){p.detail='Digital + unlimited printed strips';p.details=p.detail;p.tag='';p.was='';if(p.name.includes('3 hours')){p.price='$500';p.pop=true;}if(p.name.includes('4 hours')){p.price='$650';p.pop=false;}}});
  ['homeFaq','bookFaq','faq'].forEach(k=>(draft[k]||[]).forEach(f=>{if(f&&f.a)f.a=f.a.replace('For the 2027 Print Booth offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.').replace('For the PhotoBooth 2027 offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.');}));
  try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){}
- renderTabs();render();updateBadge();
+ forceDirty=JSON.stringify(draft)!==JSON.stringify(live);
+ renderTabs();render();updateBadge(true);fitPreview();setTimeout(fitPreview,300);
+ checkVersion();
 }
-function isDirty(){return JSON.stringify(draft)!==JSON.stringify(live);}
+async function checkVersion(){
+ try{const r=await fetch('/edit/version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+  const v=(await r.json()).version;
+  if(v&&v!==EDITOR_VERSION&&!sessionStorage.getItem('xm_reloaded_for_'+v)){
+   sessionStorage.setItem('xm_reloaded_for_'+v,'1');
+   status('New editor version '+v+' — refreshing once so you are not on a cached copy…');
+   setTimeout(()=>location.replace('/edit/?v='+encodeURIComponent(v)),600);
+  }
+ }catch(e){}
+}
+function isDirty(){return forceDirty||JSON.stringify(draft)!==JSON.stringify(live);}
 function updateBadge(quiet=false){const d=isDirty();$('badge').textContent=d?'● Draft — not live yet':'● Live';$('badge').className=d?'draft':'';$('badge').id='badge';$('discardBtn').disabled=!d;$('publishBtn').disabled=!token||!d;if(d&&!quiet)status('Draft autosaved on this device. Publish when it looks good.');}
 let previewScrollToRestore=null;
 frame.addEventListener('load',()=>{if(previewScrollToRestore==null)return;const y=previewScrollToRestore;previewScrollToRestore=null;try{frame.contentWindow.scrollTo(0,y);}catch(e){}setTimeout(()=>{try{frame.contentWindow.scrollTo(0,y);}catch(e){}},120);});
 function saveDraft(reload=true,quiet=false){
+ forceDirty=true;
  try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){status('Draft too large to autosave — publish soon.');}
  updateBadge(quiet);
- if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{try{previewScrollToRestore=frame.contentWindow.scrollY;}catch(e){previewScrollToRestore=null;}frame.src='/?edit=1&ts='+Date.now()+'#'+page;},650);}
+ if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{try{previewScrollToRestore=frame.contentWindow.scrollY;}catch(e){previewScrollToRestore=null;}frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page;},650);}
 }
 // Focus/zoom sliders: update the photo in place. No preview reload, no panel
 // rebuild, no scroll/focus jump — the slider stays under Sor's finger.
@@ -98,7 +141,7 @@ function applyThumb(img,x,y,z){
  if(!img)return;
  img.style.objectFit='cover';
  img.style.objectPosition=x+'% '+y+'%';
- img.style.transform=z>100?'scale('+(z/100)+')':'none';
+ img.style.transform='scale('+(Math.max(z||100,112)/100)+')';
  img.style.transformOrigin=x+'% '+y+'%';
 }
 function updateRangeLabel(el){
@@ -212,6 +255,17 @@ const NEW={
 const SECTIONS=[['hero','Home › Top hero'],['choices','Home › Photography / PhotoBooth cards'],['steps','Home › Booking 3 steps'],['workTeaser','Home › See what your photos could look like'],['reviews','Home › Happy Customers'],['about','Home › About us'],['visit','Home › Visit us'],['homeFaq','Home › Questions / FAQ'],['workCta','Work › Your event could look like this'],['pricesIntro','Prices › Top intro'],['backdrops','Prices › Backdrop pictures'],['bookFaq','Book › Questions / FAQ'],['contact','Book › Talk to us / contact form']];
 const BLOCK_TYPES=[['text','📝 Text box'],['image_text','🖼 Photo + text'],['image','🖼 Photo only'],['button','🔘 Button'],['spacer','↕ Empty space'],['divider','➖ Line']];
 function snapshot(){undoStack.push(JSON.stringify(draft));if(undoStack.length>30)undoStack.shift();$('undoBtn').disabled=false;}
+let focusSnapEl=null;
+document.addEventListener('pointerdown',e=>{
+ const el=e.target;
+ if(el.matches&&el.matches('#panel input[type=range],#clickEditor input[type=range]')&&focusSnapEl!==el){focusSnapEl=el;if(draft)snapshot();}
+},true);
+document.addEventListener('focusin',e=>{
+ const el=e.target;
+ if(!el.matches||!el.matches('#panel input,#panel textarea,#panel select,#clickEditor input,#clickEditor textarea'))return;
+ if(focusSnapEl===el)return;focusSnapEl=el;
+ if(draft)snapshot();
+});
 function addBox(type,placement){
  snapshot();if(!Array.isArray(draft.custom_blocks))draft.custom_blocks=[];
  const b=clone(NEW.custom_blocks);b.type=type||'text';b.placement=placement||addPlacement;
@@ -440,7 +494,7 @@ function bindPanel(){
   saveDraft(true);render();
  });
 
- document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;frame.src='/?edit=1&ts='+Date.now()+'#'+page;render();status('Previewing '+page+' page in draft. Tap text or photos to edit.');});
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page;render();status('Previewing '+page+' page in draft. Tap text or photos to edit.');});
  document.querySelectorAll('[data-bind]').forEach(el=>{
   el.oninput=()=>{
    let v=el.type==='checkbox'?el.checked:el.value;
@@ -579,7 +633,7 @@ window.addEventListener('message',e=>{
   const fx=listStyle?'focal_x':fieldName+'_focal_x',fy=listStyle?'focal_y':fieldName+'_focal_y',fz=listStyle?'zoom':fieldName+'_zoom';
   const altKey=listStyle?'alt':fieldName+'_alt';
   const where=d.label||imageWhere(d.path);
-  box.innerHTML=`<div class="card"><h3>Change photo — ${esc(where)}</h3><div class="where">📍 You are editing: ${esc(where)}</div><img id="cimg" src="${esc(o[fieldName]||d.src||'')}" style="object-fit:cover;object-position:${o[fx]??50}% ${o[fy]??50}%;transform:${(o[fz]??100)>100?'scale('+((o[fz]??100)/100)+')':'none'};transform-origin:${o[fx]??50}% ${o[fy]??50}%"><label>New photo for this spot</label><input type="file" id="cf" accept="image/*">
+  box.innerHTML=`<div class="card"><h3>Change photo — ${esc(where)}</h3><div class="where">📍 You are editing: ${esc(where)}</div><img id="cimg" src="${esc(o[fieldName]||d.src||'')}" style="object-fit:cover;object-position:${o[fx]??50}% ${o[fy]??50}%;transform:scale(${Math.max(o[fz]??100,112)/100});transform-origin:${o[fx]??50}% ${o[fy]??50}%"><label>New photo for this spot</label><input type="file" id="cf" accept="image/*">
   <label>Alt text (describe photo)</label><input type="text" id="calt" value="${esc(o[altKey]||'')}">
   <label>Focus left-right <span id="vx">${o[fx]??50}</span></label><input type="range" id="cx" min="0" max="100" value="${o[fx]??50}">
   <label>Focus up-down <span id="vy">${o[fy]??50}</span></label><input type="range" id="cy" min="0" max="100" value="${o[fy]??50}">
@@ -605,9 +659,10 @@ async function verify(){
   $('gate').style.display='none';$('loginBtn').textContent='✓ '+u.login;updateBadge();status(isDirty()?'Draft restored — not live yet.':'Tap text/photos or use tabs. Publish when ready.');
  }catch(e){status('Login check failed: '+e.message);}
 }
+document.querySelectorAll('[data-device]').forEach(b=>b.onclick=()=>setDevice(b.dataset.device));fitPreview();
 $('loginBtn').onclick=login;$('gateLogin').onclick=login;
 $('undoBtn').onclick=()=>{const s=undoStack.pop();if(!s)return;draft=JSON.parse(s);$('undoBtn').disabled=!undoStack.length;saveDraft(true);render();status('↩ Undone. Draft restored to before that change.');};
-$('discardBtn').onclick=()=>{if(!confirm('Discard draft and go back to live version?'))return;localStorage.removeItem('xm_draft_content');draft=clone(live);saveDraft(true);localStorage.removeItem('xm_draft_content');render();updateBadge();status('Draft discarded. Showing live version.');};
+$('discardBtn').onclick=()=>{if(!confirm('Discard draft and go back to live version?'))return;localStorage.removeItem('xm_draft_content');draft=clone(live);forceDirty=false;try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){}previewScrollToRestore=null;frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page;render();updateBadge(true);status('Draft discarded. Showing live version.');};
 $('publishBtn').onclick=async()=>{
  if(!token||!isDirty())return;$('publishBtn').disabled=true;status('Publishing draft to live…');
  try{
@@ -621,9 +676,9 @@ $('publishBtn').onclick=async()=>{
   const cur=await gh('/contents/content.json?ref=main');
   const body=JSON.stringify(draft,null,2)+'\n';
   await gh('/contents/content.json',{method:'PUT',body:JSON.stringify({message:'Publish website draft via editor',content:btoa(unescape(encodeURIComponent(body))),sha:cur.sha,branch:'main'})});
-  live=clone(draft);localStorage.removeItem('xm_draft_content');updateBadge();render();
+  live=clone(draft);forceDirty=false;localStorage.removeItem('xm_draft_content');updateBadge();render();
   status('✓ Published! Live for customers in about a minute.');
-  setTimeout(()=>frame.src='/?edit=1&ts='+Date.now()+'#'+page,5000);
+  setTimeout(()=>frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page,5000);
  }catch(e){status('Publish failed: '+e.message+' Draft is still saved here.');}
  updateBadge();
 };
