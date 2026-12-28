@@ -259,7 +259,7 @@ function bindPanel(){
  });
  document.querySelectorAll('[data-upload]').forEach(el=>el.onchange=async()=>{
   const f=el.files[0];if(!f)return;status('Preparing photo…');
-  const data=await compress(f);setP(draft,el.dataset.upload,data);saveDraft(true);render();status('Photo added to draft for: '+imageWhere(el.dataset.upload)+'. Publish to upload it.');
+  const data=await compress(f);setP(draft,el.dataset.upload,data);resetZoomFor(el.dataset.upload);saveDraft(true);render();status('Photo added to draft for: '+imageWhere(el.dataset.upload)+'. Publish to upload it.');
  });
  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);list.push(clone(NEW[path]||{}));saveDraft(true);render();status('✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');},80);});
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.del.split('|');deleteItem(path,+i);});
@@ -271,10 +271,31 @@ function bindPanel(){
  document.querySelectorAll('[data-section-toggle]').forEach(b=>b.onclick=()=>{snapshot();const k=b.dataset.sectionToggle;draft.sections=draft.sections||{};draft.sections[k]=draft.sections[k]===false?true:false;saveDraft(true);render();status((draft.sections[k]?'👁 Section shown in draft.':'🙈 Section hidden in draft.')+' Publish to make it live.');});
 }
 async function compress(file){
- const bmp=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
- const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
- c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
- return c.toDataURL('image/jpeg',.82);
+ // Keep originals untouched when already web-sized: no recompression = sharpest.
+ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));
+ const maxEdge=2400,long=Math.max(bmp.width,bmp.height);
+ if(long<=maxEdge&&file.size<=3*1024*1024&&/image\/(jpeg|png|webp)/.test(file.type)){
+  return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});
+ }
+ const scale=Math.min(1,maxEdge/long);
+ let w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale));
+ // Step-down resize in halves with high-quality smoothing (single big shrink looks soft).
+ let src=bmp,sw=bmp.width,sh=bmp.height;
+ while(sw>w*2||sh>h*2){
+  const c=document.createElement('canvas');c.width=Math.max(w,Math.round(sw/2));c.height=Math.max(h,Math.round(sh/2));
+  const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);
+  src=c;sw=c.width;sh=c.height;
+ }
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
+ const webp=c.toDataURL('image/webp',.92);
+ return webp.startsWith('data:image/webp')?webp:c.toDataURL('image/jpeg',.92);
+}
+function resetZoomFor(path){
+ const parts=path.split('.'),field=parts.at(-1),o=getP(draft,parts.slice(0,-1).join('.'));
+ if(!o)return;
+ if(o.zoom!==undefined)o.zoom=100;
+ if(o[field+'_zoom']!==undefined)o[field+'_zoom']=100;
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.data?.type!=='xm-edit')return;
@@ -327,7 +348,7 @@ window.addEventListener('message',e=>{
   const upd=()=>{o[fx]=+$('cx').value;o[fy]=+$('cy').value;o[fz]=+$('cz').value;$('vx').textContent=$('cx').value;$('vy').textContent=$('cy').value;$('vz').textContent=$('cz').value;preview({kind:'image',path:d.path,focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false);};
   ['cx','cy','cz'].forEach(id=>$(id).oninput=upd);
   $('calt').oninput=ev=>{o[altKey]=ev.target.value;saveDraft(false);};
-  $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;o[fieldName]=await compress(f);preview({kind:'image',path:d.path,src:o[fieldName],focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false);render();};
+  $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;o[fieldName]=await compress(f);o[fz]=100;$('cz').value=100;$('vz').textContent=100;preview({kind:'image',path:d.path,src:o[fieldName],focal_x:$('cx').value,focal_y:$('cy').value,zoom:100});saveDraft(false);render();};
  }
  if(d.kind==='block'){status('Edit that text box here.');setTimeout(()=>{const card=$('card-custom_blocks-'+d.index);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');}},60);}
 });
@@ -354,7 +375,7 @@ $('publishBtn').onclick=async()=>{
   const uploads=[];
   (function scan(o){if(Array.isArray(o))o.forEach(scan);else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(typeof o[k]==='string'&&o[k].startsWith('data:image/'))uploads.push([o,k]);else scan(o[k]);});})(draft);
   for(const[o,k]of uploads){
-   const name='images/upload-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+   const ext=(o[k].match(/^data:image\/(\w+)/)||[])[1]==='webp'?'webp':(o[k].match(/^data:image\/(\w+)/)||[])[1]==='png'?'png':'jpg';const name='images/upload-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
    await gh('/contents/'+name,{method:'PUT',body:JSON.stringify({message:'Upload photo via editor',content:o[k].split(',')[1],branch:'main'})});
    o[k]='/'+name;
   }

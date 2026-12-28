@@ -1265,11 +1265,11 @@ function focalVals(o){
   return {x:x,y:y,z:z};
 }
 function focalStyle(o){ var f=focalVals(o);
-  return "object-fit:cover;object-position:"+f.x+"% "+f.y+"%;transform:scale("+(f.z/100)+");transform-origin:"+f.x+"% "+f.y+"%";
+  return "object-fit:cover;object-position:"+f.x+"% "+f.y+"%;"+(f.z>100?"transform:scale("+(f.z/100)+");transform-origin:"+f.x+"% "+f.y+"%":"transform:none");
 }
 function applyFocal(img,o){ if(!img)return; var f=focalVals(o);
   img.style.objectFit="cover"; img.style.objectPosition=f.x+"% "+f.y+"%";
-  img.style.transform="scale("+(f.z/100)+")"; img.style.transformOrigin=f.x+"% "+f.y+"%";
+  img.style.transform=f.z>100?"scale("+(f.z/100)+")":"none"; img.style.transformOrigin=f.x+"% "+f.y+"%";
 }
 
 /* ---------- gallery + lightbox ---------- */
@@ -1920,7 +1920,7 @@ document.getElementById("send-email").addEventListener("click", function(){
       if(e.origin!==location.origin||!e.data||e.data.type!=='xm-preview')return;
       const d=e.data;
       if(d.kind==='text'){document.querySelectorAll('[data-edit="'+d.path+'"]').forEach(el=>setText(el,d.path,d.value));}
-      if(d.kind==='image'){document.querySelectorAll('img[data-focal="'+d.path+'"]').forEach(el=>{if(d.src)el.src=d.src;el.style.objectFit='cover';el.style.objectPosition=d.focal_x+'% '+d.focal_y+'%';el.style.transform='scale('+(d.zoom/100)+')';el.style.transformOrigin=d.focal_x+'% '+d.focal_y+'%';});}
+      if(d.kind==='image'){document.querySelectorAll('img[data-focal="'+d.path+'"]').forEach(el=>{if(d.src)el.src=d.src;el.style.objectFit='cover';el.style.objectPosition=d.focal_x+'% '+d.focal_y+'%';el.style.transform=d.zoom>100?'scale('+(d.zoom/100)+')':'none';el.style.transformOrigin=d.focal_x+'% '+d.focal_y+'%';});}
       if(d.kind==='reload')location.reload();
     });
   }
