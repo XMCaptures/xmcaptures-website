@@ -152,6 +152,11 @@ nav.tabs button.active svg{color:var(--gold-bright)}
 .gitem .gcap small{color:var(--gold);font-weight:800;white-space:nowrap}
 @media(max-width:820px){.gallery{grid-template-columns:1fr 1fr;gap:12px}.gitem .gimg{height:180px}.gitem .gcap{font-size:14px;padding:10px 12px}}
 @media(max-width:420px){.gallery{grid-template-columns:1fr}.gitem .gimg{height:220px}}
+.cat-card .gimg{height:260px}.cat-count{position:absolute;top:12px;right:12px;background:rgba(23,21,18,.88);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:6px 11px;font-weight:900;font-size:13px}
+.cat-note{display:block;color:var(--ink2);font-size:14px;font-weight:600;margin-top:3px}.cat-open{color:var(--gold);font-weight:900;white-space:nowrap}
+.lb-title{padding:16px 20px 0;font-size:24px;font-weight:900}.lb-title small{display:block;color:#cfc2a4;font-size:14px;font-weight:700;margin-top:2px}
+.lb-thumbs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 16px;scrollbar-width:thin}.lb-thumbs button{flex:0 0 76px;height:58px;padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:#000;cursor:pointer}.lb-thumbs button.on{border-color:var(--gold)}.lb-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-add{display:none;margin:0 16px 16px}
 
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,16,10,.94);display:none;align-items:center;justify-content:center;padding:18px}
@@ -634,16 +639,16 @@ img[data-focal]{object-fit:cover}
       <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
         <p class="eyebrow">Our work</p>
         <h2 data-edit="visual.workHeading">See our work</h2>
-        <p>Tap a big button, then tap any photo to see it bigger.</p>
+        <p>Pick Photography or PhotoBooth, tap a category like Family or Graduation, then swipe through examples.</p>
       </div>
       <div class="filter-row" role="tablist" aria-label="Choose gallery">
         <button class="filter-btn active" data-filter-btn="photography">
           <img loading="lazy" decoding="async" data-focal="hero.photographyImage" data-image-label="Home › Photography choice card + Work › Photography filter button (same photo, both places)" src="/images/photo-9dc77eb4.svg" alt="">
-          <span><b>📷 Photography</b><small>Families, graduation, weddings · <span data-gallery-count="photography">12 examples</span></small></span>
+          <span><b>📷 Photography</b><small>Families, graduation, weddings · <span data-gallery-count="photography">8 categories</span></small></span>
         </button>
         <button class="filter-btn" data-filter-btn="photobooth">
           <img loading="lazy" decoding="async" data-focal="hero.photoboothImage" data-image-label="Home › PhotoBooth choice card + Work › PhotoBooth filter button (same photo, both places)" src="/images/photo-3a579833.svg" alt="">
-          <span><b>🎉 PhotoBooth</b><small>Guests laughing, strips &amp; backdrops · <span data-gallery-count="photobooth">12 examples</span></small></span>
+          <span><b>🎉 PhotoBooth</b><small>Guests laughing, strips &amp; backdrops · <span data-gallery-count="photobooth">6 categories</span></small></span>
         </button>
       </div>
       <div class="gallery" id="gallery"></div>
@@ -999,7 +1004,8 @@ img[data-focal]{object-fit:cover}
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-wrap">
     <button class="lb-close" id="lb-close" aria-label="Close photo">✕</button>
-    <div class="lb-card">
+    <div class="lb-card" id="lb-card">
+      <div class="lb-title"><span id="lb-title">Examples</span><small id="lb-subtitle">Swipe or tap arrows</small></div>
       <div class="lb-img"><img loading="lazy" decoding="async" id="lb-img" src="/images/photo-3a579833.svg" alt="Guests laughing together in the photo booth"></div>
       <div class="lb-bar">
         <button class="lb-nav" id="lb-prev" aria-label="Previous photo">←</button>
@@ -1007,6 +1013,8 @@ img[data-focal]{object-fit:cover}
         <button class="btn btn-gold" id="lb-book" style="padding:14px 24px;font-size:16px;min-height:52px">Book this look</button>
         <button class="lb-nav" id="lb-next" aria-label="Next photo">→</button>
       </div>
+      <button class="btn btn-gold lb-add" id="lb-add" type="button">＋ Add photos to this category</button>
+      <div class="lb-thumbs" id="lb-thumbs" aria-label="Category photo thumbnails"></div>
     </div>
   </div>
 </div>
@@ -1068,11 +1076,32 @@ var GALLERY = {
     {img:"/images/photo-16fac96b.svg", cap:"Classic strips", alt:"Black and white photo booth strips"}
   ]
 };
+
+var CATEGORIES = {
+  photography: [
+    {id:"family-portrait",name:"Family Portrait",note:"Families big and small",cover:"/images/photo-9dc77eb4.svg",cover_alt:"Family portrait",photos:[GALLERY.photography[0],GALLERY.photography[2],GALLERY.photography[11]]},
+    {id:"graduation",name:"Graduation",note:"Caps, gowns & senior year",cover:"/images/photo-7c2e64ee.svg",cover_alt:"Graduation",photos:[GALLERY.photography[1],GALLERY.photography[7]]},
+    {id:"business-portraits",name:"Business Portraits",note:"Headshots that look professional",cover:"/images/photo-448cbdda.svg",cover_alt:"Headshots",photos:[GALLERY.photography[6]]},
+    {id:"couples-weddings",name:"Couples & Weddings",note:"Love, laughter & your big day",cover:"/images/photo-21e59391.svg",cover_alt:"Couples",photos:[GALLERY.photography[3],GALLERY.photography[4]]},
+    {id:"maternity",name:"Maternity",note:"Waiting for baby",cover:"/images/photo-4b91d489.svg",cover_alt:"Maternity",photos:[GALLERY.photography[8]]},
+    {id:"kids-baby",name:"Kids & Baby",note:"New babies, birthdays & milestones",cover:"/images/photo-f25d7f5d.svg",cover_alt:"New baby",photos:[GALLERY.photography[5],GALLERY.photography[10]]},
+    {id:"self-portraits",name:"Self Portraits",note:"Just you, looking your best",cover:"/images/photo-448cbdda.svg",cover_alt:"Headshots",photos:[GALLERY.photography[6],GALLERY.photography[9]]},
+    {id:"events",name:"Events",note:"Birthdays, prom & celebrations",cover:"/images/photo-c6ecca65.svg",cover_alt:"Birthday & events",photos:[GALLERY.photography[10],GALLERY.photography[9],GALLERY.photography[4]]}
+  ],
+  photobooth: [
+    {id:"wedding",name:"Wedding",note:"Guests laughing all night",cover:"/images/photo-3a579833.svg",cover_alt:"Wedding booth fun",photos:[GALLERY.photobooth[0],GALLERY.photobooth[3],GALLERY.photobooth[9]]},
+    {id:"birthday",name:"Birthday",note:"Party faces & fun props",cover:"/images/photo-84f78767.svg",cover_alt:"Guests laughing",photos:[GALLERY.photobooth[1],GALLERY.photobooth[4],GALLERY.photobooth[8]]},
+    {id:"graduation",name:"Graduation",note:"Celebrate the big finish",cover:"/images/photo-9dbf25a0.svg",cover_alt:"Photos to your phone",photos:[GALLERY.photobooth[7],GALLERY.photobooth[11],GALLERY.photobooth[1]]},
+    {id:"corporate",name:"Corporate",note:"Clean, fun & professional",cover:"/images/photo-5b8cd546.svg",cover_alt:"Booth setup",photos:[GALLERY.photobooth[5],GALLERY.photobooth[11],GALLERY.photobooth[7]]},
+    {id:"parties-events",name:"Parties & Events",note:"Any celebration, any crowd",cover:"/images/photo-4a64f8e1.svg",cover_alt:"Outdoor parties",photos:[GALLERY.photobooth[6],GALLERY.photobooth[1],GALLERY.photobooth[4]]},
+    {id:"backdrops-strips",name:"Backdrops & Strips",note:"See the looks guests take home",cover:"/images/photo-09b81fbf.svg",cover_alt:"Printed strips",photos:[GALLERY.photobooth[2],GALLERY.photobooth[9],GALLERY.photobooth[10],GALLERY.photobooth[11]]}
+  ]
+};
 var SERVICE_NAMES = {photography:"Photography", photobooth:"PhotoBooth"};
 var LABELS = {tapToEnlarge:"Tap to enlarge ⤢",bookThis:"Book this",includedFree:"Included free",notSureBackdrop:"Not sure yet",notSureBackdropNote:"Help me pick — we will suggest one",notSureBackdropFull:"Not sure yet — help me pick",templatePrintLabel:"🎞 Pick your 2x6 print template",templatePrintHint:"Print Booth prints tall 2x6 strips. Tap the design you like — this is how your strips will look.",templateDigitalLabel:"📱 Pick your template design",templateDigitalHint:"Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.",templateNoneLabel:"🎞 Pick your template design",templateNoneHint:"Pick a Print or Digital package first and template designs will show here.",summaryService:"Service",summaryPackage:"Package",summaryDate:"Date",summaryTime:"Time",summaryAdvance:"Advance notice",summaryBackdrop:"Backdrop",summaryTemplate:"Template",summaryWhere:"Where",availableMessage:"",leadHint:"",sameDayHint:"",emailGreeting:"Hi Sor & Mai Lee! I would like to book with XMCaptures.",emailClosing:"Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!"};
 function L(k){ return (window.__content&&window.__content.labels&&window.__content.labels[k])||LABELS[k]||""; }
 var state = {service:null, pkg:null, duration:null, view:"home", filter:"photography", lbIndex:0,
-  backdrop:"Gold Sequins", template:null, templateSize:"2x6", templateKind:null};
+  backdrop:"Gold Sequins", template:null, templateSize:"2x6", templateKind:null, categoryIndex:0, categoryService:"photography"};
 var BACKDROPS = [
   {name:"Gold Sequins", note:"Classic wedding sparkle", img:"/images/photo-f2608391.svg"},
   {name:"Silver Sequins", note:"Bright party shine", img:"/images/photo-7717776a.svg"},
@@ -1272,87 +1301,135 @@ function applyFocal(img,o){ if(!img)return; var f=focalVals(o);
   img.style.transform=f.z>100?"scale("+(f.z/100)+")":"none"; img.style.transformOrigin=f.x+"% "+f.y+"%";
 }
 
-/* ---------- gallery + lightbox ---------- */
+/* ---------- Work categories + swipe viewer ---------- */
+function categoryList(service){ return (CATEGORIES[service]||[]).filter(function(c){return c&&c.name;}); }
 function renderGallery(){
-  var box = document.getElementById("gallery");
-  box.innerHTML = "";
+  var box=document.getElementById("gallery"); if(!box)return;
+  box.innerHTML="";
   ["photography","photobooth"].forEach(function(key){
     document.querySelectorAll('[data-gallery-count="'+key+'"]').forEach(function(el){
-      var n=(GALLERY[key]||[]).length;
-      el.textContent=n+(n===1?" example":" examples");
+      var cats=categoryList(key),n=cats.length;
+      el.textContent=n+(n===1?" category":" categories");
     });
   });
-  GALLERY[state.filter].forEach(function(item, i){
-    var b = document.createElement("button");
-    b.className = "gitem";
-    b.setAttribute("data-edit-list","photos");
-    var gpath=(state.filter==="photography"?"galleryPhotography":"galleryPhotobooth")+"."+i+".image";
-    var glabel="Work › "+(state.filter==="photography"?"Photography":"PhotoBooth")+" gallery photo #"+(i+1)+" — "+item.cap;
-    b.setAttribute("data-edit-path",gpath); b.setAttribute("data-image-label",glabel);
-    b.innerHTML = "<span class='gimg' style='display:block'><img data-focal='gallery' data-edit-path='"+gpath+"' data-image-label='"+escHtml(glabel)+"' src='" + escHtml(item.img) + "' alt='" + escHtml(item.alt) + "' loading='lazy' style='" + focalStyle(item) + "'></span>" +
-      "<span class='gcap'>" + escHtml(item.cap) + "<small>" + escHtml(L("tapToEnlarge")) + "</small></span>";
-    b.addEventListener("click", function(){ openLightbox(i); });
+  var service=state.filter, cats=categoryList(service);
+  var listPath=service==="photography"?"workCategoriesPhotography":"workCategoriesPhotobooth";
+  cats.forEach(function(cat,i){
+    var photos=(cat.photos||[]).filter(function(x){return x&&(x.img||x.image);});
+    var cover=cat.cover||(photos[0]&&(photos[0].img||photos[0].image))||"";
+    var b=document.createElement("button");
+    b.type="button"; b.className="gitem cat-card";
+    b.setAttribute("aria-label","Open "+cat.name+" examples, "+photos.length+" photos");
+    var coverPath=listPath+"."+i+".cover";
+    var coverLabel="Work › "+(service==="photography"?"Photography":"PhotoBooth")+" › "+cat.name+" category cover photo";
+    b.innerHTML="<span class='gimg' style='display:block'><img data-focal='category' data-edit-path='"+coverPath+"' data-image-label='"+escHtml(coverLabel)+"' src='"+escHtml(cover)+"' alt='"+escHtml(cat.cover_alt||cat.name)+"' loading='lazy' style='"+focalStyle({focal_x:cat.cover_focal_x,focal_y:cat.cover_focal_y,zoom:cat.cover_zoom})+"'><span class='cat-count'>"+photos.length+(photos.length===1?" photo":" photos")+"</span></span>"+
+      "<span class='gcap'><span>"+escHtml(cat.name)+"<span class='cat-note'>"+escHtml(cat.note||"Tap to see examples")+"</span></span><span class='cat-open'>Open ›</span></span>";
+    b.addEventListener("click",function(e){
+      if(e.target.closest&&e.target.closest("[data-xm-action]"))return;
+      openCategory(service,i,0);
+    });
     box.appendChild(b);
   });
+  if(!cats.length){
+    box.innerHTML="<div class='card' style='grid-column:1/-1;text-align:center;padding:28px'><b>No categories yet.</b><br>Check back soon for examples.</div>";
+  }
   if(new URLSearchParams(location.search).get("edit")==="1"){
     var add=document.createElement("button");
-    add.type="button";
-    add.className="gitem xm-add-photo";
-    add.dataset.xmUi="1";
-    add.dataset.xmAction="gallery-add";
-    add.dataset.gallery=state.filter==="photography"?"galleryPhotography":"galleryPhotobooth";
-    var cat=state.filter==="photography"?"Photography":"PhotoBooth";
-    var count=GALLERY[state.filter].length;
-    add.setAttribute("aria-label","Add more "+cat+" example photos");
-    add.innerHTML="<span class='xm-add-photo-plus'>＋</span><span class='xm-add-photo-title'>Add "+cat+" photos</span><span class='xm-add-photo-sub'>Tap to add more examples<br>Now showing "+count+(count===1?" photo":" photos")+"</span>";
+    add.type="button"; add.className="gitem xm-add-photo";
+    add.dataset.xmUi="1"; add.dataset.xmAction="category-add"; add.dataset.gallery=service;
+    var label=service==="photography"?"Photography":"PhotoBooth";
+    add.setAttribute("aria-label","Add a "+label+" category or photos");
+    add.innerHTML="<span class='xm-add-photo-plus'>＋</span><span class='xm-add-photo-title'>Add "+label+" category / photos</span><span class='xm-add-photo-sub'>Tap to add categories<br>or photos inside a category</span>";
     box.appendChild(add);
   }
 }
 function setFilter(f){
-  state.filter = f;
+  state.filter=f;
   document.querySelectorAll("[data-filter-btn]").forEach(function(b){
-    b.classList.toggle("active", b.getAttribute("data-filter-btn") === f);
+    b.classList.toggle("active",b.getAttribute("data-filter-btn")===f);
   });
   renderGallery();
 }
 document.querySelectorAll("[data-filter-btn]").forEach(function(b){
-  b.addEventListener("click", function(){ setFilter(b.getAttribute("data-filter-btn")); });
+  b.addEventListener("click",function(){setFilter(b.getAttribute("data-filter-btn"));});
 });
-function openLightbox(i){
-  if(!GALLERY[state.filter].length) return;
-  state.lbIndex = i;
+function currentCategory(){
+  var cats=categoryList(state.categoryService||state.filter);
+  if(!cats.length)return null;
+  state.categoryIndex=Math.max(0,Math.min(state.categoryIndex,cats.length-1));
+  return cats[state.categoryIndex];
+}
+function categoryPhotos(){
+  var cat=currentCategory(); if(!cat)return [];
+  return (cat.photos||[]).filter(function(x){return x&&(x.img||x.image);}).map(function(x){
+    return {img:x.img||x.image,cap:x.cap||x.caption||cat.name,alt:x.alt||x.cap||x.caption||cat.name};
+  });
+}
+function openCategory(service,catIndex,photoIndex){
+  state.categoryService=service; state.filter=service; state.categoryIndex=catIndex; state.lbIndex=photoIndex||0;
+  if(!categoryPhotos().length)return;
   updateLightbox();
   document.getElementById("lightbox").classList.add("open");
-  document.body.style.overflow = "hidden";
-  document.querySelector(".bottom-bar").style.display = "none";
+  document.body.style.overflow="hidden";
+  var bar=document.querySelector(".bottom-bar"); if(bar)bar.style.display="none";
 }
+function openLightbox(i){ openCategory(state.filter,0,i); }
 function closeLightbox(){
   document.getElementById("lightbox").classList.remove("open");
-  document.body.style.overflow = "";
-  document.querySelector(".bottom-bar").style.display = "";
+  document.body.style.overflow="";
+  var bar=document.querySelector(".bottom-bar"); if(bar)bar.style.display="";
 }
 function updateLightbox(){
-  var items = GALLERY[state.filter];
-  if(!items.length) return;
-  state.lbIndex = (state.lbIndex + items.length) % items.length;
-  var item = items[state.lbIndex];
-  var img = document.getElementById("lb-img");
-  img.src = item.img; img.alt = item.alt; img.style.objectFit="contain"; img.style.objectPosition="center"; img.style.transform="none";
-  document.getElementById("lb-cap").textContent = item.cap + "  ·  " + (state.lbIndex + 1) + " of " + items.length;
+  var cat=currentCategory(),items=categoryPhotos();
+  if(!cat||!items.length)return;
+  state.lbIndex=(state.lbIndex+items.length)%items.length;
+  var item=items[state.lbIndex];
+  var img=document.getElementById("lb-img");
+  img.src=item.img; img.alt=item.alt; img.style.objectFit="contain"; img.style.objectPosition="center"; img.style.transform="none";
+  document.getElementById("lb-title").textContent=cat.name;
+  document.getElementById("lb-subtitle").textContent=(state.categoryService==="photography"?"Photography":"PhotoBooth")+" examples · swipe or tap arrows";
+  document.getElementById("lb-cap").textContent=item.cap+"  ·  "+(state.lbIndex+1)+" of "+items.length;
+  var thumbs=document.getElementById("lb-thumbs"); thumbs.innerHTML="";
+  items.forEach(function(x,i){
+    var b=document.createElement("button"); b.type="button"; b.className=i===state.lbIndex?"on":"";
+    b.setAttribute("aria-label","Show "+x.cap);
+    b.innerHTML="<img src='"+escHtml(x.img)+"' alt='' loading='lazy'>";
+    b.addEventListener("click",function(){state.lbIndex=i;updateLightbox();});
+    thumbs.appendChild(b);
+  });
+  var on=thumbs.querySelector(".on"); if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+  var add=document.getElementById("lb-add");
+  if(add)add.style.display=new URLSearchParams(location.search).get("edit")==="1"?"block":"none";
 }
-document.getElementById("lb-close").addEventListener("click", closeLightbox);
-document.getElementById("lb-prev").addEventListener("click", function(){ state.lbIndex--; updateLightbox(); });
-document.getElementById("lb-next").addEventListener("click", function(){ state.lbIndex++; updateLightbox(); });
-document.getElementById("lightbox").addEventListener("click", function(e){ if(e.target === this) closeLightbox(); });
-document.addEventListener("keydown", function(e){
-  if(!document.getElementById("lightbox").classList.contains("open")) return;
-  if(e.key === "Escape") closeLightbox();
-  if(e.key === "ArrowLeft"){ state.lbIndex--; updateLightbox(); }
-  if(e.key === "ArrowRight"){ state.lbIndex++; updateLightbox(); }
+document.getElementById("lb-close").addEventListener("click",closeLightbox);
+document.getElementById("lb-prev").addEventListener("click",function(){state.lbIndex--;updateLightbox();});
+document.getElementById("lb-next").addEventListener("click",function(){state.lbIndex++;updateLightbox();});
+document.getElementById("lb-add").addEventListener("click",function(){
+  if(new URLSearchParams(location.search).get("edit")!=="1")return;
+  parent.postMessage({type:"xm-edit",kind:"boxAction",action:"category-photos",gallery:state.categoryService,index:state.categoryIndex},location.origin);
 });
+document.getElementById("lightbox").addEventListener("click",function(e){if(e.target===this)closeLightbox();});
+document.addEventListener("keydown",function(e){
+  if(!document.getElementById("lightbox").classList.contains("open"))return;
+  if(e.key==="Escape")closeLightbox();
+  if(e.key==="ArrowLeft"){state.lbIndex--;updateLightbox();}
+  if(e.key==="ArrowRight"){state.lbIndex++;updateLightbox();}
+});
+(function(){
+  var startX=null,startY=null,card=document.getElementById("lb-card");
+  if(!card)return;
+  card.addEventListener("touchstart",function(e){var t=e.changedTouches[0];startX=t.clientX;startY=t.clientY;},{passive:true});
+  card.addEventListener("touchend",function(e){
+    if(startX==null)return;
+    var t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;
+    startX=startY=null;
+    if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy))return;
+    state.lbIndex+=dx<0?1:-1; updateLightbox();
+  },{passive:true});
+})();
 document.getElementById("lb-book").addEventListener("click", function(){
   closeLightbox();
-  state.service = state.filter;
+  state.service = state.categoryService || state.filter;
   renderPackages();
   syncBookSide();
   showView("book");
@@ -1719,7 +1796,18 @@ document.getElementById("send-email").addEventListener("click", function(){
     }
   }
   if(c.labels){if(c.labels.photographyName)SERVICE_NAMES.photography=c.labels.photographyName;if(c.labels.photoboothName)SERVICE_NAMES.photobooth=c.labels.photoboothName;}
-  if(galleryChanged&&window.renderGallery)renderGallery();
+  // Work categories: editable category cards, each with its own photo list.
+  let categoriesChanged=false;
+  [["photography",c.workCategoriesPhotography],["photobooth",c.workCategoriesPhotobooth]].forEach(([key,list])=>{
+    if(!Array.isArray(list)||!window.CATEGORIES)return;
+    CATEGORIES[key]=list.filter(cat=>cat&&cat.name).map(cat=>({
+      id:cat.id||"",name:cat.name||"",note:cat.note||"",cover:cat.cover||"",cover_alt:cat.cover_alt||cat.name||"",
+      cover_focal_x:clamp(cat.cover_focal_x,50,0,100),cover_focal_y:clamp(cat.cover_focal_y,50,0,100),cover_zoom:clamp(cat.cover_zoom,100,100,200),
+      photos:(Array.isArray(cat.photos)?cat.photos:[]).filter(g=>g&&(g.image||g.caption)).map(g=>({img:g.image||"",cap:g.caption||"",alt:g.alt||g.caption||"",...focalOf(g)}))
+    }));
+    categoriesChanged=true;
+  });
+  if((galleryChanged||categoriesChanged)&&window.renderGallery)renderGallery();
   if(pkgsChanged&&window.renderPriceRows){renderPriceRows("photography","photo-pkgs");renderPriceRows("photobooth","booth-pkgs");}
   // Reviews + FAQs from editor lists
   (function renderReviewsFaq(){
@@ -1926,6 +2014,7 @@ document.getElementById("send-email").addEventListener("click", function(){
       if(act){e.preventDefault();e.stopPropagation();
         parent.postMessage({type:'xm-edit',kind:'boxAction',action:act.dataset.xmAction,index:act.dataset.index!=null?+act.dataset.index:null,placement:act.dataset.placement||'',section:act.dataset.sectionKey||'',gallery:act.dataset.gallery||''},location.origin);return;}
       if(e.target.closest('[data-filter-btn]'))return; // category buttons must switch galleries in draft preview
+      if(e.target.closest('.cat-card')||e.target.closest('#lightbox'))return; // category cards/viewer must open & swipe in draft preview
       const block=e.target.closest('.cblock');
       const ph=e.target.closest('[data-placeholder-key]');
       const img=e.target.closest('img[data-focal]');

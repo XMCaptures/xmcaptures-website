@@ -846,5 +846,457 @@
     "backdrops": true,
     "bookFaq": true,
     "contact": true
-  }
+  },
+  "workCategoriesPhotography": [
+    {
+      "id": "family-portrait",
+      "name": "Family Portrait",
+      "note": "Families big and small",
+      "cover": "/images/upload-1798496870201-mqrcb.jpg",
+      "cover_alt": "Family portrait",
+      "cover_focal_x": 49,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/upload-1798496870201-mqrcb.jpg",
+          "caption": "Family portrait",
+          "alt": "Family portrait",
+          "focal_x": 49,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/upload-1798496874062-6c12t.jpg",
+          "caption": "Big family",
+          "alt": "Big family",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-4338a845.svg",
+          "caption": "Family reunion",
+          "alt": "Family reunion",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "graduation",
+      "name": "Graduation",
+      "note": "Caps, gowns & senior year",
+      "cover": "/images/upload-1798496872471-9uf96.jpg",
+      "cover_alt": "Graduation",
+      "cover_focal_x": 50,
+      "cover_focal_y": 67,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/upload-1798496872471-9uf96.jpg",
+          "caption": "Graduation",
+          "alt": "Graduation",
+          "focal_x": 50,
+          "focal_y": 67,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-eaeadeb3.svg",
+          "caption": "Senior portraits",
+          "alt": "Senior portraits",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "business-portraits",
+      "name": "Business Portraits",
+      "note": "Headshots that look professional",
+      "cover": "/images/photo-448cbdda.svg",
+      "cover_alt": "Headshots",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-448cbdda.svg",
+          "caption": "Headshots",
+          "alt": "Headshots",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "couples-weddings",
+      "name": "Couples & Weddings",
+      "note": "Love, laughter & your big day",
+      "cover": "/images/photo-21e59391.svg",
+      "cover_alt": "Couples",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-21e59391.svg",
+          "caption": "Couples",
+          "alt": "Couples",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-b91b7f60.svg",
+          "caption": "Wedding day",
+          "alt": "Wedding day",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "maternity",
+      "name": "Maternity",
+      "note": "Waiting for baby",
+      "cover": "/images/photo-4b91d489.svg",
+      "cover_alt": "Maternity",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-4b91d489.svg",
+          "caption": "Maternity",
+          "alt": "Maternity",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "kids-baby",
+      "name": "Kids & Baby",
+      "note": "New babies, birthdays & milestones",
+      "cover": "/images/photo-f25d7f5d.svg",
+      "cover_alt": "New baby",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-f25d7f5d.svg",
+          "caption": "New baby",
+          "alt": "New baby",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-c6ecca65.svg",
+          "caption": "Birthday & events",
+          "alt": "Birthday & events",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "self-portraits",
+      "name": "Self Portraits",
+      "note": "Just you, looking your best",
+      "cover": "/images/photo-448cbdda.svg",
+      "cover_alt": "Headshots",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-448cbdda.svg",
+          "caption": "Headshots",
+          "alt": "Headshots",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-44c5cb5f.svg",
+          "caption": "Prom & formal",
+          "alt": "Prom & formal",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "name": "Events",
+      "note": "Birthdays, prom & celebrations",
+      "cover": "/images/photo-c6ecca65.svg",
+      "cover_alt": "Birthday & events",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-c6ecca65.svg",
+          "caption": "Birthday & events",
+          "alt": "Birthday & events",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-44c5cb5f.svg",
+          "caption": "Prom & formal",
+          "alt": "Prom & formal",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-b91b7f60.svg",
+          "caption": "Wedding day",
+          "alt": "Wedding day",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    }
+  ],
+  "workCategoriesPhotobooth": [
+    {
+      "id": "wedding",
+      "name": "Wedding",
+      "note": "Guests laughing all night",
+      "cover": "/images/photo-3a579833.svg",
+      "cover_alt": "Wedding booth fun",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-3a579833.svg",
+          "caption": "Wedding booth fun",
+          "alt": "Wedding booth fun",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-64f1b6bb.svg",
+          "caption": "Bride & guests",
+          "alt": "Bride & guests",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-f2608391.svg",
+          "caption": "Gold sequin backdrop",
+          "alt": "Gold sequin backdrop",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "birthday",
+      "name": "Birthday",
+      "note": "Party faces & fun props",
+      "cover": "/images/photo-84f78767.svg",
+      "cover_alt": "Guests laughing",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-84f78767.svg",
+          "caption": "Guests laughing",
+          "alt": "Guests laughing",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-fbca06d6.svg",
+          "caption": "Friends & props",
+          "alt": "Friends & props",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-30063f43.svg",
+          "caption": "Fun props included",
+          "alt": "Fun props included",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "graduation",
+      "name": "Graduation",
+      "note": "Celebrate the big finish",
+      "cover": "/images/photo-9dbf25a0.svg",
+      "cover_alt": "Photos to your phone",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-9dbf25a0.svg",
+          "caption": "Photos to your phone",
+          "alt": "Photos to your phone",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-16fac96b.svg",
+          "caption": "Classic strips",
+          "alt": "Classic strips",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-84f78767.svg",
+          "caption": "Guests laughing",
+          "alt": "Guests laughing",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate",
+      "note": "Clean, fun & professional",
+      "cover": "/images/photo-9f040cf0.svg",
+      "cover_alt": "Booth setup",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-9f040cf0.svg",
+          "caption": "Booth setup",
+          "alt": "Booth setup",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-16fac96b.svg",
+          "caption": "Classic strips",
+          "alt": "Classic strips",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-9dbf25a0.svg",
+          "caption": "Photos to your phone",
+          "alt": "Photos to your phone",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "parties-events",
+      "name": "Parties & Events",
+      "note": "Any celebration, any crowd",
+      "cover": "/images/photo-4a64f8e1.svg",
+      "cover_alt": "Outdoor parties",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-4a64f8e1.svg",
+          "caption": "Outdoor parties",
+          "alt": "Outdoor parties",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-84f78767.svg",
+          "caption": "Guests laughing",
+          "alt": "Guests laughing",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-fbca06d6.svg",
+          "caption": "Friends & props",
+          "alt": "Friends & props",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "backdrops-strips",
+      "name": "Backdrops & Strips",
+      "note": "See the looks guests take home",
+      "cover": "/images/photo-09b81fbf.svg",
+      "cover_alt": "Printed strips",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-09b81fbf.svg",
+          "caption": "Printed strips",
+          "alt": "Printed strips",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-f2608391.svg",
+          "caption": "Gold sequin backdrop",
+          "alt": "Gold sequin backdrop",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-3af3aa16.svg",
+          "caption": "White floral backdrop",
+          "alt": "White floral backdrop",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-16fac96b.svg",
+          "caption": "Classic strips",
+          "alt": "Classic strips",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    }
+  ]
 }

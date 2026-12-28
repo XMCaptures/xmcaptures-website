@@ -165,3 +165,17 @@ to switch category — each shows its full example grid plus a dashed
 Tap **📷 Add many photos** to upload several at once (or ＋ Add one photo),
 check captions/focus, then **Publish to live**. There is no photo limit;
 clients see every photo in the grid and can tap one to view it bigger.
+
+## Work categories (2026-12-28)
+Work now opens by category. Photography: Family Portrait, Graduation,
+Business Portraits, Couples & Weddings, Maternity, Kids & Baby, Self
+Portraits, Events. PhotoBooth: Wedding, Birthday, Graduation, Corporate,
+Parties & Events, Backdrops & Strips. Tap a category card to open only that
+category; swipe left/right, use arrows or thumbnails, counter shows
+"2 of 5", and Book this look starts booking for that service.
+In /edit Photos tab, each category can be added, renamed, reordered,
+duplicated or deleted, with its own cover photo and photo list
+(add many at once, caption, focus/zoom, reorder, delete). In draft preview,
+the dashed card adds categories/photos and the category viewer has an
+"Add photos to this category" button. Existing gallery photos were migrated
+into categories; uploads keep the sharp 2400px pipeline.

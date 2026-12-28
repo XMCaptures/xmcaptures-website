@@ -23,7 +23,7 @@ input[type=range]{width:100%;accent-color:#c9a227;height:30px}input[type=file]{w
 iframe{flex:1;border:0;background:#fff;min-width:0}
 #gate{position:fixed;inset:0;background:rgba(23,21,18,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
 #gate .card{max-width:460px;padding:28px}#gate h1{margin:0 0 8px}
-.small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}.row .filebtn{flex:1}.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#c9a227;color:#171512;cursor:pointer;margin:0}.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.gallery-add-note{background:#fff8df;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0}.gallery-add-note b{font-size:17px}
+.small{font-size:13px;color:#5b5340}.addbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.addbox button{background:#fff;color:#211d16;padding:14px 8px;font-size:15px}.addbox button.on{background:#c9a227}.bigadd{width:100%;font-size:18px;padding:16px}.secrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d3a5}.secrow span{flex:1;font-weight:700}.secrow button{background:#fff;color:#211d16}button.del{background:#fff1f1!important;color:#8f1d1d!important;border-color:#d99!important}.where{background:#f3ead2;border:1px solid #d8c99a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin:6px 0}.card h4{margin:0 0 8px;font-size:15px}.changed{outline:2px solid #c9a227}.row .filebtn{flex:1}.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#c9a227;color:#171512;cursor:pointer;margin:0}.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.gallery-add-note{background:#fff8df;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0}.gallery-add-note b{font-size:17px}.catphoto{border:1px solid #e2d3a5;border-radius:14px;padding:10px;margin:10px 0;background:#fffdf6}.catphoto img{height:110px}.cathead{display:flex;justify-content:space-between;gap:10px;align-items:start}.cathead h4{margin:0}.countpill{background:#f3ead2;border:1px solid #d8c99a;border-radius:999px;padding:4px 10px;font-weight:900;font-size:13px;white-space:nowrap}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}iframe{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
 <header><b>✏️ XMCaptures Editor</b><span id="badge">● Live</span>
@@ -54,6 +54,9 @@ async function load(){
  if(Array.isArray(draft.photoboothPackages)&&draft.photoboothPackages.length<=2&&Array.isArray(live.photoboothPackages)&&live.photoboothPackages.length>2)draft.photoboothPackages=clone(live.photoboothPackages);
  if(!Array.isArray(draft.reviews)||!draft.reviews.length)draft.reviews=clone(live.reviews||[]);
  draft.reviews.forEach((r,i)=>{const s=(live.reviews||[])[i]||{};['stars','text','name','note','image','alt'].forEach(k=>{if(!r[k])r[k]=s[k]||'';});if(r.focal_x===undefined)r.focal_x=50;if(r.focal_y===undefined)r.focal_y=50;if(r.zoom===undefined)r.zoom=100;});
+ const seedCats=(gallery,defs)=>defs.map(([name,note,idx])=>{const photos=idx.map(i=>clone((gallery||[])[i]||{})).filter(x=>x.image);const cover=photos[0]||{};return{id:name.toLowerCase().replace(/ & /g,'-').replace(/\//g,'-').replace(/ /g,'-'),name,note,cover:cover.image||'',cover_alt:cover.alt||name,cover_focal_x:cover.focal_x??50,cover_focal_y:cover.focal_y??50,cover_zoom:cover.zoom??100,photos};});
+ if(!Array.isArray(draft.workCategoriesPhotography))draft.workCategoriesPhotography=seedCats(draft.galleryPhotography,[['Family Portrait','Families big and small',[0,2,11]],['Graduation','Caps, gowns & senior year',[1,7]],['Business Portraits','Headshots that look professional',[6]],['Couples & Weddings','Love, laughter & your big day',[3,4]],['Maternity','Waiting for baby',[8]],['Kids & Baby','New babies, birthdays & milestones',[5,10]],['Self Portraits','Just you, looking your best',[6,9]],['Events','Birthdays, prom & celebrations',[10,9,4]]]);
+ if(!Array.isArray(draft.workCategoriesPhotobooth))draft.workCategoriesPhotobooth=seedCats(draft.galleryPhotobooth,[['Wedding','Guests laughing all night',[0,3,9]],['Birthday','Party faces & fun props',[1,4,8]],['Graduation','Celebrate the big finish',[7,11,1]],['Corporate','Clean, fun & professional',[5,11,7]],['Parties & Events','Any celebration, any crowd',[6,1,4]],['Backdrops & Strips','See the looks guests take home',[2,9,10,11]]]);
  draft.sections=Object.assign({hero:true,choices:true,steps:true,workTeaser:true,reviews:true,about:true,visit:true,homeFaq:true,workCta:true,pricesIntro:true,backdrops:true,bookFaq:true,contact:true},draft.sections||{});
  delete draft.offer;if(draft.visual)delete draft.visual.offerBig;if(draft.labels)delete draft.labels.withOffer;
  (draft.photoboothPackages||[]).forEach(p=>{if(p.name&&p.name.startsWith('Print Booth')){p.detail='Digital + unlimited printed strips';p.details=p.detail;p.tag='';p.was='';if(p.name.includes('3 hours')){p.price='$500';p.pop=true;}if(p.name.includes('4 hours')){p.price='$650';p.pop=false;}}});
@@ -101,6 +104,8 @@ function listWhere(path,i,item){
  if(path==='print_templates_2x6')return `Book › template picker › Print Booth 2x6 › ${item.name||'template '+n}`;
  if(path==='digital_templates_2x6')return `Book › template picker › Digital Booth 2x6 › ${item.name||'template '+n}`;
  if(path==='digital_templates_4x6')return `Book › template picker › Digital Booth 4x6 › ${item.name||'template '+n}`;
+ if(path==='workCategoriesPhotography')return `Work › Photography › ${item.name||'category '+n} cover photo`;
+ if(path==='workCategoriesPhotobooth')return `Work › PhotoBooth › ${item.name||'category '+n} cover photo`;
  if(path==='reviews')return `Home › Happy Customers › review ${n} photo${item.name?' — '+item.name:''}`;
  if(path==='custom_blocks')return `Custom text box #${n} (${PLACEMENT_NAMES[item.placement]||item.placement||''})${item.heading?' › '+item.heading:''}`;
  return `${path} #${n}`;
@@ -179,6 +184,60 @@ function deleteItem(path,i){
  if(!confirm('Delete "'+String(name).slice(0,80)+'" from your draft?\n\nCustomers will not see this change until you Publish. You can Undo or Discard draft.'))return;
  snapshot();list.splice(i,1);saveDraft(true);render();status('🗑 Deleted from draft. Tap ↩ Undo to bring it back, or Publish to make it live.');
 }
+
+const CAT_PATH={photography:'workCategoriesPhotography',photobooth:'workCategoriesPhotobooth'};
+const CAT_LABEL={photography:'Photography',photobooth:'PhotoBooth'};
+function newCategory(service){
+ return {id:'category-'+Date.now().toString(36),name:'New '+(service==='photography'?'Photography':'PhotoBooth')+' category',note:'Tap to see examples',cover:'',cover_alt:'',cover_focal_x:50,cover_focal_y:50,cover_zoom:100,photos:[]};
+}
+function categoryEditor(service){
+ const path=CAT_PATH[service],label=CAT_LABEL[service],cats=getP(draft,path)||[];
+ let h=`<h3 id="cats-${service}">${label} categories (${cats.length})</h3>
+ <p>Clients tap a category card in Work, then swipe through only that category's photos. Add, rename, reorder or delete categories here.</p>
+ <div class="row"><button class="gold" data-cat-add="${service}">＋ Add ${label} category</button></div>`;
+ if(!cats.length)h+=`<div class="card"><b>No ${label} categories yet.</b><p>Tap ＋ Add ${label} category above.</p></div>`;
+ cats.forEach((cat,ci)=>{
+  const photos=Array.isArray(cat.photos)?cat.photos:[];
+  const where=`Work › ${label} › ${cat.name||'category '+(ci+1)} cover photo`;
+  h+=`<div class="card" id="cat-${service}-${ci}">
+   <div class="cathead"><h4>📍 Work › ${label} › ${esc(cat.name||'New category')}</h4><span class="countpill">${photos.length} photo${photos.length===1?'':'s'}</span></div>
+   <label>Category name</label><input type="text" data-cat-bind="${service}|${ci}|name" value="${esc(cat.name||'')}">
+   <label>Short line under name</label><input type="text" data-cat-bind="${service}|${ci}|note" value="${esc(cat.note||'')}">
+   ${imgField('Category cover photo',`${path}.${ci}.cover`,where)}
+   ${focalFields(`${path}.${ci}`,'cover',where)}
+   <div class="row"><button data-cat-move="${service}|${ci}|-1">↑ Move category up</button><button data-cat-move="${service}|${ci}|1">↓ Move category down</button><button data-cat-dup="${service}|${ci}">⧉ Duplicate category</button><button class="del" data-cat-del="${service}|${ci}">🗑 Delete category</button></div>
+   <h4 style="margin-top:18px">Photos inside ${esc(cat.name||'this category')} (${photos.length})</h4>
+   <p class="small">These are the examples clients swipe through after tapping this category. No limit.</p>
+   <div class="row"><button class="gold" data-cat-add-photo="${service}|${ci}">＋ Add one photo</button><label class="filebtn">📷 Add many photos<input type="file" accept="image/*" multiple data-cat-multi="${service}|${ci}"></label></div>`;
+  photos.forEach((photo,pi)=>{
+   const pwhere=`Work › ${label} › ${cat.name||'category'} › photo #${pi+1}${photo.caption?' — '+photo.caption:''}`;
+   h+=`<div class="catphoto" id="catphoto-${service}-${ci}-${pi}"><h4>📍 ${esc(pwhere)}</h4>
+    ${imgField('Photo',`${path}.${ci}.photos.${pi}.image`,pwhere)}
+    <label>Caption</label><input type="text" data-cat-photo-bind="${service}|${ci}|${pi}|caption" value="${esc(photo.caption||'')}">
+    <label>Alt text</label><input type="text" data-cat-photo-bind="${service}|${ci}|${pi}|alt" value="${esc(photo.alt||'')}">
+    <label>Focus left-right: ${photo.focal_x??50}</label><input type="range" min="0" max="100" data-cat-photo-bind="${service}|${ci}|${pi}|focal_x" data-type="number" value="${photo.focal_x??50}">
+    <label>Focus up-down: ${photo.focal_y??50} (faces 20–35)</label><input type="range" min="0" max="100" data-cat-photo-bind="${service}|${ci}|${pi}|focal_y" data-type="number" value="${photo.focal_y??50}">
+    <label>Zoom: ${photo.zoom??100}</label><input type="range" min="100" max="200" step="5" data-cat-photo-bind="${service}|${ci}|${pi}|zoom" data-type="number" value="${photo.zoom??100}">
+    <div class="row"><button data-cat-photo-move="${service}|${ci}|${pi}|-1">↑ Move up</button><button data-cat-photo-move="${service}|${ci}|${pi}|1">↓ Move down</button><button data-cat-photo-dup="${service}|${ci}|${pi}">⧉ Duplicate</button><button class="del" data-cat-photo-del="${service}|${ci}|${pi}">🗑 Delete photo</button></div>
+   </div>`;
+  });
+  h+=`<div class="row"><button class="gold" data-cat-add-photo="${service}|${ci}">＋ Add one photo</button><label class="filebtn">📷 Add many photos<input type="file" accept="image/*" multiple data-cat-multi="${service}|${ci}"></label></div>
+  </div>`;
+ });
+ h+=`<div class="row"><button class="gold" data-cat-add="${service}">＋ Add ${label} category</button></div>`;
+ return h;
+}
+function scrollToCategory(service,ci,focusMulti=false){
+ setTimeout(()=>{
+  const card=$('cat-'+service+'-'+ci)||$('cats-'+service);
+  card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');
+  if(focusMulti){
+   const input=document.querySelector('[data-cat-multi="'+service+'|'+ci+'"]');
+   input?.closest('.filebtn')?.classList.add('changed');
+   try{input?.click();}catch(e){}
+  }
+ },80);
+}
 function render(){
  const p=$('panel');if(!draft)return;
  if(tab==='page'){
@@ -201,9 +260,9 @@ function render(){
  }
  if(tab==='photos'){
   p.innerHTML=`<h2>Photos & Work examples</h2>
-  <div class="gallery-add-note"><b>＋ Add more Work examples here</b><p>Photography and PhotoBooth each have their own gallery below. Tap <b>📷 Add many photos</b> in that category, pick several photos, then Publish to live. Clients will see the whole grid and can tap any photo bigger.</p></div>
-  ${listEditor('Photography examples','galleryPhotography',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
-  ${listEditor('PhotoBooth examples','galleryPhotobooth',[['Photo','image','image'],['Caption','caption'],['Alt text','alt']])}
+  <div class="gallery-add-note"><b>Work categories: Family, Graduation, Wedding, Birthday…</b><p>Clients tap a category, then swipe through only that category. Add/rename/reorder categories below, and tap <b>📷 Add many photos</b> inside a category to upload several examples at once. Publish to live when ready.</p></div>
+  ${categoryEditor('photography')}
+  ${categoryEditor('photobooth')}
   <h3>Main site photos</h3><p>Every photo below says exactly where it shows. Uploading replaces that spot only (shared photos say both places).</p>
   ${imgField('Home top hero photo','hero.image')}${focalFields('hero','image',IMAGE_WHERE['hero.image'])}
   ${imgField('Photography choice card photo','hero.photographyImage')}${focalFields('hero','photographyImage',IMAGE_WHERE['hero.photographyImage'])}
@@ -253,6 +312,82 @@ function render(){
  bindPanel();
 }
 function bindPanel(){
+ document.querySelectorAll('[data-cat-bind]').forEach(el=>el.oninput=()=>{
+  const[service,ci,key]=el.dataset.catBind.split('|');
+  const cat=(getP(draft,CAT_PATH[service])||[])[+ci];if(!cat)return;
+  cat[key]=el.value;saveDraft(true);
+ });
+ document.querySelectorAll('[data-cat-photo-bind]').forEach(el=>el.oninput=()=>{
+  const[service,ci,pi,key]=el.dataset.catPhotoBind.split('|');
+  const photo=((getP(draft,CAT_PATH[service])||[])[+ci]?.photos||[])[+pi];if(!photo)return;
+  photo[key]=el.dataset.type==='number'?(+el.value||0):el.value;saveDraft(true);
+ });
+ document.querySelectorAll('[data-cat-add]').forEach(b=>b.onclick=()=>{
+  const service=b.dataset.catAdd;snapshot();
+  const cats=getP(draft,CAT_PATH[service]);cats.push(newCategory(service));
+  saveDraft(true);render();status('✓ New '+CAT_LABEL[service]+' category added in draft. Name it, add a cover + photos, then Publish.');
+  scrollToCategory(service,cats.length-1,false);
+ });
+ document.querySelectorAll('[data-cat-del]').forEach(b=>b.onclick=()=>{
+  const[service,ci]=b.dataset.catDel.split('|');const cats=getP(draft,CAT_PATH[service]);const cat=cats[+ci];
+  if(!confirm('Delete category "'+(cat?.name||'')+'" and its '+(cat?.photos?.length||0)+' example photos from your draft?\n\nDraft only until Publish. Undo can bring it back.'))return;
+  snapshot();cats.splice(+ci,1);saveDraft(true);render();status('🗑 Category deleted from draft. Undo or Publish when ready.');
+ });
+ document.querySelectorAll('[data-cat-dup]').forEach(b=>b.onclick=()=>{
+  const[service,ci]=b.dataset.catDup.split('|');snapshot();const cats=getP(draft,CAT_PATH[service]);
+  const copy=clone(cats[+ci]);copy.id='category-'+Date.now().toString(36);copy.name=(copy.name||'Category')+' copy';
+  cats.splice(+ci+1,0,copy);saveDraft(true);render();status('⧉ Category duplicated in draft.');scrollToCategory(service,+ci+1,false);
+ });
+ document.querySelectorAll('[data-cat-move]').forEach(b=>b.onclick=()=>{
+  const[service,ci,d]=b.dataset.catMove.split('|');const cats=getP(draft,CAT_PATH[service]);const j=+ci+(+d);
+  if(j<0||j>=cats.length)return;snapshot();[cats[ci],cats[j]]=[cats[j],cats[ci]];saveDraft(true);render();scrollToCategory(service,j,false);
+ });
+ document.querySelectorAll('[data-cat-add-photo]').forEach(b=>b.onclick=()=>{
+  const[service,ci]=b.dataset.catAddPhoto.split('|');snapshot();
+  const cat=(getP(draft,CAT_PATH[service])||[])[+ci];if(!cat)return;
+  if(!Array.isArray(cat.photos))cat.photos=[];
+  cat.photos.push({image:'',caption:'New example',alt:'New example',focal_x:50,focal_y:50,zoom:100});
+  saveDraft(true);render();status('✓ New photo spot added to '+(cat.name||'category')+' — tap its Photo upload, then Publish.');
+  setTimeout(()=>{const card=$('catphoto-'+service+'-'+ci+'-'+(cat.photos.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);
+ });
+ document.querySelectorAll('[data-cat-multi]').forEach(el=>el.onchange=async()=>{
+  const[service,ci]=el.dataset.catMulti.split('|');const files=[...el.files];if(!files.length)return;
+  const cat=(getP(draft,CAT_PATH[service])||[])[+ci];if(!cat)return;
+  if(!Array.isArray(cat.photos))cat.photos=[];
+  snapshot();const first=cat.photos.length;let added=0;
+  status('Preparing '+files.length+' photo'+(files.length===1?'':'s')+' for '+(cat.name||'category')+'…');
+  for(const f of files){
+   try{
+    const data=await compress(f);
+    const base=f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
+    const caption=base&&!/^(img|image|photo|dsc|pxl|screenshot)[ ]?\d*$/i.test(base)?base[0].toUpperCase()+base.slice(1):(cat.name||'Category')+' example '+(cat.photos.length+1);
+    cat.photos.push({image:data,caption,alt:caption,focal_x:50,focal_y:50,zoom:100});added++;
+    if(!cat.cover){cat.cover=data;cat.cover_alt=caption;}
+   }catch(e){}
+  }
+  if(!added){undoStack.pop();$('undoBtn').disabled=!undoStack.length;status('Those photos could not be read. Try JPG or PNG photos.');return;}
+  saveDraft(true);render();
+  status('✓ Added '+added+' photo'+(added===1?'':'s')+' to '+(cat.name||'category')+' — now '+cat.photos.length+' total. Check captions/focus, then Publish to live.');
+  setTimeout(()=>{const card=$('catphoto-'+service+'-'+ci+'-'+first);card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');},80);
+ });
+ document.querySelectorAll('[data-cat-photo-del]').forEach(b=>b.onclick=()=>{
+  const[service,ci,pi]=b.dataset.catPhotoDel.split('|');
+  const cat=(getP(draft,CAT_PATH[service])||[])[+ci];const photo=cat?.photos?.[+pi];
+  if(!confirm('Delete "'+(photo?.caption||'this photo')+'" from '+(cat?.name||'this category')+' in your draft?'))return;
+  snapshot();cat.photos.splice(+pi,1);saveDraft(true);render();status('🗑 Photo deleted from draft. Undo or Publish when ready.');scrollToCategory(service,+ci,false);
+ });
+ document.querySelectorAll('[data-cat-photo-dup]').forEach(b=>b.onclick=()=>{
+  const[service,ci,pi]=b.dataset.catPhotoDup.split('|');snapshot();
+  const cat=(getP(draft,CAT_PATH[service])||[])[+ci];cat.photos.splice(+pi+1,0,clone(cat.photos[+pi]));
+  saveDraft(true);render();status('⧉ Photo duplicated in draft.');
+ });
+ document.querySelectorAll('[data-cat-photo-move]').forEach(b=>b.onclick=()=>{
+  const[service,ci,pi,d]=b.dataset.catPhotoMove.split('|');
+  const cat=(getP(draft,CAT_PATH[service])||[])[+ci];const j=+pi+(+d);
+  if(!cat||j<0||j>=cat.photos.length)return;snapshot();[cat.photos[pi],cat.photos[j]]=[cat.photos[j],cat.photos[pi]];
+  saveDraft(true);render();
+ });
+
  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;frame.src='/?edit=1&ts='+Date.now()+'#'+page;render();});
  document.querySelectorAll('[data-bind]').forEach(el=>{
   el.oninput=()=>{
@@ -324,17 +459,20 @@ window.addEventListener('message',e=>{
  if(!token){status('Login first.');return;}
  if(e.data.kind==='boxAction'){
   const a=e.data.action,i=e.data.index;
-  if(a==='gallery-add'){
-   const path=e.data.gallery==='galleryPhotobooth'?'galleryPhotobooth':'galleryPhotography';
-   const cat=path==='galleryPhotography'?'Photography':'PhotoBooth';
+  if(a==='gallery-add'||a==='category-add'||a==='category-photos'||a==='category-cover'){
+   const service=(e.data.gallery==='photobooth'||e.data.gallery==='galleryPhotobooth')?'photobooth':'photography';
+   const cats=getP(draft,CAT_PATH[service])||[];
    tab='photos';renderTabs();render();
-   status('Add '+cat+' examples here — tap 📷 Add many photos, pick several, then Publish to live.');
-   setTimeout(()=>{
-    const head=$('list-'+path);head?.scrollIntoView({behavior:'smooth',block:'start'});head?.classList.add('changed');
-    const input=document.querySelector('[data-multi-upload="'+path+'"]');
-    input?.closest('.filebtn')?.classList.add('changed');
-    try{input?.click();}catch(err){}
-   },80);
+   if(a==='category-photos'&&cats[i]){
+    status('Add photos to '+cats[i].name+' here — tap 📷 Add many photos, pick several, then Publish to live.');
+    scrollToCategory(service,i,true);
+   }else if(a==='category-cover'&&cats[i]){
+    status('Change the '+cats[i].name+' category cover photo here. Publish when ready.');
+    scrollToCategory(service,i,false);
+   }else{
+    status(CAT_LABEL[service]+' categories — add a category, or tap 📷 Add many photos inside one. Publish when ready.');
+    setTimeout(()=>{const head=$('cats-'+service);head?.scrollIntoView({behavior:'smooth',block:'start'});head?.classList.add('changed');},80);
+   }
    return;
   }
   if(a==='add'){addPlacement=e.data.placement||addPlacement;tab='page';renderTabs();render();status('Pick a box type, then tap ＋ Add box — it will go to '+(PLACEMENT_NAMES[addPlacement]||addPlacement)+'.');window.scrollTo(0,0);return;}
@@ -355,7 +493,7 @@ window.addEventListener('message',e=>{
  if(e.data.kind==='review'){tab='reviews';renderTabs();render();status('Happy Customers — edit this card here. Publish when ready.');
   setTimeout(()=>{const card=$('card-reviews-'+e.data.index);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');const f=card.querySelector(e.data.field==='image'?'input[type=file]':'[data-bind="reviews.'+e.data.index+'.'+e.data.field+'"]')||card.querySelector('textarea,input');f?.focus({preventScroll:true});}},60);return;}
  if(e.data.kind==='listImage'){const p=e.data.path,parts=p.split('.'),list=parts[0],idx=+parts[1];
-  tab=list==='reviews'?'reviews':(list.startsWith('gallery')?'photos':list.includes('Packages')?'prices':list==='custom_blocks'?'page':'booth');
+  tab=list==='reviews'?'reviews':((list.startsWith('gallery')||list.startsWith('workCategories'))?'photos':list.includes('Packages')?'prices':list==='custom_blocks'?'page':'booth');
   renderTabs();render();const where=e.data.label||imageWhere(p);status('Editing photo: '+where);
   setTimeout(()=>{const card=$('card-'+list.replace(/[^a-z0-9]/gi,'-')+'-'+idx);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');card.querySelector('input[type=file]')?.focus({preventScroll:true});}},60);return;}
  if(e.data.kind==='tab'){tab=e.data.tab;renderTabs();render();status('Edit here — draft preview updates. Publish when ready.');return;}
