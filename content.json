@@ -79,39 +79,39 @@
   },
   "photographyPackages": [
     {
-      "name": "Studio Package",
+      "name": "In Studio Package",
       "price": "$100",
       "details": "20 min · 1 outfit · 1 backdrop · up to 5 people · 10 edited digital images · online gallery",
       "image": "/images/photo-a56e541c.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "who": "Quick & simple — great for a small family or a headshot.",
-      "detail": "20 min · 1 outfit · up to 5 people · 10 edited photos",
-      "includesText": "20 minutes of photos\n1 outfit\n1 backdrop\nUp to 5 people\n10 edited digital photos\nOnline gallery",
+      "who": "Quick & simple — great for self portrait, headshot, and small family.",
+      "detail": "",
+      "includesText": "30min Session\nLocated: Hmong Village Booth #49\nBlack or White Backdrop\nUp to 6 people\n15 edited digital photos\nOnline gallery",
       "tag": "",
       "was": "",
       "alt": "A studio portrait session with professional lighting",
       "pop": false
     },
     {
-      "name": "Special Package",
+      "name": "The Special Package",
       "price": "$250",
       "details": "1 hour · 2 outfits · 20 edited images · online gallery",
       "image": "/images/photo-dd4cba0b.svg",
       "focal_x": 50,
-      "focal_y": 50,
+      "focal_y": 0,
       "zoom": 100,
-      "who": "More time, more looks — great for graduation & couples.",
-      "detail": "1 hour · 2 outfits · 20 edited photos",
-      "includesText": "1 hour of photos\n2 outfits\nMore backdrops to choose from\n20 edited digital photos\nOnline gallery",
+      "who": "More time, more looks — great for  couples, friend groups, families.",
+      "detail": "",
+      "includesText": "45min Session\nOutdoor location\nUp to 8 people\n25 edited digital photos\nOnline gallery",
       "tag": "MOST POPULAR",
       "was": "",
       "alt": "A graduate smiling in cap and gown",
       "pop": true
     },
     {
-      "name": "Big Family Package",
+      "name": "The Big Family Package",
       "price": "$500",
       "details": "Large / extended family session · more edited images · online gallery",
       "image": "/images/upload-1798496868369-nsfnr.jpg",
@@ -119,24 +119,24 @@
       "focal_y": 50,
       "zoom": 100,
       "who": "For large and extended families — bring everybody!",
-      "detail": "Large / extended family · more edited photos",
-      "includesText": "Room for the whole family\nGroup photos + smaller groups\nMore edited digital photos\nOnline gallery",
+      "detail": "",
+      "includesText": "1hr Session\nOutdoor location\nUnlimited people\n50 edited digital photos\nOnline gallery",
       "tag": "",
       "was": "",
       "alt": "A large extended family group portrait outdoors",
       "pop": false
     },
     {
-      "name": "Event Package",
-      "price": "$1,500",
+      "name": "The Event Package",
+      "price": "$1,300",
       "details": "Multi-hour event coverage · large edited gallery",
       "image": "/images/photo-86f1a71d.svg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "who": "Weddings, birthdays, and big celebrations.",
-      "detail": "Multi-hour event coverage · large gallery",
-      "includesText": "Multi-hour event coverage\nWe capture the whole day\nLarge edited photo gallery\nOnline gallery to share",
+      "who": "Weddings and big celebrations.",
+      "detail": "",
+      "includesText": "8hr event coverage\nWe capture the whole day\n200+ edited photo gallery\nOnline gallery to share",
       "tag": "",
       "was": "",
       "alt": "Guests celebrating on a wedding dance floor",
@@ -148,9 +148,9 @@
       "name": "Digital Booth · 2 hours",
       "price": "$200",
       "who": "Good for small parties. Photos go to guests' phones.",
-      "detail": "Photos to guests' phones · props + backdrop",
-      "details": "Photos to guests' phones · props + backdrop",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "Guests getting photo booth photos on their phones",
@@ -164,12 +164,12 @@
       "name": "Digital Booth · 3 hours",
       "price": "$350",
       "who": "More time for more guests.",
-      "detail": "Photos to guests' phones · props + backdrop",
-      "details": "Photos to guests' phones · props + backdrop",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
-      "alt": "Friends posing with photo booth props",
+      "alt": "Friends posing together in the photo booth",
       "pop": false,
       "image": "/images/photo-fbca06d6.svg",
       "focal_x": 50,
@@ -180,9 +180,9 @@
       "name": "Digital Booth · 4 hours",
       "price": "$500",
       "who": "For big parties that go all night.",
-      "detail": "Photos to guests' phones · props + backdrop",
-      "details": "Photos to guests' phones · props + backdrop",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "Guests gathered around an outdoor photo booth",
@@ -198,8 +198,8 @@
       "who": "Paper strips guests take home.",
       "detail": "Digital + unlimited printed strips",
       "details": "Digital + unlimited printed strips",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+      "tag": "Most Popular",
       "was": "",
       "alt": "Hands holding printed photo booth strips",
       "pop": false,
@@ -214,7 +214,7 @@
       "who": "Our best wedding pick.",
       "detail": "Digital + unlimited printed strips",
       "details": "Digital + unlimited printed strips",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "Wedding guests laughing in the photo booth",
@@ -230,7 +230,7 @@
       "who": "The full celebration, covered.",
       "detail": "Digital + unlimited printed strips",
       "details": "Digital + unlimited printed strips",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "A big group laughing in the photo booth",
@@ -404,7 +404,7 @@
     },
     {
       "q": "What does the PhotoBooth need?",
-      "a": "About 8×8 ft of flat indoor or covered outdoor space, a standard outlet within 25 ft, and load-in 60–90 minutes before start. Attendant, setup, props, and backdrop are included."
+      "a": "About 8×8 ft of flat indoor or covered outdoor space, a standard outlet within 25 ft, and load-in 60–90 minutes before start. Attendant, setup, and a gold, silver, or pink sequin backdrop are included."
     }
   ],
   "galleryPhotography": [
@@ -540,11 +540,11 @@
     },
     {
       "image": "/images/photo-fbca06d6.svg",
-      "caption": "Friends & props",
+      "caption": "Friends & fun",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Friends & props"
+      "alt": "Friends & fun"
     },
     {
       "image": "/images/photo-9f040cf0.svg",
@@ -572,11 +572,11 @@
     },
     {
       "image": "/images/photo-30063f43.svg",
-      "caption": "Fun props included",
+      "caption": "Fun for every guest",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Fun props included"
+      "alt": "Fun for every guest"
     },
     {
       "image": "/images/photo-f2608391.svg",
@@ -633,7 +633,7 @@
       "type": "image_text",
       "heading": "Example text box (turn me on to show)",
       "text": "Write anything here. Move me up or down in the list, change my size, or delete me.",
-      "image": "/images/photo-84f78767.svg",
+      "image": "",
       "focal_x": 50,
       "focal_y": 48,
       "zoom": 100,
@@ -644,7 +644,7 @@
       "background": "gold",
       "text_size": "normal",
       "alt": "Example text box (turn me on to show)",
-      "image_hidden": true
+      "image_hidden": false
     }
   ],
   "terms": {
@@ -702,8 +702,7 @@
     "t198": "",
     "t200": "",
     "t199": "",
-    "t197": "",
-    "t036": "PhotoBooth→"
+    "t197": ""
   },
   "images": {
     "i013_focal_x": 10,
@@ -724,11 +723,6 @@
     "i012_focal_x": 50,
     "i012_focal_y": 30,
     "i013_hidden": true,
-    "i006": "/images/upload-1798510388071-qv5q8.jpg",
-    "i006_hidden": false,
-    "i006_zoom": 100,
-    "i006_focal_x": 59,
-    "i006_focal_y": 83,
     "i014_hidden": true
   },
   "placeholders": {},
@@ -875,7 +869,7 @@
     "about": true,
     "visit": true,
     "homeFaq": true,
-    "workCta": false,
+    "workCta": true,
     "pricesIntro": true,
     "backdrops": true,
     "bookFaq": true,
@@ -886,36 +880,29 @@
       "id": "self-portraits",
       "name": "Self Portraits",
       "note": "Just you, looking your best",
-      "cover": "/images/upload-1798510390143-p7e1v.jpg",
+      "cover": "/images/upload-1798512497503-dive0.jpg",
       "cover_alt": "Headshots",
       "cover_focal_x": 50,
-      "cover_focal_y": 29,
+      "cover_focal_y": 33,
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-448cbdda.svg",
+          "image": "",
           "caption": "Headshots",
           "alt": "Headshots",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-44c5cb5f.svg",
+          "image": "",
           "caption": "Prom & formal",
           "alt": "Prom & formal",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "",
-          "image_hidden": false,
-          "caption": "New example",
-          "alt": "New example",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         }
       ],
       "cover_hidden": false
@@ -924,10 +911,10 @@
       "id": "category-my7xxqny",
       "name": "Couples",
       "note": "Tap to see examples",
-      "cover": "/images/upload-1798510391527-xmcjw.jpg",
+      "cover": "/images/upload-1798512499324-52vu6.jpg",
       "cover_alt": "Couples",
       "cover_focal_x": 50,
-      "cover_focal_y": 24,
+      "cover_focal_y": 30,
       "cover_zoom": 100,
       "photos": [
         {
@@ -946,27 +933,29 @@
       "id": "family-portrait",
       "name": "Family Portrait",
       "note": "Families big and small",
-      "cover": "/images/upload-1798496870201-mqrcb.jpg",
+      "cover": "/images/upload-1798512500652-f7jjh.jpg",
       "cover_alt": "Family portrait",
       "cover_focal_x": 50,
       "cover_focal_y": 50,
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/upload-1798496870201-mqrcb.jpg",
+          "image": "/images/upload-1798512501983-tqf49.jpg",
           "caption": "Family portrait",
           "alt": "Family portrait",
           "focal_x": 49,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/upload-1798496874062-6c12t.jpg",
+          "image": "",
           "caption": "Big family",
           "alt": "Big family",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
           "image": "/images/photo-4338a845.svg",
@@ -976,109 +965,130 @@
           "focal_y": 50,
           "zoom": 100
         }
-      ]
+      ],
+      "cover_hidden": false
     },
     {
       "id": "couples-weddings",
       "name": "Weddings",
       "note": "Love, laughter & your big day",
-      "cover": "/images/photo-21e59391.svg",
+      "cover": "/images/upload-1798512503311-leyql.jpg",
       "cover_alt": "Couples",
       "cover_focal_x": 50,
-      "cover_focal_y": 50,
+      "cover_focal_y": 52,
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-21e59391.svg",
+          "image": "",
           "caption": "Couples",
           "alt": "Couples",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-b91b7f60.svg",
+          "image": "",
           "caption": "Wedding day",
           "alt": "Wedding day",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         }
-      ]
+      ],
+      "cover_hidden": false
     },
     {
       "id": "events",
       "name": "Events",
       "note": "Birthdays, prom & celebrations",
-      "cover": "/images/photo-c6ecca65.svg",
+      "cover": "/images/upload-1798512504851-slarn.jpg",
       "cover_alt": "Birthday & events",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
+      "cover_focal_x": 32,
+      "cover_focal_y": 9,
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-c6ecca65.svg",
+          "image": "",
           "caption": "Birthday & events",
           "alt": "Birthday & events",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-44c5cb5f.svg",
+          "image": "",
           "caption": "Prom & formal",
           "alt": "Prom & formal",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-b91b7f60.svg",
+          "image": "",
           "caption": "Wedding day",
           "alt": "Wedding day",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         }
-      ]
+      ],
+      "cover_hidden": false
     }
   ],
   "workCategoriesPhotobooth": [
     {
       "id": "birthday",
       "name": "Birthday",
-      "note": "Party faces & fun props",
-      "cover": "/images/photo-84f78767.svg",
+      "note": "Party faces & big smiles",
+      "cover": "/images/upload-1798512506389-esxxh.jpg",
       "cover_alt": "Guests laughing",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
+      "cover_focal_x": 65,
+      "cover_focal_y": 100,
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-84f78767.svg",
+          "image": "",
           "caption": "Guests laughing",
           "alt": "Guests laughing",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-fbca06d6.svg",
-          "caption": "Friends & props",
-          "alt": "Friends & props",
+          "image": "",
+          "caption": "Friends & fun",
+          "alt": "Friends & fun",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-30063f43.svg",
-          "caption": "Fun props included",
-          "alt": "Fun props included",
+          "image": "",
+          "caption": "Fun for every guest",
+          "alt": "Fun for every guest",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100,
+          "image_hidden": false
+        },
+        {
+          "image": "",
+          "image_hidden": false,
+          "caption": "New example",
+          "alt": "New example",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
         }
-      ]
+      ],
+      "cover_hidden": false
     },
     {
       "id": "wedding",
@@ -1110,42 +1120,6 @@
           "image": "/images/photo-f2608391.svg",
           "caption": "Gold sequin backdrop",
           "alt": "Gold sequin backdrop",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
-    },
-    {
-      "id": "graduation",
-      "name": "Graduation",
-      "note": "Celebrate the big finish",
-      "cover": "/images/photo-9dbf25a0.svg",
-      "cover_alt": "Photos to your phone",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "/images/photo-9dbf25a0.svg",
-          "caption": "Photos to your phone",
-          "alt": "Photos to your phone",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-16fac96b.svg",
-          "caption": "Classic strips",
-          "alt": "Classic strips",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-84f78767.svg",
-          "caption": "Guests laughing",
-          "alt": "Guests laughing",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
@@ -1199,12 +1173,13 @@
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-4a64f8e1.svg",
+          "image": "",
           "caption": "Outdoor parties",
           "alt": "Outdoor parties",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
           "image": "/images/photo-84f78767.svg",
@@ -1216,8 +1191,8 @@
         },
         {
           "image": "/images/photo-fbca06d6.svg",
-          "caption": "Friends & props",
-          "alt": "Friends & props",
+          "caption": "Friends & fun",
+          "alt": "Friends & fun",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
