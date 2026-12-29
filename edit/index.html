@@ -35,7 +35,7 @@ iframe{border:0;background:#fff;display:block;width:100%;height:100%}
 .changed{outline:3px solid #c9a227!important;outline-offset:2px;background:#fff8df!important}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}#previewWrap{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.28.2</span><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.28.3</span><span id="badge">● Live</span>
 <span id="deviceBar" role="group" aria-label="Preview device size">
 <button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
 <button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
@@ -46,14 +46,30 @@ iframe{border:0;background:#fff;display:block;width:100%;height:100%}
 <button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
 <main>
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
-<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.28.2#home" title="Draft preview of your website"></iframe></div></div>
+<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.28.3#home" title="Draft preview of your website"></iframe></div></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
-const EDITOR_VERSION='2026.12.28.2';
+const EDITOR_VERSION='2026.12.28.3';
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null,undoStack=[],addType='text',addPlacement='home_middle';
+/* Where the draft preview currently is. The preview reports every navigation
+   (page tab, Work filter, category viewer) so reloads after an edit restore
+   the same spot instead of resetting to Home. */
+let previewState={view:'home',filter:'photography',categoryService:'photography',categoryIndex:0,lbIndex:0,viewerOpen:false};
+function previewUrl(){
+ const q=new URLSearchParams({edit:'1',v:EDITOR_VERSION,ts:Date.now(),view:previewState.view||page,filter:previewState.filter||'photography',
+  catService:previewState.categoryService||previewState.filter||'photography',cat:String(previewState.categoryIndex||0),
+  photo:String(previewState.lbIndex||0),viewer:previewState.viewerOpen?'1':'0'});
+ return '/?'+q.toString()+'#'+(previewState.view||page);
+}
+function setPreviewContext(view,service,catIndex,photoIndex){
+ if(view){previewState.view=view;page=view;}
+ if(service){previewState.filter=service;previewState.categoryService=service;}
+ if(catIndex!=null)previewState.categoryIndex=catIndex;
+ if(photoIndex!=null)previewState.lbIndex=photoIndex;
+}
 let forceDirty=false;
 let deviceMode=localStorage.getItem('xm_device_mode')||(innerWidth<=760?'phone':'desktop');
 const DEVICE_W={phone:390,tablet:820,desktop:1280};
@@ -115,12 +131,12 @@ async function checkVersion(){
 function isDirty(){return forceDirty||JSON.stringify(draft)!==JSON.stringify(live);}
 function updateBadge(quiet=false){const d=isDirty();$('badge').textContent=d?'● Draft — not live yet':'● Live';$('badge').className=d?'draft':'';$('badge').id='badge';$('discardBtn').disabled=!d;$('publishBtn').disabled=!token||!d;if(d&&!quiet)status('Draft autosaved on this device. Publish when it looks good.');}
 let previewScrollToRestore=null;
-frame.addEventListener('load',()=>{if(previewScrollToRestore==null)return;const y=previewScrollToRestore;previewScrollToRestore=null;try{frame.contentWindow.scrollTo(0,y);}catch(e){}setTimeout(()=>{try{frame.contentWindow.scrollTo(0,y);}catch(e){}},120);});
+frame.addEventListener('load',()=>{if(previewScrollToRestore==null)return;const y=previewScrollToRestore;previewScrollToRestore=null;try{frame.contentWindow.scrollTo(0,y);}catch(e){}[120,400,900].forEach(ms=>setTimeout(()=>{try{frame.contentWindow.scrollTo(0,y);}catch(e){}},ms));});
 function saveDraft(reload=true,quiet=false){
  forceDirty=true;
  try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){status('Draft too large to autosave — publish soon.');}
  updateBadge(quiet);
- if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{try{previewScrollToRestore=frame.contentWindow.scrollY;}catch(e){previewScrollToRestore=null;}frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page;},650);}
+ if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{try{previewScrollToRestore=frame.contentWindow.scrollY;}catch(e){previewScrollToRestore=null;}frame.src=previewUrl();},650);}
 }
 // Focus/zoom sliders: update the photo in place. No preview reload, no panel
 // rebuild, no scroll/focus jump — the slider stays under Sor's finger.
@@ -419,37 +435,37 @@ function bindPanel(){
  document.querySelectorAll('[data-cat-bind]').forEach(el=>el.oninput=()=>{
   const[service,ci,key]=el.dataset.catBind.split('|');
   const cat=(getP(draft,CAT_PATH[service])||[])[+ci];if(!cat)return;
-  cat[key]=el.value;saveDraft(true);
+  setPreviewContext('work',service,+ci);cat[key]=el.value;saveDraft(true);
  });
  document.querySelectorAll('[data-cat-photo-bind]').forEach(el=>el.oninput=()=>{
   const[service,ci,pi,key]=el.dataset.catPhotoBind.split('|');
   const photo=((getP(draft,CAT_PATH[service])||[])[+ci]?.photos||[])[+pi];if(!photo)return;
-  photo[key]=el.dataset.type==='number'?(+el.value||0):el.value;
+  setPreviewContext('work',service,+ci,+pi);photo[key]=el.dataset.type==='number'?(+el.value||0):el.value;
   if(el.type==='range'){updateRangeLabel(el);const img=el.closest('.catphoto')?.querySelector('img');applyThumb(img,photo.focal_x??50,photo.focal_y??50,photo.zoom??100);focalPreview(CAT_PATH[service]+'.'+ci+'.photos.'+pi+'.image',photo,'focal_x','focal_y','zoom');saveDraft(false,true);return;}
   saveDraft(true);
  });
  document.querySelectorAll('[data-cat-add]').forEach(b=>b.onclick=()=>{
-  const service=b.dataset.catAdd;snapshot();
+  const service=b.dataset.catAdd;setPreviewContext('work',service);snapshot();
   const cats=getP(draft,CAT_PATH[service]);cats.push(newCategory(service));
   saveDraft(true);render();status('✓ New '+CAT_LABEL[service]+' category added in draft. Name it, add a cover + photos, then Publish.');
   scrollToCategory(service,cats.length-1,'name');
  });
  document.querySelectorAll('[data-cat-del]').forEach(b=>b.onclick=()=>{
-  const[service,ci]=b.dataset.catDel.split('|');const cats=getP(draft,CAT_PATH[service]);const cat=cats[+ci];
+  const[service,ci]=b.dataset.catDel.split('|');setPreviewContext('work',service,+ci);const cats=getP(draft,CAT_PATH[service]);const cat=cats[+ci];
   if(!confirm('Delete category "'+(cat?.name||'')+'" and its '+(cat?.photos?.length||0)+' example photos from your draft?\n\nDraft only until Publish. Undo can bring it back.'))return;
   snapshot();cats.splice(+ci,1);saveDraft(true);render();status('🗑 Category deleted from draft. Undo or Publish when ready.');
  });
  document.querySelectorAll('[data-cat-dup]').forEach(b=>b.onclick=()=>{
-  const[service,ci]=b.dataset.catDup.split('|');snapshot();const cats=getP(draft,CAT_PATH[service]);
+  const[service,ci]=b.dataset.catDup.split('|');setPreviewContext('work',service,+ci);snapshot();const cats=getP(draft,CAT_PATH[service]);
   const copy=clone(cats[+ci]);copy.id='category-'+Date.now().toString(36);copy.name=(copy.name||'Category')+' copy';
   cats.splice(+ci+1,0,copy);saveDraft(true);render();status('⧉ Category duplicated in draft.');scrollToCategory(service,+ci+1,false);
  });
  document.querySelectorAll('[data-cat-move]').forEach(b=>b.onclick=()=>{
-  const[service,ci,d]=b.dataset.catMove.split('|');const cats=getP(draft,CAT_PATH[service]);const j=+ci+(+d);
-  if(j<0||j>=cats.length){status('Already at the '+(+d<0?'top':'bottom')+'.');return;}snapshot();[cats[ci],cats[j]]=[cats[j],cats[ci]];saveDraft(true);render();status('Category moved in draft. Publish to make it live.');scrollToCategory(service,j,false);
+  const[service,ci,d]=b.dataset.catMove.split('|');setPreviewContext('work',service,+ci);const cats=getP(draft,CAT_PATH[service]);const j=+ci+(+d);
+  if(j<0||j>=cats.length){status('Already at the '+(+d<0?'top':'bottom')+'.');return;}snapshot();[cats[ci],cats[j]]=[cats[j],cats[ci]];previewState.categoryIndex=j;saveDraft(true);render();status('Category moved in draft. Publish to make it live.');scrollToCategory(service,j,false);
  });
  document.querySelectorAll('[data-cat-add-photo]').forEach(b=>b.onclick=()=>{
-  const[service,ci]=b.dataset.catAddPhoto.split('|');snapshot();
+  const[service,ci]=b.dataset.catAddPhoto.split('|');setPreviewContext('work',service,+ci);snapshot();
   const cat=(getP(draft,CAT_PATH[service])||[])[+ci];if(!cat)return;
   if(!Array.isArray(cat.photos))cat.photos=[];
   cat.photos.push({image:'',caption:'New example',alt:'New example',focal_x:50,focal_y:50,zoom:100});
@@ -457,7 +473,7 @@ function bindPanel(){
   setTimeout(()=>{const card=$('catphoto-'+service+'-'+ci+'-'+(cat.photos.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);
  });
  document.querySelectorAll('[data-cat-multi]').forEach(el=>el.onchange=async()=>{
-  const[service,ci]=el.dataset.catMulti.split('|');const files=[...el.files];if(!files.length)return;
+  const[service,ci]=el.dataset.catMulti.split('|');setPreviewContext('work',service,+ci);const files=[...el.files];if(!files.length)return;
   const cat=(getP(draft,CAT_PATH[service])||[])[+ci];if(!cat)return;
   if(!Array.isArray(cat.photos))cat.photos=[];
   snapshot();const first=cat.photos.length;let added=0;
@@ -477,24 +493,24 @@ function bindPanel(){
   setTimeout(()=>{const card=$('catphoto-'+service+'-'+ci+'-'+first);card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');},80);
  });
  document.querySelectorAll('[data-cat-photo-del]').forEach(b=>b.onclick=()=>{
-  const[service,ci,pi]=b.dataset.catPhotoDel.split('|');
+  const[service,ci,pi]=b.dataset.catPhotoDel.split('|');setPreviewContext('work',service,+ci,+pi);
   const cat=(getP(draft,CAT_PATH[service])||[])[+ci];const photo=cat?.photos?.[+pi];
   if(!confirm('Delete "'+(photo?.caption||'this photo')+'" from '+(cat?.name||'this category')+' in your draft?'))return;
   snapshot();cat.photos.splice(+pi,1);saveDraft(true);render();status('🗑 Photo deleted from draft. Undo or Publish when ready.');scrollToCategory(service,+ci,false);
  });
  document.querySelectorAll('[data-cat-photo-dup]').forEach(b=>b.onclick=()=>{
-  const[service,ci,pi]=b.dataset.catPhotoDup.split('|');snapshot();
+  const[service,ci,pi]=b.dataset.catPhotoDup.split('|');setPreviewContext('work',service,+ci,+pi);snapshot();
   const cat=(getP(draft,CAT_PATH[service])||[])[+ci];cat.photos.splice(+pi+1,0,clone(cat.photos[+pi]));
   saveDraft(true);render();status('⧉ Photo duplicated in draft. Publish when ready.');
  });
  document.querySelectorAll('[data-cat-photo-move]').forEach(b=>b.onclick=()=>{
-  const[service,ci,pi,d]=b.dataset.catPhotoMove.split('|');
+  const[service,ci,pi,d]=b.dataset.catPhotoMove.split('|');setPreviewContext('work',service,+ci,+pi);
   const cat=(getP(draft,CAT_PATH[service])||[])[+ci];const j=+pi+(+d);
-  if(!cat||j<0||j>=cat.photos.length)return;snapshot();[cat.photos[pi],cat.photos[j]]=[cat.photos[j],cat.photos[pi]];
+  if(!cat||j<0||j>=cat.photos.length)return;snapshot();[cat.photos[pi],cat.photos[j]]=[cat.photos[j],cat.photos[pi]];previewState.lbIndex=j;
   saveDraft(true);render();
  });
 
- document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page;render();status('Previewing '+page+' page in draft. Tap text or photos to edit.');});
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;previewState.view=page;previewState.viewerOpen=false;frame.src=previewUrl();render();status('Previewing '+page+' page in draft. Tap text or photos to edit.');});
  document.querySelectorAll('[data-bind]').forEach(el=>{
   el.oninput=()=>{
    let v=el.type==='checkbox'?el.checked:el.value;
@@ -564,11 +580,18 @@ function resetZoomFor(path){
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.data?.type!=='xm-edit')return;
+ if(e.data.kind==='previewState'){
+  previewState={view:e.data.view||previewState.view,filter:e.data.filter||previewState.filter,
+   categoryService:e.data.categoryService||e.data.filter||previewState.categoryService,
+   categoryIndex:e.data.categoryIndex??previewState.categoryIndex,lbIndex:e.data.lbIndex??previewState.lbIndex,
+   viewerOpen:!!e.data.viewerOpen};
+  page=previewState.view;return;
+ }
  if(!token){status('Login first.');return;}
  if(e.data.kind==='boxAction'){
   const a=e.data.action,i=e.data.index;
   if(a==='gallery-add'||a==='category-add'||a==='category-edit'||a==='category-delete'||a==='category-photos'||a==='category-cover'){
-   const service=(e.data.gallery==='photobooth'||e.data.gallery==='galleryPhotobooth')?'photobooth':'photography';
+   const service=(e.data.gallery==='photobooth'||e.data.gallery==='galleryPhotobooth')?'photobooth':'photography';setPreviewContext('work',service,e.data.index!=null?e.data.index:null);
    if(!Array.isArray(getP(draft,CAT_PATH[service])))setP(draft,CAT_PATH[service],[]);
    const cats=getP(draft,CAT_PATH[service]);
    if(a==='category-add'||a==='gallery-add'){
@@ -662,7 +685,7 @@ async function verify(){
 document.querySelectorAll('[data-device]').forEach(b=>b.onclick=()=>setDevice(b.dataset.device));fitPreview();
 $('loginBtn').onclick=login;$('gateLogin').onclick=login;
 $('undoBtn').onclick=()=>{const s=undoStack.pop();if(!s)return;draft=JSON.parse(s);$('undoBtn').disabled=!undoStack.length;saveDraft(true);render();status('↩ Undone. Draft restored to before that change.');};
-$('discardBtn').onclick=()=>{if(!confirm('Discard draft and go back to live version?'))return;localStorage.removeItem('xm_draft_content');draft=clone(live);forceDirty=false;try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){}previewScrollToRestore=null;frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page;render();updateBadge(true);status('Draft discarded. Showing live version.');};
+$('discardBtn').onclick=()=>{if(!confirm('Discard draft and go back to live version?'))return;localStorage.removeItem('xm_draft_content');draft=clone(live);forceDirty=false;try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){}previewScrollToRestore=null;frame.src=previewUrl();render();updateBadge(true);status('Draft discarded. Showing live version.');};
 $('publishBtn').onclick=async()=>{
  if(!token||!isDirty())return;$('publishBtn').disabled=true;status('Publishing draft to live…');
  try{
@@ -678,7 +701,7 @@ $('publishBtn').onclick=async()=>{
   await gh('/contents/content.json',{method:'PUT',body:JSON.stringify({message:'Publish website draft via editor',content:btoa(unescape(encodeURIComponent(body))),sha:cur.sha,branch:'main'})});
   live=clone(draft);forceDirty=false;localStorage.removeItem('xm_draft_content');updateBadge();render();
   status('✓ Published! Live for customers in about a minute.');
-  setTimeout(()=>frame.src='/?edit=1&v='+EDITOR_VERSION+'&ts='+Date.now()+'#'+page,5000);
+  setTimeout(()=>frame.src=previewUrl(),5000);
  }catch(e){status('Publish failed: '+e.message+' Draft is still saved here.');}
  updateBadge();
 };

@@ -1107,6 +1107,18 @@ var LABELS = {tapToEnlarge:"Tap to enlarge ⤢",bookThis:"Book this",includedFre
 function L(k){ return (window.__content&&window.__content.labels&&window.__content.labels[k])||LABELS[k]||""; }
 var state = {service:null, pkg:null, duration:null, view:"home", filter:"photography", lbIndex:0,
   backdrop:"Gold Sequins", template:null, templateSize:"2x6", templateKind:null, categoryIndex:0, categoryService:"photography"};
+/* Tell the /edit editor where the preview is, so edits/reloads never reset
+   Sor back to Home. Only in edit mode; customers unaffected. */
+function notifyPreviewState(){
+  try{
+    if(new URLSearchParams(location.search).get("edit")!=="1")return;
+    if(window.parent===window)return;
+    var lb=document.getElementById("lightbox");
+    parent.postMessage({type:"xm-edit",kind:"previewState",view:state.view,filter:state.filter,
+      categoryService:state.categoryService,categoryIndex:state.categoryIndex,lbIndex:state.lbIndex,
+      viewerOpen:!!(lb&&lb.classList.contains("open"))},location.origin);
+  }catch(e){}
+}
 var BACKDROPS = [
   {name:"Gold Sequins", note:"Classic wedding sparkle", img:"/images/photo-f2608391.svg"},
   {name:"Silver Sequins", note:"Bright party shine", img:"/images/photo-7717776a.svg"},
@@ -1258,7 +1270,7 @@ function currentDuration(){
 }
 
 /* ---------- tabs / views ---------- */
-function showView(name, scrollId){
+function showView(name, scrollId, noScroll){
   state.view = name;
   document.querySelectorAll(".view").forEach(function(v){
     v.classList.toggle("active", v.id === "view-" + name);
@@ -1271,7 +1283,8 @@ function showView(name, scrollId){
     var el = document.getElementById(scrollId);
     if(el){ setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 30); return; }
   }
-  window.scrollTo({top:0, behavior:"smooth"});
+  if(!noScroll)window.scrollTo({top:0, behavior:"smooth"});
+  notifyPreviewState();
 }
 document.querySelectorAll("nav.tabs button").forEach(function(b){
   b.addEventListener("click", function(){ showView(b.getAttribute("data-tab")); });
@@ -1380,11 +1393,12 @@ function renderGallery(){
   }
 }
 function setFilter(f){
-  state.filter=f;
+  state.filter=f; state.categoryService=f;
   document.querySelectorAll("[data-filter-btn]").forEach(function(b){
     b.classList.toggle("active",b.getAttribute("data-filter-btn")===f);
   });
   renderGallery();
+  notifyPreviewState();
 }
 document.querySelectorAll("[data-filter-btn]").forEach(function(b){
   b.addEventListener("click",function(){setFilter(b.getAttribute("data-filter-btn"));});
@@ -1412,11 +1426,13 @@ function openCategory(service,catIndex,photoIndex){
   updateLightbox();
   document.getElementById("lightbox").classList.add("open");
   document.body.style.overflow="hidden";
+  notifyPreviewState();
   var bar=document.querySelector(".bottom-bar"); if(bar)bar.style.display="none";
 }
 function openLightbox(i){ openCategory(state.filter,0,i); }
 function closeLightbox(){
   document.getElementById("lightbox").classList.remove("open");
+  notifyPreviewState();
   document.body.style.overflow="";
   var bar=document.querySelector(".bottom-bar"); if(bar)bar.style.display="";
 }
@@ -1442,6 +1458,7 @@ function updateLightbox(){
   var on=thumbs.querySelector(".on"); if(on)on.scrollIntoView({block:"nearest",inline:"center"});
   var add=document.getElementById("lb-add");
   if(add)add.style.display=new URLSearchParams(location.search).get("edit")==="1"?"block":"none";
+  notifyPreviewState();
 }
 document.getElementById("lb-close").addEventListener("click",closeLightbox);
 document.getElementById("lb-prev").addEventListener("click",function(){state.lbIndex--;updateLightbox();});
@@ -2120,6 +2137,20 @@ document.getElementById("send-email").addEventListener("click", function(){
     });
   }
   apply();
+  (function(){ /* restore preview page/filter/viewer after editor reload */
+    try{
+      var q=new URLSearchParams(location.search);
+      if(q.get("edit")!=="1")return;
+      var view=q.get("view"),filter=q.get("filter");
+      if(filter==="photography"||filter==="photobooth")setFilter(filter);
+      if(view&&document.getElementById("view-"+view)){showView(view,null,true);}
+      if(q.get("viewer")==="1"){
+        var svc=q.get("catService")||filter||"photography";
+        openCategory(svc,parseInt(q.get("cat")||"0",10)||0,parseInt(q.get("photo")||"0",10)||0);
+      }
+      notifyPreviewState();
+    }catch(e){}
+  })();
   new MutationObserver(()=>{clearTimeout(window.__ct);window.__ct=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  }).catch(()=>{});
 })();
