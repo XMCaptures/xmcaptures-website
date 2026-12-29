@@ -857,6 +857,45 @@
   },
   "workCategoriesPhotography": [
     {
+      "id": "self-portraits",
+      "name": "Self Portraits",
+      "note": "Just you, looking your best",
+      "cover": "/images/photo-448cbdda.svg",
+      "cover_alt": "Headshots",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-448cbdda.svg",
+          "caption": "Headshots",
+          "alt": "Headshots",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-44c5cb5f.svg",
+          "caption": "Prom & formal",
+          "alt": "Prom & formal",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "category-my7xxqny",
+      "name": "Couples",
+      "note": "Tap to see examples",
+      "cover": "",
+      "cover_alt": "",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": []
+    },
+    {
       "id": "family-portrait",
       "name": "Family Portrait",
       "note": "Families big and small",
@@ -893,36 +932,8 @@
       ]
     },
     {
-      "id": "graduation",
-      "name": "Graduation",
-      "note": "Caps, gowns & senior year",
-      "cover": "/images/upload-1798501202239-pmjd8.jpg",
-      "cover_alt": "Graduation",
-      "cover_focal_x": 50,
-      "cover_focal_y": 59,
-      "cover_zoom": 110,
-      "photos": [
-        {
-          "image": "/images/upload-1798496872471-9uf96.jpg",
-          "caption": "Graduation",
-          "alt": "Graduation",
-          "focal_x": 50,
-          "focal_y": 67,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-eaeadeb3.svg",
-          "caption": "Senior portraits",
-          "alt": "Senior portraits",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
-    },
-    {
       "id": "couples-weddings",
-      "name": "Couples & Weddings",
+      "name": "Weddings",
       "note": "Love, laughter & your big day",
       "cover": "/images/photo-21e59391.svg",
       "cover_alt": "Couples",
@@ -942,82 +953,6 @@
           "image": "/images/photo-b91b7f60.svg",
           "caption": "Wedding day",
           "alt": "Wedding day",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
-    },
-    {
-      "id": "maternity",
-      "name": "Maternity",
-      "note": "Waiting for baby",
-      "cover": "/images/photo-4b91d489.svg",
-      "cover_alt": "Maternity",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "/images/photo-4b91d489.svg",
-          "caption": "Maternity",
-          "alt": "Maternity",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
-    },
-    {
-      "id": "kids-baby",
-      "name": "Kids & Baby",
-      "note": "New babies, birthdays & milestones",
-      "cover": "/images/photo-f25d7f5d.svg",
-      "cover_alt": "New baby",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "/images/photo-f25d7f5d.svg",
-          "caption": "New baby",
-          "alt": "New baby",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-c6ecca65.svg",
-          "caption": "Birthday & events",
-          "alt": "Birthday & events",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
-    },
-    {
-      "id": "self-portraits",
-      "name": "Self Portraits",
-      "note": "Just you, looking your best",
-      "cover": "/images/photo-448cbdda.svg",
-      "cover_alt": "Headshots",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "/images/photo-448cbdda.svg",
-          "caption": "Headshots",
-          "alt": "Headshots",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-44c5cb5f.svg",
-          "caption": "Prom & formal",
-          "alt": "Prom & formal",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
