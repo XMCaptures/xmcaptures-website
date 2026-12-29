@@ -148,9 +148,9 @@
       "name": "Digital Booth · 2 hours",
       "price": "$200",
       "who": "Good for small parties. Photos go to guests' phones.",
-      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Photos to guests' phones · props + backdrop",
+      "details": "Photos to guests' phones · props + backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "Guests getting photo booth photos on their phones",
@@ -164,12 +164,12 @@
       "name": "Digital Booth · 3 hours",
       "price": "$350",
       "who": "More time for more guests.",
-      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Photos to guests' phones · props + backdrop",
+      "details": "Photos to guests' phones · props + backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
-      "alt": "Friends posing together in the photo booth",
+      "alt": "Friends posing with photo booth props",
       "pop": false,
       "image": "/images/photo-fbca06d6.svg",
       "focal_x": 50,
@@ -180,9 +180,9 @@
       "name": "Digital Booth · 4 hours",
       "price": "$500",
       "who": "For big parties that go all night.",
-      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Photos to guests' phones · props + backdrop",
+      "details": "Photos to guests' phones · props + backdrop",
+      "includesText": "Unlimited photos\nText, email & QR sharing\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "Guests gathered around an outdoor photo booth",
@@ -196,9 +196,9 @@
       "name": "Print Booth · 2 hours",
       "price": "$350",
       "who": "Paper strips guests take home.",
-      "detail": "Digital + unlimited printed strips · gold, silver & pink sequin backdrop",
-      "details": "Digital + unlimited printed strips · gold, silver & pink sequin backdrop",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Digital + unlimited printed strips",
+      "details": "Digital + unlimited printed strips",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "Hands holding printed photo booth strips",
@@ -212,9 +212,9 @@
       "name": "Print Booth · 3 hours",
       "price": "$500",
       "who": "Our best wedding pick.",
-      "detail": "Digital + unlimited printed strips · gold, silver & pink sequin backdrop",
-      "details": "Digital + unlimited printed strips · gold, silver & pink sequin backdrop",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Digital + unlimited printed strips",
+      "details": "Digital + unlimited printed strips",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "Wedding guests laughing in the photo booth",
@@ -228,9 +228,9 @@
       "name": "Print Booth · 4 hours",
       "price": "$650",
       "who": "The full celebration, covered.",
-      "detail": "Digital + unlimited printed strips · gold, silver & pink sequin backdrop",
-      "details": "Digital + unlimited printed strips · gold, silver & pink sequin backdrop",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+      "detail": "Digital + unlimited printed strips",
+      "details": "Digital + unlimited printed strips",
+      "includesText": "Everything in Digital\nUnlimited printed strips\nFun props included\nBackdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
       "alt": "A big group laughing in the photo booth",
@@ -404,7 +404,7 @@
     },
     {
       "q": "What does the PhotoBooth need?",
-      "a": "About 8×8 ft of flat indoor or covered outdoor space, a standard outlet within 25 ft, and load-in 60–90 minutes before start. Attendant, setup, and a gold, silver, or pink sequin backdrop are included."
+      "a": "About 8×8 ft of flat indoor or covered outdoor space, a standard outlet within 25 ft, and load-in 60–90 minutes before start. Attendant, setup, props, and backdrop are included."
     }
   ],
   "galleryPhotography": [
@@ -540,11 +540,11 @@
     },
     {
       "image": "/images/photo-fbca06d6.svg",
-      "caption": "Friends & fun",
+      "caption": "Friends & props",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Friends & fun"
+      "alt": "Friends & props"
     },
     {
       "image": "/images/photo-9f040cf0.svg",
@@ -572,11 +572,11 @@
     },
     {
       "image": "/images/photo-30063f43.svg",
-      "caption": "Fun for every guest",
+      "caption": "Fun props included",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Fun for every guest"
+      "alt": "Fun props included"
     },
     {
       "image": "/images/photo-f2608391.svg",
@@ -643,7 +643,8 @@
       "align": "left",
       "background": "gold",
       "text_size": "normal",
-      "alt": "Example text box (turn me on to show)"
+      "alt": "Example text box (turn me on to show)",
+      "image_hidden": true
     }
   ],
   "terms": {
@@ -701,7 +702,8 @@
     "t198": "",
     "t200": "",
     "t199": "",
-    "t197": ""
+    "t197": "",
+    "t036": "PhotoBooth→"
   },
   "images": {
     "i013_focal_x": 10,
@@ -721,7 +723,13 @@
     "i012_zoom": 100,
     "i012_focal_x": 50,
     "i012_focal_y": 30,
-    "i013_hidden": true
+    "i013_hidden": true,
+    "i006": "/images/upload-1798510388071-qv5q8.jpg",
+    "i006_hidden": false,
+    "i006_zoom": 100,
+    "i006_focal_x": 59,
+    "i006_focal_y": 83,
+    "i014_hidden": true
   },
   "placeholders": {},
   "labels": {
@@ -867,7 +875,7 @@
     "about": true,
     "visit": true,
     "homeFaq": true,
-    "workCta": true,
+    "workCta": false,
     "pricesIntro": true,
     "backdrops": true,
     "bookFaq": true,
@@ -878,10 +886,10 @@
       "id": "self-portraits",
       "name": "Self Portraits",
       "note": "Just you, looking your best",
-      "cover": "/images/photo-448cbdda.svg",
+      "cover": "/images/upload-1798510390143-p7e1v.jpg",
       "cover_alt": "Headshots",
       "cover_focal_x": 50,
-      "cover_focal_y": 50,
+      "cover_focal_y": 29,
       "cover_zoom": 100,
       "photos": [
         {
@@ -899,19 +907,40 @@
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
+        },
+        {
+          "image": "",
+          "image_hidden": false,
+          "caption": "New example",
+          "alt": "New example",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
         }
-      ]
+      ],
+      "cover_hidden": false
     },
     {
       "id": "category-my7xxqny",
       "name": "Couples",
       "note": "Tap to see examples",
-      "cover": "",
+      "cover": "/images/upload-1798510391527-xmcjw.jpg",
       "cover_alt": "Couples",
       "cover_focal_x": 50,
-      "cover_focal_y": 50,
+      "cover_focal_y": 24,
       "cover_zoom": 100,
-      "photos": []
+      "photos": [
+        {
+          "image": "",
+          "image_hidden": false,
+          "caption": "New example",
+          "alt": "New example",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ],
+      "cover_hidden": false
     },
     {
       "id": "family-portrait",
@@ -1018,7 +1047,7 @@
     {
       "id": "birthday",
       "name": "Birthday",
-      "note": "Party faces & big smiles",
+      "note": "Party faces & fun props",
       "cover": "/images/photo-84f78767.svg",
       "cover_alt": "Guests laughing",
       "cover_focal_x": 50,
@@ -1035,16 +1064,16 @@
         },
         {
           "image": "/images/photo-fbca06d6.svg",
-          "caption": "Friends & fun",
-          "alt": "Friends & fun",
+          "caption": "Friends & props",
+          "alt": "Friends & props",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
         },
         {
           "image": "/images/photo-30063f43.svg",
-          "caption": "Fun for every guest",
-          "alt": "Fun for every guest",
+          "caption": "Fun props included",
+          "alt": "Fun props included",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
@@ -1187,8 +1216,8 @@
         },
         {
           "image": "/images/photo-fbca06d6.svg",
-          "caption": "Friends & fun",
-          "alt": "Friends & fun",
+          "caption": "Friends & props",
+          "alt": "Friends & props",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
