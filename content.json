@@ -604,27 +604,31 @@
     }
   ],
   "book": {
-    "photographyImage": "/images/photo-9dc77eb4.svg",
-    "photoboothImage": "/images/photo-84f78767.svg",
+    "photographyImage": "/images/upload-1798512966405-ydb2o.jpg",
+    "photoboothImage": "/images/upload-1798512968026-6ihth.jpg",
     "steps": "1 Pick service → 2 Pick package → 3 Pick date → 4 We confirm",
     "photographyImage_focal_x": 50,
     "photographyImage_focal_y": 50,
     "photographyImage_zoom": 100,
-    "photoboothImage_focal_x": 50,
-    "photoboothImage_focal_y": 50,
+    "photoboothImage_focal_x": 46,
+    "photoboothImage_focal_y": 53,
     "photoboothImage_zoom": 100,
-    "sideImage": "/images/photo-0d48c7d6.svg",
-    "sideImage_focal_x": 50,
-    "sideImage_focal_y": 50,
+    "sideImage": "/images/upload-1798512969983-ucfrw.jpg",
+    "sideImage_focal_x": 33,
+    "sideImage_focal_y": 43,
     "sideImage_zoom": 100,
-    "sideBoothImage": "/images/photo-84f78767.svg",
-    "sideBoothImage_focal_x": 50,
-    "sideBoothImage_focal_y": 50,
+    "sideBoothImage": "/images/upload-1798512971297-3xge3.jpg",
+    "sideBoothImage_focal_x": 70,
+    "sideBoothImage_focal_y": 95,
     "sideBoothImage_zoom": 100,
     "photographyImage_alt": "",
     "photoboothImage_alt": "",
     "sideImage_alt": "",
-    "sideBoothImage_alt": ""
+    "sideBoothImage_alt": "",
+    "sideImage_hidden": false,
+    "photoboothImage_hidden": false,
+    "photographyImage_hidden": false,
+    "sideBoothImage_hidden": false
   },
   "custom_blocks": [
     {
@@ -702,7 +706,11 @@
     "t198": "",
     "t200": "",
     "t199": "",
-    "t197": ""
+    "t197": "",
+    "t172": "",
+    "t171": "",
+    "t170": "",
+    "t169": ""
   },
   "images": {
     "i013_focal_x": 10,
@@ -723,7 +731,9 @@
     "i012_focal_x": 50,
     "i012_focal_y": 30,
     "i013_hidden": true,
-    "i014_hidden": true
+    "i014_hidden": true,
+    "i018_hidden": true,
+    "i019_hidden": true
   },
   "placeholders": {},
   "labels": {
