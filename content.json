@@ -720,7 +720,8 @@
     "i012": "/images/upload-1798503534600-x73kw.jpg",
     "i012_zoom": 100,
     "i012_focal_x": 50,
-    "i012_focal_y": 30
+    "i012_focal_y": 30,
+    "i013_hidden": true
   },
   "placeholders": {},
   "labels": {
