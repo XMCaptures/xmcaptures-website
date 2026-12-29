@@ -46,15 +46,15 @@
     "photoboothFrom": "PhotoBooth from $200",
     "photographyImage": "/images/upload-1798498439634-7mhhh.jpg",
     "photoboothImage": "/images/upload-1798498441357-5zlhq.jpg",
-    "image_focal_x": 42,
-    "image_focal_y": 24,
-    "image_zoom": 165,
+    "image_focal_x": 45,
+    "image_focal_y": 19,
+    "image_zoom": 100,
     "photographyImage_focal_x": 50,
-    "photographyImage_focal_y": 50,
+    "photographyImage_focal_y": 31,
     "photographyImage_zoom": 100,
-    "photoboothImage_focal_x": 2,
-    "photoboothImage_focal_y": 67,
-    "photoboothImage_zoom": 105,
+    "photoboothImage_focal_x": 16,
+    "photoboothImage_focal_y": 40,
+    "photoboothImage_zoom": 100,
     "image_alt": "",
     "photographyImage_alt": "",
     "photoboothImage_alt": ""
@@ -63,9 +63,9 @@
     "heading": "Meet Sor (Xob) & Mai Lee",
     "text": "We help families and events keep their best moments — studio photos, celebrations, and photobooth fun.",
     "image": "/images/upload-1798498443201-7hbe2.jpg",
-    "image_focal_x": 46,
-    "image_focal_y": 40,
-    "image_zoom": 130,
+    "image_focal_x": 38,
+    "image_focal_y": 27,
+    "image_zoom": 100,
     "image_alt": ""
   },
   "visit": {
@@ -687,15 +687,23 @@
     "reviewsEyebrow": "Happy customers",
     "reviewsSub": "What customers say about us."
   },
-  "texts": {},
+  "texts": {
+    "t035": "Family portraits →"
+  },
   "images": {
-    "i013_focal_x": 50,
-    "i013_focal_y": 50,
+    "i013_focal_x": 10,
+    "i013_focal_y": 32,
     "i013_zoom": 100,
     "i001_focal_x": 50,
     "i001_focal_y": 50,
     "i001_zoom": 100,
-    "i013": "/images/upload-1798498971593-bafl0.jpg"
+    "i013": "/images/upload-1798498971593-bafl0.jpg",
+    "i004": "/images/upload-1798502423199-yutyd.png",
+    "i004_zoom": 100,
+    "i004_focal_x": 36,
+    "i004_focal_y": 0,
+    "i005": "/images/upload-1798502427348-13vsu.jpg",
+    "i005_zoom": 100
   },
   "placeholders": {},
   "labels": {
@@ -891,7 +899,7 @@
       "cover": "/images/upload-1798501202239-pmjd8.jpg",
       "cover_alt": "Graduation",
       "cover_focal_x": 50,
-      "cover_focal_y": 65,
+      "cover_focal_y": 59,
       "cover_zoom": 110,
       "photos": [
         {
