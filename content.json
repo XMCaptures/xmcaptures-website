@@ -688,7 +688,20 @@
     "reviewsSub": "What customers say about us."
   },
   "texts": {
-    "t035": "Family portraits →"
+    "t035": "Family Photos →",
+    "t012": "Follow us on our social media",
+    "t011": "Visit us at Hmong Village Booth #49",
+    "t037": "Self Portraits→",
+    "t039": "Weddings→",
+    "t046": "Come meet us!",
+    "t062": "",
+    "t063": "",
+    "t060": "",
+    "t061": "",
+    "t198": "",
+    "t200": "",
+    "t199": "",
+    "t197": ""
   },
   "images": {
     "i013_focal_x": 10,
@@ -700,10 +713,14 @@
     "i013": "/images/upload-1798498971593-bafl0.jpg",
     "i004": "/images/upload-1798502423199-yutyd.png",
     "i004_zoom": 100,
-    "i004_focal_x": 36,
+    "i004_focal_x": 39,
     "i004_focal_y": 0,
     "i005": "/images/upload-1798502427348-13vsu.jpg",
-    "i005_zoom": 100
+    "i005_zoom": 100,
+    "i012": "/images/upload-1798503534600-x73kw.jpg",
+    "i012_zoom": 100,
+    "i012_focal_x": 50,
+    "i012_focal_y": 30
   },
   "placeholders": {},
   "labels": {
@@ -889,7 +906,7 @@
       "name": "Couples",
       "note": "Tap to see examples",
       "cover": "",
-      "cover_alt": "",
+      "cover_alt": "Couples",
       "cover_focal_x": 50,
       "cover_focal_y": 50,
       "cover_zoom": 100,
@@ -998,42 +1015,6 @@
   ],
   "workCategoriesPhotobooth": [
     {
-      "id": "wedding",
-      "name": "Wedding",
-      "note": "Guests laughing all night",
-      "cover": "/images/photo-3a579833.svg",
-      "cover_alt": "Wedding booth fun",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "/images/photo-3a579833.svg",
-          "caption": "Wedding booth fun",
-          "alt": "Wedding booth fun",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-64f1b6bb.svg",
-          "caption": "Bride & guests",
-          "alt": "Bride & guests",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-f2608391.svg",
-          "caption": "Gold sequin backdrop",
-          "alt": "Gold sequin backdrop",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
-    },
-    {
       "id": "birthday",
       "name": "Birthday",
       "note": "Party faces & fun props",
@@ -1063,6 +1044,42 @@
           "image": "/images/photo-30063f43.svg",
           "caption": "Fun props included",
           "alt": "Fun props included",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        }
+      ]
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding",
+      "note": "Guests laughing all night",
+      "cover": "/images/photo-3a579833.svg",
+      "cover_alt": "Wedding booth fun",
+      "cover_focal_x": 50,
+      "cover_focal_y": 50,
+      "cover_zoom": 100,
+      "photos": [
+        {
+          "image": "/images/photo-3a579833.svg",
+          "caption": "Wedding booth fun",
+          "alt": "Wedding booth fun",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-64f1b6bb.svg",
+          "caption": "Bride & guests",
+          "alt": "Bride & guests",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/photo-f2608391.svg",
+          "caption": "Gold sequin backdrop",
+          "alt": "Gold sequin backdrop",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
