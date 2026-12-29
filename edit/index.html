@@ -38,7 +38,7 @@ iframe{border:0;background:#fff;display:block;width:100%;height:100%}
 img.photohidden{opacity:.25;filter:grayscale(1)}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}#previewWrap{height:48dvh;flex:none}header b{font-size:15px}}
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.28.4</span><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.28.6</span><span id="badge">● Live</span>
 <span id="deviceBar" role="group" aria-label="Preview device size">
 <button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
 <button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
@@ -49,13 +49,13 @@ img.photohidden{opacity:.25;filter:grayscale(1)}
 <button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
 <main>
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
-<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.28.4#home" title="Draft preview of your website"></iframe></div></div>
+<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.28.6#home" title="Draft preview of your website"></iframe></div></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
-const EDITOR_VERSION='2026.12.28.4';
+const EDITOR_VERSION='2026.12.28.6';
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null,undoStack=[],addType='text',addPlacement='home_middle';
 /* Where the draft preview currently is. The preview reports every navigation
    (page tab, Work filter, category viewer) so reloads after an edit restore
@@ -110,7 +110,7 @@ async function load(){
  draft.reviews.forEach((r,i)=>{const s=(live.reviews||[])[i]||{};['stars','text','name','note','image','alt'].forEach(k=>{if(r[k]===undefined)r[k]=s[k]||'';});if(r.focal_x===undefined)r.focal_x=50;if(r.focal_y===undefined)r.focal_y=50;if(r.zoom===undefined)r.zoom=100;});
  const seedCats=(gallery,defs)=>defs.map(([name,note,idx])=>{const photos=idx.map(i=>clone((gallery||[])[i]||{})).filter(x=>x.image);const cover=photos[0]||{};return{id:name.toLowerCase().replace(/ & /g,'-').replace(/\//g,'-').replace(/ /g,'-'),name,note,cover:cover.image||'',cover_alt:cover.alt||name,cover_focal_x:cover.focal_x??50,cover_focal_y:cover.focal_y??50,cover_zoom:cover.zoom??100,photos};});
  if(!Array.isArray(draft.workCategoriesPhotography)||!draft.workCategoriesPhotography.length)draft.workCategoriesPhotography=(Array.isArray(live.workCategoriesPhotography)&&live.workCategoriesPhotography.length)?clone(live.workCategoriesPhotography):seedCats(draft.galleryPhotography,[['Family Portrait','Families big and small',[0,2,11]],['Graduation','Caps, gowns & senior year',[1,7]],['Business Portraits','Headshots that look professional',[6]],['Couples & Weddings','Love, laughter & your big day',[3,4]],['Maternity','Waiting for baby',[8]],['Kids & Baby','New babies, birthdays & milestones',[5,10]],['Self Portraits','Just you, looking your best',[6,9]],['Events','Birthdays, prom & celebrations',[10,9,4]]]);
- if(!Array.isArray(draft.workCategoriesPhotobooth)||!draft.workCategoriesPhotobooth.length)draft.workCategoriesPhotobooth=(Array.isArray(live.workCategoriesPhotobooth)&&live.workCategoriesPhotobooth.length)?clone(live.workCategoriesPhotobooth):seedCats(draft.galleryPhotobooth,[['Wedding','Guests laughing all night',[0,3,9]],['Birthday','Party faces & fun props',[1,4,8]],['Graduation','Celebrate the big finish',[7,11,1]],['Corporate','Clean, fun & professional',[5,11,7]],['Parties & Events','Any celebration, any crowd',[6,1,4]],['Backdrops & Strips','See the looks guests take home',[2,9,10,11]]]);
+ if(!Array.isArray(draft.workCategoriesPhotobooth)||!draft.workCategoriesPhotobooth.length)draft.workCategoriesPhotobooth=(Array.isArray(live.workCategoriesPhotobooth)&&live.workCategoriesPhotobooth.length)?clone(live.workCategoriesPhotobooth):seedCats(draft.galleryPhotobooth,[['Wedding','Guests laughing all night',[0,3,9]],['Birthday','Party faces & big smiles',[1,4,8]],['Graduation','Celebrate the big finish',[7,11,1]],['Corporate','Clean, fun & professional',[5,11,7]],['Parties & Events','Any celebration, any crowd',[6,1,4]],['Backdrops & Strips','See the looks guests take home',[2,9,10,11]]]);
  ['workCategoriesPhotography','workCategoriesPhotobooth'].forEach(k=>draft[k].forEach((cat,ci)=>{cat.id=cat.id||('category-'+ci);cat.name=cat.name||'New category';cat.note=cat.note||'Tap to see examples';cat.cover=cat.cover||'';cat.cover_alt=cat.cover_alt||cat.name;cat.cover_focal_x??=50;cat.cover_focal_y??=50;cat.cover_zoom??=100;if(!Array.isArray(cat.photos))cat.photos=[];cat.photos.forEach(p=>{p.image=p.image||p.img||'';p.caption=p.caption||p.cap||cat.name;p.alt=p.alt||p.caption;p.focal_x??=50;p.focal_y??=50;p.zoom??=100;});if(cat.cover===undefined&&cat.photos[0])cat.cover=cat.photos[0].image;}));
  draft.sections=Object.assign({hero:true,choices:true,steps:true,workTeaser:true,reviews:true,about:true,visit:true,homeFaq:true,workCta:true,pricesIntro:true,backdrops:true,bookFaq:true,contact:true},draft.sections||{});
  delete draft.offer;if(draft.visual)delete draft.visual.offerBig;if(draft.labels)delete draft.labels.withOffer;
@@ -135,11 +135,26 @@ function isDirty(){return forceDirty||JSON.stringify(draft)!==JSON.stringify(liv
 function updateBadge(quiet=false){const d=isDirty();$('badge').textContent=d?'● Draft — not live yet':'● Live';$('badge').className=d?'draft':'';$('badge').id='badge';$('discardBtn').disabled=!d;$('publishBtn').disabled=!token||!d;if(d&&!quiet)status('Draft autosaved on this device. Publish when it looks good.');}
 let previewScrollToRestore=null;
 frame.addEventListener('load',()=>{if(previewScrollToRestore==null)return;const y=previewScrollToRestore;previewScrollToRestore=null;try{frame.contentWindow.scrollTo(0,y);}catch(e){}[120,400,900].forEach(ms=>setTimeout(()=>{try{frame.contentWindow.scrollTo(0,y);}catch(e){}},ms));});
+let draftAutosaveOk=true;
 function saveDraft(reload=true,quiet=false){
  forceDirty=true;
- try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){status('Draft too large to autosave — publish soon.');}
+ try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));draftAutosaveOk=true;}
+ catch(e){draftAutosaveOk=false;status('⚠️ Draft too large to autosave on this device — your change shows in the preview, but Publish now and do not refresh /edit first.');}
  updateBadge(quiet);
- if(reload){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{try{previewScrollToRestore=frame.contentWindow.scrollY;}catch(e){previewScrollToRestore=null;}frame.src=previewUrl();},650);}
+ if(reload){clearTimeout(reloadTimer);try{previewScrollToRestore=frame.contentWindow.scrollY;}catch(e){previewScrollToRestore=null;}reloadTimer=setTimeout(()=>{frame.src=previewUrl();},650);}
+ return draftAutosaveOk;
+}
+// Photo replace: push the new picture straight into the preview in place.
+// Never depend on draft autosave + preview reload — a big phone photo can
+// exceed localStorage quota, and then the reload shows the OLD photo
+// (Home 'Our Work' tiles looked like replace did nothing).
+function previewPhoto(path,data){
+ const ks=path.split('.'),fieldName=ks.at(-1),o=getP(draft,ks.slice(0,-1).join('.'))||{};
+ const listStyle=o.focal_x!==undefined;
+ preview({kind:'image',path,src:data,
+  focal_x:(listStyle?o.focal_x:o[fieldName+'_focal_x'])??50,
+  focal_y:(listStyle?o.focal_y:o[fieldName+'_focal_y'])??50,
+  zoom:(listStyle?o.zoom:o[fieldName+'_zoom'])??100});
 }
 // Focus/zoom sliders: update the photo in place. No preview reload, no panel
 // rebuild, no scroll/focus jump — the slider stays under Sor's finger.
@@ -561,7 +576,11 @@ function bindPanel(){
  });
  document.querySelectorAll('[data-upload]').forEach(el=>el.onchange=async()=>{
   const f=el.files[0];if(!f)return;status('Preparing photo…');
-  const data=await compress(f);setP(draft,el.dataset.upload,data);setP(draft,photoHiddenKey(el.dataset.upload),false);resetZoomFor(el.dataset.upload);saveDraft(true);render();status('Photo added to draft for: '+imageWhere(el.dataset.upload)+'. Publish to upload it.');
+  try{
+   const data=await compress(f);snapshot();setP(draft,el.dataset.upload,data);setP(draft,photoHiddenKey(el.dataset.upload),false);resetZoomFor(el.dataset.upload);
+   const saved=saveDraft(false,true);render();previewPhoto(el.dataset.upload,data);
+   status('📷 Photo replaced in draft for: '+imageWhere(el.dataset.upload)+'. '+(saved?'Publish to make it live.':'⚠️ Publish now — draft too large to autosave, do not refresh first.'));
+  }catch(e){status('⚠️ That photo could not be read ('+(e.message||e)+'). Try a JPG or PNG photo.');}
  });
  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);list.push(clone(NEW[path]||{}));saveDraft(true);render();status(path.startsWith('gallery')?'✓ New example spot added — tap its Photo upload to choose the picture, then Publish.':'✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');if(path.startsWith('gallery'))card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);});
  document.querySelectorAll('[data-multi-upload]').forEach(el=>el.onchange=async()=>{
@@ -591,25 +610,43 @@ function bindPanel(){
  document.querySelectorAll('[data-section-toggle]').forEach(b=>b.onclick=()=>{snapshot();const k=b.dataset.sectionToggle;draft.sections=draft.sections||{};draft.sections[k]=draft.sections[k]===false?true:false;saveDraft(true);render();status((draft.sections[k]?'👁 Section shown in draft.':'🙈 Section hidden in draft.')+' Publish to make it live.');});
 }
 async function compress(file){
- // Keep originals untouched when already web-sized: no recompression = sharpest.
- const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));
- const maxEdge=2400,long=Math.max(bmp.width,bmp.height);
- if(long<=maxEdge&&file.size<=3*1024*1024&&/image\/(jpeg|png|webp)/.test(file.type)){
+ // Decode with fallbacks so a photo never fails silently.
+ let bmp=null;
+ try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}catch(e){}
+ if(!bmp){try{bmp=await createImageBitmap(file);}catch(e){}}
+ if(!bmp){
+  bmp=await new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();
+   im.onload=()=>{URL.revokeObjectURL(url);res(im);};
+   im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('unsupported photo format'));};
+   im.src=url;});
+ }
+ const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight;
+ const maxEdge=2400,long=Math.max(bw,bh);
+ // Keep originals untouched only when small enough that the draft (base64
+ // in localStorage, ~5MB quota) can still autosave. Bigger originals are
+ // re-encoded at 2400px — sharp on the site, small enough to save.
+ if(long<=maxEdge&&file.size<=700*1024&&/image\/(jpeg|png|webp)/.test(file.type)){
   return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});
  }
- const scale=Math.min(1,maxEdge/long);
- let w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale));
- // Step-down resize in halves with high-quality smoothing (single big shrink looks soft).
- let src=bmp,sw=bmp.width,sh=bmp.height;
- while(sw>w*2||sh>h*2){
-  const c=document.createElement('canvas');c.width=Math.max(w,Math.round(sw/2));c.height=Math.max(h,Math.round(sh/2));
-  const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);
-  src=c;sw=c.width;sh=c.height;
- }
- const c=document.createElement('canvas');c.width=w;c.height=h;
- const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
- const webp=c.toDataURL('image/webp',.92);
- return webp.startsWith('data:image/webp')?webp:c.toDataURL('image/jpeg',.92);
+ const encode=(edge,q)=>{
+  const scale=Math.min(1,edge/long);
+  let w=Math.max(1,Math.round(bw*scale)),h=Math.max(1,Math.round(bh*scale));
+  let src=bmp,sw=bw,sh=bh;
+  while(sw>w*2||sh>h*2){
+   const c=document.createElement('canvas');c.width=Math.max(w,Math.round(sw/2));c.height=Math.max(h,Math.round(sh/2));
+   const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);
+   src=c;sw=c.width;sh=c.height;
+  }
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
+  const webp=c.toDataURL('image/webp',q);
+  return webp.startsWith('data:image/webp')?webp:c.toDataURL('image/jpeg',q);
+ };
+ let data=encode(2400,.92);
+ if(data.length>1400*1024)data=encode(1920,.88);
+ if(data.length>1400*1024)data=encode(1600,.85);
+ if(data.length>1200*1024)data=encode(1280,.82);
+ return data;
 }
 function resetZoomFor(path){
  const parts=path.split('.'),field=parts.at(-1),o=getP(draft,parts.slice(0,-1).join('.'));
@@ -723,7 +760,11 @@ function openClickImage(d){
   const upd=()=>{o[fx]=+$('cx').value;o[fy]=+$('cy').value;o[fz]=+$('cz').value;$('vx').textContent=$('cx').value;$('vy').textContent=$('cy').value;$('vz').textContent=$('cz').value;applyThumb($('cimg'),+$('cx').value,+$('cy').value,+$('cz').value);preview({kind:'image',path:d.path,focal_x:$('cx').value,focal_y:$('cy').value,zoom:$('cz').value});saveDraft(false,true);};
   ['cx','cy','cz'].forEach(id=>$(id).oninput=upd);
   $('calt').oninput=ev=>{o[altKey]=ev.target.value;saveDraft(false);};
-  $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;snapshot();o[fieldName]=await compress(f);o[fieldName+'_hidden']=false;o[fz]=100;saveDraft(true);render();openClickImage(d);status('📷 Photo added to draft for: '+where+'. Publish to make it live.');};
+  $('cf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;status('Preparing photo…');
+   try{const data=await compress(f);snapshot();o[fieldName]=data;o[fieldName+'_hidden']=false;o[fz]=100;
+    const saved=saveDraft(false,true);render();openClickImage(d);previewPhoto(d.path,data);
+    status('📷 Photo replaced in draft for: '+where+'. '+(saved?'Publish to make it live.':'⚠️ Publish now — draft too large to autosave, do not refresh first.'));
+   }catch(e){status('⚠️ That photo could not be read ('+(e.message||e)+'). Try a JPG or PNG photo.');}};
   box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function login(){status('Going to GitHub login…');location.href='/api/auth?mode=redirect&return=/edit';}
