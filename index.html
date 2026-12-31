@@ -1992,7 +1992,7 @@ async function xmSendEmail(payload, statusId, button, sendingText, successText){
       xmSetStatus(statusId,"ok","🧪 Preview test only — this looks successful, but no real email was sent from edit mode. On the live site, XMCaptures and the customer both receive a copy.");
       return true;
     }
-    var endpoint="https://formsubmit.co/ajax/"+encodeURIComponent(((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com"));
+    var ownerEmail=xmClean(((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com"),120); if(!xmValidEmail(ownerEmail)) ownerEmail="xmcaptures@gmail.com"; var endpoint="https://formsubmit.co/ajax/"+ownerEmail;
     var res=await fetch(endpoint,{
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
