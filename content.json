@@ -71,11 +71,12 @@
   "visit": {
     "heading": "Visit Us",
     "text": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
-    "image": "/images/photo-54e4a7d4.svg",
-    "image_focal_x": 50,
-    "image_focal_y": 50,
+    "image": "/images/upload-1798746988044-pqftl.jpg",
+    "image_focal_x": 47,
+    "image_focal_y": 45,
     "image_zoom": 100,
-    "image_alt": ""
+    "image_alt": "",
+    "image_hidden": false
   },
   "photographyPackages": [
     {
@@ -132,7 +133,7 @@
       "name": "The Event Package",
       "price": "$1,500",
       "details": "Multi-hour event coverage · large edited gallery",
-      "image": "/images/photo-86f1a71d.svg",
+      "image": "/images/upload-1798746990018-h4jpg.jpg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
@@ -142,7 +143,8 @@
       "tag": "",
       "was": "",
       "alt": "Guests celebrating on a wedding dance floor",
-      "pop": false
+      "pop": false,
+      "image_hidden": false
     }
   ],
   "photoboothPackages": [
@@ -238,10 +240,11 @@
       "was": "",
       "alt": "A big group laughing in the photo booth",
       "pop": false,
-      "image": "/images/photo-3a579833.svg",
+      "image": "/images/upload-1798746992578-osr2z.jpg",
       "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100
+      "focal_y": 44,
+      "zoom": 100,
+      "image_hidden": false
     }
   ],
   "backdrops": [
@@ -730,14 +733,14 @@
     "i013": "/images/upload-1798498971593-bafl0.jpg",
     "i004": "/images/upload-1798502423199-yutyd.png",
     "i004_zoom": 100,
-    "i004_focal_x": 0,
+    "i004_focal_x": 37,
     "i004_focal_y": 0,
     "i005": "/images/upload-1798673410385-9ujvp.jpg",
     "i005_zoom": 100,
     "i012": "/images/upload-1798503534600-x73kw.jpg",
     "i012_zoom": 100,
     "i012_focal_x": 50,
-    "i012_focal_y": 30,
+    "i012_focal_y": 29,
     "i013_hidden": true,
     "i014_hidden": true,
     "i018_hidden": true,
@@ -745,7 +748,7 @@
     "i010": "/images/upload-1798676068654-2sc6u.jpg",
     "i010_hidden": false,
     "i010_zoom": 100,
-    "i010_focal_x": 85,
+    "i010_focal_x": 36,
     "i010_focal_y": 51,
     "i007": "/images/upload-1798673414381-xkuod.jpg",
     "i007_hidden": false,
@@ -769,8 +772,19 @@
     "i008_hidden": false,
     "i008_zoom": 100,
     "i011_focal_x": 50,
-    "i011_focal_y": 42,
-    "i011_zoom": 100
+    "i011_focal_y": 33,
+    "i011_zoom": 100,
+    "i015_hidden": true,
+    "i017": "/images/upload-1798746995662-fuaot.jpg",
+    "i017_hidden": false,
+    "i017_zoom": 100,
+    "i017_focal_x": 11,
+    "i017_focal_y": 45,
+    "i016": "/images/upload-1798746999689-hfi2s.jpg",
+    "i016_hidden": false,
+    "i016_zoom": 100,
+    "i016_focal_x": 50,
+    "i016_focal_y": 42
   },
   "placeholders": {},
   "labels": {
@@ -1167,12 +1181,13 @@
           "image_hidden": false
         },
         {
-          "image": "/images/photo-f2608391.svg",
+          "image": "",
           "caption": "Gold sequin backdrop",
           "alt": "Gold sequin backdrop",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         }
       ],
       "cover_hidden": false
@@ -1206,12 +1221,13 @@
           "image_hidden": false
         },
         {
-          "image": "/images/photo-9dbf25a0.svg",
+          "image": "",
           "caption": "Photos to your phone",
           "alt": "Photos to your phone",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         }
       ],
       "cover_hidden": false
