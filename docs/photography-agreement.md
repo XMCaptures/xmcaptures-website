@@ -9,7 +9,7 @@
 **Travel:** Included within **25 miles** of Hmong Village, Saint Paul. Beyond that, **$1.00 per mile** for the extra round-trip miles. Parking/tolls are the client's cost.
 
 ## 1. Booking & payment
-Your date is reserved only when XMCaptures confirms in writing **and** the deposit is received. A booking request/inquiry alone does not reserve or hold the date — first paid deposit gets the date. The deposit applies toward your total and is **non-refundable if you cancel** (reschedule credit in §2). Balance is due **7 days before**; if the balance is not paid on time, XMCaptures may cancel and release the date. Late balances may incur a **5% late fee** after the due date. Payment: Pixieset booking, Stripe/Square payment link or invoice. Extra time, if available, is agreed in writing and billed pro-rated at the package rate. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.
+Your date is reserved only when XMCaptures confirms in writing **and** the deposit is received. A booking request/inquiry alone does not reserve or hold the date — first paid deposit gets the date. The deposit applies toward your total and is **non-refundable if you cancel** (reschedule credit in §2). Balance is due **7 days before**; if the balance is not paid on time, XMCaptures may cancel and release the date. Late balances may incur a **5% late fee** after the due date. Payment: invoice and secure payment link sent by XMCaptures. Extra time, if available, is agreed in writing and billed pro-rated at the package rate. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.
 
 ## 2. Reschedule, cancellation, late / no-show
 - **Reschedule free once** with **14+ days' notice**, to a new date within **6 months**, subject to availability; your deposit transfers.
@@ -35,7 +35,7 @@ XMCaptures uses backup equipment and file backup where practical. If illness, em
 Neither party is liable for events outside reasonable control (weather, venue closure, illness, emergencies). XMCaptures is not responsible for lost items, venue rules, or guests' behavior. Sessions may pause/stop if conditions are unsafe.
 
 ## 8. Agreement
-Changes must be in writing (email is fine). Minnesota law applies. Signing electronically (DocuSign, Dropbox Sign/HelloSign, Square, Pixieset Studio Manager, or typed name + date by email) counts as signing.
+Changes must be in writing (email is fine). Minnesota law applies. Signing electronically (DocuSign, Dropbox Sign/HelloSign, Square, or typed name + date by email) counts as signing.
 
 Client signature: ______________________ Date: _______
 XMCaptures signature: ______________________ Date: _______

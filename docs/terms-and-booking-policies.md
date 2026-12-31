@@ -24,7 +24,7 @@ Photography: sneak peek 3–5 days, full gallery 2–3 weeks (events 3–4 weeks
 We only post client images with permission (opt-in in your agreement; blank = no). You get personal-use rights to delivered images; commercial use needs written permission.
 
 ## Payments & invoices
-Pixieset booking payments and, when enabled, Stripe/Square payment links/invoices. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.
+After availability is confirmed, XMCaptures sends an invoice and secure payment link. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.
 
 ## Changes
 Policies may update for future bookings; the version in your signed agreement applies to your booking.

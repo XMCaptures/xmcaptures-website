@@ -27,8 +27,6 @@ collections:
               - {label: Instagram Link, name: instagram, widget: string, required: false}
               - {label: Instagram Handle, name: instagramHandle, widget: string, required: false}
               - {label: Google Maps Link, name: mapsLink, widget: string, required: false}
-              - {label: Photography Booking Link, name: bookingPhotography, widget: string}
-              - {label: PhotoBooth Booking Link, name: bookingPhotobooth, widget: string}
               - {label: "Google / Share Title (SEO)", name: seoTitle, widget: string, required: false, hint: "Title shown on Google and when sharing the link."}
               - {label: "Google / Share Description (SEO)", name: seoDescription, widget: text, required: false, hint: "1-2 sentences shown on Google and when sharing."}
               - {label: "📍 Google/Facebook/text share preview photo (not on site itself)", name: shareImage, widget: image, required: false}
@@ -39,7 +37,7 @@ collections:
             widget: object
             hint: "Leave OFF until you paste a payment link. Nothing charges on this website — the button opens Stripe/Square in a new tab."
             fields:
-              - {label: "Turn direct payment ON?", name: enable_direct_payment, widget: boolean, default: false, hint: "OFF = current Pixieset booking only. ON + a link below = Pay Deposit button appears on Prices + Book."}
+              - {label: "Turn direct payment ON?", name: enable_direct_payment, widget: boolean, default: false, hint: "OFF = invoice/payment link sent after availability is confirmed. ON + a link below = Pay Deposit button appears on Prices + Book."}
               - {label: "Photography deposit — paste Stripe/Square payment link here ($100)", name: photography_deposit_payment_link, widget: string, required: false, hint: "Paste the https:// payment link from Stripe or Square. Leave blank to hide."}
               - {label: "PhotoBooth deposit — paste Stripe/Square payment link here ($200)", name: photobooth_deposit_payment_link, widget: string, required: false, hint: "Paste the https:// payment link from Stripe or Square. Leave blank to hide."}
               - {label: "Payment button text", name: payment_button_text, widget: string, required: false, default: "Pay Deposit"}

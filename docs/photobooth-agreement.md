@@ -10,7 +10,7 @@
 **Travel:** Included within **25 miles** of Hmong Village, Saint Paul. Beyond that, **$1.00 per mile** for the extra round-trip miles. Parking/tolls are the client's cost.
 
 ## 1. Booking & payment
-Date reserved only when XMCaptures confirms in writing **and** deposit received. A booking request/inquiry alone does not reserve or hold the date — first paid deposit gets the date. Deposit applies toward total and is **non-refundable if you cancel** (reschedule credit in §4). Balance due **7 days before**; unpaid balance may cancel/release the date. Late balances may incur a **5% late fee** after the due date. Payment: Pixieset, Stripe/Square link or invoice. Extra booth time, if available: **$100/hour**, agreed in writing. Idle time (booth set up but not running, e.g. during dinner): **$50/hour**. Prices plus applicable Minnesota sales tax where required, shown on invoice.
+Date reserved only when XMCaptures confirms in writing **and** deposit received. A booking request/inquiry alone does not reserve or hold the date — first paid deposit gets the date. Deposit applies toward total and is **non-refundable if you cancel** (reschedule credit in §4). Balance due **7 days before**; unpaid balance may cancel/release the date. Late balances may incur a **5% late fee** after the due date. Payment: invoice and secure payment link sent by XMCaptures. Extra booth time, if available: **$100/hour**, agreed in writing. Idle time (booth set up but not running, e.g. during dinner): **$50/hour**. Prices plus applicable Minnesota sales tax where required, shown on invoice.
 
 ## 2. Setup needs (client provides)
 - Flat indoor (or covered, dry, shaded outdoor) space about **8×8 ft** with ceiling height for the backdrop.
@@ -19,7 +19,7 @@ Date reserved only when XMCaptures confirms in writing **and** deposit received.
 - Venue permission, parking/load-in instructions, and Wi-Fi if instant sharing is wanted (sharing may queue if no signal and send later).
 
 ## 3. What's included
-Booth, backdrop, props, attendant, setup/takedown, custom strip/template design (please approve the proof **3 days** before the event), unlimited sessions during booked hours, digital copies by online gallery link within **3 days** after the event. Print package: unlimited prints during booked hours (print size/layout as agreed in writing, 2×6 strips or 4×6).
+Booth, gold/silver/pink sequin backdrop, attendant, setup/takedown, custom strip/template design (please approve the proof **3 days** before the event), unlimited sessions during booked hours, digital copies by online gallery link within **3 days** after the event. Print package: unlimited prints during booked hours (print size/layout as agreed in writing, 2×6 strips or 4×6).
 
 ## 4. Reschedule, cancellation, late / no-show
 - **Reschedule free once** with **14+ days' notice**, new date within **6 months**, subject to availability; deposit transfers.
@@ -29,7 +29,7 @@ Booth, backdrop, props, attendant, setup/takedown, custom strip/template design 
 - If venue access or power is not ready, booth time still ends as scheduled unless extra time is paid. Client no-show / event cancelled on site: full balance due.
 
 ## 5. Guest behavior, damage & safety
-Client is responsible for guests. Attendant may pause the booth for unsafe behavior, spills near equipment, or children climbing props/backdrop. Client pays for damage caused by guests beyond normal wear, at repair/replacement cost. XMCaptures may stop service if conditions are unsafe.
+Client is responsible for guests. Attendant may pause the booth for unsafe behavior, spills near equipment, or children climbing on the backdrop/equipment. Client pays for damage caused by guests beyond normal wear, at repair/replacement cost. XMCaptures may stop service if conditions are unsafe.
 
 ## 6. Image use (opt-in)
 Guests' photos belong to the event host for personal use/sharing. **Optional — initial one:** ___ Yes, XMCaptures may use booth photos/strips for portfolio/social media. ___ No. (**Blank = NO.**) Client confirms they have authority to agree for the event; individual guests may ask the attendant not to be photographed/posted.
@@ -38,7 +38,7 @@ Guests' photos belong to the event host for personal use/sharing. **Optional —
 XMCaptures brings backup equipment where practical (camera/printer/computer as applicable). If equipment fails and cannot be fixed, XMCaptures refunds the undelivered/unused portion; **liability is capped at the amount paid**. Power/venue/internet failures outside XMCaptures' control are credited for unused booth time only.
 
 ## 8. Agreement
-Changes in writing (email fine). Minnesota law applies. E-signature (DocuSign, Dropbox Sign/HelloSign, Square, Pixieset Studio Manager, typed name + date) counts.
+Changes in writing (email fine). Minnesota law applies. E-signature (DocuSign, Dropbox Sign/HelloSign, Square, typed name + date) counts.
 
 Client signature: ______________________ Date: _______
 XMCaptures signature: ______________________ Date: _______
