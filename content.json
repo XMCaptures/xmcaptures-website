@@ -671,7 +671,11 @@
     "bookHeading": "Book in 4 easy taps",
     "bookText": "Answer 4 quick questions and send your request. A request alone does not reserve your date — your deposit locks it in. First paid deposit gets the date.",
     "reviewsEyebrow": "Happy customers",
-    "reviewsSub": "What customers say about us."
+    "reviewsSub": "What customers say about us.",
+    "boothNextHeading": "What happens next?",
+    "boothNext1": "Send your booking request and pick a sample template style you like.",
+    "boothNext2": "Pay the $200 deposit to lock in your date.",
+    "boothNext3": "After your booking and deposit are confirmed, we’ll reach out to design a custom template for your event."
   },
   "texts": {
     "t035": "Family Photos →",
@@ -795,7 +799,8 @@
     "pastTimeMessage": "That start time today has already passed. Please pick a later time or another date.",
     "earliestMessage": "Our earliest start time is {time}. Please pick a later start time, or email xmcaptures@gmail.com to ask.",
     "latestMessage": "We need to finish by {time}. Please pick an earlier start time or a shorter package, or email xmcaptures@gmail.com to ask.",
-    "pickDateError": "Please pick a date and start time so we can check if we are free."
+    "pickDateError": "Please pick a date and start time so we can check if we are free.",
+    "customTemplateNote": "✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, we’ll reach out to design a custom template for your event."
   },
   "reviews": [
     {
