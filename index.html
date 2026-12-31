@@ -270,7 +270,7 @@ table.hours td:last-child{text-align:right;font-weight:700;color:var(--ink)}
 .pick-grid{display:grid;gap:12px}
 .pick{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer;min-height:84px;color:var(--ink)}
 .pick img{width:96px;height:68px;object-fit:cover;border-radius:10px;flex:none}
-.pick small{display:block;font-weight:600;color:var(--ink2);font-size:15px}
+.pick small{display:block;font-weight:600;color:var(--ink2);font-size:15px}.pick .pkg-meta{display:block;font-weight:700;color:var(--gold);font-size:14px;margin-top:2px}.pick .pkg-who{display:block;font-weight:600;color:var(--ink2);font-size:14.5px;margin-top:3px}.pick .pkg-includes{display:block;font-weight:600;color:var(--ink2);font-size:13.5px;line-height:1.45;margin-top:5px}.pick .pkg-tag{display:inline-block;background:var(--gold);color:#1d1a12;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;letter-spacing:.04em;margin-left:8px;vertical-align:middle}.pick .was{text-decoration:line-through;color:var(--ink2);font-size:15px;margin-right:6px}
 .pick .p-price{margin-left:auto;font-weight:800;font-size:21px;white-space:nowrap;color:var(--gold)}
 .pick:hover,.pick.sel{border-color:var(--gold);background:#fbf3df}
 @media(max-width:480px){.pick img{width:70px;height:58px}.pick{font-size:16px;padding-right:14px}}
@@ -1462,15 +1462,15 @@ function refreshAvailability(){
   return r;
 }
 function durationForPackage(service, pkgName){
-  var t = String(pkgName || "").toLowerCase();
-  var m = /(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/.exec(t);
-  if(m) return Math.round(parseFloat(m[1]) * 60);
-  if(t.indexOf("studio package") > -1) return 20;
-  if(t.indexOf("special package") > -1) return 60;
-  if(t.indexOf("big family") > -1) return 120;
-  if(t.indexOf("event package") > -1) return 240;
+  var name=String(pkgName||"").split(" — ")[0].trim();
+  var list=(window.PACKAGES&&PACKAGES[service])||[];
+  for(var i=0;i<list.length;i++){ if(list[i].name===name && +list[i].durationMinutes>0) return +list[i].durationMinutes; }
+  var t=name.toLowerCase();
+  var m=/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/.exec(t);
+  if(m) return Math.round(parseFloat(m[1])*60);
   return 60;
 }
+function packageDurationLabel(p){ return p&&+p.durationMinutes>0 ? fmtDuration(+p.durationMinutes) : ""; }
 function setDuration(mins){
   state.duration = mins || 60;
 }
@@ -1738,7 +1738,7 @@ function renderPriceRows(service, boxId){
       (photoOff(p) ? (xmEditMode() ? "<div class='pimg'>" + photoPlaceholder(ppath,plabel,p.hidden===true) + "</div>" : "")
         : "<div class='pimg'>" + (p.tag ? "<span class='pop-tag'>" + escHtml(p.tag) + "</span>" : "") +
         "<img data-focal='package' data-edit-path='"+ppath+"' data-image-label='"+escHtml(plabel)+"' src='" + escHtml(p.img) + "' alt='" + escHtml(p.alt) + "' loading='lazy' style='" + focalStyle(p) + "'><span class='ph-tag'></span></div>") +
-      "<div class='pbody'><h3>" + escHtml(p.name) + "</h3><p class='who'>" + escHtml(p.who) + "</p>" +
+      "<div class='pbody'><h3>" + escHtml(p.name) + "</h3><p class='who'>" + escHtml(p.who) + (packageDurationLabel(p) ? " · <b>" + escHtml(packageDurationLabel(p)) + "</b>" : "") + "</p>" +
         "<p class='price'>" + priceHtml + "</p><ul>" +
         (p.includes||[]).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("") +
         "</ul><button class='btn book-btn " + (p.pop ? "btn-gold" : service === "photobooth" ? "btn-gold" : "btn-dark") + "'>" + escHtml(L("bookThis")) + " — " + escHtml(p.price) + "</button></div>";
@@ -1899,6 +1899,7 @@ function selectPackage(p){
   var err=document.getElementById("err2"); if(err) err.style.display="none";
 }
 function renderPackages(){
+  if(!state.service||!PACKAGES[state.service])return;
   var box = document.getElementById("package-picks");
   box.innerHTML = "";
   PACKAGES[state.service].forEach(function(p,pi){
@@ -1910,7 +1911,8 @@ function renderPackages(){
     var ppath=(state.service==="photography"?"photographyPackages":"photoboothPackages")+"."+pi+".image";
     var plabel="Prices + Book package photo › "+(state.service==="photography"?"Photography":"PhotoBooth")+" › "+p.name+" (same photo both places)";
     b.setAttribute("data-edit-list","prices"); b.setAttribute("data-edit-path",ppath); b.setAttribute("data-image-label",plabel);
-    b.innerHTML = "<span class='xm-edit-photo' data-xm-edit-photo='"+ppath+"' data-image-label='"+escHtml(plabel)+"'>✏️ Photo</span>" + (photoOff(p)?photoPlaceholder(ppath,plabel,p.hidden===true):"<img loading='lazy' decoding='async' data-focal='package' data-edit-path='"+ppath+"' data-image-label='"+escHtml(plabel)+"' src='" + escHtml(p.img) + "' alt='' style='" + focalStyle(p) + "'>") + "<span>" + escHtml(p.name) + "<small>" + escHtml(p.detail) + "</small></span><span class='p-price'>" + escHtml(p.price) + "</span>";
+    var priceHtml=(p.was?"<span class='was'>"+escHtml(p.was)+"</span>":"")+escHtml(p.price);
+    b.innerHTML = "<span class='xm-edit-photo' data-xm-edit-photo='"+ppath+"' data-image-label='"+escHtml(plabel)+"'>✏️ Photo</span>" + (photoOff(p)?photoPlaceholder(ppath,plabel,p.hidden===true):"<img loading='lazy' decoding='async' data-focal='package' data-edit-path='"+ppath+"' data-image-label='"+escHtml(plabel)+"' src='" + escHtml(p.img) + "' alt='" + escHtml(p.alt||"") + "' style='" + focalStyle(p) + "'>") + "<span>" + escHtml(p.name) + (p.tag?"<span class='pkg-tag'>"+escHtml(p.tag)+"</span>":"") + (packageDurationLabel(p)?"<span class='pkg-meta'>⏱ "+escHtml(packageDurationLabel(p))+"</span>":"") + (p.who?"<span class='pkg-who'>"+escHtml(p.who)+"</span>":"") + ((p.includes&&p.includes.length)?"<span class='pkg-includes'>"+p.includes.map(escHtml).join(" · ")+"</span>":"") + "</span><span class='p-price'>" + priceHtml + "</span>";
     b.addEventListener("click", function(){ selectPackage(p); });
     box.appendChild(b);
   });
@@ -2168,7 +2170,7 @@ document.getElementById("send-email").addEventListener("click", async function()
  (function(){var edit=new URLSearchParams(location.search).get('edit')==='1';var liveP=fetch('/content.json').then(r=>r.json());if(!edit)return liveP;try{var d=localStorage.getItem('xm_draft_content');if(!d)return liveP;var over=JSON.parse(d);return liveP.then(function(base){var merge=function(b,o){if(Array.isArray(b)||Array.isArray(o))return o===undefined?b:o;if(b&&o&&typeof b==='object'&&typeof o==='object'){var out=Object.assign({},b);Object.keys(o).forEach(function(k){out[k]=merge(b[k],o[k]);});return out;}return o===undefined?b:o;};var m=merge(base,over);if(!Array.isArray(m.reviews)||!m.reviews.length)m.reviews=base.reviews;['workCategoriesPhotography','workCategoriesPhotobooth'].forEach(function(k){if(!Array.isArray(m[k])||!m[k].length)m[k]=base[k];});(m.reviews||[]).forEach(function(r,i){var s=(base.reviews||[])[i]||{};['stars','text','name','note','image','alt'].forEach(function(k){if(r[k]===undefined)r[k]=s[k]||'';});if(r.focal_x===undefined)r.focal_x=50;if(r.focal_y===undefined)r.focal_y=50;if(r.zoom===undefined)r.zoom=100;});return m;}).catch(function(){return over;});}catch(e){return liveP;}})().then(c=>{
   window.__content=c;
   (function(){if(c.site){delete c.site.bookingPhotography;delete c.site.bookingPhotobooth;}if(c.terms&&new RegExp('pixie'+'set','i').test(c.terms.paymentPolicy||''))c.terms.paymentPolicy='After we confirm your date is available, we will send you an invoice and a secure payment link for your deposit. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.';delete c.offer;if(c.visual)delete c.visual.offerBig;if(c.labels)delete c.labels.withOffer;
-   (c.photoboothPackages||[]).forEach(function(p){if(p.name&&p.name.indexOf('Print Booth')===0){p.detail='Digital + unlimited printed strips';p.details=p.detail;p.tag='';p.was='';if(p.name.indexOf('3 hours')>-1){p.price='$500';p.pop=true;}if(p.name.indexOf('4 hours')>-1){p.price='$650';p.pop=false;}}});
+   
    ['homeFaq','bookFaq','faq'].forEach(function(k){(c[k]||[]).forEach(function(f){if(f&&f.a)f.a=f.a.replace('For the 2027 Print Booth offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.').replace('For the PhotoBooth 2027 offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.');});});})();
   (function(){try{var s=c.site||{};
     if(s.seoTitle){document.title=s.seoTitle;var og=document.querySelector('meta[property="og:title"]');if(og)og.content=s.seoTitle;var tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=s.seoTitle;}
@@ -2227,8 +2229,7 @@ document.getElementById("send-email").addEventListener("click", async function()
   });
   // 2) Package data — full fields from editor (name/price/who/detail/includes/tag/was/image)
   let pkgsChanged=false;
-  const mapPkg=g=>({name:g.name||"",who:g.who||"",detail:g.detail||g.details||"",price:g.price||"",was:g.was||"",tag:g.tag||"",pop:!!g.pop,img:g.image||"",hidden:g.image_hidden===true,alt:g.alt||g.name||"",
-    includes:String(g.includesText||"").split("\n").map(s=>s.trim()).filter(Boolean),...focalOf(g)});
+  const mapPkg=g=>{const includes=String(g.includesText||"").split("\n").map(s=>s.trim()).filter(Boolean);return{name:g.name||"",who:g.who||"",detail:includes.join(" · "),durationMinutes:+g.durationMinutes||0,price:g.price||"",was:g.was||"",tag:g.tag||"",pop:!!g.pop,img:g.image||"",hidden:g.image_hidden===true,alt:g.alt||g.name||"",includes,...focalOf(g)};};
   if(window.PACKAGES){
     if(Array.isArray(c.photographyPackages)&&c.photographyPackages.length){PACKAGES.photography=c.photographyPackages.map(mapPkg);pkgsChanged=true;}
     if(Array.isArray(c.photoboothPackages)&&c.photoboothPackages.length>2){PACKAGES.photobooth=c.photoboothPackages.map(mapPkg);pkgsChanged=true;}
@@ -2258,7 +2259,7 @@ document.getElementById("send-email").addEventListener("click", async function()
   if(window.renderBackdropPicks)renderBackdropPicks();
   if(window.renderTemplatePicks)renderTemplatePicks();
   if((galleryChanged||categoriesChanged)&&window.renderGallery)renderGallery();
-  if(pkgsChanged&&window.renderPriceRows){renderPriceRows("photography","photo-pkgs");renderPriceRows("photobooth","booth-pkgs");}
+  if(pkgsChanged&&window.renderPriceRows){renderPriceRows("photography","photo-pkgs");renderPriceRows("photobooth","booth-pkgs");if(window.renderPackages)renderPackages();}
   // Reviews + FAQs from editor lists
   (function renderReviewsFaq(){
     const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));

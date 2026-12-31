@@ -80,69 +80,73 @@
     {
       "name": "In Studio Package",
       "price": "$100",
-      "details": "20 min · 1 outfit · 1 backdrop · up to 5 people · 10 edited digital images · online gallery",
+      "details": "30min Session · Located: Hmong Village Booth #49 · Black or White Backdrop · Up to 6 people · 15 edited digital photos · Online gallery",
       "image": "/images/upload-1798674393977-kvcea.jpg",
       "focal_x": 53,
       "focal_y": 79,
       "zoom": 100,
       "who": "Quick & simple — great for self portrait, headshot, and small family.",
-      "detail": "",
+      "detail": "30min Session · Located: Hmong Village Booth #49 · Black or White Backdrop · Up to 6 people · 15 edited digital photos · Online gallery",
       "includesText": "30min Session\nLocated: Hmong Village Booth #49\nBlack or White Backdrop\nUp to 6 people\n15 edited digital photos\nOnline gallery",
       "tag": "",
       "was": "",
       "alt": "A studio portrait session with professional lighting",
       "pop": false,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 30
     },
     {
       "name": "The Special Package",
       "price": "$250",
-      "details": "1 hour · 2 outfits · 20 edited images · online gallery",
+      "details": "45min Session · Outdoor location · Up to 8 people · 30 edited digital photos · Online gallery",
       "image": "/images/upload-1798674395760-0cl5s.jpg",
       "focal_x": 47,
       "focal_y": 30,
       "zoom": 100,
       "who": "More time, more looks — great for  couples, friend groups, families.",
-      "detail": "",
+      "detail": "45min Session · Outdoor location · Up to 8 people · 30 edited digital photos · Online gallery",
       "includesText": "45min Session\nOutdoor location\nUp to 8 people\n30 edited digital photos\nOnline gallery",
       "tag": "MOST POPULAR",
       "was": "",
       "alt": "A graduate smiling in cap and gown",
       "pop": true,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 45
     },
     {
       "name": "The Big Family Package",
       "price": "$500",
-      "details": "Large / extended family session · more edited images · online gallery",
+      "details": "1hr Session · Outdoor location · Unlimited people · 80 edited digital photos · Online gallery",
       "image": "/images/upload-1798496868369-nsfnr.jpg",
       "focal_x": 50,
       "focal_y": 71,
       "zoom": 100,
       "who": "For large and extended families — bring everybody!",
-      "detail": "",
+      "detail": "1hr Session · Outdoor location · Unlimited people · 80 edited digital photos · Online gallery",
       "includesText": "1hr Session\nOutdoor location\nUnlimited people\n80 edited digital photos\nOnline gallery",
       "tag": "",
       "was": "",
       "alt": "A large extended family group portrait outdoors",
-      "pop": false
+      "pop": false,
+      "durationMinutes": 60
     },
     {
       "name": "The Event Package",
       "price": "$1,500",
-      "details": "Multi-hour event coverage · large edited gallery",
+      "details": "8hr event coverage · We capture the whole day · 200+ edited photo gallery · Online gallery to share",
       "image": "/images/upload-1798746990018-h4jpg.jpg",
       "focal_x": 54,
       "focal_y": 50,
       "zoom": 100,
       "who": "Weddings and big celebrations.",
-      "detail": "",
+      "detail": "8hr event coverage · We capture the whole day · 200+ edited photo gallery · Online gallery to share",
       "includesText": "8hr event coverage\nWe capture the whole day\n200+ edited photo gallery\nOnline gallery to share",
       "tag": "",
       "was": "",
       "alt": "Guests celebrating on a wedding dance floor",
       "pop": false,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 480
     }
   ],
   "photoboothPackages": [
@@ -150,8 +154,8 @@
       "name": "Digital Booth · 2 hours",
       "price": "$200",
       "who": "Good for small parties. Photos go to guests' phones.",
-      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "detail": "Unlimited photos · Text, email & QR sharing · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
+      "details": "Unlimited photos · Text, email & QR sharing · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
       "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
@@ -161,14 +165,15 @@
       "focal_x": 18,
       "focal_y": 100,
       "zoom": 100,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 120
     },
     {
       "name": "Digital Booth · 3 hours",
       "price": "$350",
       "who": "More time for more guests.",
-      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "detail": "Unlimited photos · Text, email & QR sharing · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
+      "details": "Unlimited photos · Text, email & QR sharing · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
       "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
@@ -178,14 +183,15 @@
       "focal_x": 57,
       "focal_y": 73,
       "zoom": 100,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 180
     },
     {
       "name": "Digital Booth · 4 hours",
       "price": "$500",
       "who": "For big parties that go all night.",
-      "detail": "Photos to guests' phones · gold, silver & pink sequin backdrop",
-      "details": "Photos to guests' phones · gold, silver & pink sequin backdrop",
+      "detail": "Unlimited photos · Text, email & QR sharing · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
+      "details": "Unlimited photos · Text, email & QR sharing · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
       "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "Most Popular",
       "was": "",
@@ -195,14 +201,15 @@
       "focal_x": 46,
       "focal_y": 27,
       "zoom": 115,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 240
     },
     {
       "name": "Print Booth · 2 hours",
       "price": "$350",
       "who": "Paper strips guests take home.",
-      "detail": "Digital + unlimited printed strips",
-      "details": "Digital + unlimited printed strips",
+      "detail": "Everything in Digital · Unlimited printed strips · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
+      "details": "Everything in Digital · Unlimited printed strips · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
       "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
@@ -212,14 +219,15 @@
       "focal_x": 50,
       "focal_y": 56,
       "zoom": 100,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 120
     },
     {
       "name": "Print Booth · 3 hours",
       "price": "$500",
       "who": "Our best wedding pick.",
-      "detail": "Digital + unlimited printed strips",
-      "details": "Digital + unlimited printed strips",
+      "detail": "Everything in Digital · Unlimited printed strips · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
+      "details": "Everything in Digital · Unlimited printed strips · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
       "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
@@ -229,14 +237,15 @@
       "focal_x": 36,
       "focal_y": 57,
       "zoom": 100,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 180
     },
     {
       "name": "Print Booth · 4 hours",
       "price": "$650",
       "who": "The full celebration, covered.",
-      "detail": "Digital + unlimited printed strips",
-      "details": "Digital + unlimited printed strips",
+      "detail": "Everything in Digital · Unlimited printed strips · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
+      "details": "Everything in Digital · Unlimited printed strips · Gold, silver & pink sequin backdrop included · Attendant + setup included · Online gallery after",
       "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
       "tag": "",
       "was": "",
@@ -246,7 +255,8 @@
       "focal_x": 50,
       "focal_y": 44,
       "zoom": 100,
-      "image_hidden": false
+      "image_hidden": false,
+      "durationMinutes": 240
     }
   ],
   "backdrops": [

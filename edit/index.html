@@ -57,7 +57,7 @@ header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
  .photocontrols button,.photocontrols .filebtn{flex:1 1 28%;font-size:13.5px;padding:10px 5px}
 }
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.31.7</span><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.31.8</span><span id="badge">● Live</span>
 <span id="deviceBar" role="group" aria-label="Preview device size">
 <button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
 <button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
@@ -68,13 +68,13 @@ header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
 <button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
 <main>
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
-<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.31.7#home" title="Draft preview of your website"></iframe></div></div>
+<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.31.8#home" title="Draft preview of your website"></iframe></div></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
-const EDITOR_VERSION='2026.12.31.7';
+const EDITOR_VERSION='2026.12.31.8';
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null,undoStack=[],addType='text',addPlacement='home_middle';
 /* Where the draft preview currently is. The preview reports every navigation
    (page tab, Work filter, category viewer) so reloads after an edit restore
@@ -133,7 +133,6 @@ async function load(){
  ['workCategoriesPhotography','workCategoriesPhotobooth'].forEach(k=>draft[k].forEach((cat,ci)=>{cat.id=cat.id||('category-'+ci);cat.name=cat.name||'New category';cat.note=cat.note||'Tap to see examples';cat.cover=cat.cover||'';cat.cover_alt=cat.cover_alt||cat.name;cat.cover_focal_x??=50;cat.cover_focal_y??=50;cat.cover_zoom??=100;if(!Array.isArray(cat.photos))cat.photos=[];cat.photos.forEach(p=>{p.image=p.image||p.img||'';p.caption=p.caption||p.cap||cat.name;p.alt=p.alt||p.caption;p.focal_x??=50;p.focal_y??=50;p.zoom??=100;});if(cat.cover===undefined&&cat.photos[0])cat.cover=cat.photos[0].image;}));
  draft.sections=Object.assign({hero:true,choices:true,steps:true,workTeaser:true,reviews:true,about:true,visit:true,homeFaq:true,workCta:true,pricesIntro:true,backdrops:true,bookFaq:true,contact:true},draft.sections||{});
  delete draft.offer;if(draft.visual)delete draft.visual.offerBig;if(draft.labels)delete draft.labels.withOffer;
- (draft.photoboothPackages||[]).forEach(p=>{if(p.name&&p.name.startsWith('Print Booth')){p.detail='Digital + unlimited printed strips';p.details=p.detail;p.tag='';p.was='';if(p.name.includes('3 hours')){p.price='$500';p.pop=true;}if(p.name.includes('4 hours')){p.price='$650';p.pop=false;}}});
  ['homeFaq','bookFaq','faq'].forEach(k=>(draft[k]||[]).forEach(f=>{if(f&&f.a)f.a=f.a.replace('For the 2027 Print Booth offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.').replace('For the PhotoBooth 2027 offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.');}));
  try{localStorage.setItem('xm_draft_content',JSON.stringify(draft));}catch(e){}
  forceDirty=JSON.stringify(draft)!==JSON.stringify(live);
@@ -326,8 +325,8 @@ function listEditor(title,path,fields,newItem){
 const NEW={
  galleryPhotography:{image:'',image_hidden:false,caption:'New photo',alt:'New photo',focal_x:50,focal_y:50,zoom:100},
  galleryPhotobooth:{image:'',image_hidden:false,caption:'New photo',alt:'New photo',focal_x:50,focal_y:50,zoom:100},
- photographyPackages:{name:'New package',price:'$0',who:'',detail:'',details:'',includesText:'',tag:'',was:'',alt:'',pop:false,image:'',image_hidden:false,focal_x:50,focal_y:50,zoom:100},
- photoboothPackages:{name:'New booth package',price:'',who:'',detail:'',details:'',includesText:'',tag:'',was:'',alt:'',pop:false,image:'',image_hidden:false,focal_x:50,focal_y:50,zoom:100},
+ photographyPackages:{name:'New package',price:'$0',who:'',detail:'',details:'',durationMinutes:60,includesText:'',tag:'',was:'',alt:'',pop:false,image:'',image_hidden:false,focal_x:50,focal_y:50,zoom:100},
+ photoboothPackages:{name:'New booth package',price:'',who:'',detail:'',details:'',durationMinutes:60,includesText:'',tag:'',was:'',alt:'',pop:false,image:'',image_hidden:false,focal_x:50,focal_y:50,zoom:100},
  backdrops:{alt:'',name:'New backdrop',note:'Included free',image:'',image_hidden:false,focal_x:50,focal_y:50,zoom:100},
  print_templates_2x6:{alt:'',name:'New template',image:'',image_hidden:false,focal_x:50,focal_y:50,zoom:100},
  digital_templates_2x6:{alt:'',name:'New template',image:'',image_hidden:false,focal_x:50,focal_y:50,zoom:100},
@@ -472,8 +471,8 @@ function renderInner(p){
  }
  if(tab==='prices'){
   p.innerHTML=`<h2>Prices & packages</h2><p>Change names, prices and details. Draft preview shows Prices page.</p>
-  ${listEditor('Photography packages','photographyPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (e.g. MOST POPULAR, blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Short detail line','detail'],['Included (one per line)','includesText','textarea'],['Alt text','alt']])}
-  ${listEditor('PhotoBooth packages (each hour row)','photoboothPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Short detail line','detail'],['Included (one per line)','includesText','textarea'],['Alt text','alt']])}`;
+  ${listEditor('Photography packages','photographyPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (e.g. MOST POPULAR, blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Duration (minutes)','durationMinutes','number'],['Included (one per line) — shows on Prices + Book','includesText','textarea'],['Alt text','alt']])}
+  ${listEditor('PhotoBooth packages (each hour row)','photoboothPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Duration (minutes)','durationMinutes','number'],['Included (one per line) — shows on Prices + Book','includesText','textarea'],['Alt text','alt']])}`;
  }
  if(tab==='booth'){
   p.innerHTML=`<h2>Backdrops & templates</h2><p>Customers pick these by picture. Print = 2x6 only. Digital = 2x6 or 4x6.</p>

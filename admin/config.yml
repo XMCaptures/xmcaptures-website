@@ -177,9 +177,8 @@ collections:
               - {label: Name, name: name, widget: string}
               - {label: Price, name: price, widget: string}
               - {label: Who It Is For, name: who, widget: text, required: false}
-              - {label: Short Detail Line, name: detail, widget: string, required: false}
-              - {label: Details, name: details, widget: text, required: false}
-              - {label: "Included (one per line)", name: includesText, widget: text, required: false}
+              - {label: "Duration (minutes)", name: durationMinutes, widget: number, default: 60, min: 5, step: 5, value_type: int}
+              - {label: "Included (one per line) — shows on Prices + Book", name: includesText, widget: text, required: false}
               - {label: Tag, name: tag, widget: string, required: false}
               - {label: Was Price, name: was, widget: string, required: false}
               - {label: Alt Text, name: alt, widget: string, required: false}
@@ -195,9 +194,8 @@ collections:
               - {label: Name, name: name, widget: string}
               - {label: Price, name: price, widget: string}
               - {label: Who It Is For, name: who, widget: text, required: false}
-              - {label: Short Detail Line, name: detail, widget: string, required: false}
-              - {label: Details, name: details, widget: text, required: false}
-              - {label: "Included (one per line)", name: includesText, widget: text, required: false}
+              - {label: "Duration (minutes)", name: durationMinutes, widget: number, default: 60, min: 5, step: 5, value_type: int}
+              - {label: "Included (one per line) — shows on Prices + Book", name: includesText, widget: text, required: false}
               - {label: Tag, name: tag, widget: string, required: false}
               - {label: Was Price, name: was, widget: string, required: false}
               - {label: Alt Text, name: alt, widget: string, required: false}
