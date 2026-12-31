@@ -37,8 +37,27 @@ iframe{border:0;background:#fff;display:block;width:100%;height:100%}
 .photostate{border:2px dashed #b98a2f;background:#fff8df;border-radius:12px;padding:14px;text-align:center;font-weight:800;color:#5b4300;margin:6px 0}.photostate small{display:block;font-weight:600;margin-top:4px}
 img.photohidden{opacity:.25;filter:grayscale(1)}
 @media(max-width:760px){main{flex-direction:column-reverse}aside{width:100%;max-width:none;height:52dvh;border-right:0;border-top:2px solid #c9a227}#previewWrap{height:48dvh;flex:none}header b{font-size:15px}}
+
+/* responsive cohesion (2026-12-31) */
+header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
+#status{flex:1 1 180px;min-width:0}
+@media(max-width:1024px){aside{width:340px}#panel{padding:14px}header b{font-size:16px}}
+@media(max-width:760px){
+ main{flex-direction:column-reverse}
+ aside{width:100%;max-width:none;height:54dvh;border-right:0;border-top:2px solid #c9a227}
+ #previewWrap{height:46dvh;flex:none}
+ header{gap:6px;padding:8px 10px}
+ header button{padding:8px 11px;font-size:14px}
+ #deviceBar{order:5;width:100%}
+ #deviceBar button{flex:1}
+ #status{order:6;flex-basis:100%;font-size:12.5px}
+ nav{padding:8px}
+ #panel{padding:14px 12px}
+ .addbox{grid-template-columns:1fr 1fr}
+ .photocontrols button,.photocontrols .filebtn{flex:1 1 28%;font-size:13.5px;padding:10px 5px}
+}
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.28.6</span><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2026.12.31.1</span><span id="badge">● Live</span>
 <span id="deviceBar" role="group" aria-label="Preview device size">
 <button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
 <button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
@@ -49,13 +68,13 @@ img.photohidden{opacity:.25;filter:grayscale(1)}
 <button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
 <main>
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
-<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.28.6#home" title="Draft preview of your website"></iframe></div></div>
+<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.31.1#home" title="Draft preview of your website"></iframe></div></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
-const EDITOR_VERSION='2026.12.28.6';
+const EDITOR_VERSION='2026.12.31.1';
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null,undoStack=[],addType='text',addPlacement='home_middle';
 /* Where the draft preview currently is. The preview reports every navigation
    (page tab, Work filter, category viewer) so reloads after an edit restore

@@ -402,6 +402,157 @@ img[data-focal]{object-fit:cover}
 img.xm-ghost{opacity:.22!important;filter:grayscale(1)}
 .gimg,.pimg,.oimg,.cimg,.imgbox,.hero-photo,.work-preview,.backdrop-card,.review,.visit .imgbox{overflow:hidden}
 .lb-img img{object-fit:contain !important;transform:none !important;object-position:center !important}
+
+/* ===== responsive cohesion pass (2026-12-31) =====
+   Phone <=640 · Tablet 641-1024 · Desktop >1024. One spacing/radius
+   system at every width; tablet keeps multi-column layouts instead of
+   stacking like a big phone. */
+html,body{overflow-x:hidden}
+.pick,.visual-card{position:relative;overflow:hidden}
+.filter-btn{overflow:hidden}
+.step .simg,.choice .cimg,.explain .eimg{overflow:hidden}
+.xm-edit-photo{display:none}
+.xm-editing .xm-edit-photo{display:inline-flex;align-items:center;position:absolute;top:8px;left:8px;z-index:6;background:#171512;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pick.sel{border-color:var(--gold);background:#fbf3df;box-shadow:0 0 0 3px #ecd9a8}
+.wiz-nav .btn:disabled{opacity:.45}
+section{padding:clamp(38px,6vw,56px) 0}
+.sec-head{margin-bottom:clamp(20px,3.5vw,30px)}
+.gallery .gcap{min-height:52px}
+.step,.review,.visit,.choice,.explain,.backdrop-card{height:100%}
+.steps,.reviews,.visit-grid,.choices,.explain-grid,.backdrop-grid,.gallery,.work-preview{align-items:stretch}
+
+/* tablet */
+@media(max-width:1024px){
+  .header-in{gap:10px;padding:10px 16px}
+  nav.tabs{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  nav.tabs button{justify-content:center;padding:11px 6px;font-size:16px;border-radius:14px;background:var(--sand);min-height:52px}
+  nav.tabs button.active{background:var(--ink)}
+  .hero-grid{grid-template-columns:1.05fr .95fr;min-height:460px}
+  .hero-photo{order:0;min-height:320px}
+  .choices{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr 1fr}
+  .cblock.type-image_text{grid-template-columns:1fr 1fr}
+  .hero-copy{padding:44px 20px 40px}
+  .choices{margin-top:26px}
+  .choice .cimg{height:190px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{display:block}
+  .step .simg{height:150px;min-height:0}
+  .work-preview button{height:200px}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .gitem .gimg,.cat-card .gimg{height:210px}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .review{display:flex}
+  .review img{height:150px}
+  .visit-grid{grid-template-columns:repeat(3,1fr)}
+  .visit img{height:145px}
+  .visit .vbody{padding:18px}
+  .explain-grid{grid-template-columns:1fr 1fr}
+  .backdrop-grid{grid-template-columns:repeat(4,1fr)}
+  .backdrop-card img{height:145px}
+  .pkg-row{grid-template-columns:300px 1fr}
+  .pkg-row.flip{grid-template-columns:1fr 300px}
+  .pkg-row .pimg{order:0!important;min-height:250px}
+  .pkg-row ul{grid-template-columns:1fr}
+  .split{gap:28px}
+  .split .imgbox{min-height:300px;order:0!important}
+  .faq-grid{grid-template-columns:300px 1fr;gap:26px}
+  .faq-grid .imgbox{min-height:360px;position:sticky;top:150px}
+  .book-grid{grid-template-columns:1fr}
+  .book-side{order:0;grid-template-columns:1fr 1fr;align-items:stretch}
+  .book-side .imgbox{min-height:230px}
+  .wizard{scroll-margin-top:165px;padding:28px 24px}
+  body{padding-bottom:0}
+  .bottom-bar{display:none}
+}
+/* phone */
+@media(max-width:640px){
+  body{font-size:17px;padding-bottom:96px}
+  .wrap{padding:0 16px}
+  .header-in{padding:10px 14px}
+  .btn-book{display:none}
+  nav.tabs button{flex-direction:column;gap:3px;padding:9px 4px;font-size:15px;min-height:60px}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-photo{min-height:250px;order:-1}
+  .hero-copy{margin:0;padding:32px 20px 40px;max-width:none}
+  .hero-copy p{font-size:18px}
+  .hero-ctas .btn{flex:1;padding:15px 12px;font-size:17px}
+  .choices{grid-template-columns:1fr;gap:16px}
+  .choice .cimg{height:200px}
+  .choice .cbody{padding:20px}
+  .split{grid-template-columns:1fr;gap:20px}
+  .split .imgbox{min-height:240px;order:-1!important}
+  .steps{grid-template-columns:1fr;gap:14px}
+  .step{display:grid;grid-template-columns:118px 1fr}
+  .step .simg{height:auto;min-height:140px}
+  .step .sbody{padding:16px 18px 18px}
+  .work-preview{grid-template-columns:1fr 1fr;gap:10px}
+  .work-preview button{height:155px}
+  .work-preview span{font-size:14px;padding:28px 12px 10px}
+  .filter-row{gap:10px}
+  .filter-btn{flex-direction:column;align-items:stretch;text-align:center;padding:10px;min-height:0}
+  .filter-btn img{width:100%;height:80px}
+  .filter-btn b{font-size:19px}
+  .gallery{grid-template-columns:1fr 1fr;gap:10px}
+  .gitem .gimg,.cat-card .gimg{height:160px}
+  .gitem .gcap{font-size:13.5px;padding:10px 11px;min-height:48px}
+  .cat-note{font-size:12.5px}
+  .reviews{grid-template-columns:1fr;gap:14px}
+  .review{display:grid;grid-template-columns:118px 1fr}
+  .review img{height:100%;min-height:150px}
+  .review .rbody{padding:16px 18px 18px}
+  .visit-grid{grid-template-columns:1fr;gap:14px}
+  .visit img{height:150px}
+  .explain-grid{grid-template-columns:1fr;gap:14px}
+  .explain .eimg{height:175px}
+  .backdrop-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .backdrop-card img{height:125px}
+  .pkg-row,.pkg-row.flip{grid-template-columns:1fr}
+  .pkg-row .pimg{order:-1!important;min-height:205px}
+  .pkg-row .pbody{padding:20px}
+  .pkg-row h3{font-size:23px}
+  .price{font-size:40px}
+  .faq-grid{grid-template-columns:1fr;gap:20px}
+  .faq-grid .imgbox{min-height:215px;position:relative;top:0}
+  details{padding:2px 18px}
+  summary{font-size:17px}
+  .book-side{grid-template-columns:1fr}
+  .book-side .imgbox{min-height:195px}
+  .wizard{padding:24px 18px;border-radius:22px;scroll-margin-top:175px}
+  .wstep h3{font-size:24px}
+  .progress{gap:6px;margin-bottom:22px}
+  .progress .dot{font-size:11.5px}
+  .pick{gap:12px;padding:10px 14px 10px 10px;font-size:16px;min-height:78px}
+  .pick img{width:72px;height:60px}
+  .pick small{font-size:13.5px}
+  .pick .p-price{font-size:18px}
+  .visual-grid{gap:10px}
+  .visual-card img{height:118px}
+  .visual-card.tpl-2x6 img{height:195px}
+  .visual-card.tpl-4x6 img{height:155px}
+  .visual-card .vc-name{font-size:15px}
+  .wiz-nav{gap:10px}
+  .wiz-nav .back{flex:0 0 104px}
+  .wiz-nav .btn{padding:16px 10px;font-size:17px}
+  .field-row{grid-template-columns:1fr}
+  .summary{padding:16px 18px;font-size:16px}
+  .summary div{flex-direction:column;gap:1px}
+  .summary b{text-align:left}
+  .cblock{padding:22px 20px}
+  .cblock.type-image_text{grid-template-columns:1fr;gap:20px}
+  .cblock .cimg-wrap{min-height:215px}
+  .cblock.type-image .cimg-wrap{min-height:260px}
+  .cblock.ts-huge h2{font-size:38px}
+  .cblock.ts-large h2{font-size:34px}
+  .bottom-bar{display:flex;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-bar .btn{padding:15px 10px;font-size:17px;min-height:56px}
+  footer{padding:36px 0 26px}
+  footer .wrap{flex-direction:column;gap:12px}
+  .lightbox{padding:10px}
+  .lb-bar{gap:9px;padding:14px}
+  .lb-nav{width:48px;height:48px}
+  .lb-bar .btn{flex:1;padding:14px 10px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -802,18 +953,20 @@ img.xm-ghost{opacity:.22!important;filter:grayscale(1)}
 
           <div class="wstep active" data-step="1">
             <h3>What do you need?</h3>
-            <p class="hint">Tap one:</p>
+            <p class="hint">Tap one, then tap Next:</p>
             <div class="pick-grid" id="service-picks">
-              <button class="pick" data-service="photography"><img loading="lazy" decoding="async" data-focal="book.photographyImage" data-image-label="Book › Step 1 › Photography choice photo" src="/images/photo-9dc77eb4.svg" alt=""><span>Photography<small>Portraits, family, graduation, events</small></span><span class="p-price">from $100</span></button>
-              <button class="pick" data-service="photobooth"><img loading="lazy" decoding="async" data-focal="book.photoboothImage" data-image-label="Book › Step 1 › PhotoBooth choice photo" src="/images/photo-3a579833.svg" alt=""><span>PhotoBooth<small>Fun booth for weddings &amp; parties</small></span><span class="p-price">from $200</span></button>
+              <button class="pick" data-service="photography"><span class="xm-edit-photo" data-xm-edit-photo="book.photographyImage" data-xm-edit-kind="image" data-image-label="Book › Step 1 › Photography choice photo">✏️ Photo</span><img loading="lazy" decoding="async" data-focal="book.photographyImage" data-image-label="Book › Step 1 › Photography choice photo" src="/images/photo-9dc77eb4.svg" alt=""><span>Photography<small>Portraits, family, graduation, events</small></span><span class="p-price">from $100</span></button>
+              <button class="pick" data-service="photobooth"><span class="xm-edit-photo" data-xm-edit-photo="book.photoboothImage" data-xm-edit-kind="image" data-image-label="Book › Step 1 › PhotoBooth choice photo">✏️ Photo</span><img loading="lazy" decoding="async" data-focal="book.photoboothImage" data-image-label="Book › Step 1 › PhotoBooth choice photo" src="/images/photo-3a579833.svg" alt=""><span>PhotoBooth<small>Fun booth for weddings &amp; parties</small></span><span class="p-price">from $200</span></button>
             </div>
+            <p class="err" id="err1">Please tap Photography or PhotoBooth first.</p>
+            <div class="wiz-nav"><button class="btn btn-gold" id="to-step2">Next →</button></div>
           </div>
 
           <div class="wstep" data-step="2">
             <h3>Pick your package</h3>
-            <p class="hint">The price you see is the price you pay.</p>
+            <p class="hint">Tap a package to select it, then tap Next. The price you see is the price you pay.</p>
             <div class="pick-grid" id="package-picks"></div>
-            <div class="wiz-nav"><button class="btn btn-outline back" data-back="1">← Back</button></div>
+            <p class="err" id="err2">Please tap a package first, then Next.</p><div class="wiz-nav"><button class="btn btn-outline back" data-back="1">← Back</button><button class="btn btn-gold" id="to-step3">Next →</button></div>
           </div>
 
           <div class="wstep" data-step="3">
@@ -1523,6 +1676,7 @@ document.addEventListener("keydown",function(e){
 document.getElementById("lb-book").addEventListener("click", function(){
   closeLightbox();
   state.service = state.categoryService || state.filter;
+  if(typeof markServicePicks==="function")markServicePicks();
   renderPackages();
   syncBookSide();
   showView("book");
@@ -1550,7 +1704,7 @@ function renderPriceRows(service, boxId){
       "<div class='pbody'><h3>" + escHtml(p.name) + "</h3><p class='who'>" + escHtml(p.who) + "</p>" +
         "<p class='price'>" + priceHtml + "</p><ul>" +
         (p.includes||[]).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("") +
-        "</ul><button class='btn " + (p.pop ? "btn-gold" : service === "photobooth" ? "btn-gold" : "btn-dark") + "'>" + escHtml(L("bookThis")) + " — " + escHtml(p.price) + "</button></div>";
+        "</ul><button class='btn book-btn " + (p.pop ? "btn-gold" : service === "photobooth" ? "btn-gold" : "btn-dark") + "'>" + escHtml(L("bookThis")) + " — " + escHtml(p.price) + "</button></div>";
     row.querySelector("button").addEventListener("click", function(){
       startBooking(service, p.name + " — " + p.price);
     });
@@ -1599,7 +1753,7 @@ function renderBackdropPicks(){
     var bl="Prices backdrop grid + Book backdrop picker › "+b.name+" (same photo both places)";
     btn.setAttribute("data-edit-path","backdrops."+bi+".image"); btn.setAttribute("data-image-label",bl);
     btn.setAttribute("role","radio"); btn.setAttribute("aria-checked", state.backdrop===b.name?"true":"false");
-    btn.innerHTML="<span class='vc-check'>✓</span>"+(photoOff(b)?photoPlaceholder("backdrops."+bi+".image",bl,b.hidden===true):"<img loading='lazy' decoding='async' data-edit-path='backdrops."+bi+".image' data-image-label='"+escHtml(bl)+"' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.alt||b.name+" backdrop")+"' style='"+focalStyle(b)+"'>")+"<span class='vc-name'>"+escHtml(b.name)+"</span>"+(b.note?"<span class='vc-note'>"+escHtml(b.note)+"</span>":"<span class='vc-note'>"+escHtml(L("includedFree"))+"</span>");
+    btn.innerHTML="<span class='xm-edit-photo' data-xm-edit-photo='backdrops."+bi+".image' data-image-label='"+escHtml(bl)+"'>✏️ Photo</span><span class='vc-check'>✓</span>"+(photoOff(b)?photoPlaceholder("backdrops."+bi+".image",bl,b.hidden===true):"<img loading='lazy' decoding='async' data-edit-path='backdrops."+bi+".image' data-image-label='"+escHtml(bl)+"' src='"+escHtml(safeImgSrc(b.img))+"' alt='"+escHtml(b.alt||b.name+" backdrop")+"' style='"+focalStyle(b)+"'>")+"<span class='vc-name'>"+escHtml(b.name)+"</span>"+(b.note?"<span class='vc-note'>"+escHtml(b.note)+"</span>":"<span class='vc-note'>"+escHtml(L("includedFree"))+"</span>");
     btn.addEventListener("click",function(){ state.backdrop=b.name; renderBackdropPicks(); });
     box.appendChild(btn);
   });
@@ -1660,7 +1814,7 @@ function renderTemplatePicks(){
     var sel=state.template && state.template.name===t.name && state.template.size===cur.size;
     btn.type="button"; btn.className="visual-card tpl-"+cur.size+(sel?" sel":""); btn.setAttribute("data-edit-list","booth");
     btn.setAttribute("role","radio"); btn.setAttribute("aria-checked", sel?"true":"false");
-    btn.innerHTML="<span class='vc-check'>✓</span>"+(photoOff(t)?photoPlaceholder(tpath,tlabel,t.hidden===true):"<img loading='lazy' decoding='async' data-edit-path='"+tpath+"' data-image-label='"+escHtml(tlabel)+"' src='"+escHtml(safeImgSrc(t.img))+"' alt='"+escHtml(t.alt||t.name+" "+cur.size+" template")+"' style='"+focalStyle(t,true)+"'>")+"<span class='vc-name'>"+escHtml(t.name)+"</span><span class='vc-note'>"+cur.size+(cur.kind==="print"?" printed strip":cur.size==="4x6"?" digital postcard":" digital strip")+"</span>";
+    btn.innerHTML="<span class='xm-edit-photo' data-xm-edit-photo='"+tpath+"' data-image-label='"+escHtml(tlabel)+"'>✏️ Photo</span><span class='vc-check'>✓</span>"+(photoOff(t)?photoPlaceholder(tpath,tlabel,t.hidden===true):"<img loading='lazy' decoding='async' data-edit-path='"+tpath+"' data-image-label='"+escHtml(tlabel)+"' src='"+escHtml(safeImgSrc(t.img))+"' alt='"+escHtml(t.alt||t.name+" "+cur.size+" template")+"' style='"+focalStyle(t,true)+"'>")+"<span class='vc-name'>"+escHtml(t.name)+"</span><span class='vc-note'>"+cur.size+(cur.kind==="print"?" printed strip":cur.size==="4x6"?" digital postcard":" digital strip")+"</span>";
     btn.addEventListener("click",function(){ state.template={name:t.name,size:cur.size,kind:cur.kind}; state.templateKind=cur.kind; renderTemplatePicks(); });
     box.appendChild(btn);
   });
@@ -1683,42 +1837,75 @@ function goStep(n){
   var wiz = document.getElementById("wizard");
   if(wiz) wiz.scrollIntoView({behavior:"smooth", block:"start"});
 }
+function selectPackage(p){
+  state.pkg = p.name + " — " + p.price;
+  state.pkgName = p.name;
+  setDuration(durationForPackage(state.service, p.name));
+  syncBookSide();
+  refreshAvailability();
+  document.querySelectorAll("#package-picks .pick").forEach(function(el){
+    var on = el.getAttribute("data-pkg-name") === p.name;
+    el.classList.toggle("sel", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var err=document.getElementById("err2"); if(err) err.style.display="none";
+}
 function renderPackages(){
   var box = document.getElementById("package-picks");
   box.innerHTML = "";
   PACKAGES[state.service].forEach(function(p,pi){
     var b = document.createElement("button");
-    b.className = "pick";
+    b.type = "button";
+    b.className = "pick" + (state.pkgName === p.name ? " sel" : "");
+    b.setAttribute("data-pkg-name", p.name);
+    b.setAttribute("aria-pressed", state.pkgName === p.name ? "true" : "false");
     var ppath=(state.service==="photography"?"photographyPackages":"photoboothPackages")+"."+pi+".image";
     var plabel="Prices + Book package photo › "+(state.service==="photography"?"Photography":"PhotoBooth")+" › "+p.name+" (same photo both places)";
     b.setAttribute("data-edit-list","prices"); b.setAttribute("data-edit-path",ppath); b.setAttribute("data-image-label",plabel);
-    b.innerHTML = (photoOff(p)?photoPlaceholder(ppath,plabel,p.hidden===true):"<img loading='lazy' decoding='async' data-focal='package' data-edit-path='"+ppath+"' data-image-label='"+escHtml(plabel)+"' src='" + escHtml(p.img) + "' alt='' style='" + focalStyle(p) + "'>") + "<span>" + escHtml(p.name) + "<small>" + escHtml(p.detail) + "</small></span><span class='p-price'>" + escHtml(p.price) + "</span>";
-    b.addEventListener("click", function(){
-      state.pkg = p.name + " — " + p.price;
-      setDuration(durationForPackage(state.service, p.name));
-      syncBookSide();
-      refreshAvailability();
-      goStep(3);
-    });
+    b.innerHTML = "<span class='xm-edit-photo' data-xm-edit-photo='"+ppath+"' data-image-label='"+escHtml(plabel)+"'>✏️ Photo</span>" + (photoOff(p)?photoPlaceholder(ppath,plabel,p.hidden===true):"<img loading='lazy' decoding='async' data-focal='package' data-edit-path='"+ppath+"' data-image-label='"+escHtml(plabel)+"' src='" + escHtml(p.img) + "' alt='' style='" + focalStyle(p) + "'>") + "<span>" + escHtml(p.name) + "<small>" + escHtml(p.detail) + "</small></span><span class='p-price'>" + escHtml(p.price) + "</span>";
+    b.addEventListener("click", function(){ selectPackage(p); });
     box.appendChild(b);
   });
 }
 function startBooking(service, pkg){
   state.service = service;
   state.pkg = pkg;
+  state.pkgName = String(pkg||"").split(" — ")[0];
+  markServicePicks();
+  renderPackages();
   setDuration(durationForPackage(service, pkg));
   syncBookSide();
   refreshAvailability();
   showView("book");
   goStep(3);
 }
+function markServicePicks(){
+  document.querySelectorAll("#service-picks .pick").forEach(function(el){
+    var on = el.getAttribute("data-service") === state.service;
+    el.classList.toggle("sel", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
 document.querySelectorAll("#service-picks .pick").forEach(function(b){
+  b.setAttribute("aria-pressed","false");
   b.addEventListener("click", function(){
+    if(state.service !== b.getAttribute("data-service")){ state.pkg=""; state.pkgName=""; }
     state.service = b.getAttribute("data-service");
+    markServicePicks();
     renderPackages();
     syncBookSide();
-    goStep(2);
+    var err=document.getElementById("err1"); if(err) err.style.display="none";
   });
+});
+document.getElementById("to-step2").addEventListener("click", function(){
+  if(!state.service){ document.getElementById("err1").style.display="block"; return; }
+  goStep(2);
+});
+document.getElementById("to-step3").addEventListener("click", function(){
+  if(!state.pkg){ document.getElementById("err2").style.display="block"; return; }
+  syncBookSide();
+  refreshAvailability();
+  goStep(3);
 });
 document.querySelectorAll("[data-back]").forEach(function(b){
   b.addEventListener("click", function(){ goStep(+b.getAttribute("data-back")); });
@@ -1726,6 +1913,8 @@ document.querySelectorAll("[data-back]").forEach(function(b){
 document.querySelectorAll(".book-service").forEach(function(b){
   b.addEventListener("click", function(){
     state.service = b.getAttribute("data-service");
+    state.pkg=""; state.pkgName="";
+    markServicePicks();
     renderPackages();
     syncBookSide();
     showView("book");
@@ -2092,6 +2281,7 @@ document.getElementById("send-email").addEventListener("click", function(){
   };
   (function applyVisual(){document.querySelectorAll('[data-edit]').forEach(el=>{const v=getPath(el.dataset.edit);if(v!=null&&String(v).trim()!=='')setText(el,el.dataset.edit,v);});})();
   if(new URLSearchParams(location.search).get('edit')==='1'){
+    document.documentElement.classList.add('xm-editing');
     const st=document.createElement('style');st.textContent='[data-edit],img[data-focal],.cblock,.review{cursor:pointer!important;outline:2px dashed rgba(201,162,39,.0);outline-offset:3px;transition:outline-color .15s}[data-edit]:hover,img[data-focal]:hover,.cblock:hover,.review:hover{outline-color:#c9a227}'
     +'.xm-add{display:block;width:100%;margin:14px 0;padding:16px;border:3px dashed #c9a227;border-radius:16px;background:#fff8df;color:#5b4300;font:inherit;font-size:18px;font-weight:900;cursor:pointer}'
     +'.xm-tools{position:absolute;top:8px;right:8px;z-index:60;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:96%}'
@@ -2138,6 +2328,13 @@ document.getElementById("send-email").addEventListener("click", function(){
       el.appendChild(bar);
     });
     document.addEventListener('click',e=>{
+      const chip=e.target.closest('[data-xm-edit-photo]');
+      if(chip){e.preventDefault();e.stopPropagation();
+        parent.postMessage({type:'xm-edit',kind:chip.dataset.xmEditKind==='image'?'image':'listImage',path:chip.dataset.xmEditPhoto,label:chip.dataset.imageLabel||'',src:''},location.origin);return;}
+      /* Customer controls must work in draft preview: wizard picks/nav,
+         booking buttons, tabs, filters and FAQ toggles. Photo editing on
+         those cards lives on the ✏️ Photo chip above. */
+      if(e.target.closest('#wizard .pick,#wizard .visual-card,#wizard [data-tpl-size],#wizard .wiz-nav button,#wizard input,#wizard textarea,#wizard select,.book-btn,.book-service,[data-goto],nav.tabs button,.bottom-bar button,[data-filter-btn],summary'))return;
       const act=e.target.closest('[data-xm-action]');
       if(act&&act.dataset.xmAction==='category-view')return; // View button tests the customer swipe viewer
       if(act){e.preventDefault();e.stopPropagation();
