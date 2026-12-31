@@ -1987,7 +1987,7 @@ async function xmSendEmail(payload, statusId, button, sendingText, successText){
   try{
     if(xmEditMode()){
       await new Promise(function(r){ setTimeout(r,350); });
-      xmSetStatus(statusId,"ok","🧪 Preview test only — this looks successful, but no real email was sent from edit mode. On the live site, XMCaptures and the customer both receive a copy.");
+      xmSetStatus(statusId,"ok","Preview test only — this looks successful, but no real email was sent from edit mode. On the live site, XMCaptures and the customer both receive a copy.");
       return true;
     }
     var endpoint="https://forms.un-static.com/forms/d8b0ffd41d7ff561844c3eea6ab867a229287479/ajax";
@@ -2021,23 +2021,23 @@ document.getElementById("contact-form").addEventListener("submit", async functio
     return;
   }
   var fullMessage=[
-    "✉️ XMCaptures Message",
+    "XMCAPTURES MESSAGE",
     "",
-    "👤 Customer",
+    "CUSTOMER",
     "Name: "+name,
     "Email: "+email,
     "",
-    "💬 Message",
+    "MESSAGE",
     "What they need: "+need,
     "",
     msg,
     "",
-    "✅ What happens next",
+    "WHAT HAPPENS NEXT",
     "1. The XMCaptures Team will reach out to you.",
     "2. If this is about a booking date, it is not confirmed or reserved until XMCaptures confirms availability and your deposit is paid."
   ].join("\n");
   var payload={"name":name,"email":email,"message":fullMessage};
-  var sent=await xmSendEmail(payload,"contact-status",document.getElementById("send-message"),"Sending your message…","✅ Message sent! A copy was emailed to you and to XMCaptures. The XMCaptures Team will reach out to you.");
+  var sent=await xmSendEmail(payload,"contact-status",document.getElementById("send-message"),"Sending your message…","Message sent. A copy was emailed to you and to XMCaptures. The XMCaptures Team will reach out to you.");
   if(sent && !xmEditMode()) document.getElementById("contact-form").reset();
 });
 document.querySelectorAll(".book-btn").forEach(function(b){
@@ -2121,16 +2121,16 @@ document.getElementById("send-email").addEventListener("click", async function()
   var templateText=state.service==="photobooth" && state.template ? state.template.name+" ("+state.template.size+(state.template.kind==="print"?" Print":" Digital")+")" : "";
   var customTemplateText=state.service==="photobooth" ? "After booking confirmation and deposit, The XMCaptures Team will reach out to design a custom template for the event." : "";
   var detailLines=[
-    "📸 XMCaptures Booking Request",
+    "XMCAPTURES BOOKING REQUEST",
     "",
-    "⚠️ Status: Request received — NOT confirmed or reserved yet",
+    "Status: Request received — NOT confirmed or reserved yet",
     "",
-    "👤 Customer",
+    "CUSTOMER",
     "Name: "+name,
     "Phone: "+phone,
     "Email: "+email,
     "",
-    "📅 Booking details",
+    "BOOKING DETAILS",
     "Service: "+(SERVICE_NAMES[state.service]||""),
     "Package: "+(state.pkg||""),
     "Date: "+dateText,
@@ -2138,22 +2138,22 @@ document.getElementById("send-email").addEventListener("click", async function()
     "Where: "+(place||"Not provided yet")
   ];
   if(state.service==="photobooth"){
-    detailLines.push("","🎞 PhotoBooth choices","Backdrop: "+backdropText);
+    detailLines.push("","PHOTOBOOTH CHOICES","Backdrop: "+backdropText);
     if(templateText) detailLines.push("Template sample style: "+templateText);
     detailLines.push("Custom template: After booking confirmation and deposit, The XMCaptures Team will reach out to design a custom template for your event.");
   }
   detailLines.push(
     "",
-    "📝 Notes",
+    "NOTES",
     notes||"None",
     "",
-    "✅ What happens next",
+    "WHAT HAPPENS NEXT",
     "1. The XMCaptures Team will confirm whether your date is available.",
     "2. The XMCaptures Team will send an invoice and deposit instructions.",
     "3. Your date locks in only after the deposit is paid. First paid deposit gets the date."
   );
   var payload={"name":name,"email":email,"message":detailLines.join("\n")};
-  await xmSendEmail(payload,"booking-status",document.getElementById("send-email"),"Sending your booking…","✅ Booking request sent! A copy was emailed to you and to XMCaptures. Your date is not reserved yet — The XMCaptures Team will reach out to confirm availability and send an invoice/deposit instructions.");
+  await xmSendEmail(payload,"booking-status",document.getElementById("send-email"),"Sending your booking…","Booking request sent. A copy was emailed to you and to XMCaptures. Your date is not reserved yet — The XMCaptures Team will reach out to confirm availability and send an invoice/deposit instructions.");
 });
 
 /* open on the tab named in the address, if any */
