@@ -1974,7 +1974,7 @@ document.querySelectorAll(".book-service").forEach(function(b){
   });
 });
 
-/* ---------- one-workflow email submission (FormSubmit AJAX) ---------- */
+/* ---------- one-workflow email submission (Un-static AJAX) ---------- */
 function xmClean(v, max){ return String(v==null?"":v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").trim().slice(0,max||500); }
 function xmValidEmail(v){ v=xmClean(v,120); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 function xmSetStatus(id, kind, msg){
@@ -1992,15 +1992,15 @@ async function xmSendEmail(payload, statusId, button, sendingText, successText){
       xmSetStatus(statusId,"ok","🧪 Preview test only — this looks successful, but no real email was sent from edit mode. On the live site, XMCaptures and the customer both receive a copy.");
       return true;
     }
-    var ownerEmail=xmClean(((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com"),120); if(!xmValidEmail(ownerEmail)) ownerEmail="xmcaptures@gmail.com"; var endpoint="https://formsubmit.co/ajax/"+ownerEmail;
+    var endpoint="https://forms.un-static.com/forms/d8b0ffd41d7ff561844c3eea6ab867a229287479/ajax";
     var res=await fetch(endpoint,{
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify(payload)
     });
     var data=null; try{ data=await res.json(); }catch(e){}
-    var ok=res.ok && data && (data.success===true || String(data.success).toLowerCase()==="true");
-    if(!ok) throw new Error((data&&data.message)||("Email service returned "+res.status));
+    var ok=res.ok && data && data.success===true;
+    if(!ok) throw new Error((data&&(data.result||data.message||data.error))||("Email service returned "+res.status));
     xmSetStatus(statusId,"ok",successText);
     return true;
   }catch(e){
@@ -2022,21 +2022,19 @@ document.getElementById("contact-form").addEventListener("submit", async functio
     (!name?document.getElementById("c-name"):(!xmValidEmail(email)?document.getElementById("c-email"):document.getElementById("c-msg"))).focus();
     return;
   }
+  var nextStep="Thank you for contacting XMCaptures. This email is your copy. Sor or Mai Lee will reach out to you. If this is about a booking date, the date is not confirmed or reserved until XMCaptures confirms availability and your deposit is paid.";
+  var fullMessage=["XMCaptures message received","","What you need: "+need,"Name: "+name,"Email: "+email,"","Your message:",msg,"","What happens next:",nextStep].join("\n");
   var payload={
-    "Form type":"Contact message",
-    "What they need":need,
-    "Customer name":name,
-    "Customer email":email,
-    "Message":msg,
-    "What happens next":"Thank you for contacting XMCaptures. This email is your copy. Sor or Mai Lee will reach out to you. If this is about a booking date, the date is not confirmed or reserved until XMCaptures confirms availability and your deposit is paid.",
     "name":name,
     "email":email,
-    "_cc":email,
-    "_replyto":email,
-    "_subject":"XMCaptures message received — "+need+" — "+name,
-    "_template":"table",
-    "_captcha":"false",
-    "_honey":""
+    "message":fullMessage,
+    "subject":"XMCaptures message received — "+need+" — "+name,
+    "form_type":"Contact message",
+    "what_they_need":need,
+    "customer_name":name,
+    "customer_email":email,
+    "customer_message":msg,
+    "what_happens_next":nextStep
   };
   var sent=await xmSendEmail(payload,"contact-status",document.getElementById("send-message"),"Sending your message…","✅ Message sent! A copy was emailed to you and to XMCaptures. Sor or Mai Lee will reach out to you.");
   if(sent && !xmEditMode()) document.getElementById("contact-form").reset();
@@ -2118,34 +2116,45 @@ document.getElementById("send-email").addEventListener("click", async function()
   var notes = xmClean(document.getElementById("f-notes").value,2000);
   var dateText = prettyDate(document.getElementById("f-date").value);
   var timeText = fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)";
+  var backdropText=state.service==="photobooth" ? (state.backdrop || L("notSureBackdropFull")) : "";
+  var templateText=state.service==="photobooth" && state.template ? state.template.name+" ("+state.template.size+(state.template.kind==="print"?" Print":" Digital")+")" : "";
+  var customTemplateText=state.service==="photobooth" ? "After booking confirmation and deposit, XMCaptures will reach out to design a custom template for the event." : "";
+  var nextStep="Thank you for your booking request. This email is your copy. Your date is NOT confirmed or reserved yet. Sor will reach out to confirm whether the date is available and send an invoice/deposit instructions. Your date is locked in only after XMCaptures confirms availability and your deposit is paid. First paid deposit gets the date.";
+  var detailLines=[
+    "XMCaptures booking request received",
+    "Status: REQUEST RECEIVED — NOT CONFIRMED OR RESERVED YET",
+    "",
+    "Service: "+(SERVICE_NAMES[state.service]||""),
+    "Package: "+(state.pkg||""),
+    "Date: "+dateText,
+    "Time: "+timeText,
+    "Where: "+(place||"Not provided yet")
+  ];
+  if(backdropText) detailLines.push("Backdrop: "+backdropText);
+  if(templateText) detailLines.push("Template sample style: "+templateText);
+  if(customTemplateText) detailLines.push("Custom template: "+customTemplateText);
+  detailLines.push("","Name: "+name,"Phone: "+phone,"Email: "+email,"Notes: "+(notes||"None"),"","What happens next:",nextStep);
   var payload={
-    "Form type":"Booking request",
-    "Status":"REQUEST RECEIVED — NOT CONFIRMED OR RESERVED YET",
-    "Service":SERVICE_NAMES[state.service] || "",
-    "Package":state.pkg || "",
-    "Date":dateText,
-    "Time":timeText,
-    "Where":place || "Not provided yet",
-    "Customer name":name,
-    "Customer phone":phone,
-    "Customer email":email,
-    "Notes":notes || "None",
-    "What happens next":"Thank you for your booking request. This email is your copy. Your date is NOT confirmed or reserved yet. Sor will reach out to confirm whether the date is available and send an invoice/deposit instructions. Your date is locked in only after XMCaptures confirms availability and your deposit is paid. First paid deposit gets the date.",
     "name":name,
     "email":email,
-    "phone":phone,
-    "_cc":email,
-    "_replyto":email,
-    "_subject":"XMCaptures booking request received — "+(state.pkg || SERVICE_NAMES[state.service] || "Booking")+" — "+dateText,
-    "_template":"table",
-    "_captcha":"false",
-    "_honey":""
+    "message":detailLines.join("\n"),
+    "subject":"XMCaptures booking request received — "+(state.pkg || SERVICE_NAMES[state.service] || "Booking")+" — "+dateText,
+    "form_type":"Booking request",
+    "status":"REQUEST RECEIVED — NOT CONFIRMED OR RESERVED YET",
+    "service":SERVICE_NAMES[state.service]||"",
+    "package":state.pkg||"",
+    "date":dateText,
+    "time":timeText,
+    "where":place||"Not provided yet",
+    "backdrop":backdropText,
+    "template_sample_style":templateText,
+    "custom_template":customTemplateText,
+    "customer_name":name,
+    "customer_phone":phone,
+    "customer_email":email,
+    "notes":notes||"None",
+    "what_happens_next":nextStep
   };
-  if(state.service === "photobooth"){
-    payload["Backdrop"]=state.backdrop || L("notSureBackdropFull");
-    if(state.template) payload["Template sample style"]=state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")";
-    payload["Custom template"]="After booking confirmation and deposit, XMCaptures will reach out to design a custom template for the event.";
-  }
   await xmSendEmail(payload,"booking-status",document.getElementById("send-email"),"Sending your booking…","✅ Booking request sent! A copy was emailed to you and to XMCaptures. Your date is not reserved yet — Sor will reach out to confirm availability and send an invoice/deposit instructions.");
 });
 
@@ -2465,7 +2474,7 @@ document.getElementById("send-email").addEventListener("click", async function()
       /* Customer controls must work in draft preview: wizard picks/nav,
          booking buttons, tabs, filters and FAQ toggles. Photo editing on
          those cards lives on the ✏️ Photo chip above. */
-      if(e.target.closest('#wizard .pick,#wizard .visual-card,#wizard [data-tpl-size],#wizard .wiz-nav button,#wizard input,#wizard textarea,#wizard select,.book-btn,.book-service,[data-goto],nav.tabs button,.bottom-bar button,[data-filter-btn],summary'))return;
+      if(e.target.closest('#wizard .pick,#wizard .visual-card,#wizard [data-tpl-size],#wizard .wiz-nav button,#wizard input,#wizard textarea,#wizard select,#contact-form button,#contact-form input,#contact-form textarea,#contact-form select,.book-btn,.book-service,[data-goto],nav.tabs button,.bottom-bar button,[data-filter-btn],summary'))return;
       const act=e.target.closest('[data-xm-action]');
       if(act&&act.dataset.xmAction==='category-view')return; // View button tests the customer swipe viewer
       if(act){e.preventDefault();e.stopPropagation();
