@@ -248,38 +248,42 @@
     {
       "name": "Gold Sequins",
       "note": "Classic wedding sparkle",
-      "image": "/images/photo-f2608391.svg",
+      "image": "/images/upload-1798746214390-q7sxp.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Gold Sequins"
+      "alt": "Gold Sequins",
+      "image_hidden": false
     },
     {
       "name": "Silver Sequins",
       "note": "Bright party shine",
-      "image": "/images/photo-7717776a.svg",
+      "image": "/images/upload-1798746216349-ecvmm.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Silver Sequins"
+      "alt": "Silver Sequins",
+      "image_hidden": false
     },
     {
       "name": "Pink Sequins",
       "note": "Fun & colorful",
-      "image": "/images/photo-81438d62.svg",
+      "image": "/images/upload-1798746217497-2fqou.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Pink Sequins"
+      "alt": "Pink Sequins",
+      "image_hidden": false
     },
     {
       "name": "White 3D Floral Roses",
       "note": "Soft & elegant",
-      "image": "/images/photo-3af3aa16.svg",
+      "image": "/images/upload-1798746218953-08227.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "White 3D Floral Roses"
+      "alt": "White 3D Floral Roses",
+      "image_hidden": false
     }
   ],
   "print_templates_2x6": [
@@ -1268,9 +1272,19 @@
           "image_hidden": false
         },
         {
-          "image": "/images/photo-16fac96b.svg",
-          "caption": "Classic strips",
-          "alt": "Classic strips",
+          "image": "/images/upload-1798746220097-zreua.jpg",
+          "caption": "4x6 Template Style",
+          "alt": "",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100,
+          "image_hidden": false
+        },
+        {
+          "image": "/images/upload-1798746222937-y8mz4.jpg",
+          "image_hidden": false,
+          "caption": "2x6 Template Style",
+          "alt": "New example",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
