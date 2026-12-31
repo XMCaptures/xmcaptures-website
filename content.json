@@ -71,11 +71,12 @@
   "visit": {
     "heading": "Visit Us",
     "text": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
-    "image": "/images/photo-54e4a7d4.svg",
+    "image": "/images/upload-1798677453908-257dd.jpg",
     "image_focal_x": 50,
-    "image_focal_y": 50,
+    "image_focal_y": 45,
     "image_zoom": 100,
-    "image_alt": ""
+    "image_alt": "",
+    "image_hidden": false
   },
   "photographyPackages": [
     {
@@ -132,7 +133,7 @@
       "name": "The Event Package",
       "price": "$1,500",
       "details": "Multi-hour event coverage · large edited gallery",
-      "image": "/images/photo-86f1a71d.svg",
+      "image": "/images/upload-1798677456201-7x3cx.jpg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
@@ -142,7 +143,8 @@
       "tag": "",
       "was": "",
       "alt": "Guests celebrating on a wedding dance floor",
-      "pop": false
+      "pop": false,
+      "image_hidden": false
     }
   ],
   "photoboothPackages": [
@@ -173,10 +175,11 @@
       "was": "",
       "alt": "Friends posing together in the photo booth",
       "pop": false,
-      "image": "/images/photo-fbca06d6.svg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100
+      "image": "/images/upload-1798677458875-96gq2.jpg",
+      "focal_x": 68,
+      "focal_y": 75,
+      "zoom": 100,
+      "image_hidden": false
     },
     {
       "name": "Digital Booth · 4 hours",
@@ -190,7 +193,7 @@
       "alt": "Guests gathered around an outdoor photo booth",
       "pop": false,
       "image": "/images/upload-1798674397094-a4jk5.jpg",
-      "focal_x": 50,
+      "focal_x": 33,
       "focal_y": 50,
       "zoom": 100,
       "image_hidden": false
@@ -248,38 +251,42 @@
     {
       "name": "Gold Sequins",
       "note": "Classic wedding sparkle",
-      "image": "/images/photo-f2608391.svg",
+      "image": "/images/upload-1798677460380-hpaie.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Gold Sequins"
+      "alt": "Gold Sequins",
+      "image_hidden": false
     },
     {
       "name": "Silver Sequins",
       "note": "Bright party shine",
-      "image": "/images/photo-7717776a.svg",
+      "image": "/images/upload-1798677461741-732u1.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Silver Sequins"
+      "alt": "Silver Sequins",
+      "image_hidden": false
     },
     {
       "name": "Pink Sequins",
       "note": "Fun & colorful",
-      "image": "/images/photo-81438d62.svg",
+      "image": "/images/upload-1798677462972-duwob.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Pink Sequins"
+      "alt": "Pink Sequins",
+      "image_hidden": false
     },
     {
       "name": "White 3D Floral Roses",
       "note": "Soft & elegant",
-      "image": "/images/photo-3af3aa16.svg",
+      "image": "/images/upload-1798677464238-7u0r7.webp",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "White 3D Floral Roses"
+      "alt": "White 3D Floral Roses",
+      "image_hidden": false
     }
   ],
   "print_templates_2x6": [
@@ -766,7 +773,12 @@
     "i008_zoom": 100,
     "i011_focal_x": 50,
     "i011_focal_y": 42,
-    "i011_zoom": 100
+    "i011_zoom": 100,
+    "i017": "/images/upload-1798677465361-2lzjo.jpg",
+    "i017_hidden": false,
+    "i017_zoom": 100,
+    "i017_focal_x": 50,
+    "i017_focal_y": 43
   },
   "placeholders": {},
   "labels": {
@@ -926,7 +938,7 @@
       "cover": "/images/upload-1798512497503-dive0.jpg",
       "cover_alt": "Headshots",
       "cover_focal_x": 50,
-      "cover_focal_y": 33,
+      "cover_focal_y": 31,
       "cover_zoom": 100,
       "photos": [
         {
@@ -957,7 +969,7 @@
       "cover": "/images/upload-1798512499324-52vu6.jpg",
       "cover_alt": "Couples",
       "cover_focal_x": 50,
-      "cover_focal_y": 30,
+      "cover_focal_y": 29,
       "cover_zoom": 100,
       "photos": [
         {
@@ -978,7 +990,7 @@
       "note": "Families big and small",
       "cover": "/images/upload-1798512500652-f7jjh.jpg",
       "cover_alt": "Family portrait",
-      "cover_focal_x": 50,
+      "cover_focal_x": 45,
       "cover_focal_y": 50,
       "cover_zoom": 100,
       "photos": [
@@ -1144,20 +1156,22 @@
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-3a579833.svg",
+          "image": "",
           "caption": "Wedding booth fun",
           "alt": "Wedding booth fun",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-64f1b6bb.svg",
+          "image": "",
           "caption": "Bride & guests",
           "alt": "Bride & guests",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
           "image": "/images/photo-f2608391.svg",
@@ -1181,20 +1195,22 @@
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-9f040cf0.svg",
+          "image": "",
           "caption": "Booth setup",
           "alt": "Booth setup",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-16fac96b.svg",
+          "image": "",
           "caption": "Classic strips",
           "alt": "Classic strips",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
           "image": "/images/photo-9dbf25a0.svg",
@@ -1263,9 +1279,19 @@
           "image_hidden": false
         },
         {
-          "image": "/images/photo-16fac96b.svg",
-          "caption": "Classic strips",
+          "image": "/images/upload-1798677466976-rh2m8.jpg",
+          "caption": "4x6 Template Strips",
           "alt": "Classic strips",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100,
+          "image_hidden": false
+        },
+        {
+          "image": "/images/upload-1798677468485-r269g.jpg",
+          "image_hidden": false,
+          "caption": "2x6 Template Strips ",
+          "alt": "New example",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100
