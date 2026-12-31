@@ -159,10 +159,11 @@
       "was": "",
       "alt": "Guests getting photo booth photos on their phones",
       "pop": false,
-      "image": "/images/photo-9dbf25a0.svg",
-      "focal_x": 50,
+      "image": "/images/upload-1798753693862-drgjc.jpg",
+      "focal_x": 100,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "image_hidden": false
     },
     {
       "name": "Digital Booth · 3 hours",
@@ -175,10 +176,11 @@
       "was": "",
       "alt": "Friends posing together in the photo booth",
       "pop": false,
-      "image": "/images/photo-fbca06d6.svg",
-      "focal_x": 50,
+      "image": "/images/upload-1798753695606-8xu08.jpg",
+      "focal_x": 72,
       "focal_y": 50,
-      "zoom": 100
+      "zoom": 100,
+      "image_hidden": false
     },
     {
       "name": "Digital Booth · 4 hours",
@@ -191,10 +193,10 @@
       "was": "",
       "alt": "Guests gathered around an outdoor photo booth",
       "pop": false,
-      "image": "/images/upload-1798674397094-a4jk5.jpg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
+      "image": "/images/upload-1798753697098-bjaky.jpg",
+      "focal_x": 39,
+      "focal_y": 27,
+      "zoom": 140,
       "image_hidden": false
     },
     {
@@ -208,10 +210,11 @@
       "was": "",
       "alt": "Hands holding printed photo booth strips",
       "pop": false,
-      "image": "/images/photo-09b81fbf.svg",
+      "image": "/images/upload-1798753698957-ytmz8.jpg",
       "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100
+      "focal_y": 81,
+      "zoom": 100,
+      "image_hidden": false
     },
     {
       "name": "Print Booth · 3 hours",
@@ -224,10 +227,11 @@
       "was": "",
       "alt": "Wedding guests laughing in the photo booth",
       "pop": true,
-      "image": "/images/photo-64f1b6bb.svg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100
+      "image": "/images/upload-1798753702925-5gs4w.jpg",
+      "focal_x": 35,
+      "focal_y": 64,
+      "zoom": 100,
+      "image_hidden": false
     },
     {
       "name": "Print Booth · 4 hours",
@@ -780,11 +784,11 @@
     "i017_zoom": 100,
     "i017_focal_x": 11,
     "i017_focal_y": 45,
-    "i016": "/images/upload-1798746999689-hfi2s.jpg",
+    "i016": "/images/upload-1798753704820-xbh23.jpg",
     "i016_hidden": false,
     "i016_zoom": 100,
-    "i016_focal_x": 50,
-    "i016_focal_y": 42
+    "i016_focal_x": 78,
+    "i016_focal_y": 44
   },
   "placeholders": {},
   "labels": {
@@ -943,7 +947,7 @@
       "note": "Just you, looking your best",
       "cover": "/images/upload-1798512497503-dive0.jpg",
       "cover_alt": "Headshots",
-      "cover_focal_x": 50,
+      "cover_focal_x": 62,
       "cover_focal_y": 33,
       "cover_zoom": 100,
       "photos": [
@@ -975,7 +979,7 @@
       "cover": "/images/upload-1798512499324-52vu6.jpg",
       "cover_alt": "Couples",
       "cover_focal_x": 50,
-      "cover_focal_y": 30,
+      "cover_focal_y": 25,
       "cover_zoom": 100,
       "photos": [
         {
@@ -1036,8 +1040,8 @@
       "note": "Love, laughter & your big day",
       "cover": "/images/upload-1798512503311-leyql.jpg",
       "cover_alt": "Couples",
-      "cover_focal_x": 50,
-      "cover_focal_y": 52,
+      "cover_focal_x": 78,
+      "cover_focal_y": 51,
       "cover_zoom": 100,
       "photos": [
         {
@@ -1065,10 +1069,10 @@
       "id": "events",
       "name": "Events",
       "note": "Birthdays, prom & celebrations",
-      "cover": "/images/upload-1798512504851-slarn.jpg",
+      "cover": "/images/upload-1798753706238-g4yvh.jpg",
       "cover_alt": "Birthday & events",
-      "cover_focal_x": 32,
-      "cover_focal_y": 9,
+      "cover_focal_x": 54,
+      "cover_focal_y": 19,
       "cover_zoom": 100,
       "photos": [
         {
@@ -1290,7 +1294,7 @@
         {
           "image": "/images/upload-1798746220097-zreua.jpg",
           "caption": "4x6 Template Style",
-          "alt": "",
+          "alt": "4x6 Template Style",
           "focal_x": 50,
           "focal_y": 50,
           "zoom": 100,
