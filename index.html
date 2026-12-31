@@ -286,6 +286,13 @@ table.hours td:last-child{text-align:right;font-weight:700;color:var(--ink)}
 .summary div:last-child{border-bottom:none}
 .summary b{text-align:right}
 .err{color:#b03a2e;font-weight:700;font-size:15px;margin-top:10px;display:none}
+.submit-status{display:none;border-radius:14px;padding:16px 18px;font-size:16px;font-weight:700;margin:16px 0 4px;line-height:1.5}
+.submit-status.show{display:block}
+.submit-status.ok{background:#eef7e8;border:2px solid #7fb069;color:#2f5d23}
+.submit-status.bad{background:#fdecea;border:2px solid #d98880;color:#7b241c}
+.submit-status.sending{background:#fff8ea;border:2px solid var(--gold);color:var(--ink)}
+button:disabled{opacity:.55;cursor:wait}
+.xm-honey{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.field-row{grid-template-columns:1fr}}
 .avail-status{display:none;border-radius:14px;padding:16px 18px;font-size:16px;font-weight:700;margin:4px 0 16px;line-height:1.45}
@@ -1021,7 +1028,7 @@ section{padding:clamp(38px,6vw,56px) 0}
             </div>
             <div class="field">
               <label for="f-place">📍 Where is it? (venue or city, optional)</label>
-              <input type="text" id="f-place" placeholder="Example: Saint Paul, or our studio at Hmong Village">
+              <input type="text" id="f-place" placeholder="Example: Saint Paul, or our studio at Hmong Village" maxlength="160">
             </div>
             <p class="err" role="alert" id="err3">Please pick a date and start time so we can check if we are free.</p>
             <div class="wiz-nav">
@@ -1032,24 +1039,31 @@ section{padding:clamp(38px,6vw,56px) 0}
 
           <div class="wstep" data-step="4">
             <h3>Almost done!</h3>
-            <p class="hint">Here is your booking. Add your name and phone, then send it to us.</p>
+            <p class="hint">Here is your booking. Add your name, phone, and email, then send it to us. We will email a copy to you — no email app will open.</p>
             <div class="summary" id="summary"></div>
             <div class="field">
               <label for="f-name">Your name *</label>
-              <input type="text" id="f-name" placeholder="Your full name" autocomplete="name">
+              <input type="text" id="f-name" placeholder="Your full name" autocomplete="name" maxlength="100" required>
             </div>
             <div class="field">
               <label for="f-phone">Your phone number *</label>
-              <input type="tel" id="f-phone" placeholder="Example: 651-555-0123" autocomplete="tel">
+              <input type="tel" id="f-phone" placeholder="Example: 651-555-0123" autocomplete="tel" maxlength="30" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Your email *</label>
+              <input type="email" id="f-email" placeholder="Example: you@email.com" autocomplete="email" maxlength="120" required>
+              <p class="choice-hint" style="margin:8px 0 0">We send a copy of your booking request to this email.</p>
             </div>
             <div class="field">
               <label for="f-notes">Anything else? (optional)</label>
-              <textarea id="f-notes" rows="3" placeholder="Tell us about your event…"></textarea>
+              <textarea id="f-notes" rows="3" placeholder="Tell us about your event…" maxlength="2000"></textarea>
             </div>
-            <p class="err" role="alert" id="err4">Please add your name and phone number so we can reply.</p>
+            <input type="text" id="f-website" class="xm-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="err" role="alert" id="err4">Please add your name, phone number, and a valid email so we can reply and send your copy.</p>
+            <div class="submit-status" id="booking-status" role="status" aria-live="polite"></div>
             <div class="wiz-nav">
               <button class="btn btn-outline back" data-back="3">← Back</button>
-              <button class="btn btn-gold" id="send-email">Send my booking ✉</button>
+              <button type="button" class="btn btn-gold" id="send-email">Send my booking ✉</button>
             </div>
             <p class="alt-book">Prefer to book online right now?<br>
               <a href="https://xmcaptures.pixieset.com/booking/Photography" target="_blank" rel="noopener">Book Photography on Pixieset</a> ·
@@ -1064,8 +1078,8 @@ section{padding:clamp(38px,6vw,56px) 0}
           <div class="next">
             <h3>What happens next?</h3>
             <ul>
-              <li><i>1</i><b>We reply fast</b> — your date stays open until your deposit is paid.</li>
-              <li><i>2</i><b>Pay the deposit to lock it in</b> — first paid deposit gets the date.</li>
+              <li><i>1</i><b>Request received</b> — we email a copy to you and to XMCaptures right away.</li>
+              <li><i>2</i><b>We confirm availability</b> — Sor reaches out with an invoice and deposit instructions. Your date is not reserved until the deposit is paid.</li>
               <li><i>3</i><b>You smile</b> — we handle the photos.</li>
             </ul>
             <p class="next-template-note" id="book-next-template-note" data-edit="labels.customTemplateNote" style="display:none;margin-top:16px">✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, we’ll reach out to design a custom template for your event.</p>
@@ -1149,15 +1163,21 @@ section{padding:clamp(38px,6vw,56px) 0}
               </select>
             </div>
             <div class="field" style="margin:0">
-              <label for="c-name">Your name</label>
-              <input type="text" id="c-name" placeholder="Your full name" autocomplete="name">
+              <label for="c-name">Your name *</label>
+              <input type="text" id="c-name" placeholder="Your full name" autocomplete="name" maxlength="100" required>
             </div>
             <div class="field" style="margin:0">
-              <label for="c-msg">Your message</label>
-              <textarea id="c-msg" rows="3" placeholder="Tell us your date and what you are planning…"></textarea>
+              <label for="c-email">Your email *</label>
+              <input type="email" id="c-email" placeholder="Example: you@email.com" autocomplete="email" maxlength="120" required>
+              <p class="choice-hint" style="margin:8px 0 0">We send a copy of your message to this email — no email app will open.</p>
             </div>
-            <input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-            <button type="submit" class="btn btn-gold btn-big" style="width:100%">Send message ✉</button>
+            <div class="field" style="margin:0">
+              <label for="c-msg">Your message *</label>
+              <textarea id="c-msg" rows="3" placeholder="Tell us your date and what you are planning…" maxlength="2000" required></textarea>
+            </div>
+            <input type="text" id="c-website" class="xm-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="submit-status" id="contact-status" role="status" aria-live="polite"></div>
+            <button type="submit" id="send-message" class="btn btn-gold btn-big" style="width:100%">Send message ✉</button>
           </form>
         </div>
       </div>
@@ -1953,14 +1973,73 @@ document.querySelectorAll(".book-service").forEach(function(b){
     goStep(2);
   });
 });
-document.getElementById("contact-form").addEventListener("submit", function(e){
+
+/* ---------- one-workflow email submission (FormSubmit AJAX) ---------- */
+function xmClean(v, max){ return String(v==null?"":v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").trim().slice(0,max||500); }
+function xmValidEmail(v){ v=xmClean(v,120); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+function xmSetStatus(id, kind, msg){
+  var el=document.getElementById(id); if(!el) return;
+  el.className="submit-status show "+kind; el.textContent=msg;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function xmSendEmail(payload, statusId, button, sendingText, successText){
+  var original=button ? button.textContent : "";
+  if(button){ button.disabled=true; button.textContent=sendingText; }
+  xmSetStatus(statusId,"sending",sendingText+" Please wait — do not tap again.");
+  try{
+    if(xmEditMode()){
+      await new Promise(function(r){ setTimeout(r,350); });
+      xmSetStatus(statusId,"ok","🧪 Preview test only — this looks successful, but no real email was sent from edit mode. On the live site, XMCaptures and the customer both receive a copy.");
+      return true;
+    }
+    var endpoint="https://formsubmit.co/ajax/"+encodeURIComponent(((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com"));
+    var res=await fetch(endpoint,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    var data=null; try{ data=await res.json(); }catch(e){}
+    var ok=res.ok && data && (data.success===true || String(data.success).toLowerCase()==="true");
+    if(!ok) throw new Error((data&&data.message)||("Email service returned "+res.status));
+    xmSetStatus(statusId,"ok",successText);
+    return true;
+  }catch(e){
+    xmSetStatus(statusId,"bad","Sorry — your message did not send. Your information is still here. Please check your internet and tap Send again, or email xmcaptures@gmail.com directly.");
+    return false;
+  }finally{
+    if(button){ button.disabled=false; button.textContent=original; }
+  }
+}
+document.getElementById("contact-form").addEventListener("submit", async function(e){
   e.preventDefault();
   if(document.getElementById("c-website") && document.getElementById("c-website").value) return;
-  var need = document.getElementById("c-need").value;
-  var name = document.getElementById("c-name").value.trim();
-  var msg = document.getElementById("c-msg").value.trim();
-  var body = "Hi Sor & Mai Lee!\n\nI need: " + need + (name ? "\nName: " + name : "") + (msg ? "\n\n" + msg : "");
-  window.location.href = "mailto:" + ((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com") + "?subject=" + encodeURIComponent("XMCaptures — " + need) + "&body=" + encodeURIComponent(body);
+  var need = xmClean(document.getElementById("c-need").value,60);
+  var name = xmClean(document.getElementById("c-name").value,100);
+  var email = xmClean(document.getElementById("c-email").value,120);
+  var msg = xmClean(document.getElementById("c-msg").value,2000);
+  if(!name || !xmValidEmail(email) || !msg){
+    xmSetStatus("contact-status","bad","Please add your name, a valid email, and your message so we can reply and send your copy.");
+    (!name?document.getElementById("c-name"):(!xmValidEmail(email)?document.getElementById("c-email"):document.getElementById("c-msg"))).focus();
+    return;
+  }
+  var payload={
+    "Form type":"Contact message",
+    "What they need":need,
+    "Customer name":name,
+    "Customer email":email,
+    "Message":msg,
+    "What happens next":"Thank you for contacting XMCaptures. This email is your copy. Sor or Mai Lee will reach out to you. If this is about a booking date, the date is not confirmed or reserved until XMCaptures confirms availability and your deposit is paid.",
+    "name":name,
+    "email":email,
+    "_cc":email,
+    "_replyto":email,
+    "_subject":"XMCaptures message received — "+need+" — "+name,
+    "_template":"table",
+    "_captcha":"false",
+    "_honey":""
+  };
+  var sent=await xmSendEmail(payload,"contact-status",document.getElementById("send-message"),"Sending your message…","✅ Message sent! A copy was emailed to you and to XMCaptures. Sor or Mai Lee will reach out to you.");
+  if(sent && !xmEditMode()) document.getElementById("contact-form").reset();
 });
 document.querySelectorAll(".book-btn").forEach(function(b){
   b.addEventListener("click", function(){
@@ -2015,11 +2094,18 @@ function renderSummary(){
     return "<div><span>" + escHtml(r[0]) + "</span><b>" + escHtml(r[1]) + "</b></div>";
   }).join("");
 }
-document.getElementById("send-email").addEventListener("click", function(){
-  var name = document.getElementById("f-name").value.trim();
-  var phone = document.getElementById("f-phone").value.trim();
+document.getElementById("send-email").addEventListener("click", async function(){
+  if(document.getElementById("f-website") && document.getElementById("f-website").value) return;
+  var name = xmClean(document.getElementById("f-name").value,100);
+  var phone = xmClean(document.getElementById("f-phone").value,30);
+  var email = xmClean(document.getElementById("f-email").value,120);
   var err = document.getElementById("err4");
-  if(!name || !phone){ err.style.display = "block"; (name?document.getElementById("f-phone"):document.getElementById("f-name")).focus(); return; }
+  if(!name || !phone || !xmValidEmail(email)){
+    err.textContent="Please add your name, phone number, and a valid email so we can reply and send your copy.";
+    err.style.display = "block";
+    (!name?document.getElementById("f-name"):(!phone?document.getElementById("f-phone"):document.getElementById("f-email"))).focus();
+    return;
+  }
   var avail = refreshAvailability();
   if(avail && avail.ready && !avail.ok){
     err.textContent = avail.message;
@@ -2028,28 +2114,39 @@ document.getElementById("send-email").addEventListener("click", function(){
     return;
   }
   err.style.display = "none";
-  var lines = [
-    L("emailGreeting"),
-    "",
-    "Service: " + (SERVICE_NAMES[state.service] || ""),
-    "Package: " + (state.pkg || ""),
-    "Date: " + prettyDate(document.getElementById("f-date").value),
-    "Time: " + fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)"
-  ];
+  var place = xmClean(document.getElementById("f-place").value,160);
+  var notes = xmClean(document.getElementById("f-notes").value,2000);
+  var dateText = prettyDate(document.getElementById("f-date").value);
+  var timeText = fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)";
+  var payload={
+    "Form type":"Booking request",
+    "Status":"REQUEST RECEIVED — NOT CONFIRMED OR RESERVED YET",
+    "Service":SERVICE_NAMES[state.service] || "",
+    "Package":state.pkg || "",
+    "Date":dateText,
+    "Time":timeText,
+    "Where":place || "Not provided yet",
+    "Customer name":name,
+    "Customer phone":phone,
+    "Customer email":email,
+    "Notes":notes || "None",
+    "What happens next":"Thank you for your booking request. This email is your copy. Your date is NOT confirmed or reserved yet. Sor will reach out to confirm whether the date is available and send an invoice/deposit instructions. Your date is locked in only after XMCaptures confirms availability and your deposit is paid. First paid deposit gets the date.",
+    "name":name,
+    "email":email,
+    "phone":phone,
+    "_cc":email,
+    "_replyto":email,
+    "_subject":"XMCaptures booking request received — "+(state.pkg || SERVICE_NAMES[state.service] || "Booking")+" — "+dateText,
+    "_template":"table",
+    "_captcha":"false",
+    "_honey":""
+  };
   if(state.service === "photobooth"){
-    lines.push("Backdrop: " + (state.backdrop || L("notSureBackdropFull")));
-    if(state.template) lines.push("Template sample style: " + state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")");
-    lines.push("Custom template: Please reach out after my deposit to design a custom template for my event.");
+    payload["Backdrop"]=state.backdrop || L("notSureBackdropFull");
+    if(state.template) payload["Template sample style"]=state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")";
+    payload["Custom template"]="After booking confirmation and deposit, XMCaptures will reach out to design a custom template for the event.";
   }
-  var place = document.getElementById("f-place").value.trim();
-  if(place) lines.push("Where: " + place);
-  lines.push("Name: " + name);
-  lines.push("Phone: " + phone);
-  var notes = document.getElementById("f-notes").value.trim();
-  if(notes) lines.push("Notes: " + notes);
-  lines.push("", L("emailClosing"));
-  var subject = "Booking request: " + (state.pkg || SERVICE_NAMES[state.service] || "XMCaptures");
-  window.location.href = "mailto:" + ((window.__content&&window.__content.site&&window.__content.site.email)||"xmcaptures@gmail.com") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  await xmSendEmail(payload,"booking-status",document.getElementById("send-email"),"Sending your booking…","✅ Booking request sent! A copy was emailed to you and to XMCaptures. Your date is not reserved yet — Sor will reach out to confirm availability and send an invoice/deposit instructions.");
 });
 
 /* open on the tab named in the address, if any */
