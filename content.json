@@ -160,8 +160,8 @@
       "alt": "Guests getting photo booth photos on their phones",
       "pop": false,
       "image": "/images/upload-1798753693862-drgjc.jpg",
-      "focal_x": 100,
-      "focal_y": 50,
+      "focal_x": 24,
+      "focal_y": 100,
       "zoom": 100,
       "image_hidden": false
     },
@@ -177,8 +177,8 @@
       "alt": "Friends posing together in the photo booth",
       "pop": false,
       "image": "/images/upload-1798753695606-8xu08.jpg",
-      "focal_x": 72,
-      "focal_y": 50,
+      "focal_x": 59,
+      "focal_y": 73,
       "zoom": 100,
       "image_hidden": false
     },
@@ -194,9 +194,9 @@
       "alt": "Guests gathered around an outdoor photo booth",
       "pop": false,
       "image": "/images/upload-1798753697098-bjaky.jpg",
-      "focal_x": 39,
+      "focal_x": 48,
       "focal_y": 27,
-      "zoom": 140,
+      "zoom": 150,
       "image_hidden": false
     },
     {
@@ -212,7 +212,7 @@
       "pop": false,
       "image": "/images/upload-1798753698957-ytmz8.jpg",
       "focal_x": 50,
-      "focal_y": 81,
+      "focal_y": 56,
       "zoom": 100,
       "image_hidden": false
     },
@@ -228,8 +228,8 @@
       "alt": "Wedding guests laughing in the photo booth",
       "pop": true,
       "image": "/images/upload-1798753702925-5gs4w.jpg",
-      "focal_x": 35,
-      "focal_y": 64,
+      "focal_x": 47,
+      "focal_y": 70,
       "zoom": 100,
       "image_hidden": false
     },
@@ -295,104 +295,71 @@
   ],
   "print_templates_2x6": [
     {
-      "name": "Classic Gold (sample)",
-      "image": "/images/template-print_2x6-classic-gold.svg",
+      "name": "2x6 Template (sample1)",
+      "image": "/images/upload-1798755501757-vmpaq.jpg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Classic Gold (sample)"
+      "alt": "Classic Gold (sample)",
+      "image_hidden": false
     },
     {
-      "name": "Blush Floral (sample)",
-      "image": "/images/template-print_2x6-blush-floral.svg",
+      "name": "2x6 Template (sample2)",
+      "image": "/images/upload-1798755503702-jswe4.jpg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Blush Floral (sample)"
+      "alt": "",
+      "image_hidden": false
     },
     {
       "name": "Modern Black (sample)",
-      "image": "/images/template-print_2x6-modern-black.svg",
+      "image": "",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Modern Black (sample)"
+      "alt": "Modern Black (sample)",
+      "image_hidden": false
     },
     {
       "name": "Garden Green (sample)",
-      "image": "/images/template-print_2x6-garden-green.svg",
+      "image": "",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Garden Green (sample)"
+      "alt": "Garden Green (sample)",
+      "image_hidden": false
     }
   ],
   "digital_templates_2x6": [
     {
-      "name": "Birthday Pop (sample)",
-      "image": "/images/template-digital_2x6-birthday-pop.svg",
+      "name": "2x6 Template (sample1)",
+      "image": "/images/upload-1798755505634-v2j68.jpg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Birthday Pop (sample)"
+      "alt": "",
+      "image_hidden": false
     },
     {
-      "name": "Winter Sparkle (sample)",
-      "image": "/images/template-digital_2x6-winter-sparkle.svg",
+      "name": "2x6 Template (sample2)",
+      "image": "/images/upload-1798755508783-tn73w.jpg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Winter Sparkle (sample)"
-    },
-    {
-      "name": "Retro Film (sample)",
-      "image": "/images/template-digital_2x6-retro-film.svg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Retro Film (sample)"
-    },
-    {
-      "name": "Royal Purple (sample)",
-      "image": "/images/template-digital_2x6-royal-purple.svg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Royal Purple (sample)"
+      "alt": "",
+      "image_hidden": false
     }
   ],
   "digital_templates_4x6": [
     {
-      "name": "Classic Gold (sample)",
-      "image": "/images/template-digital_4x6-classic-gold.svg",
+      "name": "4x6 Template (sample)",
+      "image": "/images/upload-1798755510695-qivb7.jpg",
       "focal_x": 50,
       "focal_y": 50,
       "zoom": 100,
-      "alt": "Classic Gold (sample)"
-    },
-    {
-      "name": "Blush Floral (sample)",
-      "image": "/images/template-digital_4x6-blush-floral.svg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Blush Floral (sample)"
-    },
-    {
-      "name": "Modern Black (sample)",
-      "image": "/images/template-digital_4x6-modern-black.svg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Modern Black (sample)"
-    },
-    {
-      "name": "Garden Green (sample)",
-      "image": "/images/template-digital_4x6-garden-green.svg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Garden Green (sample)"
+      "alt": "",
+      "image_hidden": false
     }
   ],
   "faq": [
@@ -783,12 +750,12 @@
     "i017_hidden": false,
     "i017_zoom": 100,
     "i017_focal_x": 11,
-    "i017_focal_y": 45,
+    "i017_focal_y": 42,
     "i016": "/images/upload-1798753704820-xbh23.jpg",
     "i016_hidden": false,
     "i016_zoom": 100,
     "i016_focal_x": 78,
-    "i016_focal_y": 44
+    "i016_focal_y": 40
   },
   "placeholders": {},
   "labels": {
