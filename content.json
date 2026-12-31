@@ -1130,7 +1130,7 @@
       "id": "wedding",
       "name": "Wedding",
       "note": "Guests laughing all night",
-      "cover": "/images/photo-3a579833.svg",
+      "cover": "/images/upload-1798675855904-8a0gw.jpg",
       "cover_alt": "Wedding booth fun",
       "cover_focal_x": 50,
       "cover_focal_y": 50,
@@ -1160,16 +1160,17 @@
           "focal_y": 50,
           "zoom": 100
         }
-      ]
+      ],
+      "cover_hidden": false
     },
     {
       "id": "corporate",
-      "name": "Corporate",
+      "name": "Events",
       "note": "Clean, fun & professional",
-      "cover": "/images/photo-9f040cf0.svg",
+      "cover": "/images/upload-1798675857420-jae8o.jpg",
       "cover_alt": "Booth setup",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
+      "cover_focal_x": 7,
+      "cover_focal_y": 37,
       "cover_zoom": 100,
       "photos": [
         {
@@ -1196,78 +1197,63 @@
           "focal_y": 50,
           "zoom": 100
         }
-      ]
-    },
-    {
-      "id": "parties-events",
-      "name": "Parties & Events",
-      "note": "Any celebration, any crowd",
-      "cover": "/images/photo-4a64f8e1.svg",
-      "cover_alt": "Outdoor parties",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Outdoor parties",
-          "alt": "Outdoor parties",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "/images/photo-84f78767.svg",
-          "caption": "Guests laughing",
-          "alt": "Guests laughing",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/photo-fbca06d6.svg",
-          "caption": "Friends & fun",
-          "alt": "Friends & fun",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ]
+      ],
+      "cover_hidden": false
     },
     {
       "id": "backdrops-strips",
       "name": "Backdrops & Strips",
       "note": "See the looks guests take home",
-      "cover": "/images/photo-09b81fbf.svg",
+      "cover": "/images/upload-1798675858765-sdyka.webp",
       "cover_alt": "Printed strips",
       "cover_focal_x": 50,
       "cover_focal_y": 50,
       "cover_zoom": 100,
       "photos": [
         {
-          "image": "/images/photo-09b81fbf.svg",
+          "image": "",
           "caption": "Printed strips",
           "alt": "Printed strips",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
-          "image": "/images/photo-f2608391.svg",
+          "image": "/images/upload-1798675860145-fsl62.webp",
           "caption": "Gold sequin backdrop",
           "alt": "Gold sequin backdrop",
           "focal_x": 50,
           "focal_y": 50,
+          "zoom": 100,
+          "image_hidden": false
+        },
+        {
+          "image": "/images/upload-1798675861518-kfhmt.webp",
+          "image_hidden": false,
+          "caption": "Gold sequin backdrop",
+          "alt": "New example",
+          "focal_x": 50,
+          "focal_y": 50,
           "zoom": 100
         },
         {
-          "image": "/images/photo-3af3aa16.svg",
+          "image": "/images/upload-1798675862634-k8owp.webp",
+          "image_hidden": false,
+          "caption": "Pink sequin backdrop",
+          "alt": "New example",
+          "focal_x": 50,
+          "focal_y": 50,
+          "zoom": 100
+        },
+        {
+          "image": "/images/upload-1798675863762-e8nr8.webp",
           "caption": "White floral backdrop",
           "alt": "White floral backdrop",
           "focal_x": 50,
           "focal_y": 50,
-          "zoom": 100
+          "zoom": 100,
+          "image_hidden": false
         },
         {
           "image": "/images/photo-16fac96b.svg",
@@ -1277,7 +1263,8 @@
           "focal_y": 50,
           "zoom": 100
         }
-      ]
+      ],
+      "cover_hidden": false
     }
   ]
 }
