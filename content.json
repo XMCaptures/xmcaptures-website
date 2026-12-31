@@ -683,7 +683,7 @@
     "boothNextHeading": "What happens next?",
     "boothNext1": "Send your booking request and pick a sample template style you like.",
     "boothNext2": "Pay the $200 deposit to lock in your date.",
-    "boothNext3": "After your booking and deposit are confirmed, we’ll reach out to design a custom template for your event."
+    "boothNext3": "After your booking and deposit are confirmed, the XMCaptures Team will reach out to design a custom template for your event."
   },
   "texts": {
     "t035": "Family Photos →",
@@ -796,7 +796,7 @@
     "availableMessage": "Good news — {date}, {time} ({duration} package) looks available. Sending a request does not reserve it — your date is locked in only when your deposit is paid. First paid deposit gets the date.",
     "leadHint": "Please book at least {days} {dayWord} ahead — the earliest date you can pick is {date}.",
     "sameDayHint": "Same-day requests are open when a time is still available.",
-    "emailGreeting": "Hi Sor & Mai Lee! I would like to book with XMCaptures.",
+    "emailGreeting": "Hi XMCaptures Team! I would like to book with XMCaptures.",
     "emailClosing": "Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!",
     "contactOption1": "Photography",
     "contactOption2": "PhotoBooth",
@@ -808,7 +808,7 @@
     "earliestMessage": "Our earliest start time is {time}. Please pick a later start time, or email xmcaptures@gmail.com to ask.",
     "latestMessage": "We need to finish by {time}. Please pick an earlier start time or a shorter package, or email xmcaptures@gmail.com to ask.",
     "pickDateError": "Please pick a date and start time so we can check if we are free.",
-    "customTemplateNote": "✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, we’ll reach out to design a custom template for your event."
+    "customTemplateNote": "✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, the XMCaptures Team will reach out to design a custom template for your event."
   },
   "reviews": [
     {

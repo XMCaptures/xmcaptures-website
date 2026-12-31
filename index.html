@@ -949,7 +949,7 @@ section{padding:clamp(38px,6vw,56px) 0}
         <ol>
           <li data-edit="visual.boothNext1">Send your booking request and pick a sample template style you like.</li>
           <li data-edit="visual.boothNext2">Pay the $200 deposit to lock in your date.</li>
-          <li data-edit="visual.boothNext3">After your booking and deposit are confirmed, we’ll reach out to design a custom template for your event.</li>
+          <li data-edit="visual.boothNext3">After your booking and deposit are confirmed, the XMCaptures Team will reach out to design a custom template for your event.</li>
         </ol>
       </div>
     </div>
@@ -1024,7 +1024,7 @@ section{padding:clamp(38px,6vw,56px) 0}
                 <button type="button" data-tpl-size="4x6">4x6<small>Postcard size</small></button>
               </div>
               <div class="visual-grid" id="template-picks" role="radiogroup" aria-label="Template choices"></div>
-              <p class="template-next" id="template-custom-note" data-edit="labels.customTemplateNote">✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, we’ll reach out to design a custom template for your event.</p>
+              <p class="template-next" id="template-custom-note" data-edit="labels.customTemplateNote">✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, the XMCaptures Team will reach out to design a custom template for your event.</p>
             </div>
             <div class="field">
               <label for="f-place">📍 Where is it? (venue or city, optional)</label>
@@ -1075,10 +1075,10 @@ section{padding:clamp(38px,6vw,56px) 0}
             <h3>What happens next?</h3>
             <ul>
               <li><i>1</i><b>Request received</b> — we email a copy to you and to XMCaptures right away.</li>
-              <li><i>2</i><b>We confirm availability</b> — Sor reaches out with an invoice and deposit instructions. Your date is not reserved until the deposit is paid.</li>
+              <li><i>2</i><b>We confirm availability</b> — The XMCaptures Team will reach out with an invoice and deposit instructions. Your date is not reserved until the deposit is paid.</li>
               <li><i>3</i><b>You smile</b> — we handle the photos.</li>
             </ul>
-            <p class="next-template-note" id="book-next-template-note" data-edit="labels.customTemplateNote" style="display:none;margin-top:16px">✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, we’ll reach out to design a custom template for your event.</p>
+            <p class="next-template-note" id="book-next-template-note" data-edit="labels.customTemplateNote" style="display:none;margin-top:16px">✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, the XMCaptures Team will reach out to design a custom template for your event.</p>
             <p style="margin-top:14px;color:var(--ink2);font-size:15px">Questions first? Email <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a> or visit Booth #49 at Hmong Village.</p>
           </div>
         </aside>
@@ -1312,7 +1312,7 @@ var CATEGORIES = {
   ]
 };
 var SERVICE_NAMES = {photography:"Photography", photobooth:"PhotoBooth"};
-var LABELS = {tapToEnlarge:"Tap to enlarge ⤢",bookThis:"Book this",includedFree:"Included free",notSureBackdrop:"Not sure yet",notSureBackdropNote:"Help me pick — we will suggest one",notSureBackdropFull:"Not sure yet — help me pick",templatePrintLabel:"🎞 Pick your 2x6 print template",templatePrintHint:"Print Booth prints tall 2x6 strips. Tap the design you like — this is how your strips will look.",templateDigitalLabel:"📱 Pick your template design",templateDigitalHint:"Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.",templateNoneLabel:"🎞 Pick your template design",templateNoneHint:"Pick a Print or Digital package first and template designs will show here.",summaryService:"Service",summaryPackage:"Package",summaryDate:"Date",summaryTime:"Time",summaryAdvance:"Advance notice",summaryBackdrop:"Backdrop",summaryTemplate:"Template",summaryWhere:"Where",availableMessage:"",leadHint:"",sameDayHint:"",emailGreeting:"Hi Sor & Mai Lee! I would like to book with XMCaptures.",customTemplateNote:"✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, we’ll reach out to design a custom template for your event.",emailClosing:"Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!"};
+var LABELS = {tapToEnlarge:"Tap to enlarge ⤢",bookThis:"Book this",includedFree:"Included free",notSureBackdrop:"Not sure yet",notSureBackdropNote:"Help me pick — we will suggest one",notSureBackdropFull:"Not sure yet — help me pick",templatePrintLabel:"🎞 Pick your 2x6 print template",templatePrintHint:"Print Booth prints tall 2x6 strips. Tap the design you like — this is how your strips will look.",templateDigitalLabel:"📱 Pick your template design",templateDigitalHint:"Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.",templateNoneLabel:"🎞 Pick your template design",templateNoneHint:"Pick a Print or Digital package first and template designs will show here.",summaryService:"Service",summaryPackage:"Package",summaryDate:"Date",summaryTime:"Time",summaryAdvance:"Advance notice",summaryBackdrop:"Backdrop",summaryTemplate:"Template",summaryWhere:"Where",availableMessage:"",leadHint:"",sameDayHint:"",emailGreeting:"Hi XMCaptures Team! I would like to book with XMCaptures.",customTemplateNote:"✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, the XMCaptures Team will reach out to design a custom template for your event.",emailClosing:"Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!"};
 function L(k){ return (window.__content&&window.__content.labels&&window.__content.labels[k])||LABELS[k]||""; }
 var state = {service:null, pkg:null, duration:null, view:"home", filter:"photography", lbIndex:0,
   backdrop:"Gold Sequins", template:null, templateSize:"2x6", templateKind:null, categoryIndex:0, categoryService:"photography"};
@@ -2033,11 +2033,11 @@ document.getElementById("contact-form").addEventListener("submit", async functio
     msg,
     "",
     "✅ What happens next",
-    "1. Sor or Mai Lee will reach out to you.",
+    "1. The XMCaptures Team will reach out to you.",
     "2. If this is about a booking date, it is not confirmed or reserved until XMCaptures confirms availability and your deposit is paid."
   ].join("\n");
   var payload={"name":name,"email":email,"message":fullMessage};
-  var sent=await xmSendEmail(payload,"contact-status",document.getElementById("send-message"),"Sending your message…","✅ Message sent! A copy was emailed to you and to XMCaptures. Sor or Mai Lee will reach out to you.");
+  var sent=await xmSendEmail(payload,"contact-status",document.getElementById("send-message"),"Sending your message…","✅ Message sent! A copy was emailed to you and to XMCaptures. The XMCaptures Team will reach out to you.");
   if(sent && !xmEditMode()) document.getElementById("contact-form").reset();
 });
 document.querySelectorAll(".book-btn").forEach(function(b){
@@ -2085,7 +2085,7 @@ function renderSummary(){
   if(state.service === "photobooth"){
     rows.push([L("summaryBackdrop"), state.backdrop || L("notSureBackdropFull")]);
     if(state.template) rows.push([L("summaryTemplate"), state.template.name + " (" + state.template.size + (state.template.kind==="print" ? " Print" : " Digital") + ")"]);
-    rows.push(["Custom template", "We’ll reach out after your deposit to design it for your event"]);
+    rows.push(["Custom template", "The XMCaptures Team will reach out after your deposit to design it for your event"]);
   }
   var place = document.getElementById("f-place").value.trim();
   if(place) rows.push([L("summaryWhere"), place]);
@@ -2119,7 +2119,7 @@ document.getElementById("send-email").addEventListener("click", async function()
   var timeText = fmtTime(parseHHMM(document.getElementById("f-time").value) || 0) + "–" + fmtTime((parseHHMM(document.getElementById("f-time").value) || 0) + currentDuration()) + " (" + fmtDuration(currentDuration()) + " package)";
   var backdropText=state.service==="photobooth" ? (state.backdrop || L("notSureBackdropFull")) : "";
   var templateText=state.service==="photobooth" && state.template ? state.template.name+" ("+state.template.size+(state.template.kind==="print"?" Print":" Digital")+")" : "";
-  var customTemplateText=state.service==="photobooth" ? "After booking confirmation and deposit, XMCaptures will reach out to design a custom template for the event." : "";
+  var customTemplateText=state.service==="photobooth" ? "After booking confirmation and deposit, The XMCaptures Team will reach out to design a custom template for the event." : "";
   var detailLines=[
     "📸 XMCaptures Booking Request",
     "",
@@ -2140,7 +2140,7 @@ document.getElementById("send-email").addEventListener("click", async function()
   if(state.service==="photobooth"){
     detailLines.push("","🎞 PhotoBooth choices","Backdrop: "+backdropText);
     if(templateText) detailLines.push("Template sample style: "+templateText);
-    detailLines.push("Custom template: After booking confirmation and deposit, XMCaptures will reach out to design a custom template for your event.");
+    detailLines.push("Custom template: After booking confirmation and deposit, The XMCaptures Team will reach out to design a custom template for your event.");
   }
   detailLines.push(
     "",
@@ -2148,12 +2148,12 @@ document.getElementById("send-email").addEventListener("click", async function()
     notes||"None",
     "",
     "✅ What happens next",
-    "1. Sor will confirm whether your date is available.",
-    "2. Sor will send an invoice and deposit instructions.",
+    "1. The XMCaptures Team will confirm whether your date is available.",
+    "2. The XMCaptures Team will send an invoice and deposit instructions.",
     "3. Your date locks in only after the deposit is paid. First paid deposit gets the date."
   );
   var payload={"name":name,"email":email,"message":detailLines.join("\n")};
-  await xmSendEmail(payload,"booking-status",document.getElementById("send-email"),"Sending your booking…","✅ Booking request sent! A copy was emailed to you and to XMCaptures. Your date is not reserved yet — Sor will reach out to confirm availability and send an invoice/deposit instructions.");
+  await xmSendEmail(payload,"booking-status",document.getElementById("send-email"),"Sending your booking…","✅ Booking request sent! A copy was emailed to you and to XMCaptures. Your date is not reserved yet — The XMCaptures Team will reach out to confirm availability and send an invoice/deposit instructions.");
 });
 
 /* open on the tab named in the address, if any */
