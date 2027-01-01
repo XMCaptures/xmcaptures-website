@@ -1,0 +1,88 @@
+// Stripe Checkout for XMCaptures Shop.
+// Prices are validated server-side from /content.json — client prices are ignored.
+// Requires Pages env: STRIPE_SECRET_KEY (secret). Webhook: STRIPE_WEBHOOK_SECRET.
+
+export function validateCart(items, shop) {
+  if (!Array.isArray(items) || !items.length || items.length > 50) throw new Error("Cart is empty.");
+  const lines = [];
+  for (const item of items) {
+    const qty = Math.max(1, Math.min(99, parseInt(item.qty, 10) || 1));
+    if (item.type === "print") {
+      const size = (shop.printSizes || []).find((s) => s.id === item.sizeId);
+      if (!size) throw new Error("Unknown print size.");
+      let cents = Math.round((+size.price || 0) * 100);
+      let name = `Photo print ${size.label} (${item.finish === "Matte" ? "Matte" : "Glossy"})`;
+      if (item.frame) {
+        const frame = (shop.frameAddons || []).find((f) => f.sizeId === size.id);
+        if (!frame) throw new Error("Frame not available for that size.");
+        cents += Math.round((+frame.price || 0) * 100);
+        name += ` with ${frame.label}`;
+      }
+      if (!item.uploadId) throw new Error("Print photo upload missing.");
+      lines.push({ name, cents, qty, meta: `print ${size.id} upload:${item.uploadId} crop:${JSON.stringify(item.crop || {})}`.slice(0, 480) });
+    } else if (item.type === "product") {
+      const p = (shop.products || []).find((x) => x.id === item.productId && x.hidden !== true);
+      if (!p) throw new Error("Unknown product.");
+      const variants = String(p.variantsText || "").split("\n").map((s) => s.trim()).filter(Boolean);
+      const variant = variants.includes(item.variant) ? item.variant : (variants[0] || "");
+      lines.push({ name: p.name + (variant ? ` — ${variant}` : ""), cents: Math.round((+p.price || 0) * 100), qty, meta: `product ${p.id} ${variant}`.slice(0, 480) });
+    } else {
+      throw new Error("Unknown cart item.");
+    }
+  }
+  return lines;
+}
+
+export async function createCheckoutSession({ env, origin, items, fulfillment, shop, fetchImpl = fetch }) {
+  const lines = validateCart(items, shop);
+  const subtotal = lines.reduce((a, l) => a + l.cents * l.qty, 0);
+  const shipping = fulfillment === "shipping" && subtotal < Math.round((+shop.freeShippingOver || 75) * 100)
+    ? Math.round((+shop.shippingFlat || 6.95) * 100) : 0;
+  const params = new URLSearchParams();
+  params.set("mode", "payment");
+  params.set("success_url", `${origin}/?shop=success#shop`);
+  params.set("cancel_url", `${origin}/?shop=cancel#shop`);
+  params.set("phone_number_collection[enabled]", "true");
+  if (fulfillment === "shipping") params.set("shipping_address_collection[allowed_countries][0]", "US");
+  lines.forEach((l, i) => {
+    params.set(`line_items[${i}][quantity]`, String(l.qty));
+    params.set(`line_items[${i}][price_data][currency]`, "usd");
+    params.set(`line_items[${i}][price_data][unit_amount]`, String(l.cents));
+    params.set(`line_items[${i}][price_data][product_data][name]`, l.name);
+    params.set(`line_items[${i}][price_data][product_data][metadata][xm]`, l.meta);
+  });
+  if (shipping > 0) {
+    const i = lines.length;
+    params.set(`line_items[${i}][quantity]`, "1");
+    params.set(`line_items[${i}][price_data][currency]`, "usd");
+    params.set(`line_items[${i}][price_data][unit_amount]`, String(shipping));
+    params.set(`line_items[${i}][price_data][product_data][name]`, "Shipping");
+  }
+  params.set("metadata[fulfillment]", fulfillment === "shipping" ? "shipping" : "pickup");
+  params.set("metadata[order_summary]", lines.map((l) => `${l.qty}x ${l.name} [${l.meta}]`).join("; ").slice(0, 480));
+  const res = await fetchImpl("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: params.toString(),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.url) throw new Error(data?.error?.message || "Stripe checkout could not start.");
+  return data;
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!env.STRIPE_SECRET_KEY) {
+    return Response.json({ error: "Online checkout is being set up. Please message us and the XMCaptures Team will help you order." }, { status: 503 });
+  }
+  const body = await request.json().catch(() => null);
+  if (!body) return Response.json({ error: "Invalid cart." }, { status: 400 });
+  const origin = new URL(request.url).origin;
+  const content = await fetch(`${origin}/content.json`).then((r) => r.json()).catch(() => null);
+  if (!content?.shop) return Response.json({ error: "Shop is not available." }, { status: 503 });
+  try {
+    const session = await createCheckoutSession({ env, origin, items: body.items, fulfillment: body.fulfillment, shop: content.shop });
+    return Response.json({ url: session.url });
+  } catch (e) {
+    return Response.json({ error: e.message || "Checkout failed." }, { status: 400 });
+  }
+}

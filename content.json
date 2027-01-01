@@ -1292,5 +1292,157 @@
       ],
       "cover_hidden": false
     }
-  ]
+  ],
+  "shop": {
+    "enabled": true,
+    "heading": "Shop",
+    "intro": "Print your photos, add a frame, or pick up XMCaptures merch. Pickup at Hmong Village Booth #49 or shipping at checkout.",
+    "pickupNote": "Pickup: Hmong Village Booth #49, Saint Paul. We will email you when your order is ready.",
+    "shippingFlat": 6.95,
+    "freeShippingOver": 75,
+    "turnaround": "Prints ready in 2-4 business days",
+    "printSizes": [
+      {
+        "id": "4x6",
+        "label": "4x6",
+        "width": 4,
+        "height": 6,
+        "price": 1.5
+      },
+      {
+        "id": "5x7",
+        "label": "5x7",
+        "width": 5,
+        "height": 7,
+        "price": 3
+      },
+      {
+        "id": "8x10",
+        "label": "8x10",
+        "width": 8,
+        "height": 10,
+        "price": 8
+      },
+      {
+        "id": "8.5x11",
+        "label": "8.5x11",
+        "width": 8.5,
+        "height": 11,
+        "price": 10
+      },
+      {
+        "id": "11x14",
+        "label": "11x14",
+        "width": 11,
+        "height": 14,
+        "price": 16
+      },
+      {
+        "id": "16x20",
+        "label": "16x20",
+        "width": 16,
+        "height": 20,
+        "price": 28
+      }
+    ],
+    "frameAddons": [
+      {
+        "sizeId": "4x6",
+        "label": "4x6 frame",
+        "price": 8
+      },
+      {
+        "sizeId": "5x7",
+        "label": "5x7 frame",
+        "price": 10
+      },
+      {
+        "sizeId": "8x10",
+        "label": "8x10 frame",
+        "price": 15
+      },
+      {
+        "sizeId": "8.5x11",
+        "label": "8.5x11 frame",
+        "price": 16
+      },
+      {
+        "sizeId": "11x14",
+        "label": "11x14 frame",
+        "price": 22
+      },
+      {
+        "sizeId": "16x20",
+        "label": "16x20 frame",
+        "price": 35
+      }
+    ],
+    "products": [
+      {
+        "id": "frame-8x10-black",
+        "name": "8x10 Photo Frame — Black",
+        "category": "Frames",
+        "price": 15,
+        "image": "/images/photo-007b3279.svg",
+        "description": "Classic black frame for 8x10 prints. Ready for pickup or shipping.",
+        "variantsText": "Black\nWhite\nGold",
+        "stock": "",
+        "turnaround": "Ready in 1-2 business days",
+        "hidden": false,
+        "alt": "Framed photo"
+      },
+      {
+        "id": "frame-11x14-wood",
+        "name": "11x14 Photo Frame — Wood",
+        "category": "Frames",
+        "price": 22,
+        "image": "/images/photo-9dc77eb4.svg",
+        "description": "Warm wood-look frame for 11x14 prints.",
+        "variantsText": "Wood\nBlack",
+        "stock": "",
+        "turnaround": "Ready in 1-2 business days",
+        "hidden": false,
+        "alt": "Framed family photo"
+      },
+      {
+        "id": "xm-tee",
+        "name": "XMCaptures T-Shirt",
+        "category": "Merch",
+        "price": 25,
+        "image": "/images/photo-3a579833.svg",
+        "description": "XMCaptures logo tee. Made to order.",
+        "variantsText": "S\nM\nL\nXL\n2XL",
+        "stock": "Made to order",
+        "turnaround": "Ready in 5-7 business days",
+        "hidden": false,
+        "alt": "XMCaptures merchandise"
+      },
+      {
+        "id": "xm-sticker-pack",
+        "name": "XMCaptures Sticker Pack",
+        "category": "Merch",
+        "price": 6,
+        "image": "/images/photo-5b8cd546.svg",
+        "description": "Assorted XMCaptures stickers.",
+        "variantsText": "Assorted",
+        "stock": "",
+        "turnaround": "Ready in 1-2 business days",
+        "hidden": false,
+        "alt": "XMCaptures stickers"
+      },
+      {
+        "id": "custom-button",
+        "name": "Custom Photo Button",
+        "category": "Merch",
+        "price": 8,
+        "image": "/images/photo-0d48c7d6.svg",
+        "description": "Your photo on a button. We will email you for the photo after checkout.",
+        "variantsText": "2.25 inch\n3 inch",
+        "stock": "Made to order",
+        "turnaround": "Ready in 3-5 business days",
+        "hidden": false,
+        "alt": "Custom button"
+      }
+    ]
+  }
 }

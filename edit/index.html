@@ -211,7 +211,7 @@ function updateRangeLabel(el){
  }
 }
 function preview(d){frame.contentWindow?.postMessage({type:'xm-preview',...d},location.origin);}
-const TABS=[['page','📄 Page'],['reviews','⭐ Happy Customers'],['photos','🖼 Photos'],['prices','💲 Prices'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
+const TABS=[['page','📄 Page'],['reviews','⭐ Happy Customers'],['photos','🖼 Photos'],['prices','💲 Prices'],['shop','🛒 Shop'],['booth','🎞 Booth'],['avail','📅 Availability'],['settings','⚙️ Settings']];
 function renderTabs(){$('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();render();$('panel').scrollTop=0;status(b.textContent+' — edit below, draft until Publish.');});}
 function field(label,path,type='text',hint=''){
  const v=getP(draft,path)??'';
@@ -248,6 +248,7 @@ function listWhere(path,i,item){
  if(path==='workCategoriesPhotobooth')return `Work › PhotoBooth › ${item.name||'category '+n} cover photo`;
  if(path==='reviews')return `Home › Happy Customers › review ${n} photo${item.name?' — '+item.name:''}`;
  if(path==='custom_blocks')return `Custom text box #${n} (${PLACEMENT_NAMES[item.placement]||item.placement||''})${item.heading?' › '+item.heading:''}`;
+ if(path==='shop.products')return `Shop › ${item.category||'Product'} › ${item.name||'product '+n}`;
  return `${path} #${n}`;
 }
 function imageWhere(path){
@@ -302,7 +303,7 @@ function focalFields(objPath,fname,where){
 function focal(prefix){ // prefix ends before focal_x or _focal_x handled by caller paths
  return '';
 }
-const ADD_LABEL={'custom_blocks':'＋ Add another box','reviews':'＋ Add customer review','galleryPhotography':'＋ Add Photography photo','galleryPhotobooth':'＋ Add PhotoBooth photo','photographyPackages':'＋ Add Photography package','photoboothPackages':'＋ Add PhotoBooth package','backdrops':'＋ Add backdrop','print_templates_2x6':'＋ Add Print 2x6 template','digital_templates_2x6':'＋ Add Digital 2x6 template','digital_templates_4x6':'＋ Add Digital 4x6 template','homeFaq':'＋ Add Home question','bookFaq':'＋ Add Book question','availability.blocked_slots':'＋ Add blocked time','availability.blocked_dates':'＋ Add blocked day'};
+const ADD_LABEL={'shop.printSizes':'＋ Add print size','shop.frameAddons':'＋ Add frame price','shop.products':'＋ Add product','custom_blocks':'＋ Add another box','reviews':'＋ Add customer review','galleryPhotography':'＋ Add Photography photo','galleryPhotobooth':'＋ Add PhotoBooth photo','photographyPackages':'＋ Add Photography package','photoboothPackages':'＋ Add PhotoBooth package','backdrops':'＋ Add backdrop','print_templates_2x6':'＋ Add Print 2x6 template','digital_templates_2x6':'＋ Add Digital 2x6 template','digital_templates_4x6':'＋ Add Digital 4x6 template','homeFaq':'＋ Add Home question','bookFaq':'＋ Add Book question','availability.blocked_slots':'＋ Add blocked time','availability.blocked_dates':'＋ Add blocked day'};
 function listEditor(title,path,fields,newItem){
  const list=getP(draft,path)||[];
  const isGallery=path==='galleryPhotography'||path==='galleryPhotobooth';
@@ -335,6 +336,9 @@ const NEW={
  reviews:{stars:'★★★★★',text:'New review',name:'— Customer',note:'',image:'',image_hidden:false,alt:'',focal_x:50,focal_y:50,zoom:100},
  'availability.blocked_slots':{date:'',start_time:'14:00',end_time:'18:00',payment_status:'pending',service:'both',label:'',private_note:''},
  'availability.blocked_dates':{date:'',payment_status:'owner',service:'both',label:'Day off',private_note:''},
+ 'shop.printSizes':{id:'new-size',label:'New size',width:8,height:10,price:0},
+ 'shop.frameAddons':{sizeId:'8x10',label:'New frame',price:0},
+ 'shop.products':{id:'product-'+Date.now().toString(36),name:'New product',category:'Merch',price:0,image:'',image_hidden:false,alt:'',description:'',variantsText:'',stock:'',turnaround:'',hidden:false,focal_x:50,focal_y:50,zoom:100},
  custom_blocks:{enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Write here.',image:'',image_hidden:false,alt:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'}
 };
 const SECTIONS=[['hero','Home › Top hero'],['choices','Home › Photography / PhotoBooth cards'],['steps','Home › Booking 3 steps'],['workTeaser','Home › See what your photos could look like'],['reviews','Home › Happy Customers'],['about','Home › About us'],['visit','Home › Visit us'],['homeFaq','Home › Questions / FAQ'],['workCta','Work › Your event could look like this'],['pricesIntro','Prices › Top intro'],['backdrops','Prices › Backdrop pictures'],['bookFaq','Book › Questions / FAQ'],['contact','Book › Talk to us / contact form']];
@@ -473,6 +477,17 @@ function renderInner(p){
   p.innerHTML=`<h2>Prices & packages</h2><p>Change names, prices and details. Draft preview shows Prices page.</p>
   ${listEditor('Photography packages','photographyPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (e.g. MOST POPULAR, blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Duration (minutes)','durationMinutes','number'],['Included (one per line) — shows on Prices + Book','includesText','textarea'],['Alt text','alt']])}
   ${listEditor('PhotoBooth packages (each hour row)','photoboothPackages',[['Photo','image','image'],['Name','name'],['Price','price'],['Tag (blank = none)','tag'],['Was price (blank = none)','was'],['Highlight gold','pop','checkbox'],['Who it is for','who','textarea'],['Duration (minutes)','durationMinutes','number'],['Included (one per line) — shows on Prices + Book','includesText','textarea'],['Alt text','alt']])}`;
+ }
+
+ if(tab==='shop'){
+  if(!draft.shop)draft.shop={enabled:true,heading:'Shop',intro:'',pickupNote:'',shippingFlat:6.95,freeShippingOver:75,turnaround:'',printSizes:[],frameAddons:[],products:[]};
+  p.innerHTML=`<h2>🛒 Shop</h2><p>Print sizes, frame prices, frames and merch. Draft until Publish. Customers upload photos, crop, add to cart and pay with Stripe Checkout once Stripe keys are set in Cloudflare.</p>
+  ${field('Shop heading','shop.heading')}${field('Shop intro','shop.intro','textarea')}${field('Pickup note','shop.pickupNote','textarea')}
+  ${field('Shipping flat rate ($)','shop.shippingFlat','number')}${field('Free shipping over ($)','shop.freeShippingOver','number')}${field('Turnaround note','shop.turnaround')}
+  ${listEditor('Print sizes & prices','shop.printSizes',[['Size ID (e.g. 8x10)','id'],['Label shown','label'],['Width (inches)','width','number'],['Height (inches)','height','number'],['Price ($)','price','number']])}
+  ${listEditor('Frame add-on prices','shop.frameAddons',[['Print size ID it fits','sizeId'],['Label shown','label'],['Price ($)','price','number']])}
+  ${listEditor('Frames & merch products','shop.products',[['Product photo','image','image'],['Name','name'],['Category (Frames / Merch)','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']])}
+  <p class="small">Product ID is set automatically for new products. Prices here are what Stripe charges — the server checks them again at checkout.</p>`;
  }
  if(tab==='booth'){
   p.innerHTML=`<h2>Backdrops & templates</h2><p>Customers pick these by picture. Print = 2x6 only. Digital = 2x6 or 4x6.</p>
