@@ -57,7 +57,7 @@ header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
  .photocontrols button,.photocontrols .filebtn{flex:1 1 28%;font-size:13.5px;padding:10px 5px}
 }
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2027.01.01.1</span><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2027.01.01.5</span><span id="badge">● Live</span>
 <span id="deviceBar" role="group" aria-label="Preview device size">
 <button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
 <button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
@@ -483,7 +483,7 @@ function renderInner(p){
  if(tab==='shop'){
   if(!draft.shop)draft.shop={enabled:true,heading:'Shop',intro:'',pickupNote:'',shippingFlat:6.95,freeShippingOver:75,turnaround:'',printSizes:[],frameAddons:[],products:[]};
   p.innerHTML=`<h2>🛒 Shop</h2><p>Photo Prints first, then Custom Frames, Custom T-Shirts, Custom Stickers, and Custom Buttons — same order customers see. Draft until Publish. Customers upload photos, crop, add to cart and pay with Stripe Checkout once Stripe keys are set in Cloudflare.</p>
-  ${field('Shop heading','shop.heading')}${field('Shop intro','shop.intro','textarea')}${field('Pickup note','shop.pickupNote','textarea')}
+  ${imgField('Shop › Photo Prints picture (card + page top)','shop.categoryImages.prints')}${imgField('Shop › Custom Frames picture','shop.categoryImages.frames')}${imgField('Shop › Custom T-Shirts picture','shop.categoryImages.shirts')}${imgField('Shop › Custom Stickers picture','shop.categoryImages.stickers')}${imgField('Shop › Custom Buttons picture','shop.categoryImages.buttons')}${field('Shop heading','shop.heading')}${field('Shop intro','shop.intro','textarea')}${field('Pickup note','shop.pickupNote','textarea')}
   ${field('Shipping flat rate ($)','shop.shippingFlat','number')}${field('Free shipping over ($)','shop.freeShippingOver','number')}${field('Turnaround note','shop.turnaround')}
   ${listEditor('Print sizes & prices','shop.printSizes',[['Size ID (e.g. 8x10)','id'],['Label shown','label'],['Width (inches)','width','number'],['Height (inches)','height','number'],['Price ($)','price','number']])}
   ${listEditor('Frame add-on prices','shop.frameAddons',[['Print size ID it fits','sizeId'],['Label shown','label'],['Price ($)','price','number']])}
