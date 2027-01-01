@@ -639,7 +639,7 @@ section{padding:clamp(38px,6vw,56px) 0}
 .shop-hidden-note{background:#eee;border:2px dashed #999;border-radius:12px;padding:8px;font-weight:900;text-align:center;margin:6px}
 .shop-img-off{display:flex;align-items:center;justify-content:center;min-height:120px;background:#fff8df;border:3px dashed #c9a227;border-radius:14px;font-weight:900;color:#5b4300;padding:16px;text-align:center}
 .upload-zone{min-height:150px;font-size:19px}
-.shop-single{max-width:580px;margin:0 auto}.shop-single .shop-product{box-shadow:0 10px 30px rgba(60,45,10,.08)}.shop-single label{font-weight:800;display:block;margin-top:4px}.shop-single select,.shop-single input[type=number]{width:100%;padding:12px;border:2px solid var(--border,#e5dcc4);border-radius:12px;background:#fff;margin-top:6px}.shop-price-big{font-size:30px;font-weight:900}
+.shop-single{max-width:580px;margin:0 auto}.shop-single .shop-product{box-shadow:0 10px 30px rgba(60,45,10,.08)}.shop-single label{font-weight:800;display:block;margin-top:4px}.shop-single select,.shop-single input[type=number]{width:100%;padding:12px;border:2px solid var(--border,#e5dcc4);border-radius:12px;background:#fff;margin-top:6px}.shop-price-big{font-size:30px;font-weight:900}.shop-dd-chip{display:inline-block;background:#c9a227;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;cursor:pointer;vertical-align:middle}.xm-editing #view-shop label[data-shop-dropdown]{cursor:pointer}.xm-editing #view-shop label[data-shop-dropdown]:hover{outline:3px dashed #c9a227;outline-offset:3px;border-radius:12px}
 .shop-product img{aspect-ratio:4/3;height:auto!important;width:100%;object-fit:cover;object-position:center;display:block}
 @media(max-width:640px){.kid-guide{grid-template-columns:1fr 1fr 1fr;gap:8px}.kid-guide img{height:auto}.kid-guide figcaption{font-size:16px;padding:9px 4px}.kid-guide small{font-size:13px}.shop-cat-card .cat-img{height:auto}.cat-hero{height:auto}.step-pic{height:auto}}
 </style>
@@ -2592,6 +2592,8 @@ document.getElementById("send-email").addEventListener("click", async function()
       if(e.target.closest('[data-shop-back]'))return; // Back always works in preview
       const shopTxt=e.target.closest('#view-shop [data-edit^="shop."]');
       if(shopTxt&&!shopTxt.classList.contains('cat-go')&&!shopTxt.closest('[data-shop-open]')){e.preventDefault();e.stopPropagation();parent.postMessage({type:'xm-edit',kind:'text',path:shopTxt.dataset.edit,value:shopTxt.innerText.trim()},location.origin);return;}
+      const shopDd=e.target.closest('#view-shop [data-shop-dropdown]');
+      if(shopDd){e.preventDefault();e.stopPropagation();parent.postMessage({type:'xm-edit',kind:'boxAction',action:'shop-dropdown',placement:shopDd.dataset.shopDropdown,label:shopDd.dataset.shopDropdownLabel||''},location.origin);return;}
       const shopField=e.target.closest('#view-shop [data-shop-field]');
       if(shopField){e.preventDefault();e.stopPropagation();parent.postMessage({type:'xm-edit',kind:'boxAction',action:'shop-field',placement:shopField.dataset.shopField,index:shopField.dataset.shopIndex!=null?+shopField.dataset.shopIndex:null},location.origin);return;}
       /* Customer controls must work in draft preview: wizard picks/nav,
@@ -2726,6 +2728,8 @@ function imgTag(path,src,alt,cls,label,hidden){
  return '<img loading="lazy" class="'+(cls||"")+(hidden?" shop-ghost":"")+'" data-shop-path="'+path+'" data-edit-path="'+path+'" data-image-label="'+esc(label)+'" src="'+esc(src)+'" alt="'+esc(alt||"")+'">';
 }
 function photoChip(path,label){return EDIT_MODE?'<span class="xm-edit-photo" data-xm-edit-photo="'+path+'" data-image-label="'+esc(label)+'">✏️ Photo</span>':"";}
+function ddAttr(path,label){return ' data-shop-dropdown="'+path+'" data-shop-dropdown-label="'+esc(label)+'" title="Tap to edit these dropdown choices"';}
+function ddChip(path,label){return EDIT_MODE?' <span class="shop-dd-chip" data-shop-dropdown="'+path+'" data-shop-dropdown-label="'+esc(label)+'">✏️ Edit choices</span>':"";}
 function renderShopHome(){
  var guide=document.getElementById("shop-guide"),cats=document.getElementById("shop-cats"),pages=document.getElementById("shop-pages");
  var what=document.getElementById("shop-what");if(what)what.textContent=SHOP.whatText||"What do you want? Tap a picture 👇";
@@ -2830,7 +2834,7 @@ function renderProducts(){
    (p.hidden?'<div class="shop-hidden-note">🙈 Hidden — customers do not see this</div>':"")+
    '<div class="shop-price" data-shop-field="shop.products" data-shop-index="'+gi+'" title="Tap to edit price">'+money(p.price)+'</div><p style="margin:0" data-edit="shop.products.'+gi+'.description">'+esc(p.description||"")+'</p>'+
    (p.turnaround?'<small data-edit="shop.products.'+gi+'.turnaround">⏱ '+esc(p.turnaround)+'</small>':'')+(p.stock?'<small data-edit="shop.products.'+gi+'.stock">'+esc(p.stock)+'</small>':'')+
-   opts.map(function(o,oi){return '<label><b>'+esc(o.label)+'</b><select data-opt="'+gi+'|'+oi+'">'+o.values.map(function(v){return '<option>'+esc(v)+'</option>';}).join("")+'</select></label>';}).join("")+
+   opts.map(function(o,oi){return '<label'+ddAttr("shop.products."+gi+".optionsText","Shop › "+p.name+" › "+o.label+" dropdown")+'>'+'<b>'+esc(o.label)+'</b>'+ddChip("shop.products."+gi+".optionsText","Shop › "+p.name+" › "+o.label+" dropdown")+'<select data-opt="'+gi+'|'+oi+'">'+o.values.map(function(v){return '<option>'+esc(v)+'</option>';}).join("")+'</select></label>';}).join("")+
    (p.uploadArt?'<label><b>📷 Upload your picture / design</b><input type="file" accept="image/*" data-art="'+gi+'" style="width:100%;padding:12px;border:2px dashed var(--gold,#c9a227);border-radius:12px;background:#fff"></label><small data-art-name="'+gi+'">No picture yet — tap Choose File.</small>':'')+
    (p.proofNote?'<small data-edit="shop.products.'+gi+'.proofNote">✓ '+esc(p.proofNote)+'</small>':'')+
    '<label><b>Quantity</b><input type="number" min="1" max="99" value="1" data-pqty="'+gi+'" style="width:100%;padding:12px;border:2px solid var(--border,#e5dcc4);border-radius:12px"></label>'+
@@ -2867,8 +2871,8 @@ function renderFrameBox(){
  '<div class="sp-body"><h3 data-edit="shop.frameProduct.name">'+esc(f.name||"Custom Frame")+'</h3>'+
  '<p style="margin:0" data-edit="shop.frameProduct.description">'+esc(f.description||"")+'</p>'+
  (f.turnaround?'<small data-edit="shop.frameProduct.turnaround">⏱ '+esc(f.turnaround)+'</small>':"")+
- '<label>Frame size<select id="fr-size">'+sizes.map(function(s,szi){return '<option value="'+esc(s.id)+'"'+(s.id===frameChoice.sizeId?" selected":"")+'>'+esc(s.label)+' — '+money(s.price)+'</option>';}).join("")+'</select></label>'+
- '<label>Frame color<select id="fr-color">'+colors.map(function(c){return '<option'+(c===frameChoice.color?" selected":"")+'>'+esc(c)+'</option>';}).join("")+'</select></label>'+
+ '<label'+ddAttr("shop.frameProduct.sizes","Custom Frames › Frame size dropdown")+'>Frame size'+ddChip("shop.frameProduct.sizes","Custom Frames › Frame size dropdown")+'<select id="fr-size">'+sizes.map(function(s,szi){return '<option value="'+esc(s.id)+'"'+(s.id===frameChoice.sizeId?" selected":"")+'>'+esc(s.label)+' — '+money(s.price)+'</option>';}).join("")+'</select></label>'+
+ '<label'+ddAttr("shop.frameProduct.colorsText","Custom Frames › Frame color dropdown")+'>Frame color'+ddChip("shop.frameProduct.colorsText","Custom Frames › Frame color dropdown")+'<select id="fr-color">'+colors.map(function(c){return '<option'+(c===frameChoice.color?" selected":"")+'>'+esc(c)+'</option>';}).join("")+'</select></label>'+
  '<label>Quantity<input type="number" id="fr-qty" min="1" max="99" value="'+frameChoice.qty+'"></label>'+
  '<div class="shop-price-big" data-shop-field="shop.frameProduct.sizes" data-shop-index="'+sizes.indexOf(sz)+'" title="Tap to edit frame prices">'+money(sz.price)+' <small style="font-size:16px">each · '+esc(sz.label)+' '+esc(frameChoice.color)+'</small></div>'+
  '<p style="margin:0"><b>Total: '+money(sz.price*frameChoice.qty)+'</b></p>'+
@@ -2919,8 +2923,8 @@ function renderCustomBox(kind){
  '<div class="sp-body"><h3 data-edit="shop.'+d.key+'.name">'+esc(p.name||d.cat)+'</h3>'+
  '<p style="margin:0" data-edit="shop.'+d.key+'.description">'+esc(p.description||"")+'</p>'+
  (p.turnaround?'<small data-edit="shop.'+d.key+'.turnaround">⏱ '+esc(p.turnaround)+'</small>':"")+
- '<label>'+d.sizeLabel+'<select id="cu-'+kind+'-size">'+sizes.map(function(s){return '<option value="'+esc(s.id)+'"'+(s.id===ch.sizeId?" selected":"")+'>'+esc(s.label)+' — '+money(s.price)+' each</option>';}).join("")+'</select></label>'+
- d.opts.map(function(o,oi){return '<label>'+esc(o[0])+'<select id="cu-'+kind+'-opt'+oi+'">'+textList(p[o[1]]).map(function(v){return '<option'+(v===ch.opts[o[0]]?" selected":"")+'>'+esc(v)+'</option>';}).join("")+'</select></label>';}).join("")+
+ '<label'+ddAttr("shop."+d.key+".sizes",d.cat+" › "+d.sizeLabel+" dropdown")+'>'+d.sizeLabel+ddChip("shop."+d.key+".sizes",d.cat+" › "+d.sizeLabel+" dropdown")+'<select id="cu-'+kind+'-size">'+sizes.map(function(s){return '<option value="'+esc(s.id)+'"'+(s.id===ch.sizeId?" selected":"")+'>'+esc(s.label)+' — '+money(s.price)+' each</option>';}).join("")+'</select></label>'+
+ d.opts.map(function(o,oi){return '<label'+ddAttr("shop."+d.key+"."+o[1],d.cat+" › "+o[0]+" dropdown")+'>'+esc(o[0])+ddChip("shop."+d.key+"."+o[1],d.cat+" › "+o[0]+" dropdown")+'<select id="cu-'+kind+'-opt'+oi+'">'+textList(p[o[1]]).map(function(v){return '<option'+(v===ch.opts[o[0]]?" selected":"")+'>'+esc(v)+'</option>';}).join("")+'</select></label>';}).join("")+
  '<label><b>'+d.uploadLabel+'</b><input type="file" accept="image/*" id="cu-'+kind+'-file" style="width:100%;padding:12px;border:2px dashed var(--gold,#c9a227);border-radius:12px;background:#fff"></label>'+
  '<small id="cu-'+kind+'-fname">'+(ch.fileName?"✓ "+esc(ch.fileName):"No picture yet — tap Choose File. You must add a picture.")+'</small>'+
  (p.proofNote?'<small data-edit="shop.'+d.key+'.proofNote">✓ '+esc(p.proofNote)+'</small>':"")+
@@ -2956,12 +2960,12 @@ function renderPrintWizard(){
  var unit=(+size.price||0)+(printChoice.frame&&frame?+frame.price:0);
  var total=uploads.length?uploads.reduce(function(a,u){var sz=sizeById(u.sizeId),fr=frameFor(u.sizeId);return a+((+sz.price||0)+(u.frame&&fr?+fr.price:0))*u.qty;},0):unit*printChoice.qty;
  body.innerHTML='<div class="shop-single">'+
- '<label>Print size<select id="pc-size">'+SHOP.printSizes.map(function(sz){return '<option value="'+esc(sz.id)+'"'+(sz.id===printChoice.sizeId?" selected":"")+'>'+esc(sz.label)+' — '+money(sz.price)+' each</option>';}).join("")+'</select></label>'+
+ '<label'+ddAttr("shop.printSizes","Photo Prints › Print size dropdown")+'>Print size'+ddChip("shop.printSizes","Photo Prints › Print size dropdown")+'<select id="pc-size">'+SHOP.printSizes.map(function(sz){return '<option value="'+esc(sz.id)+'"'+(sz.id===printChoice.sizeId?" selected":"")+'>'+esc(sz.label)+' — '+money(sz.price)+' each</option>';}).join("")+'</select></label>'+
  '<div class="shop-controls">'+
- '<label>Finish<select id="pc-finish">'+String(SHOP.finishesText||"Glossy\nMatte").split("\n").map(function(f){f=f.trim();return f?'<option'+(printChoice.finish===f?" selected":"")+'>'+esc(f)+'</option>':"";}).join("")+'</select></label>'+
- '<label>Frame<select id="pc-frame"><option value="">No frame</option>'+(frame?'<option value="1"'+(printChoice.frame?" selected":"")+'>Add '+esc(frame.label)+' — '+money(frame.price)+'</option>':"")+'</select></label>'+
+ '<label'+ddAttr("shop.finishesText","Photo Prints › Finish dropdown")+'>Finish'+ddChip("shop.finishesText","Photo Prints › Finish dropdown")+'<select id="pc-finish">'+String(SHOP.finishesText||"Glossy\nMatte").split("\n").map(function(f){f=f.trim();return f?'<option'+(printChoice.finish===f?" selected":"")+'>'+esc(f)+'</option>':"";}).join("")+'</select></label>'+
+ '<label'+ddAttr("shop.frameAddons","Photo Prints › Frame add-on dropdown")+'>Frame'+ddChip("shop.frameAddons","Photo Prints › Frame add-on dropdown")+'<select id="pc-frame"><option value="">No frame</option>'+(frame?'<option value="1"'+(printChoice.frame?" selected":"")+'>Add '+esc(frame.label)+' — '+money(frame.price)+'</option>':"")+'</select></label>'+
  '<label>Quantity each photo<input type="number" id="pc-qty" min="1" max="99" value="'+printChoice.qty+'"></label></div>'+
- '<p class="shop-price-big">'+money(unit)+' <small style="font-size:16px">each · '+esc(size.label)+' '+esc(printChoice.finish)+(printChoice.frame&&frame?", with "+esc(frame.label):"")+'</small></p>'+
+ '<p class="shop-price-big" data-shop-field="shop.printSizes" data-shop-index="'+SHOP.printSizes.indexOf(size)+'" title="Tap to edit print prices">'+money(unit)+' <small style="font-size:16px">each · '+esc(size.label)+' '+esc(printChoice.finish)+(printChoice.frame&&frame?", with "+esc(frame.label):"")+'</small></p>'+
  '<label class="upload-zone"><input type="file" id="print-upload" accept="image/*" multiple style="display:none"><b style="font-size:20px" data-edit="shop.printFlow.uploadText">'+esc(pf().uploadText||"📷 Tap here to add photos")+'</b><br><span data-edit="shop.printFlow.uploadHint">'+esc(pf().uploadHint||"JPG, PNG, WebP or HEIC from your phone.")+'</span></label>'+
  (uploads.length?'<div style="margin-top:14px">'+uploads.map(function(u,i){var pr=presetFor(u);return '<div class="print-item" style="display:flex;gap:14px;align-items:center"><img src="'+u.thumb+'" alt="" style="width:72px;height:72px;object-fit:contain;background:#fff;border-radius:12px"><div><b>'+esc(u.name)+'</b><div class="preset-note">'+esc(presetText(pr))+'</div><button data-remove-upload="'+i+'" style="background:none;border:none;text-decoration:underline;cursor:pointer;font-family:inherit;padding:8px 0">Remove</button></div></div>';}).join("")+'</div>':"")+
  '<p data-edit="shop.printFlow.designerNote">'+esc(pf().designerNote||"Our designer checks every photo before printing. If there is a problem with your photo, the XMCaptures Team will reach out to you.")+'</p>'+

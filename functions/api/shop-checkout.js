@@ -11,7 +11,9 @@ export function validateCart(items, shop) {
       const size = (shop.printSizes || []).find((s) => s.id === item.sizeId);
       if (!size) throw new Error("Unknown print size.");
       let cents = Math.round((+size.price || 0) * 100);
-      let name = `Photo print ${size.label} (${item.finish === "Matte" ? "Matte" : "Glossy"})`;
+      const finishes = String(shop.finishesText || "Glossy\nMatte").split("\n").map((x) => x.trim()).filter(Boolean);
+      const finish = finishes.includes(item.finish) ? item.finish : (finishes[0] || "Glossy");
+      let name = `Photo print ${size.label} (${finish})`;
       let frame = null;
       if (item.frame) {
         frame = (shop.frameAddons || []).find((f) => f.sizeId === size.id);
@@ -23,7 +25,7 @@ export function validateCart(items, shop) {
       const pr = item.preset || {};
       const preset = {
         sizeId: size.id, sizeLabel: size.label,
-        finish: item.finish === "Matte" ? "Matte" : "Glossy",
+        finish,
         frame: !!item.frame, frameLabel: item.frame ? (frame?.label || "") : "",
         qty, fileName: String(pr.fileName || item.fileName || "").slice(0, 120),
         uploadId: item.uploadId,
