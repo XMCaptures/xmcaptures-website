@@ -1564,6 +1564,7 @@ function renderGallery(){
   cats.forEach(function(cat,i){
     var photos=(cat.photos||[]).filter(function(x){return x&&(x.img||x.image)&&x.hidden!==true;});
     var cover=cat.cover_hidden===true?"":(cat.cover===undefined?(photos[0]&&(photos[0].img||photos[0].image))||"":cat.cover);
+    if(!photos.length&&cover)photos=[{image:cover,caption:cat.name,alt:cat.cover_alt||cat.name}];
     var b=document.createElement("button");
     b.type="button"; b.className="gitem cat-card";
     b.setAttribute("aria-label","Open "+cat.name+" examples, "+photos.length+" photos");
@@ -1630,7 +1631,9 @@ function categoryPhotos(){
   var cat=currentCategory(); if(!cat)return [];
   var service=state.categoryService||state.filter;
   var listPath=service==="photography"?"workCategoriesPhotography":"workCategoriesPhotobooth";
-  return (cat.photos||[]).map(function(x,pi){
+  var raw=(cat.photos||[]).filter(function(x){return x&&(x.img||x.image)&&x.hidden!==true;});
+  if(!raw.length&&cat.cover&&cat.cover_hidden!==true)raw=[{image:cat.cover,caption:cat.name,alt:cat.cover_alt||cat.name}];
+  return raw.map(function(x,pi){
     if(!x||!(x.img||x.image)||x.hidden===true)return null;
     return {img:x.img||x.image,cap:x.cap||x.caption||cat.name,alt:x.alt||x.cap||x.caption||cat.name,
       focal_x:x.focal_x,focal_y:x.focal_y,zoom:x.zoom,
