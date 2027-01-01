@@ -1521,6 +1521,11 @@
       "/images/photo-9dc77eb4.svg",
       "/images/photo-007b3279.svg",
       "/images/photo-3a579833.svg"
-    ]
+    ],
+    "guideImages": {
+      "pick": "/images/shop-guide-1-pick.svg",
+      "choose": "/images/shop-guide-2-choose.svg",
+      "cart": "/images/shop-guide-3-cart.svg"
+    }
   }
 }
