@@ -1,1531 +1,1531 @@
 {
-  "site": {
-    "name": "XMCaptures",
-    "tagline": "Photography & PhotoBooth in Saint Paul",
-    "email": "xmcaptures@gmail.com",
-    "address": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
-    "hours": "Mon\u2013Fri 3pm\u20136pm \u00b7 Sat\u2013Sun 11:30am\u20136:30pm",
-    "facebook": "https://www.facebook.com/XMCaptures",
-    "seoTitle": "XMCaptures \u2014 Photography & PhotoBooth in Saint Paul",
-    "seoDescription": "XMCaptures \u2014 Photography from $100 and PhotoBooth from $200 in Saint Paul, MN. Sor (Xob) & Mai Lee at Hmong Village, Booth #49. Prices up front, easy booking.",
-    "shareImage": "/images/photo-007b3279.svg",
-    "analyticsGa4": "",
-    "analyticsPlausibleDomain": "",
-    "instagram": "https://instagram.com/sorherstudio",
-    "instagramHandle": "@sorherstudio",
-    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Hmong+Village+1001+Johnson+Pkwy+Saint+Paul+MN+55106",
-    "shareImage_alt": "XMCaptures photography and PhotoBooth in Saint Paul"
+ "site": {
+  "name": "XMCaptures",
+  "tagline": "Photography & PhotoBooth in Saint Paul",
+  "email": "xmcaptures@gmail.com",
+  "address": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
+  "hours": "Mon\u2013Fri 3pm\u20136pm \u00b7 Sat\u2013Sun 11:30am\u20136:30pm",
+  "facebook": "https://www.facebook.com/XMCaptures",
+  "seoTitle": "XMCaptures \u2014 Photography & PhotoBooth in Saint Paul",
+  "seoDescription": "XMCaptures \u2014 Photography from $100 and PhotoBooth from $200 in Saint Paul, MN. Sor (Xob) & Mai Lee at Hmong Village, Booth #49. Prices up front, easy booking.",
+  "shareImage": "/images/photo-007b3279.svg",
+  "analyticsGa4": "",
+  "analyticsPlausibleDomain": "",
+  "instagram": "https://instagram.com/sorherstudio",
+  "instagramHandle": "@sorherstudio",
+  "mapsLink": "https://www.google.com/maps/search/?api=1&query=Hmong+Village+1001+Johnson+Pkwy+Saint+Paul+MN+55106",
+  "shareImage_alt": "XMCaptures photography and PhotoBooth in Saint Paul"
+ },
+ "payment": {
+  "enable_direct_payment": false,
+  "photography_deposit_payment_link": "",
+  "photobooth_deposit_payment_link": "",
+  "payment_button_text": "Pay Deposit",
+  "payment_note": "Secure payment opens in a new tab. Your deposit goes toward your balance."
+ },
+ "availability": {
+  "buffer_before_minutes": 60,
+  "buffer_after_minutes": 60,
+  "booking_lead_days": 7,
+  "earliest_start_time": "",
+  "latest_end_time": "",
+  "unavailable_message": "Sorry, that date and time is already locked in by a paid deposit. Please pick another time, or email xmcaptures@gmail.com and we will help you find a spot.",
+  "blocked_dates": [],
+  "blocked_slots": [],
+  "calcom_booking_link": "",
+  "calendly_booking_link": "",
+  "external_booking_button_text": "Book on our live calendar"
+ },
+ "hero": {
+  "image": "/images/upload-1798498437892-kb3lr.jpg",
+  "heading": "XMCaptures \u2014 Photography & PhotoBooth in Saint Paul",
+  "text": "Simple prices. Beautiful photos. Easy booking.",
+  "photographyFrom": "Photography from $100",
+  "photoboothFrom": "PhotoBooth from $200",
+  "photographyImage": "/images/upload-1798498439634-7mhhh.jpg",
+  "photoboothImage": "/images/upload-1798498441357-5zlhq.jpg",
+  "image_focal_x": 45,
+  "image_focal_y": 19,
+  "image_zoom": 100,
+  "photographyImage_focal_x": 50,
+  "photographyImage_focal_y": 48,
+  "photographyImage_zoom": 100,
+  "photoboothImage_focal_x": 16,
+  "photoboothImage_focal_y": 46,
+  "photoboothImage_zoom": 100,
+  "image_alt": "",
+  "photographyImage_alt": "",
+  "photoboothImage_alt": ""
+ },
+ "about": {
+  "heading": "Meet Sor (Xob) & Mai Lee",
+  "text": "We help families and events keep their best moments \u2014 studio photos, celebrations, and photobooth fun.",
+  "image": "/images/upload-1798498443201-7hbe2.jpg",
+  "image_focal_x": 38,
+  "image_focal_y": 27,
+  "image_zoom": 100,
+  "image_alt": ""
+ },
+ "visit": {
+  "heading": "Visit Us",
+  "text": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
+  "image": "/images/upload-1798746988044-pqftl.jpg",
+  "image_focal_x": 47,
+  "image_focal_y": 45,
+  "image_zoom": 100,
+  "image_alt": "",
+  "image_hidden": false
+ },
+ "photographyPackages": [
+  {
+   "name": "In Studio Package",
+   "price": "$100",
+   "details": "30min Session \u00b7 Located: Hmong Village Booth #49 \u00b7 Black or White Backdrop \u00b7 Up to 6 people \u00b7 15 edited digital photos \u00b7 Online gallery",
+   "image": "/images/upload-1798674393977-kvcea.jpg",
+   "focal_x": 53,
+   "focal_y": 79,
+   "zoom": 100,
+   "who": "Quick & simple \u2014 great for self portrait, headshot, and small family.",
+   "detail": "30min Session \u00b7 Located: Hmong Village Booth #49 \u00b7 Black or White Backdrop \u00b7 Up to 6 people \u00b7 15 edited digital photos \u00b7 Online gallery",
+   "includesText": "30min Session\nLocated: Hmong Village Booth #49\nBlack or White Backdrop\nUp to 6 people\n15 edited digital photos\nOnline gallery",
+   "tag": "",
+   "was": "",
+   "alt": "A studio portrait session with professional lighting",
+   "pop": false,
+   "image_hidden": false,
+   "durationMinutes": 30
   },
-  "payment": {
-    "enable_direct_payment": false,
-    "photography_deposit_payment_link": "",
-    "photobooth_deposit_payment_link": "",
-    "payment_button_text": "Pay Deposit",
-    "payment_note": "Secure payment opens in a new tab. Your deposit goes toward your balance."
+  {
+   "name": "The Special Package",
+   "price": "$250",
+   "details": "45min Session \u00b7 Outdoor location \u00b7 Up to 8 people \u00b7 30 edited digital photos \u00b7 Online gallery",
+   "image": "/images/upload-1798674395760-0cl5s.jpg",
+   "focal_x": 47,
+   "focal_y": 30,
+   "zoom": 100,
+   "who": "More time, more looks \u2014 great for  couples, friend groups, families.",
+   "detail": "45min Session \u00b7 Outdoor location \u00b7 Up to 8 people \u00b7 30 edited digital photos \u00b7 Online gallery",
+   "includesText": "45min Session\nOutdoor location\nUp to 8 people\n30 edited digital photos\nOnline gallery",
+   "tag": "MOST POPULAR",
+   "was": "",
+   "alt": "A graduate smiling in cap and gown",
+   "pop": true,
+   "image_hidden": false,
+   "durationMinutes": 45
   },
-  "availability": {
-    "buffer_before_minutes": 60,
-    "buffer_after_minutes": 60,
-    "booking_lead_days": 7,
-    "earliest_start_time": "",
-    "latest_end_time": "",
-    "unavailable_message": "Sorry, that date and time is already locked in by a paid deposit. Please pick another time, or email xmcaptures@gmail.com and we will help you find a spot.",
-    "blocked_dates": [],
-    "blocked_slots": [],
-    "calcom_booking_link": "",
-    "calendly_booking_link": "",
-    "external_booking_button_text": "Book on our live calendar"
+  {
+   "name": "The Big Family Package",
+   "price": "$500",
+   "details": "1hr Session \u00b7 Outdoor location \u00b7 Unlimited people \u00b7 80 edited digital photos \u00b7 Online gallery",
+   "image": "/images/upload-1798496868369-nsfnr.jpg",
+   "focal_x": 50,
+   "focal_y": 71,
+   "zoom": 100,
+   "who": "For large and extended families \u2014 bring everybody!",
+   "detail": "1hr Session \u00b7 Outdoor location \u00b7 Unlimited people \u00b7 80 edited digital photos \u00b7 Online gallery",
+   "includesText": "1hr Session\nOutdoor location\nUnlimited people\n80 edited digital photos\nOnline gallery",
+   "tag": "",
+   "was": "",
+   "alt": "A large extended family group portrait outdoors",
+   "pop": false,
+   "durationMinutes": 60
   },
-  "hero": {
-    "image": "/images/upload-1798498437892-kb3lr.jpg",
-    "heading": "XMCaptures \u2014 Photography & PhotoBooth in Saint Paul",
-    "text": "Simple prices. Beautiful photos. Easy booking.",
-    "photographyFrom": "Photography from $100",
-    "photoboothFrom": "PhotoBooth from $200",
-    "photographyImage": "/images/upload-1798498439634-7mhhh.jpg",
-    "photoboothImage": "/images/upload-1798498441357-5zlhq.jpg",
-    "image_focal_x": 45,
-    "image_focal_y": 19,
-    "image_zoom": 100,
-    "photographyImage_focal_x": 50,
-    "photographyImage_focal_y": 48,
-    "photographyImage_zoom": 100,
-    "photoboothImage_focal_x": 16,
-    "photoboothImage_focal_y": 46,
-    "photoboothImage_zoom": 100,
-    "image_alt": "",
-    "photographyImage_alt": "",
-    "photoboothImage_alt": ""
-  },
-  "about": {
-    "heading": "Meet Sor (Xob) & Mai Lee",
-    "text": "We help families and events keep their best moments \u2014 studio photos, celebrations, and photobooth fun.",
-    "image": "/images/upload-1798498443201-7hbe2.jpg",
-    "image_focal_x": 38,
-    "image_focal_y": 27,
-    "image_zoom": 100,
-    "image_alt": ""
-  },
-  "visit": {
-    "heading": "Visit Us",
-    "text": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106",
-    "image": "/images/upload-1798746988044-pqftl.jpg",
-    "image_focal_x": 47,
-    "image_focal_y": 45,
-    "image_zoom": 100,
-    "image_alt": "",
-    "image_hidden": false
-  },
-  "photographyPackages": [
-    {
-      "name": "In Studio Package",
-      "price": "$100",
-      "details": "30min Session \u00b7 Located: Hmong Village Booth #49 \u00b7 Black or White Backdrop \u00b7 Up to 6 people \u00b7 15 edited digital photos \u00b7 Online gallery",
-      "image": "/images/upload-1798674393977-kvcea.jpg",
-      "focal_x": 53,
-      "focal_y": 79,
-      "zoom": 100,
-      "who": "Quick & simple \u2014 great for self portrait, headshot, and small family.",
-      "detail": "30min Session \u00b7 Located: Hmong Village Booth #49 \u00b7 Black or White Backdrop \u00b7 Up to 6 people \u00b7 15 edited digital photos \u00b7 Online gallery",
-      "includesText": "30min Session\nLocated: Hmong Village Booth #49\nBlack or White Backdrop\nUp to 6 people\n15 edited digital photos\nOnline gallery",
-      "tag": "",
-      "was": "",
-      "alt": "A studio portrait session with professional lighting",
-      "pop": false,
-      "image_hidden": false,
-      "durationMinutes": 30
-    },
-    {
-      "name": "The Special Package",
-      "price": "$250",
-      "details": "45min Session \u00b7 Outdoor location \u00b7 Up to 8 people \u00b7 30 edited digital photos \u00b7 Online gallery",
-      "image": "/images/upload-1798674395760-0cl5s.jpg",
-      "focal_x": 47,
-      "focal_y": 30,
-      "zoom": 100,
-      "who": "More time, more looks \u2014 great for  couples, friend groups, families.",
-      "detail": "45min Session \u00b7 Outdoor location \u00b7 Up to 8 people \u00b7 30 edited digital photos \u00b7 Online gallery",
-      "includesText": "45min Session\nOutdoor location\nUp to 8 people\n30 edited digital photos\nOnline gallery",
-      "tag": "MOST POPULAR",
-      "was": "",
-      "alt": "A graduate smiling in cap and gown",
-      "pop": true,
-      "image_hidden": false,
-      "durationMinutes": 45
-    },
-    {
-      "name": "The Big Family Package",
-      "price": "$500",
-      "details": "1hr Session \u00b7 Outdoor location \u00b7 Unlimited people \u00b7 80 edited digital photos \u00b7 Online gallery",
-      "image": "/images/upload-1798496868369-nsfnr.jpg",
-      "focal_x": 50,
-      "focal_y": 71,
-      "zoom": 100,
-      "who": "For large and extended families \u2014 bring everybody!",
-      "detail": "1hr Session \u00b7 Outdoor location \u00b7 Unlimited people \u00b7 80 edited digital photos \u00b7 Online gallery",
-      "includesText": "1hr Session\nOutdoor location\nUnlimited people\n80 edited digital photos\nOnline gallery",
-      "tag": "",
-      "was": "",
-      "alt": "A large extended family group portrait outdoors",
-      "pop": false,
-      "durationMinutes": 60
-    },
-    {
-      "name": "The Event Package",
-      "price": "$1,500",
-      "details": "8hr event coverage \u00b7 We capture the whole day \u00b7 200+ edited photo gallery \u00b7 Online gallery to share",
-      "image": "/images/upload-1798746990018-h4jpg.jpg",
-      "focal_x": 54,
-      "focal_y": 50,
-      "zoom": 100,
-      "who": "Weddings and big celebrations.",
-      "detail": "8hr event coverage \u00b7 We capture the whole day \u00b7 200+ edited photo gallery \u00b7 Online gallery to share",
-      "includesText": "8hr event coverage\nWe capture the whole day\n200+ edited photo gallery\nOnline gallery to share",
-      "tag": "",
-      "was": "",
-      "alt": "Guests celebrating on a wedding dance floor",
-      "pop": false,
-      "image_hidden": false,
-      "durationMinutes": 480
-    }
-  ],
-  "photoboothPackages": [
-    {
-      "name": "Digital Booth \u00b7 2 hours",
-      "price": "$200",
-      "who": "Good for small parties. Photos go to guests' phones.",
-      "detail": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "details": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "",
-      "was": "",
-      "alt": "Guests getting photo booth photos on their phones",
-      "pop": false,
-      "image": "/images/upload-1798753693862-drgjc.jpg",
-      "focal_x": 18,
-      "focal_y": 100,
-      "zoom": 100,
-      "image_hidden": false,
-      "durationMinutes": 120
-    },
-    {
-      "name": "Digital Booth \u00b7 3 hours",
-      "price": "$350",
-      "who": "More time for more guests.",
-      "detail": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "details": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "",
-      "was": "",
-      "alt": "Friends posing together in the photo booth",
-      "pop": false,
-      "image": "/images/upload-1798753695606-8xu08.jpg",
-      "focal_x": 57,
-      "focal_y": 73,
-      "zoom": 100,
-      "image_hidden": false,
-      "durationMinutes": 180
-    },
-    {
-      "name": "Digital Booth \u00b7 4 hours",
-      "price": "$500",
-      "who": "For big parties that go all night.",
-      "detail": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "details": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "Most Popular",
-      "was": "",
-      "alt": "Guests gathered around an outdoor photo booth",
-      "pop": false,
-      "image": "/images/upload-1798753697098-bjaky.jpg",
-      "focal_x": 46,
-      "focal_y": 27,
-      "zoom": 115,
-      "image_hidden": false,
-      "durationMinutes": 240
-    },
-    {
-      "name": "Print Booth \u00b7 2 hours",
-      "price": "$350",
-      "who": "Paper strips guests take home.",
-      "detail": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "details": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "",
-      "was": "",
-      "alt": "Hands holding printed photo booth strips",
-      "pop": false,
-      "image": "/images/upload-1798753698957-ytmz8.jpg",
-      "focal_x": 50,
-      "focal_y": 56,
-      "zoom": 100,
-      "image_hidden": false,
-      "durationMinutes": 120
-    },
-    {
-      "name": "Print Booth \u00b7 3 hours",
-      "price": "$500",
-      "who": "Our best wedding pick.",
-      "detail": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "details": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "",
-      "was": "",
-      "alt": "Wedding guests laughing in the photo booth",
-      "pop": true,
-      "image": "/images/upload-1798756081050-vi6z8.jpg",
-      "focal_x": 36,
-      "focal_y": 57,
-      "zoom": 100,
-      "image_hidden": false,
-      "durationMinutes": 180
-    },
-    {
-      "name": "Print Booth \u00b7 4 hours",
-      "price": "$650",
-      "who": "The full celebration, covered.",
-      "detail": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "details": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
-      "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
-      "tag": "",
-      "was": "",
-      "alt": "A big group laughing in the photo booth",
-      "pop": false,
-      "image": "/images/upload-1798746992578-osr2z.jpg",
-      "focal_x": 50,
-      "focal_y": 44,
-      "zoom": 100,
-      "image_hidden": false,
-      "durationMinutes": 240
-    }
-  ],
-  "backdrops": [
-    {
-      "name": "Gold Sequins",
-      "note": "Classic wedding sparkle",
-      "image": "/images/upload-1798746214390-q7sxp.webp",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Gold Sequins",
-      "image_hidden": false
-    },
-    {
-      "name": "Silver Sequins",
-      "note": "Bright party shine",
-      "image": "/images/upload-1798746216349-ecvmm.webp",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Silver Sequins",
-      "image_hidden": false
-    },
-    {
-      "name": "Pink Sequins",
-      "note": "Fun & colorful",
-      "image": "/images/upload-1798746217497-2fqou.webp",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Pink Sequins",
-      "image_hidden": false
-    },
-    {
-      "name": "White 3D Floral Roses",
-      "note": "Soft & elegant",
-      "image": "/images/upload-1798746218953-08227.webp",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "White 3D Floral Roses",
-      "image_hidden": false
-    }
-  ],
-  "print_templates_2x6": [
-    {
-      "name": "2x6 Template (sample1)",
-      "image": "/images/upload-1798755501757-vmpaq.jpg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Classic Gold (sample)",
-      "image_hidden": false
-    },
-    {
-      "name": "2x6 Template (sample2)",
-      "image": "/images/upload-1798755503702-jswe4.jpg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "",
-      "image_hidden": false
-    },
-    {
-      "name": "Modern Black (sample)",
-      "image": "",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Modern Black (sample)",
-      "image_hidden": false
-    },
-    {
-      "name": "Garden Green (sample)",
-      "image": "",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Garden Green (sample)",
-      "image_hidden": false
-    }
-  ],
-  "digital_templates_2x6": [
-    {
-      "name": "2x6 Template (sample1)",
-      "image": "/images/upload-1798755505634-v2j68.jpg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "",
-      "image_hidden": false
-    },
-    {
-      "name": "2x6 Template (sample2)",
-      "image": "/images/upload-1798755508783-tn73w.jpg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "",
-      "image_hidden": false
-    }
-  ],
-  "digital_templates_4x6": [
-    {
-      "name": "4x6 Template (sample)",
-      "image": "/images/upload-1798755510695-qivb7.jpg",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "",
-      "image_hidden": false
-    }
-  ],
-  "faq": [
-    {
-      "q": "How do I book?",
-      "a": "Pick Photography or PhotoBooth, choose a package, date and time, and send your request. Please book at least 7 days ahead. A request alone does not reserve your date \u2014 your date is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
-    },
-    {
-      "q": "Is there a deposit?",
-      "a": "Yes \u2014 $100 for photography, $200 for PhotoBooth. It goes toward your total. Balance is due 7 days before your session or event."
-    },
-    {
-      "q": "Where are you? Do you travel?",
-      "a": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106. Travel is included within 25 miles; beyond that it's $1.00 per extra round-trip mile."
-    },
-    {
-      "q": "Can I reschedule?",
-      "a": "Yes \u2014 free once with 14+ days' notice, new date within 6 months if available, deposit transfers. Less than 14 days is a $50 fee. Message us as soon as plans change."
-    },
-    {
-      "q": "When do I get my photos?",
-      "a": "Photography sneak peek in 3\u20135 days, full gallery in 2\u20133 weeks (events 3\u20134 weeks). PhotoBooth digital copies within 3 days."
-    },
-    {
-      "q": "What does the PhotoBooth need?",
-      "a": "About 8\u00d78 ft of flat indoor or covered outdoor space, a standard outlet within 25 ft, and load-in 60\u201390 minutes before start. Attendant, setup, and a gold, silver, or pink sequin backdrop are included."
-    }
-  ],
-  "galleryPhotography": [
-    {
-      "image": "/images/upload-1798496870201-mqrcb.jpg",
-      "caption": "Family portrait",
-      "focal_x": 49,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Family portrait"
-    },
-    {
-      "image": "/images/upload-1798496872471-9uf96.jpg",
-      "caption": "Graduation",
-      "focal_x": 50,
-      "focal_y": 67,
-      "zoom": 100,
-      "alt": "Graduation"
-    },
-    {
-      "image": "/images/upload-1798496874062-6c12t.jpg",
-      "caption": "Big family",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Big family"
-    },
-    {
-      "image": "/images/photo-21e59391.svg",
-      "caption": "Couples",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Couples"
-    },
-    {
-      "image": "/images/photo-b91b7f60.svg",
-      "caption": "Wedding day",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Wedding day"
-    },
-    {
-      "image": "/images/photo-f25d7f5d.svg",
-      "caption": "New baby",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "New baby"
-    },
-    {
-      "image": "/images/photo-448cbdda.svg",
-      "caption": "Headshots",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Headshots"
-    },
-    {
-      "image": "/images/photo-eaeadeb3.svg",
-      "caption": "Senior portraits",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Senior portraits"
-    },
-    {
-      "image": "/images/photo-4b91d489.svg",
-      "caption": "Maternity",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Maternity"
-    },
-    {
-      "image": "/images/photo-44c5cb5f.svg",
-      "caption": "Prom & formal",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Prom & formal"
-    },
-    {
-      "image": "/images/photo-c6ecca65.svg",
-      "caption": "Birthday & events",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Birthday & events"
-    },
-    {
-      "image": "/images/photo-4338a845.svg",
-      "caption": "Family reunion",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Family reunion"
-    }
-  ],
-  "galleryPhotobooth": [
-    {
-      "image": "/images/photo-3a579833.svg",
-      "caption": "Wedding booth fun",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Wedding booth fun"
-    },
-    {
-      "image": "/images/photo-84f78767.svg",
-      "caption": "Guests laughing",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Guests laughing"
-    },
-    {
-      "image": "/images/photo-09b81fbf.svg",
-      "caption": "Printed strips",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Printed strips"
-    },
-    {
-      "image": "/images/photo-64f1b6bb.svg",
-      "caption": "Bride & guests",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Bride & guests"
-    },
-    {
-      "image": "/images/photo-fbca06d6.svg",
-      "caption": "Friends & fun",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Friends & fun"
-    },
-    {
-      "image": "/images/photo-9f040cf0.svg",
-      "caption": "Booth setup",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Booth setup"
-    },
-    {
-      "image": "/images/photo-4a64f8e1.svg",
-      "caption": "Outdoor parties",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Outdoor parties"
-    },
-    {
-      "image": "/images/photo-9dbf25a0.svg",
-      "caption": "Photos to your phone",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Photos to your phone"
-    },
-    {
-      "image": "/images/photo-30063f43.svg",
-      "caption": "Fun for every guest",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Fun for every guest"
-    },
-    {
-      "image": "/images/photo-f2608391.svg",
-      "caption": "Gold sequin backdrop",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Gold sequin backdrop"
-    },
-    {
-      "image": "/images/photo-3af3aa16.svg",
-      "caption": "White floral backdrop",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "White floral backdrop"
-    },
-    {
-      "image": "/images/photo-16fac96b.svg",
-      "caption": "Classic strips",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100,
-      "alt": "Classic strips"
-    }
-  ],
-  "book": {
-    "photographyImage": "/images/upload-1798512966405-ydb2o.jpg",
-    "photoboothImage": "/images/upload-1798512968026-6ihth.jpg",
-    "steps": "1 Pick service \u2192 2 Pick package \u2192 3 Pick date \u2192 4 We confirm",
-    "photographyImage_focal_x": 50,
-    "photographyImage_focal_y": 50,
-    "photographyImage_zoom": 100,
-    "photoboothImage_focal_x": 41,
-    "photoboothImage_focal_y": 53,
-    "photoboothImage_zoom": 100,
-    "sideImage": "/images/upload-1798512969983-ucfrw.jpg",
-    "sideImage_focal_x": 33,
-    "sideImage_focal_y": 23,
-    "sideImage_zoom": 100,
-    "sideBoothImage": "/images/upload-1798512971297-3xge3.jpg",
-    "sideBoothImage_focal_x": 70,
-    "sideBoothImage_focal_y": 95,
-    "sideBoothImage_zoom": 100,
-    "photographyImage_alt": "",
-    "photoboothImage_alt": "",
-    "sideImage_alt": "",
-    "sideBoothImage_alt": "",
-    "sideImage_hidden": false,
-    "photoboothImage_hidden": false,
-    "photographyImage_hidden": false,
-    "sideBoothImage_hidden": false
-  },
-  "custom_blocks": [
-    {
-      "enabled": false,
-      "placement": "home_middle",
-      "type": "image_text",
-      "heading": "Example text box (turn me on to show)",
-      "text": "Write anything here. Move me up or down in the list, change my size, or delete me.",
-      "image": "",
-      "focal_x": 50,
-      "focal_y": 48,
-      "zoom": 100,
-      "button_text": "Book now",
-      "button_link": "#book",
-      "size": "medium",
-      "align": "left",
-      "background": "gold",
-      "text_size": "normal",
-      "alt": "Example text box (turn me on to show)",
-      "image_hidden": false
-    }
-  ],
-  "terms": {
-    "heading": "Terms & Booking Policies",
-    "intro": "Summary only \u2014 your signed agreement and invoice for your date control if anything differs. Draft standard policies, updated Dec 2026.",
-    "depositPolicy": "Photography deposit to reserve: $100. PhotoBooth deposit to reserve: $200. A booking request alone does not reserve your date \u2014 your date is locked in only after we confirm in writing and your deposit is received. First paid deposit gets the date; unpaid requests stay open. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below). Online booking requests need at least 7 days' advance notice by default; shorter-notice requests may be accepted only if we confirm in writing.",
-    "balancePolicy": "Balance is due 7 days before your session or event. Late balances may incur a 5% late fee and may release the date. Extra PhotoBooth hour $100 if available; idle time $50/hour.",
-    "travelPolicy": "Travel included within 25 miles of Hmong Village, Saint Paul. Beyond that, $1.00 per mile for extra round-trip miles. Parking and tolls are the client's cost.",
-    "turnaroundPolicy": "Photography: sneak peek in 3\u20135 days, full gallery in 2\u20133 weeks (events 3\u20134 weeks), online gallery for 6 months. PhotoBooth digital copies within 3 days; Print package includes unlimited prints during booked hours.",
-    "reschedulePolicy": "Reschedule free once with 14+ days' notice, new date within 6 months subject to availability, deposit transfers. Less than 14 days: $50 reschedule fee. Cancel less than 14 days before: 50% of total due. Cancel less than 72 hours before: full balance due. Severe weather: we reschedule in good faith. Late arrival cuts session time; no-show after 30 minutes forfeits the deposit.",
-    "setupPolicy": "PhotoBooth needs about 8\u00d78 ft flat indoor or covered outdoor space, one standard power outlet within 25 ft, and load-in access 60\u201390 minutes before start. Attendant, setup, and takedown are included.",
-    "imageUsePolicy": "We only post client images with permission \u2014 opt-in in your agreement, blank means no. You receive personal-use rights to delivered images; commercial use needs written permission.",
-    "paymentPolicy": "After we confirm your date is available, we will send you an invoice and a secure payment link for your deposit. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.",
-    "depositHeading": "Deposits",
-    "balanceHeading": "Balance",
-    "travelHeading": "Travel",
-    "turnaroundHeading": "Delivery turnaround",
-    "rescheduleHeading": "Reschedule & cancellation",
-    "setupHeading": "PhotoBooth setup",
-    "imageUseHeading": "Photos & privacy",
-    "paymentHeading": "Payments & invoices"
-  },
-  "visual": {
-    "heroTitle": "We take your photos.\nYou keep the memories.",
-    "heroText": "Hi! We are Sor (Xob) & Mai Lee. Pick what you need below \u2014 prices are shown up front, and booking takes about one minute.",
-    "photoCardText": "Portraits for you, your family, graduation, or your big event. We take the photos, you get beautiful edited pictures.",
-    "boothCardText": "A fun booth for weddings and parties. Guests pose, laugh, and get photos sent to their phone \u2014 or printed on the spot.",
-    "stepsHeading": "Booking is 3 simple steps",
-    "workTeaserHeading": "See what your photos could look like",
-    "reviewsHeading": "What people say about us",
-    "aboutHeading": "Hi, we are Sor (Xob) & Mai Lee",
-    "aboutText1": "XMCaptures is our family business here in Saint Paul, Minnesota. Sor's Hmong name is Xob \u2014 that is where the \u201cXM\u201d comes from: Xob & Mai Lee.",
-    "aboutText2": "We help families and couples keep their best moments \u2014 beautiful portraits, and a PhotoBooth that gets every guest laughing. Whether it is your wedding day, a family portrait, or a birthday party, we treat every booking with care.",
-    "visitHeading": "Come see us in person",
-    "workHeading": "See our work",
-    "pricesHeading": "Every price, right up front",
-    "photoPkgsHeading": "Photo packages",
-    "boothHeading": "The booth your guests will love",
-    "bookHeading": "Book in 4 easy taps",
-    "bookText": "Answer 4 quick questions and send your request. A request alone does not reserve your date \u2014 your deposit locks it in. First paid deposit gets the date.",
-    "reviewsEyebrow": "Happy customers",
-    "reviewsSub": "What customers say about us.",
-    "boothNextHeading": "What happens next?",
-    "boothNext1": "Send your booking request and pick a sample template style you like.",
-    "boothNext2": "Pay the $200 deposit to lock in your date.",
-    "boothNext3": "After your booking and deposit are confirmed, the XMCaptures Team will reach out to design a custom template for your event."
-  },
-  "texts": {
-    "t035": "Family Photos \u2192",
-    "t012": "Follow us on our social media",
-    "t011": "Visit us at Hmong Village Booth #49",
-    "t037": "Self Portraits\u2192",
-    "t039": "Weddings\u2192",
-    "t046": "Come meet us!",
-    "t062": "",
-    "t063": "",
-    "t060": "",
-    "t061": "",
-    "t198": "",
-    "t200": "",
-    "t199": "",
-    "t197": "",
-    "t172": "",
-    "t171": "",
-    "t170": "",
-    "t169": "",
-    "t038": "Photobooth Backdrop \u2192"
-  },
-  "images": {
-    "i013_focal_x": 10,
-    "i013_focal_y": 32,
-    "i013_zoom": 100,
-    "i001_focal_x": 50,
-    "i001_focal_y": 50,
-    "i001_zoom": 100,
-    "i013": "/images/upload-1798498971593-bafl0.jpg",
-    "i004": "/images/upload-1798502423199-yutyd.png",
-    "i004_zoom": 100,
-    "i004_focal_x": 37,
-    "i004_focal_y": 0,
-    "i005": "/images/upload-1798673410385-9ujvp.jpg",
-    "i005_zoom": 100,
-    "i012": "/images/upload-1798503534600-x73kw.jpg",
-    "i012_zoom": 100,
-    "i012_focal_x": 50,
-    "i012_focal_y": 29,
-    "i013_hidden": true,
-    "i014_hidden": true,
-    "i018_hidden": true,
-    "i019_hidden": true,
-    "i010": "/images/upload-1798676068654-2sc6u.jpg",
-    "i010_hidden": false,
-    "i010_zoom": 100,
-    "i010_focal_x": 36,
-    "i010_focal_y": 51,
-    "i007": "/images/upload-1798673414381-xkuod.jpg",
-    "i007_hidden": false,
-    "i007_zoom": 100,
-    "i007_focal_x": 50,
-    "i007_focal_y": 29,
-    "i005_hidden": false,
-    "i005_focal_x": 50,
-    "i005_focal_y": 79,
-    "i009": "/images/upload-1798673416329-dqji6.jpg",
-    "i009_hidden": false,
-    "i009_zoom": 100,
-    "i009_focal_x": 87,
-    "i009_focal_y": 43,
-    "i006": "/images/upload-1798673418478-enegq.jpg",
-    "i006_hidden": false,
-    "i006_zoom": 100,
-    "i006_focal_x": 92,
-    "i006_focal_y": 100,
-    "i008": "/images/upload-1798676070799-3im8t.webp",
-    "i008_hidden": false,
-    "i008_zoom": 100,
-    "i011_focal_x": 50,
-    "i011_focal_y": 33,
-    "i011_zoom": 100,
-    "i015_hidden": true,
-    "i017": "/images/upload-1798746995662-fuaot.jpg",
-    "i017_hidden": false,
-    "i017_zoom": 100,
-    "i017_focal_x": 11,
-    "i017_focal_y": 42,
-    "i016": "/images/upload-1798753704820-xbh23.jpg",
-    "i016_hidden": false,
-    "i016_zoom": 100,
-    "i016_focal_x": 78,
-    "i016_focal_y": 40
-  },
-  "placeholders": {},
-  "labels": {
-    "photographyName": "Photography",
-    "photoboothName": "PhotoBooth",
-    "tapToEnlarge": "Tap to enlarge \u2922",
-    "bookThis": "Book this",
-    "includedFree": "Included free",
-    "notSureBackdrop": "Not sure yet",
-    "notSureBackdropNote": "Help me pick \u2014 we will suggest one",
-    "notSureBackdropFull": "Not sure yet \u2014 help me pick",
-    "templatePrintLabel": "\ud83c\udf9e Pick your 2x6 print template",
-    "templatePrintHint": "Print Booth prints tall 2x6 strips. Tap the design you like \u2014 this is how your strips will look.",
-    "templateDigitalLabel": "\ud83d\udcf1 Pick your template design",
-    "templateDigitalHint": "Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.",
-    "templateNoneLabel": "\ud83c\udf9e Pick your template design",
-    "templateNoneHint": "Pick a Print or Digital package first and template designs will show here.",
-    "summaryService": "Service",
-    "summaryPackage": "Package",
-    "summaryDate": "Date",
-    "summaryTime": "Time",
-    "summaryAdvance": "Advance notice",
-    "summaryBackdrop": "Backdrop",
-    "summaryTemplate": "Template",
-    "summaryWhere": "Where",
-    "availableMessage": "Good news \u2014 {date}, {time} ({duration} package) looks available. Sending a request does not reserve it \u2014 your date is locked in only when your deposit is paid. First paid deposit gets the date.",
-    "leadHint": "Please book at least {days} {dayWord} ahead \u2014 the earliest date you can pick is {date}.",
-    "sameDayHint": "Same-day requests are open when a time is still available.",
-    "emailGreeting": "Hi XMCaptures Team! I would like to book with XMCaptures.",
-    "emailClosing": "Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!",
-    "contactOption1": "Photography",
-    "contactOption2": "PhotoBooth",
-    "contactOption3": "Both",
-    "contactOption4": "Question",
-    "tooSoonMessage": "Please choose a date at least {days} {dayWord} from today. The earliest bookable date is {date}. For a rush request, email xmcaptures@gmail.com.",
-    "pastDateMessage": "That date has already passed. Please pick a future date.",
-    "pastTimeMessage": "That start time today has already passed. Please pick a later time or another date.",
-    "earliestMessage": "Our earliest start time is {time}. Please pick a later start time, or email xmcaptures@gmail.com to ask.",
-    "latestMessage": "We need to finish by {time}. Please pick an earlier start time or a shorter package, or email xmcaptures@gmail.com to ask.",
-    "pickDateError": "Please pick a date and start time so we can check if we are free.",
-    "customTemplateNote": "\u2728 Samples are just a starting style. Once your booking is confirmed and your deposit is paid, the XMCaptures Team will reach out to design a custom template for your event."
-  },
-  "reviews": [
-    {
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "\u201cThe photobooth was the hit of our wedding. Guests are still talking about it!\u201d",
-      "name": "\u2014 XMCaptures customer",
-      "note": "Thank you for trusting us",
-      "image": "/images/photo-64f1b6bb.svg",
-      "alt": "Wedding guests enjoying the photo booth",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100
-    },
-    {
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "\u201cOur graduation photos turned out amazing \u2014 booking was easy and the price was fair.\u201d",
-      "name": "\u2014 XMCaptures customer",
-      "note": "Thank you for trusting us",
-      "image": "/images/photo-dd4cba0b.svg",
-      "alt": "A graduate smiling in cap and gown",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100
-    },
-    {
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "\u201cEasy to book, fair price, and our family photos came out beautiful.\u201d",
-      "name": "\u2014 XMCaptures customer",
-      "note": "Thank you for trusting us",
-      "image": "/images/photo-4338a845.svg",
-      "alt": "A happy multi-generation family together",
-      "focal_x": 50,
-      "focal_y": 50,
-      "zoom": 100
-    }
-  ],
-  "homeFaq": [
-    {
-      "q": "How much does it cost?",
-      "a": "Photography starts at $100. PhotoBooth starts at $200. Every package price is on the Prices tab \u2014 the price you see is the price you pay."
-    },
-    {
-      "q": "How do I save my date?",
-      "a": "Tap Book and answer 4 quick questions. We reply to confirm your date is free before you pay anything. A $200 PhotoBooth deposit locks your date."
-    },
-    {
-      "q": "Where are you located?",
-      "a": "Hmong Village, Booth #49 \u2014 1001 Johnson Pkwy, Saint Paul, MN 55106. For weddings and parties, we bring the booth to your venue."
-    },
-    {
-      "q": "Digital or Print booth \u2014 what is the difference?",
-      "a": "Digital sends photos to guests' phones by text, email, or QR code. Print does all of that plus unlimited paper photo strips printed on the spot."
-    },
-    {
-      "q": "How do I get my photos?",
-      "a": "Your edited photos go into a private online gallery. You can download them and share the link with family and friends."
-    }
-  ],
-  "bookFaq": [
-    {
-      "q": "How do I save my date?",
-      "a": "Send a booking request above or message us. A request alone does not reserve your date \u2014 it is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
-    },
-    {
-      "q": "Where are you located?",
-      "a": "We are at Hmong Village, Booth #49 \u2014 1001 Johnson Pkwy, Saint Paul, MN 55106. Come say hi! For events, we travel to your venue in the Saint Paul / Twin Cities area \u2014 message us if you are farther away."
-    },
-    {
-      "q": "How far ahead do I need to book?",
-      "a": "Please book at least {leadDays} days ahead. Dates sooner than that are blocked in the booking form \u2014 email xmcaptures@gmail.com to ask about a rush request."
-    },
-    {
-      "q": "What should I bring to my photo session?",
-      "a": "Just yourself and your smile. If your package includes 2 outfits, bring both. Arrive a few minutes early so we can start on time."
-    },
-    {
-      "q": "How do I get my photos?",
-      "a": "Your edited photos go into a private online gallery. You can download them and share the link with family and friends."
-    },
-    {
-      "q": "What is the difference between Digital and Print booth?",
-      "a": "Digital sends photos to guests' phones by text, email, or QR code. Print does all of that plus unlimited paper photo strips printed on the spot."
-    },
-    {
-      "q": "Do I pay a deposit for photography?",
-      "a": "Booking starts with a message \u2014 no payment right away. We confirm your date first, then explain the deposit simply before you pay anything. A $200 PhotoBooth deposit locks your date."
-    },
-    {
-      "q": "How soon do I get my photos?",
-      "a": "We edit every photo by hand, so it takes a little time to make them beautiful. When you book, we tell you exactly when your gallery will be ready."
-    },
-    {
-      "q": "What if I need to change my date?",
-      "a": "Life happens! Message us as soon as you can and we will do our best to move your booking to a new date."
-    }
-  ],
-  "sections": {
-    "hero": true,
-    "choices": true,
-    "steps": true,
-    "workTeaser": true,
-    "reviews": false,
-    "about": true,
-    "visit": true,
-    "homeFaq": true,
-    "workCta": true,
-    "pricesIntro": true,
-    "backdrops": true,
-    "bookFaq": true,
-    "contact": true
-  },
-  "workCategoriesPhotography": [
-    {
-      "id": "self-portraits",
-      "name": "Self Portraits",
-      "note": "Just you, looking your best",
-      "cover": "/images/upload-1798512497503-dive0.jpg",
-      "cover_alt": "Headshots",
-      "cover_focal_x": 62,
-      "cover_focal_y": 33,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Headshots",
-          "alt": "Headshots",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Prom & formal",
-          "alt": "Prom & formal",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        }
-      ],
-      "cover_hidden": false
-    },
-    {
-      "id": "category-my7xxqny",
-      "name": "Couples",
-      "note": "Tap to see examples",
-      "cover": "/images/upload-1798512499324-52vu6.jpg",
-      "cover_alt": "Couples",
-      "cover_focal_x": 50,
-      "cover_focal_y": 25,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "image_hidden": false,
-          "caption": "New example",
-          "alt": "New example",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ],
-      "cover_hidden": false
-    },
-    {
-      "id": "family-portrait",
-      "name": "Family Portrait",
-      "note": "Families big and small",
-      "cover": "/images/upload-1798512500652-f7jjh.jpg",
-      "cover_alt": "Family portrait",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Family portrait",
-          "alt": "Family portrait",
-          "focal_x": 49,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Big family",
-          "alt": "Big family",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Family reunion",
-          "alt": "Family reunion",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        }
-      ],
-      "cover_hidden": false
-    },
-    {
-      "id": "couples-weddings",
-      "name": "Weddings",
-      "note": "Love, laughter & your big day",
-      "cover": "/images/upload-1798512503311-leyql.jpg",
-      "cover_alt": "Couples",
-      "cover_focal_x": 78,
-      "cover_focal_y": 51,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Couples",
-          "alt": "Couples",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Wedding day",
-          "alt": "Wedding day",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        }
-      ],
-      "cover_hidden": false
-    },
-    {
-      "id": "events",
-      "name": "Events",
-      "note": "Birthdays, prom & celebrations",
-      "cover": "/images/upload-1798753706238-g4yvh.jpg",
-      "cover_alt": "Birthday & events",
-      "cover_focal_x": 54,
-      "cover_focal_y": 19,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Birthday & events",
-          "alt": "Birthday & events",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Prom & formal",
-          "alt": "Prom & formal",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Wedding day",
-          "alt": "Wedding day",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        }
-      ],
-      "cover_hidden": false
-    }
-  ],
-  "workCategoriesPhotobooth": [
-    {
-      "id": "birthday",
-      "name": "Birthday",
-      "note": "Party faces & big smiles",
-      "cover": "/images/upload-1798512506389-esxxh.jpg",
-      "cover_alt": "Guests laughing",
-      "cover_focal_x": 65,
-      "cover_focal_y": 100,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Guests laughing",
-          "alt": "Guests laughing",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Friends & fun",
-          "alt": "Friends & fun",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Fun for every guest",
-          "alt": "Fun for every guest",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "image_hidden": false,
-          "caption": "New example",
-          "alt": "New example",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ],
-      "cover_hidden": false
-    },
-    {
-      "id": "wedding",
-      "name": "Wedding",
-      "note": "Guests laughing all night",
-      "cover": "/images/upload-1798675855904-8a0gw.jpg",
-      "cover_alt": "Wedding booth fun",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Wedding booth fun",
-          "alt": "Wedding booth fun",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Bride & guests",
-          "alt": "Bride & guests",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Gold sequin backdrop",
-          "alt": "Gold sequin backdrop",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        }
-      ],
-      "cover_hidden": false
-    },
-    {
-      "id": "corporate",
-      "name": "Events",
-      "note": "Clean, fun & professional",
-      "cover": "/images/upload-1798675857420-jae8o.jpg",
-      "cover_alt": "Booth setup",
-      "cover_focal_x": 7,
-      "cover_focal_y": 37,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Booth setup",
-          "alt": "Booth setup",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Classic strips",
-          "alt": "Classic strips",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "",
-          "caption": "Photos to your phone",
-          "alt": "Photos to your phone",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        }
-      ],
-      "cover_hidden": false
-    },
-    {
-      "id": "backdrops-strips",
-      "name": "Backdrops & Strips",
-      "note": "See the looks guests take home",
-      "cover": "/images/upload-1798675858765-sdyka.webp",
-      "cover_alt": "Printed strips",
-      "cover_focal_x": 50,
-      "cover_focal_y": 50,
-      "cover_zoom": 100,
-      "photos": [
-        {
-          "image": "",
-          "caption": "Printed strips",
-          "alt": "Printed strips",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "/images/upload-1798675860145-fsl62.webp",
-          "caption": "Gold sequin backdrop",
-          "alt": "Gold sequin backdrop",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "/images/upload-1798675861518-kfhmt.webp",
-          "image_hidden": false,
-          "caption": "Gold sequin backdrop",
-          "alt": "New example",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/upload-1798675862634-k8owp.webp",
-          "image_hidden": false,
-          "caption": "Pink sequin backdrop",
-          "alt": "New example",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        },
-        {
-          "image": "/images/upload-1798675863762-e8nr8.webp",
-          "caption": "White floral backdrop",
-          "alt": "White floral backdrop",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "/images/upload-1798746220097-zreua.jpg",
-          "caption": "4x6 Template Style",
-          "alt": "4x6 Template Style",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100,
-          "image_hidden": false
-        },
-        {
-          "image": "/images/upload-1798746222937-y8mz4.jpg",
-          "image_hidden": false,
-          "caption": "2x6 Template Style",
-          "alt": "New example",
-          "focal_x": 50,
-          "focal_y": 50,
-          "zoom": 100
-        }
-      ],
-      "cover_hidden": false
-    }
-  ],
-  "shop": {
-    "enabled": true,
-    "heading": "Shop",
-    "intro": "Tap a picture to start. Easy!",
-    "pickupNote": "Pickup: Hmong Village Booth #49, Saint Paul. We will email you when your order is ready.",
-    "shippingFlat": 6.95,
-    "freeShippingOver": 75,
-    "turnaround": "Prints ready in 2-4 business days",
-    "printSizes": [
-      {
-        "id": "4x6",
-        "label": "4x6",
-        "width": 4,
-        "height": 6,
-        "price": 1.5
-      },
-      {
-        "id": "5x7",
-        "label": "5x7",
-        "width": 5,
-        "height": 7,
-        "price": 3
-      },
-      {
-        "id": "8x10",
-        "label": "8x10",
-        "width": 8,
-        "height": 10,
-        "price": 8
-      },
-      {
-        "id": "8.5x11",
-        "label": "8.5x11",
-        "width": 8.5,
-        "height": 11,
-        "price": 10
-      },
-      {
-        "id": "11x14",
-        "label": "11x14",
-        "width": 11,
-        "height": 14,
-        "price": 16
-      },
-      {
-        "id": "16x20",
-        "label": "16x20",
-        "width": 16,
-        "height": 20,
-        "price": 28
-      }
-    ],
-    "frameAddons": [
-      {
-        "sizeId": "4x6",
-        "label": "4x6 frame",
-        "price": 8
-      },
-      {
-        "sizeId": "5x7",
-        "label": "5x7 frame",
-        "price": 10
-      },
-      {
-        "sizeId": "8x10",
-        "label": "8x10 frame",
-        "price": 15
-      },
-      {
-        "sizeId": "8.5x11",
-        "label": "8.5x11 frame",
-        "price": 16
-      },
-      {
-        "sizeId": "11x14",
-        "label": "11x14 frame",
-        "price": 22
-      },
-      {
-        "sizeId": "16x20",
-        "label": "16x20 frame",
-        "price": 35
-      }
-    ],
-    "products": [
-      {
-        "id": "frame-8x10-black",
-        "name": "8x10 Photo Frame \u2014 Black",
-        "category": "Custom Frames",
-        "price": 15,
-        "image": "/images/photo-007b3279.svg",
-        "description": "Classic black frame for 8x10 prints. Ready for pickup or shipping.",
-        "variantsText": "Black\nWhite\nGold",
-        "stock": "",
-        "turnaround": "Ready in 1-2 business days",
-        "hidden": false,
-        "alt": "Framed photo"
-      },
-      {
-        "id": "frame-11x14-wood",
-        "name": "11x14 Photo Frame \u2014 Wood",
-        "category": "Custom Frames",
-        "price": 22,
-        "image": "/images/photo-9dc77eb4.svg",
-        "description": "Warm wood-look frame for 11x14 prints.",
-        "variantsText": "Wood\nBlack",
-        "stock": "",
-        "turnaround": "Ready in 1-2 business days",
-        "hidden": false,
-        "alt": "Framed family photo"
-      },
-      {
-        "id": "xm-tee",
-        "name": "Custom T-Shirt",
-        "category": "Custom T-Shirts",
-        "price": 25,
-        "image": "/images/photo-3a579833.svg",
-        "description": "Your photo, logo, or design printed on a T-shirt. Made to order \u2014 we will email you for your artwork after checkout.",
-        "variantsText": "S\nM\nL\nXL\n2XL",
-        "stock": "Made to order",
-        "turnaround": "Ready in 5-7 business days",
-        "hidden": false,
-        "alt": "XMCaptures merchandise"
-      },
-      {
-        "id": "xm-sticker-pack",
-        "name": "Custom Stickers \u2014 Pack",
-        "category": "Custom Stickers",
-        "price": 6,
-        "image": "/images/photo-5b8cd546.svg",
-        "description": "Custom stickers from your photo or logo. We will email you for your artwork after checkout.",
-        "variantsText": "Assorted",
-        "stock": "",
-        "turnaround": "Ready in 1-2 business days",
-        "hidden": false,
-        "alt": "XMCaptures stickers"
-      },
-      {
-        "id": "custom-button",
-        "name": "Custom Photo Button",
-        "category": "Custom Buttons",
-        "price": 8,
-        "image": "/images/photo-0d48c7d6.svg",
-        "description": "Your photo on a button. We will email you for the photo after checkout.",
-        "variantsText": "2.25 inch\n3 inch",
-        "stock": "Made to order",
-        "turnaround": "Ready in 3-5 business days",
-        "hidden": false,
-        "alt": "Custom button"
-      },
-      {
-        "id": "custom-frame-4x6",
-        "name": "4x6 Photo Frame",
-        "category": "Custom Frames",
-        "price": 8,
-        "image": "/images/photo-007b3279.svg",
-        "description": "Frame sized for 4x6 prints.",
-        "variantsText": "Black\nWhite\nGold",
-        "stock": "",
-        "turnaround": "Ready in 1-2 business days",
-        "hidden": false,
-        "alt": "Photo frame"
-      },
-      {
-        "id": "custom-frame-16x20",
-        "name": "16x20 Photo Frame",
-        "category": "Custom Frames",
-        "price": 35,
-        "image": "/images/photo-9dc77eb4.svg",
-        "description": "Large frame for 16x20 prints.",
-        "variantsText": "Black\nWood",
-        "stock": "",
-        "turnaround": "Ready in 1-2 business days",
-        "hidden": false,
-        "alt": "Large framed photo"
-      },
-      {
-        "id": "custom-tee-photo",
-        "name": "Custom Photo T-Shirt",
-        "category": "Custom T-Shirts",
-        "price": 28,
-        "image": "/images/photo-3a579833.svg",
-        "description": "Your favorite photo printed on a T-shirt. We will email you for the photo after checkout.",
-        "variantsText": "S\nM\nL\nXL\n2XL",
-        "stock": "Made to order",
-        "turnaround": "Ready in 5-7 business days",
-        "hidden": false,
-        "alt": "Custom photo T-shirt"
-      },
-      {
-        "id": "custom-sticker-single",
-        "name": "Custom Sticker \u2014 Single",
-        "category": "Custom Stickers",
-        "price": 4,
-        "image": "/images/photo-5b8cd546.svg",
-        "description": "One custom sticker from your photo or logo.",
-        "variantsText": "2 inch\n3 inch\n4 inch",
-        "stock": "Made to order",
-        "turnaround": "Ready in 3-5 business days",
-        "hidden": false,
-        "alt": "Custom sticker"
-      },
-      {
-        "id": "custom-button-pin",
-        "name": "Custom Button Pin",
-        "category": "Custom Buttons",
-        "price": 6,
-        "image": "/images/photo-0d48c7d6.svg",
-        "description": "Your photo or logo on a pin-back button.",
-        "variantsText": "1.25 inch\n2.25 inch",
-        "stock": "Made to order",
-        "turnaround": "Ready in 3-5 business days",
-        "hidden": false,
-        "alt": "Custom button pin"
-      }
-    ],
-    "categoryImages": {
-      "prints": "/images/photo-e92edd67.svg",
-      "frames": "/images/photo-007b3279.svg",
-      "shirts": "/images/photo-3a579833.svg",
-      "stickers": "/images/photo-5b8cd546.svg",
-      "buttons": "/images/photo-0d48c7d6.svg"
-    },
-    "stepImages": [
-      "/images/photo-e92edd67.svg",
-      "/images/photo-9dc77eb4.svg",
-      "/images/photo-007b3279.svg",
-      "/images/photo-3a579833.svg"
-    ],
-    "guideImages": {
-      "pick": "/images/shop-guide-1-pick.svg",
-      "choose": "/images/shop-guide-2-choose.svg",
-      "cart": "/images/shop-guide-3-cart.svg"
-    }
+  {
+   "name": "The Event Package",
+   "price": "$1,500",
+   "details": "8hr event coverage \u00b7 We capture the whole day \u00b7 200+ edited photo gallery \u00b7 Online gallery to share",
+   "image": "/images/upload-1798746990018-h4jpg.jpg",
+   "focal_x": 54,
+   "focal_y": 50,
+   "zoom": 100,
+   "who": "Weddings and big celebrations.",
+   "detail": "8hr event coverage \u00b7 We capture the whole day \u00b7 200+ edited photo gallery \u00b7 Online gallery to share",
+   "includesText": "8hr event coverage\nWe capture the whole day\n200+ edited photo gallery\nOnline gallery to share",
+   "tag": "",
+   "was": "",
+   "alt": "Guests celebrating on a wedding dance floor",
+   "pop": false,
+   "image_hidden": false,
+   "durationMinutes": 480
   }
+ ],
+ "photoboothPackages": [
+  {
+   "name": "Digital Booth \u00b7 2 hours",
+   "price": "$200",
+   "who": "Good for small parties. Photos go to guests' phones.",
+   "detail": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "details": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+   "tag": "",
+   "was": "",
+   "alt": "Guests getting photo booth photos on their phones",
+   "pop": false,
+   "image": "/images/upload-1798753693862-drgjc.jpg",
+   "focal_x": 18,
+   "focal_y": 100,
+   "zoom": 100,
+   "image_hidden": false,
+   "durationMinutes": 120
+  },
+  {
+   "name": "Digital Booth \u00b7 3 hours",
+   "price": "$350",
+   "who": "More time for more guests.",
+   "detail": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "details": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+   "tag": "",
+   "was": "",
+   "alt": "Friends posing together in the photo booth",
+   "pop": false,
+   "image": "/images/upload-1798753695606-8xu08.jpg",
+   "focal_x": 57,
+   "focal_y": 73,
+   "zoom": 100,
+   "image_hidden": false,
+   "durationMinutes": 180
+  },
+  {
+   "name": "Digital Booth \u00b7 4 hours",
+   "price": "$500",
+   "who": "For big parties that go all night.",
+   "detail": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "details": "Unlimited photos \u00b7 Text, email & QR sharing \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "includesText": "Unlimited photos\nText, email & QR sharing\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+   "tag": "Most Popular",
+   "was": "",
+   "alt": "Guests gathered around an outdoor photo booth",
+   "pop": false,
+   "image": "/images/upload-1798753697098-bjaky.jpg",
+   "focal_x": 46,
+   "focal_y": 27,
+   "zoom": 115,
+   "image_hidden": false,
+   "durationMinutes": 240
+  },
+  {
+   "name": "Print Booth \u00b7 2 hours",
+   "price": "$350",
+   "who": "Paper strips guests take home.",
+   "detail": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "details": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+   "tag": "",
+   "was": "",
+   "alt": "Hands holding printed photo booth strips",
+   "pop": false,
+   "image": "/images/upload-1798753698957-ytmz8.jpg",
+   "focal_x": 50,
+   "focal_y": 56,
+   "zoom": 100,
+   "image_hidden": false,
+   "durationMinutes": 120
+  },
+  {
+   "name": "Print Booth \u00b7 3 hours",
+   "price": "$500",
+   "who": "Our best wedding pick.",
+   "detail": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "details": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+   "tag": "",
+   "was": "",
+   "alt": "Wedding guests laughing in the photo booth",
+   "pop": true,
+   "image": "/images/upload-1798756081050-vi6z8.jpg",
+   "focal_x": 36,
+   "focal_y": 57,
+   "zoom": 100,
+   "image_hidden": false,
+   "durationMinutes": 180
+  },
+  {
+   "name": "Print Booth \u00b7 4 hours",
+   "price": "$650",
+   "who": "The full celebration, covered.",
+   "detail": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "details": "Everything in Digital \u00b7 Unlimited printed strips \u00b7 Gold, silver & pink sequin backdrop included \u00b7 Attendant + setup included \u00b7 Online gallery after",
+   "includesText": "Everything in Digital\nUnlimited printed strips\nGold, silver & pink sequin backdrop included\nAttendant + setup included\nOnline gallery after",
+   "tag": "",
+   "was": "",
+   "alt": "A big group laughing in the photo booth",
+   "pop": false,
+   "image": "/images/upload-1798746992578-osr2z.jpg",
+   "focal_x": 50,
+   "focal_y": 44,
+   "zoom": 100,
+   "image_hidden": false,
+   "durationMinutes": 240
+  }
+ ],
+ "backdrops": [
+  {
+   "name": "Gold Sequins",
+   "note": "Classic wedding sparkle",
+   "image": "/images/upload-1798746214390-q7sxp.webp",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Gold Sequins",
+   "image_hidden": false
+  },
+  {
+   "name": "Silver Sequins",
+   "note": "Bright party shine",
+   "image": "/images/upload-1798746216349-ecvmm.webp",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Silver Sequins",
+   "image_hidden": false
+  },
+  {
+   "name": "Pink Sequins",
+   "note": "Fun & colorful",
+   "image": "/images/upload-1798746217497-2fqou.webp",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Pink Sequins",
+   "image_hidden": false
+  },
+  {
+   "name": "White 3D Floral Roses",
+   "note": "Soft & elegant",
+   "image": "/images/upload-1798746218953-08227.webp",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "White 3D Floral Roses",
+   "image_hidden": false
+  }
+ ],
+ "print_templates_2x6": [
+  {
+   "name": "2x6 Template (sample1)",
+   "image": "/images/upload-1798755501757-vmpaq.jpg",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Classic Gold (sample)",
+   "image_hidden": false
+  },
+  {
+   "name": "2x6 Template (sample2)",
+   "image": "/images/upload-1798755503702-jswe4.jpg",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "",
+   "image_hidden": false
+  },
+  {
+   "name": "Modern Black (sample)",
+   "image": "",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Modern Black (sample)",
+   "image_hidden": false
+  },
+  {
+   "name": "Garden Green (sample)",
+   "image": "",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Garden Green (sample)",
+   "image_hidden": false
+  }
+ ],
+ "digital_templates_2x6": [
+  {
+   "name": "2x6 Template (sample1)",
+   "image": "/images/upload-1798755505634-v2j68.jpg",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "",
+   "image_hidden": false
+  },
+  {
+   "name": "2x6 Template (sample2)",
+   "image": "/images/upload-1798755508783-tn73w.jpg",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "",
+   "image_hidden": false
+  }
+ ],
+ "digital_templates_4x6": [
+  {
+   "name": "4x6 Template (sample)",
+   "image": "/images/upload-1798755510695-qivb7.jpg",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "",
+   "image_hidden": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I book?",
+   "a": "Pick Photography or PhotoBooth, choose a package, date and time, and send your request. Please book at least 7 days ahead. A request alone does not reserve your date \u2014 your date is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
+  },
+  {
+   "q": "Is there a deposit?",
+   "a": "Yes \u2014 $100 for photography, $200 for PhotoBooth. It goes toward your total. Balance is due 7 days before your session or event."
+  },
+  {
+   "q": "Where are you? Do you travel?",
+   "a": "Hmong Village Booth #49, 1001 Johnson Pkwy, St Paul, MN 55106. Travel is included within 25 miles; beyond that it's $1.00 per extra round-trip mile."
+  },
+  {
+   "q": "Can I reschedule?",
+   "a": "Yes \u2014 free once with 14+ days' notice, new date within 6 months if available, deposit transfers. Less than 14 days is a $50 fee. Message us as soon as plans change."
+  },
+  {
+   "q": "When do I get my photos?",
+   "a": "Photography sneak peek in 3\u20135 days, full gallery in 2\u20133 weeks (events 3\u20134 weeks). PhotoBooth digital copies within 3 days."
+  },
+  {
+   "q": "What does the PhotoBooth need?",
+   "a": "About 8\u00d78 ft of flat indoor or covered outdoor space, a standard outlet within 25 ft, and load-in 60\u201390 minutes before start. Attendant, setup, and a gold, silver, or pink sequin backdrop are included."
+  }
+ ],
+ "galleryPhotography": [
+  {
+   "image": "/images/upload-1798496870201-mqrcb.jpg",
+   "caption": "Family portrait",
+   "focal_x": 49,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Family portrait"
+  },
+  {
+   "image": "/images/upload-1798496872471-9uf96.jpg",
+   "caption": "Graduation",
+   "focal_x": 50,
+   "focal_y": 67,
+   "zoom": 100,
+   "alt": "Graduation"
+  },
+  {
+   "image": "/images/upload-1798496874062-6c12t.jpg",
+   "caption": "Big family",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Big family"
+  },
+  {
+   "image": "/images/photo-21e59391.svg",
+   "caption": "Couples",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Couples"
+  },
+  {
+   "image": "/images/photo-b91b7f60.svg",
+   "caption": "Wedding day",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Wedding day"
+  },
+  {
+   "image": "/images/photo-f25d7f5d.svg",
+   "caption": "New baby",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "New baby"
+  },
+  {
+   "image": "/images/photo-448cbdda.svg",
+   "caption": "Headshots",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Headshots"
+  },
+  {
+   "image": "/images/photo-eaeadeb3.svg",
+   "caption": "Senior portraits",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Senior portraits"
+  },
+  {
+   "image": "/images/photo-4b91d489.svg",
+   "caption": "Maternity",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Maternity"
+  },
+  {
+   "image": "/images/photo-44c5cb5f.svg",
+   "caption": "Prom & formal",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Prom & formal"
+  },
+  {
+   "image": "/images/photo-c6ecca65.svg",
+   "caption": "Birthday & events",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Birthday & events"
+  },
+  {
+   "image": "/images/photo-4338a845.svg",
+   "caption": "Family reunion",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Family reunion"
+  }
+ ],
+ "galleryPhotobooth": [
+  {
+   "image": "/images/photo-3a579833.svg",
+   "caption": "Wedding booth fun",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Wedding booth fun"
+  },
+  {
+   "image": "/images/photo-84f78767.svg",
+   "caption": "Guests laughing",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Guests laughing"
+  },
+  {
+   "image": "/images/photo-09b81fbf.svg",
+   "caption": "Printed strips",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Printed strips"
+  },
+  {
+   "image": "/images/photo-64f1b6bb.svg",
+   "caption": "Bride & guests",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Bride & guests"
+  },
+  {
+   "image": "/images/photo-fbca06d6.svg",
+   "caption": "Friends & fun",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Friends & fun"
+  },
+  {
+   "image": "/images/photo-9f040cf0.svg",
+   "caption": "Booth setup",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Booth setup"
+  },
+  {
+   "image": "/images/photo-4a64f8e1.svg",
+   "caption": "Outdoor parties",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Outdoor parties"
+  },
+  {
+   "image": "/images/photo-9dbf25a0.svg",
+   "caption": "Photos to your phone",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Photos to your phone"
+  },
+  {
+   "image": "/images/photo-30063f43.svg",
+   "caption": "Fun for every guest",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Fun for every guest"
+  },
+  {
+   "image": "/images/photo-f2608391.svg",
+   "caption": "Gold sequin backdrop",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Gold sequin backdrop"
+  },
+  {
+   "image": "/images/photo-3af3aa16.svg",
+   "caption": "White floral backdrop",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "White floral backdrop"
+  },
+  {
+   "image": "/images/photo-16fac96b.svg",
+   "caption": "Classic strips",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "alt": "Classic strips"
+  }
+ ],
+ "book": {
+  "photographyImage": "/images/upload-1798512966405-ydb2o.jpg",
+  "photoboothImage": "/images/upload-1798512968026-6ihth.jpg",
+  "steps": "1 Pick service \u2192 2 Pick package \u2192 3 Pick date \u2192 4 We confirm",
+  "photographyImage_focal_x": 50,
+  "photographyImage_focal_y": 50,
+  "photographyImage_zoom": 100,
+  "photoboothImage_focal_x": 41,
+  "photoboothImage_focal_y": 53,
+  "photoboothImage_zoom": 100,
+  "sideImage": "/images/upload-1798512969983-ucfrw.jpg",
+  "sideImage_focal_x": 33,
+  "sideImage_focal_y": 23,
+  "sideImage_zoom": 100,
+  "sideBoothImage": "/images/upload-1798512971297-3xge3.jpg",
+  "sideBoothImage_focal_x": 70,
+  "sideBoothImage_focal_y": 95,
+  "sideBoothImage_zoom": 100,
+  "photographyImage_alt": "",
+  "photoboothImage_alt": "",
+  "sideImage_alt": "",
+  "sideBoothImage_alt": "",
+  "sideImage_hidden": false,
+  "photoboothImage_hidden": false,
+  "photographyImage_hidden": false,
+  "sideBoothImage_hidden": false
+ },
+ "custom_blocks": [
+  {
+   "enabled": false,
+   "placement": "home_middle",
+   "type": "image_text",
+   "heading": "Example text box (turn me on to show)",
+   "text": "Write anything here. Move me up or down in the list, change my size, or delete me.",
+   "image": "",
+   "focal_x": 50,
+   "focal_y": 48,
+   "zoom": 100,
+   "button_text": "Book now",
+   "button_link": "#book",
+   "size": "medium",
+   "align": "left",
+   "background": "gold",
+   "text_size": "normal",
+   "alt": "Example text box (turn me on to show)",
+   "image_hidden": false
+  }
+ ],
+ "terms": {
+  "heading": "Terms & Booking Policies",
+  "intro": "Summary only \u2014 your signed agreement and invoice for your date control if anything differs. Draft standard policies, updated Dec 2026.",
+  "depositPolicy": "Photography deposit to reserve: $100. PhotoBooth deposit to reserve: $200. A booking request alone does not reserve your date \u2014 your date is locked in only after we confirm in writing and your deposit is received. First paid deposit gets the date; unpaid requests stay open. Deposit goes toward your total and is non-refundable if you cancel (reschedule credit below). Online booking requests need at least 7 days' advance notice by default; shorter-notice requests may be accepted only if we confirm in writing.",
+  "balancePolicy": "Balance is due 7 days before your session or event. Late balances may incur a 5% late fee and may release the date. Extra PhotoBooth hour $100 if available; idle time $50/hour.",
+  "travelPolicy": "Travel included within 25 miles of Hmong Village, Saint Paul. Beyond that, $1.00 per mile for extra round-trip miles. Parking and tolls are the client's cost.",
+  "turnaroundPolicy": "Photography: sneak peek in 3\u20135 days, full gallery in 2\u20133 weeks (events 3\u20134 weeks), online gallery for 6 months. PhotoBooth digital copies within 3 days; Print package includes unlimited prints during booked hours.",
+  "reschedulePolicy": "Reschedule free once with 14+ days' notice, new date within 6 months subject to availability, deposit transfers. Less than 14 days: $50 reschedule fee. Cancel less than 14 days before: 50% of total due. Cancel less than 72 hours before: full balance due. Severe weather: we reschedule in good faith. Late arrival cuts session time; no-show after 30 minutes forfeits the deposit.",
+  "setupPolicy": "PhotoBooth needs about 8\u00d78 ft flat indoor or covered outdoor space, one standard power outlet within 25 ft, and load-in access 60\u201390 minutes before start. Attendant, setup, and takedown are included.",
+  "imageUsePolicy": "We only post client images with permission \u2014 opt-in in your agreement, blank means no. You receive personal-use rights to delivered images; commercial use needs written permission.",
+  "paymentPolicy": "After we confirm your date is available, we will send you an invoice and a secure payment link for your deposit. Card details are handled by the payment provider, never stored on this website. Prices are plus applicable Minnesota sales tax where required, shown on your invoice.",
+  "depositHeading": "Deposits",
+  "balanceHeading": "Balance",
+  "travelHeading": "Travel",
+  "turnaroundHeading": "Delivery turnaround",
+  "rescheduleHeading": "Reschedule & cancellation",
+  "setupHeading": "PhotoBooth setup",
+  "imageUseHeading": "Photos & privacy",
+  "paymentHeading": "Payments & invoices"
+ },
+ "visual": {
+  "heroTitle": "We take your photos.\nYou keep the memories.",
+  "heroText": "Hi! We are Sor (Xob) & Mai Lee. Pick what you need below \u2014 prices are shown up front, and booking takes about one minute.",
+  "photoCardText": "Portraits for you, your family, graduation, or your big event. We take the photos, you get beautiful edited pictures.",
+  "boothCardText": "A fun booth for weddings and parties. Guests pose, laugh, and get photos sent to their phone \u2014 or printed on the spot.",
+  "stepsHeading": "Booking is 3 simple steps",
+  "workTeaserHeading": "See what your photos could look like",
+  "reviewsHeading": "What people say about us",
+  "aboutHeading": "Hi, we are Sor (Xob) & Mai Lee",
+  "aboutText1": "XMCaptures is our family business here in Saint Paul, Minnesota. Sor's Hmong name is Xob \u2014 that is where the \u201cXM\u201d comes from: Xob & Mai Lee.",
+  "aboutText2": "We help families and couples keep their best moments \u2014 beautiful portraits, and a PhotoBooth that gets every guest laughing. Whether it is your wedding day, a family portrait, or a birthday party, we treat every booking with care.",
+  "visitHeading": "Come see us in person",
+  "workHeading": "See our work",
+  "pricesHeading": "Every price, right up front",
+  "photoPkgsHeading": "Photo packages",
+  "boothHeading": "The booth your guests will love",
+  "bookHeading": "Book in 4 easy taps",
+  "bookText": "Answer 4 quick questions and send your request. A request alone does not reserve your date \u2014 your deposit locks it in. First paid deposit gets the date.",
+  "reviewsEyebrow": "Happy customers",
+  "reviewsSub": "What customers say about us.",
+  "boothNextHeading": "What happens next?",
+  "boothNext1": "Send your booking request and pick a sample template style you like.",
+  "boothNext2": "Pay the $200 deposit to lock in your date.",
+  "boothNext3": "After your booking and deposit are confirmed, the XMCaptures Team will reach out to design a custom template for your event."
+ },
+ "texts": {
+  "t035": "Family Photos \u2192",
+  "t012": "Follow us on our social media",
+  "t011": "Visit us at Hmong Village Booth #49",
+  "t037": "Self Portraits\u2192",
+  "t039": "Weddings\u2192",
+  "t046": "Come meet us!",
+  "t062": "",
+  "t063": "",
+  "t060": "",
+  "t061": "",
+  "t198": "",
+  "t200": "",
+  "t199": "",
+  "t197": "",
+  "t172": "",
+  "t171": "",
+  "t170": "",
+  "t169": "",
+  "t038": "Photobooth Backdrop \u2192"
+ },
+ "images": {
+  "i013_focal_x": 10,
+  "i013_focal_y": 32,
+  "i013_zoom": 100,
+  "i001_focal_x": 50,
+  "i001_focal_y": 50,
+  "i001_zoom": 100,
+  "i013": "/images/upload-1798498971593-bafl0.jpg",
+  "i004": "/images/upload-1798502423199-yutyd.png",
+  "i004_zoom": 100,
+  "i004_focal_x": 37,
+  "i004_focal_y": 0,
+  "i005": "/images/upload-1798673410385-9ujvp.jpg",
+  "i005_zoom": 100,
+  "i012": "/images/upload-1798503534600-x73kw.jpg",
+  "i012_zoom": 100,
+  "i012_focal_x": 50,
+  "i012_focal_y": 29,
+  "i013_hidden": true,
+  "i014_hidden": true,
+  "i018_hidden": true,
+  "i019_hidden": true,
+  "i010": "/images/upload-1798676068654-2sc6u.jpg",
+  "i010_hidden": false,
+  "i010_zoom": 100,
+  "i010_focal_x": 36,
+  "i010_focal_y": 51,
+  "i007": "/images/upload-1798673414381-xkuod.jpg",
+  "i007_hidden": false,
+  "i007_zoom": 100,
+  "i007_focal_x": 50,
+  "i007_focal_y": 29,
+  "i005_hidden": false,
+  "i005_focal_x": 50,
+  "i005_focal_y": 79,
+  "i009": "/images/upload-1798673416329-dqji6.jpg",
+  "i009_hidden": false,
+  "i009_zoom": 100,
+  "i009_focal_x": 87,
+  "i009_focal_y": 43,
+  "i006": "/images/upload-1798673418478-enegq.jpg",
+  "i006_hidden": false,
+  "i006_zoom": 100,
+  "i006_focal_x": 92,
+  "i006_focal_y": 100,
+  "i008": "/images/upload-1798676070799-3im8t.webp",
+  "i008_hidden": false,
+  "i008_zoom": 100,
+  "i011_focal_x": 50,
+  "i011_focal_y": 33,
+  "i011_zoom": 100,
+  "i015_hidden": true,
+  "i017": "/images/upload-1798746995662-fuaot.jpg",
+  "i017_hidden": false,
+  "i017_zoom": 100,
+  "i017_focal_x": 11,
+  "i017_focal_y": 42,
+  "i016": "/images/upload-1798753704820-xbh23.jpg",
+  "i016_hidden": false,
+  "i016_zoom": 100,
+  "i016_focal_x": 78,
+  "i016_focal_y": 40
+ },
+ "placeholders": {},
+ "labels": {
+  "photographyName": "Photography",
+  "photoboothName": "PhotoBooth",
+  "tapToEnlarge": "Tap to enlarge \u2922",
+  "bookThis": "Book this",
+  "includedFree": "Included free",
+  "notSureBackdrop": "Not sure yet",
+  "notSureBackdropNote": "Help me pick \u2014 we will suggest one",
+  "notSureBackdropFull": "Not sure yet \u2014 help me pick",
+  "templatePrintLabel": "\ud83c\udf9e Pick your 2x6 print template",
+  "templatePrintHint": "Print Booth prints tall 2x6 strips. Tap the design you like \u2014 this is how your strips will look.",
+  "templateDigitalLabel": "\ud83d\udcf1 Pick your template design",
+  "templateDigitalHint": "Digital Booth: choose 2x6 strip or 4x6 postcard, then tap the design you like.",
+  "templateNoneLabel": "\ud83c\udf9e Pick your template design",
+  "templateNoneHint": "Pick a Print or Digital package first and template designs will show here.",
+  "summaryService": "Service",
+  "summaryPackage": "Package",
+  "summaryDate": "Date",
+  "summaryTime": "Time",
+  "summaryAdvance": "Advance notice",
+  "summaryBackdrop": "Backdrop",
+  "summaryTemplate": "Template",
+  "summaryWhere": "Where",
+  "availableMessage": "Good news \u2014 {date}, {time} ({duration} package) looks available. Sending a request does not reserve it \u2014 your date is locked in only when your deposit is paid. First paid deposit gets the date.",
+  "leadHint": "Please book at least {days} {dayWord} ahead \u2014 the earliest date you can pick is {date}.",
+  "sameDayHint": "Same-day requests are open when a time is still available.",
+  "emailGreeting": "Hi XMCaptures Team! I would like to book with XMCaptures.",
+  "emailClosing": "Please let me know if my date is available and how to pay the deposit to lock it in. I understand my date is not reserved until the deposit is paid. Thank you!",
+  "contactOption1": "Photography",
+  "contactOption2": "PhotoBooth",
+  "contactOption3": "Both",
+  "contactOption4": "Question",
+  "tooSoonMessage": "Please choose a date at least {days} {dayWord} from today. The earliest bookable date is {date}. For a rush request, email xmcaptures@gmail.com.",
+  "pastDateMessage": "That date has already passed. Please pick a future date.",
+  "pastTimeMessage": "That start time today has already passed. Please pick a later time or another date.",
+  "earliestMessage": "Our earliest start time is {time}. Please pick a later start time, or email xmcaptures@gmail.com to ask.",
+  "latestMessage": "We need to finish by {time}. Please pick an earlier start time or a shorter package, or email xmcaptures@gmail.com to ask.",
+  "pickDateError": "Please pick a date and start time so we can check if we are free.",
+  "customTemplateNote": "\u2728 Samples are just a starting style. Once your booking is confirmed and your deposit is paid, the XMCaptures Team will reach out to design a custom template for your event."
+ },
+ "reviews": [
+  {
+   "stars": "\u2605\u2605\u2605\u2605\u2605",
+   "text": "\u201cThe photobooth was the hit of our wedding. Guests are still talking about it!\u201d",
+   "name": "\u2014 XMCaptures customer",
+   "note": "Thank you for trusting us",
+   "image": "/images/photo-64f1b6bb.svg",
+   "alt": "Wedding guests enjoying the photo booth",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100
+  },
+  {
+   "stars": "\u2605\u2605\u2605\u2605\u2605",
+   "text": "\u201cOur graduation photos turned out amazing \u2014 booking was easy and the price was fair.\u201d",
+   "name": "\u2014 XMCaptures customer",
+   "note": "Thank you for trusting us",
+   "image": "/images/photo-dd4cba0b.svg",
+   "alt": "A graduate smiling in cap and gown",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100
+  },
+  {
+   "stars": "\u2605\u2605\u2605\u2605\u2605",
+   "text": "\u201cEasy to book, fair price, and our family photos came out beautiful.\u201d",
+   "name": "\u2014 XMCaptures customer",
+   "note": "Thank you for trusting us",
+   "image": "/images/photo-4338a845.svg",
+   "alt": "A happy multi-generation family together",
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100
+  }
+ ],
+ "homeFaq": [
+  {
+   "q": "How much does it cost?",
+   "a": "Photography starts at $100. PhotoBooth starts at $200. Every package price is on the Prices tab \u2014 the price you see is the price you pay."
+  },
+  {
+   "q": "How do I save my date?",
+   "a": "Tap Book and answer 4 quick questions. We reply to confirm your date is free before you pay anything. A $200 PhotoBooth deposit locks your date."
+  },
+  {
+   "q": "Where are you located?",
+   "a": "Hmong Village, Booth #49 \u2014 1001 Johnson Pkwy, Saint Paul, MN 55106. For weddings and parties, we bring the booth to your venue."
+  },
+  {
+   "q": "Digital or Print booth \u2014 what is the difference?",
+   "a": "Digital sends photos to guests' phones by text, email, or QR code. Print does all of that plus unlimited paper photo strips printed on the spot."
+  },
+  {
+   "q": "How do I get my photos?",
+   "a": "Your edited photos go into a private online gallery. You can download them and share the link with family and friends."
+  }
+ ],
+ "bookFaq": [
+  {
+   "q": "How do I save my date?",
+   "a": "Send a booking request above or message us. A request alone does not reserve your date \u2014 it is locked in only when your deposit is paid and we confirm in writing. First paid deposit gets the date."
+  },
+  {
+   "q": "Where are you located?",
+   "a": "We are at Hmong Village, Booth #49 \u2014 1001 Johnson Pkwy, Saint Paul, MN 55106. Come say hi! For events, we travel to your venue in the Saint Paul / Twin Cities area \u2014 message us if you are farther away."
+  },
+  {
+   "q": "How far ahead do I need to book?",
+   "a": "Please book at least {leadDays} days ahead. Dates sooner than that are blocked in the booking form \u2014 email xmcaptures@gmail.com to ask about a rush request."
+  },
+  {
+   "q": "What should I bring to my photo session?",
+   "a": "Just yourself and your smile. If your package includes 2 outfits, bring both. Arrive a few minutes early so we can start on time."
+  },
+  {
+   "q": "How do I get my photos?",
+   "a": "Your edited photos go into a private online gallery. You can download them and share the link with family and friends."
+  },
+  {
+   "q": "What is the difference between Digital and Print booth?",
+   "a": "Digital sends photos to guests' phones by text, email, or QR code. Print does all of that plus unlimited paper photo strips printed on the spot."
+  },
+  {
+   "q": "Do I pay a deposit for photography?",
+   "a": "Booking starts with a message \u2014 no payment right away. We confirm your date first, then explain the deposit simply before you pay anything. A $200 PhotoBooth deposit locks your date."
+  },
+  {
+   "q": "How soon do I get my photos?",
+   "a": "We edit every photo by hand, so it takes a little time to make them beautiful. When you book, we tell you exactly when your gallery will be ready."
+  },
+  {
+   "q": "What if I need to change my date?",
+   "a": "Life happens! Message us as soon as you can and we will do our best to move your booking to a new date."
+  }
+ ],
+ "sections": {
+  "hero": true,
+  "choices": true,
+  "steps": true,
+  "workTeaser": true,
+  "reviews": false,
+  "about": true,
+  "visit": true,
+  "homeFaq": true,
+  "workCta": true,
+  "pricesIntro": true,
+  "backdrops": true,
+  "bookFaq": true,
+  "contact": true
+ },
+ "workCategoriesPhotography": [
+  {
+   "id": "self-portraits",
+   "name": "Self Portraits",
+   "note": "Just you, looking your best",
+   "cover": "/images/upload-1798512497503-dive0.jpg",
+   "cover_alt": "Headshots",
+   "cover_focal_x": 62,
+   "cover_focal_y": 33,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Headshots",
+     "alt": "Headshots",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Prom & formal",
+     "alt": "Prom & formal",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    }
+   ],
+   "cover_hidden": false
+  },
+  {
+   "id": "category-my7xxqny",
+   "name": "Couples",
+   "note": "Tap to see examples",
+   "cover": "/images/upload-1798512499324-52vu6.jpg",
+   "cover_alt": "Couples",
+   "cover_focal_x": 50,
+   "cover_focal_y": 25,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "image_hidden": false,
+     "caption": "New example",
+     "alt": "New example",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100
+    }
+   ],
+   "cover_hidden": false
+  },
+  {
+   "id": "family-portrait",
+   "name": "Family Portrait",
+   "note": "Families big and small",
+   "cover": "/images/upload-1798512500652-f7jjh.jpg",
+   "cover_alt": "Family portrait",
+   "cover_focal_x": 50,
+   "cover_focal_y": 50,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Family portrait",
+     "alt": "Family portrait",
+     "focal_x": 49,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Big family",
+     "alt": "Big family",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Family reunion",
+     "alt": "Family reunion",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    }
+   ],
+   "cover_hidden": false
+  },
+  {
+   "id": "couples-weddings",
+   "name": "Weddings",
+   "note": "Love, laughter & your big day",
+   "cover": "/images/upload-1798512503311-leyql.jpg",
+   "cover_alt": "Couples",
+   "cover_focal_x": 78,
+   "cover_focal_y": 51,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Couples",
+     "alt": "Couples",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Wedding day",
+     "alt": "Wedding day",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    }
+   ],
+   "cover_hidden": false
+  },
+  {
+   "id": "events",
+   "name": "Events",
+   "note": "Birthdays, prom & celebrations",
+   "cover": "/images/upload-1798753706238-g4yvh.jpg",
+   "cover_alt": "Birthday & events",
+   "cover_focal_x": 54,
+   "cover_focal_y": 19,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Birthday & events",
+     "alt": "Birthday & events",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Prom & formal",
+     "alt": "Prom & formal",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Wedding day",
+     "alt": "Wedding day",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    }
+   ],
+   "cover_hidden": false
+  }
+ ],
+ "workCategoriesPhotobooth": [
+  {
+   "id": "birthday",
+   "name": "Birthday",
+   "note": "Party faces & big smiles",
+   "cover": "/images/upload-1798512506389-esxxh.jpg",
+   "cover_alt": "Guests laughing",
+   "cover_focal_x": 65,
+   "cover_focal_y": 100,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Guests laughing",
+     "alt": "Guests laughing",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Friends & fun",
+     "alt": "Friends & fun",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Fun for every guest",
+     "alt": "Fun for every guest",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "image_hidden": false,
+     "caption": "New example",
+     "alt": "New example",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100
+    }
+   ],
+   "cover_hidden": false
+  },
+  {
+   "id": "wedding",
+   "name": "Wedding",
+   "note": "Guests laughing all night",
+   "cover": "/images/upload-1798675855904-8a0gw.jpg",
+   "cover_alt": "Wedding booth fun",
+   "cover_focal_x": 50,
+   "cover_focal_y": 50,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Wedding booth fun",
+     "alt": "Wedding booth fun",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Bride & guests",
+     "alt": "Bride & guests",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Gold sequin backdrop",
+     "alt": "Gold sequin backdrop",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    }
+   ],
+   "cover_hidden": false
+  },
+  {
+   "id": "corporate",
+   "name": "Events",
+   "note": "Clean, fun & professional",
+   "cover": "/images/upload-1798675857420-jae8o.jpg",
+   "cover_alt": "Booth setup",
+   "cover_focal_x": 7,
+   "cover_focal_y": 37,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Booth setup",
+     "alt": "Booth setup",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Classic strips",
+     "alt": "Classic strips",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "",
+     "caption": "Photos to your phone",
+     "alt": "Photos to your phone",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    }
+   ],
+   "cover_hidden": false
+  },
+  {
+   "id": "backdrops-strips",
+   "name": "Backdrops & Strips",
+   "note": "See the looks guests take home",
+   "cover": "/images/upload-1798675858765-sdyka.webp",
+   "cover_alt": "Printed strips",
+   "cover_focal_x": 50,
+   "cover_focal_y": 50,
+   "cover_zoom": 100,
+   "photos": [
+    {
+     "image": "",
+     "caption": "Printed strips",
+     "alt": "Printed strips",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "/images/upload-1798675860145-fsl62.webp",
+     "caption": "Gold sequin backdrop",
+     "alt": "Gold sequin backdrop",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "/images/upload-1798675861518-kfhmt.webp",
+     "image_hidden": false,
+     "caption": "Gold sequin backdrop",
+     "alt": "New example",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100
+    },
+    {
+     "image": "/images/upload-1798675862634-k8owp.webp",
+     "image_hidden": false,
+     "caption": "Pink sequin backdrop",
+     "alt": "New example",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100
+    },
+    {
+     "image": "/images/upload-1798675863762-e8nr8.webp",
+     "caption": "White floral backdrop",
+     "alt": "White floral backdrop",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "/images/upload-1798746220097-zreua.jpg",
+     "caption": "4x6 Template Style",
+     "alt": "4x6 Template Style",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100,
+     "image_hidden": false
+    },
+    {
+     "image": "/images/upload-1798746222937-y8mz4.jpg",
+     "image_hidden": false,
+     "caption": "2x6 Template Style",
+     "alt": "New example",
+     "focal_x": 50,
+     "focal_y": 50,
+     "zoom": 100
+    }
+   ],
+   "cover_hidden": false
+  }
+ ],
+ "shop": {
+  "enabled": true,
+  "heading": "Shop",
+  "intro": "Tap a picture to start. Easy!",
+  "pickupNote": "Pickup: Hmong Village Booth #49, Saint Paul. We will email you when your order is ready.",
+  "shippingFlat": 6.95,
+  "freeShippingOver": 75,
+  "turnaround": "Prints ready in 2-4 business days",
+  "printSizes": [
+   {
+    "id": "4x6",
+    "label": "4x6",
+    "width": 4,
+    "height": 6,
+    "price": 1.5
+   },
+   {
+    "id": "5x7",
+    "label": "5x7",
+    "width": 5,
+    "height": 7,
+    "price": 3
+   },
+   {
+    "id": "8x10",
+    "label": "8x10",
+    "width": 8,
+    "height": 10,
+    "price": 8
+   },
+   {
+    "id": "8.5x11",
+    "label": "8.5x11",
+    "width": 8.5,
+    "height": 11,
+    "price": 10
+   },
+   {
+    "id": "11x14",
+    "label": "11x14",
+    "width": 11,
+    "height": 14,
+    "price": 16
+   },
+   {
+    "id": "16x20",
+    "label": "16x20",
+    "width": 16,
+    "height": 20,
+    "price": 28
+   }
+  ],
+  "frameAddons": [
+   {
+    "sizeId": "4x6",
+    "label": "4x6 frame",
+    "price": 8
+   },
+   {
+    "sizeId": "5x7",
+    "label": "5x7 frame",
+    "price": 10
+   },
+   {
+    "sizeId": "8x10",
+    "label": "8x10 frame",
+    "price": 15
+   },
+   {
+    "sizeId": "8.5x11",
+    "label": "8.5x11 frame",
+    "price": 16
+   },
+   {
+    "sizeId": "11x14",
+    "label": "11x14 frame",
+    "price": 22
+   },
+   {
+    "sizeId": "16x20",
+    "label": "16x20 frame",
+    "price": 35
+   }
+  ],
+  "products": [
+   {
+    "id": "frame-8x10-black",
+    "name": "8x10 Photo Frame \u2014 Black",
+    "category": "Custom Frames",
+    "price": 15,
+    "image": "/images/shop-cat-frames.svg",
+    "description": "Classic black frame for 8x10 prints. Ready for pickup or shipping.",
+    "variantsText": "Black\nWhite\nGold",
+    "stock": "",
+    "turnaround": "Ready in 1-2 business days",
+    "hidden": false,
+    "alt": "Framed photo"
+   },
+   {
+    "id": "frame-11x14-wood",
+    "name": "11x14 Photo Frame \u2014 Wood",
+    "category": "Custom Frames",
+    "price": 22,
+    "image": "/images/shop-cat-frames.svg",
+    "description": "Warm wood-look frame for 11x14 prints.",
+    "variantsText": "Wood\nBlack",
+    "stock": "",
+    "turnaround": "Ready in 1-2 business days",
+    "hidden": false,
+    "alt": "Framed family photo"
+   },
+   {
+    "id": "xm-tee",
+    "name": "Custom T-Shirt",
+    "category": "Custom T-Shirts",
+    "price": 25,
+    "image": "/images/shop-cat-shirts.svg",
+    "description": "Your photo, logo, or design printed on a T-shirt. Made to order \u2014 we will email you for your artwork after checkout.",
+    "variantsText": "S\nM\nL\nXL\n2XL",
+    "stock": "Made to order",
+    "turnaround": "Ready in 5-7 business days",
+    "hidden": false,
+    "alt": "XMCaptures merchandise"
+   },
+   {
+    "id": "xm-sticker-pack",
+    "name": "Custom Stickers \u2014 Pack",
+    "category": "Custom Stickers",
+    "price": 6,
+    "image": "/images/shop-cat-stickers.svg",
+    "description": "Custom stickers from your photo or logo. We will email you for your artwork after checkout.",
+    "variantsText": "Assorted",
+    "stock": "",
+    "turnaround": "Ready in 1-2 business days",
+    "hidden": false,
+    "alt": "XMCaptures stickers"
+   },
+   {
+    "id": "custom-button",
+    "name": "Custom Photo Button",
+    "category": "Custom Buttons",
+    "price": 8,
+    "image": "/images/shop-cat-buttons.svg",
+    "description": "Your photo on a button. We will email you for the photo after checkout.",
+    "variantsText": "2.25 inch\n3 inch",
+    "stock": "Made to order",
+    "turnaround": "Ready in 3-5 business days",
+    "hidden": false,
+    "alt": "Custom button"
+   },
+   {
+    "id": "custom-frame-4x6",
+    "name": "4x6 Photo Frame",
+    "category": "Custom Frames",
+    "price": 8,
+    "image": "/images/shop-cat-frames.svg",
+    "description": "Frame sized for 4x6 prints.",
+    "variantsText": "Black\nWhite\nGold",
+    "stock": "",
+    "turnaround": "Ready in 1-2 business days",
+    "hidden": false,
+    "alt": "Photo frame"
+   },
+   {
+    "id": "custom-frame-16x20",
+    "name": "16x20 Photo Frame",
+    "category": "Custom Frames",
+    "price": 35,
+    "image": "/images/shop-cat-frames.svg",
+    "description": "Large frame for 16x20 prints.",
+    "variantsText": "Black\nWood",
+    "stock": "",
+    "turnaround": "Ready in 1-2 business days",
+    "hidden": false,
+    "alt": "Large framed photo"
+   },
+   {
+    "id": "custom-tee-photo",
+    "name": "Custom Photo T-Shirt",
+    "category": "Custom T-Shirts",
+    "price": 28,
+    "image": "/images/shop-cat-shirts.svg",
+    "description": "Your favorite photo printed on a T-shirt. We will email you for the photo after checkout.",
+    "variantsText": "S\nM\nL\nXL\n2XL",
+    "stock": "Made to order",
+    "turnaround": "Ready in 5-7 business days",
+    "hidden": false,
+    "alt": "Custom photo T-shirt"
+   },
+   {
+    "id": "custom-sticker-single",
+    "name": "Custom Sticker \u2014 Single",
+    "category": "Custom Stickers",
+    "price": 4,
+    "image": "/images/shop-cat-stickers.svg",
+    "description": "One custom sticker from your photo or logo.",
+    "variantsText": "2 inch\n3 inch\n4 inch",
+    "stock": "Made to order",
+    "turnaround": "Ready in 3-5 business days",
+    "hidden": false,
+    "alt": "Custom sticker"
+   },
+   {
+    "id": "custom-button-pin",
+    "name": "Custom Button Pin",
+    "category": "Custom Buttons",
+    "price": 6,
+    "image": "/images/shop-cat-buttons.svg",
+    "description": "Your photo or logo on a pin-back button.",
+    "variantsText": "1.25 inch\n2.25 inch",
+    "stock": "Made to order",
+    "turnaround": "Ready in 3-5 business days",
+    "hidden": false,
+    "alt": "Custom button pin"
+   }
+  ],
+  "categoryImages": {
+   "prints": "/images/shop-cat-prints.svg",
+   "frames": "/images/shop-cat-frames.svg",
+   "shirts": "/images/shop-cat-shirts.svg",
+   "stickers": "/images/shop-cat-stickers.svg",
+   "buttons": "/images/shop-cat-buttons.svg"
+  },
+  "stepImages": [
+   "/images/shop-cat-prints.svg",
+   "/images/shop-cat-prints.svg",
+   "/images/shop-cat-frames.svg",
+   "/images/shop-cat-prints.svg"
+  ],
+  "guideImages": {
+   "pick": "/images/shop-guide-1-pick.svg",
+   "choose": "/images/shop-guide-2-choose.svg",
+   "cart": "/images/shop-guide-3-cart.svg"
+  }
+ }
 }
