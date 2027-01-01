@@ -612,14 +612,10 @@ section{padding:clamp(38px,6vw,56px) 0}
 @media(max-width:1024px){.shop-grid{grid-template-columns:1fr}.cart-box{position:static}.shop-cats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){nav.tabs{grid-template-columns:repeat(5,1fr)}nav.tabs button{font-size:13px;padding:8px 2px}.shop-card{padding:18px}.shop-cats{grid-template-columns:repeat(2,1fr);gap:10px}.shop-cat-card{min-height:104px;padding:14px}.shop-cat-card b{font-size:17px}}
 
-/* kid-simple picture-first */
-body{font-size:18px} p{line-height:1.55}
-.btn,button{font-family:inherit}
-.btn{min-height:56px;font-size:18px;padding:14px 22px}
-nav.tabs button{min-height:60px;font-size:18px} nav.tabs button svg{width:26px;height:26px}
-.pick,.visual-card,.filter-btn,.choice{min-height:64px}
-.pick img,.filter-btn img{border-radius:14px}
-input,select,textarea{font-size:18px!important;min-height:52px}
+/* shop picture-first (Shop only; other pages keep original sizing) */
+#view-shop{font-size:18px} #view-shop p{line-height:1.55}
+#view-shop .btn{min-height:56px;font-size:18px;padding:14px 22px}
+#view-shop input,#view-shop select,#view-shop textarea{font-size:18px!important;min-height:52px}
 .kid-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto 6px;max-width:980px}
 .kid-guide figure{margin:0;background:#fff;border:2px solid var(--border,#e5dcc4);border-radius:18px;overflow:hidden;text-align:center}
 .kid-guide img{width:100%;height:130px;object-fit:cover;display:block}
@@ -638,8 +634,7 @@ input,select,textarea{font-size:18px!important;min-height:52px}
 .shop-back{font-size:19px;padding:14px 4px;min-height:56px}
 .upload-zone{min-height:150px;font-size:19px}
 .shop-product img{height:220px!important;width:100%;object-fit:cover}
-.progress .dot{font-size:16px;padding:12px}
-@media(max-width:640px){.kid-guide{grid-template-columns:1fr 1fr 1fr;gap:8px}.kid-guide img{height:84px}.kid-guide figcaption{font-size:16px;padding:9px 4px}.kid-guide small{font-size:13px}.shop-cat-card .cat-img{height:130px}.cat-hero{height:170px}.step-pic{height:150px}nav.tabs button{font-size:15px}}
+@media(max-width:640px){.kid-guide{grid-template-columns:1fr 1fr 1fr;gap:8px}.kid-guide img{height:84px}.kid-guide figcaption{font-size:16px;padding:9px 4px}.kid-guide small{font-size:13px}.shop-cat-card .cat-img{height:130px}.cat-hero{height:170px}.step-pic{height:150px}}
 </style>
 </head>
 <body>
@@ -687,7 +682,7 @@ input,select,textarea{font-size:18px!important;min-height:52px}
     </div>
   </section>
 
-  <div class="kid-guide" aria-label="Easy steps"><figure><img loading="lazy" src="/images/photo-9dc77eb4.svg" alt=""><figcaption><i>1</i>Pick<small>Tap a picture below</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-e92edd67.svg" alt=""><figcaption><i>2</i>Book<small>Pick your day</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-3a579833.svg" alt=""><figcaption><i>3</i>Smile!<small>We take photos</small></figcaption></figure></div><div class="wrap" data-section="choices" data-section-label="Home › Photography / PhotoBooth choice cards">
+  <div class="wrap" data-section="choices" data-section-label="Home › Photography / PhotoBooth choice cards">
     <div class="choices">
       <div class="choice">
         <span class="cimg"><img loading="lazy" decoding="async" data-focal="hero.photographyImage" data-image-label="Home › Photography choice card + Work › Photography filter button (same photo, both places)" src="/images/photo-9dc77eb4.svg" alt="A family smiling together for a portrait"></span>
@@ -903,7 +898,7 @@ input,select,textarea{font-size:18px!important;min-height:52px}
         <h2 data-edit="visual.workHeading">See our work</h2>
         <p>Pick Photography or PhotoBooth, tap a category like Family or Graduation, then swipe through examples.</p>
       </div>
-      <div class="kid-guide" aria-label="Easy steps"><figure><img loading="lazy" src="/images/photo-9dc77eb4.svg" alt=""><figcaption><i>1</i>Pick<small>Photos or booth</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-84f78767.svg" alt=""><figcaption><i>2</i>Tap<small>Pick a group</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-e92edd67.svg" alt=""><figcaption><i>3</i>Swipe<small>See more photos</small></figcaption></figure></div><div class="filter-row" role="tablist" aria-label="Choose gallery">
+      <div class="filter-row" role="tablist" aria-label="Choose gallery">
         <button class="filter-btn active" data-filter-btn="photography">
           <img loading="lazy" decoding="async" data-focal="hero.photographyImage" data-image-label="Home › Photography choice card + Work › Photography filter button (same photo, both places)" src="/images/photo-9dc77eb4.svg" alt="">
           <span><b>📷 Photography</b><small>Families, graduation, weddings · <span data-gallery-count="photography">8 categories</span></small></span>
@@ -957,7 +952,7 @@ input,select,textarea{font-size:18px!important;min-height:52px}
     </div>
   </section>
 
-  <div class="kid-guide" aria-label="Easy steps"><figure><img loading="lazy" src="/images/photo-e92edd67.svg" alt=""><figcaption><i>1</i>Look<small>See the photo</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-007b3279.svg" alt=""><figcaption><i>2</i>Pick<small>Choose a price</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-3a579833.svg" alt=""><figcaption><i>3</i>Tap Book<small>We help you</small></figcaption></figure></div><section id="prices-photo">
+  <section id="prices-photo">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Photography services</p>
@@ -1086,7 +1081,7 @@ input,select,textarea{font-size:18px!important;min-height:52px}
         <p data-edit="visual.bookText">Answer 4 quick questions and send your request. A request alone does not reserve your date — your deposit locks it in. First paid deposit gets the date.</p>
       </div>
 
-      <div class="kid-guide" aria-label="Easy steps"><figure><img loading="lazy" src="/images/photo-9dc77eb4.svg" alt=""><figcaption><i>1</i>Pick<small>What you need</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-e92edd67.svg" alt=""><figcaption><i>2</i>Day<small>Pick date + time</small></figcaption></figure><figure><img loading="lazy" src="/images/photo-3a579833.svg" alt=""><figcaption><i>3</i>Send<small>Tap send. Done!</small></figcaption></figure></div><div class="book-grid">
+      <div class="book-grid">
         <div class="wizard" id="wizard">
           <div class="progress" aria-hidden="true">
             <span class="dot on" data-dot="1"><i></i>1 · Service</span>
