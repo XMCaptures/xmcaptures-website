@@ -571,6 +571,7 @@ section{padding:clamp(38px,6vw,56px) 0}
   .lb-nav{width:48px;height:48px}
   .lb-bar .btn{flex:1;padding:14px 10px;font-size:16px}
 }
+#contact-form{scroll-margin-top:110px}
 </style>
 </head>
 <body>
@@ -776,11 +777,11 @@ section{padding:clamp(38px,6vw,56px) 0}
           <img loading="lazy" decoding="async" src="/images/photo-7ddd48e0.svg" alt="Smiling while sending a message on a phone">
           <div class="vbody">
             <h3>✉ Talk to us</h3>
-            <p>Email: <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a><br>
+            <p>Email: <a href="#book" data-contact-link aria-label="Message XMCaptures using the contact form" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a><br>
             Facebook: <a href="https://www.facebook.com/XMCaptures" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">facebook.com/XMCaptures</a><br>
             Instagram: <a href="https://instagram.com/sorherstudio" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">@sorherstudio</a></p>
             <div class="spacer"></div>
-            <a class="btn btn-gold" href="mailto:xmcaptures@gmail.com">Email us</a>
+            <a class="btn btn-gold" href="#book" data-contact-link>Message us</a>
           </div>
         </div>
       </div>
@@ -1079,7 +1080,7 @@ section{padding:clamp(38px,6vw,56px) 0}
               <li><i>3</i><b>You smile</b> — we handle the photos.</li>
             </ul>
             <p class="next-template-note" id="book-next-template-note" data-edit="labels.customTemplateNote" style="display:none;margin-top:16px">✨ Samples are just a starting style. Once your booking is confirmed and your deposit is paid, the XMCaptures Team will reach out to design a custom template for your event.</p>
-            <p style="margin-top:14px;color:var(--ink2);font-size:15px">Questions first? Email <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a> or visit Booth #49 at Hmong Village.</p>
+            <p style="margin-top:14px;color:var(--ink2);font-size:15px">Questions first? Email <a href="#book" data-contact-link aria-label="Message XMCaptures using the contact form" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a> or visit Booth #49 at Hmong Village.</p>
           </div>
         </aside>
       </div>
@@ -1143,7 +1144,7 @@ section{padding:clamp(38px,6vw,56px) 0}
         <div>
           <p class="eyebrow">Talk to us</p>
           <h2>Not ready to book? Say hi.</h2>
-          <p>Email: <a href="mailto:xmcaptures@gmail.com" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a><br>
+          <p>Email: <a href="#book" data-contact-link aria-label="Message XMCaptures using the contact form" style="font-weight:800;color:var(--gold)">xmcaptures@gmail.com</a><br>
           Facebook: <a href="https://www.facebook.com/XMCaptures" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">facebook.com/XMCaptures</a><br>
           Instagram: <a href="https://instagram.com/sorherstudio" target="_blank" rel="noopener" style="font-weight:800;color:var(--gold)">@sorherstudio</a></p>
           <p>Or visit us in person: Hmong Village, Booth #49, 1001 Johnson Pkwy, Saint Paul, MN 55106.<br>
@@ -1198,7 +1199,7 @@ section{padding:clamp(38px,6vw,56px) 0}
       Studio hours: Mon–Fri 3–6 PM · Sat–Sun 11:30 AM–6:30 PM</div>
     <div>
       <button data-goto="home">Home</button> · <button data-goto="work">Work</button> · <button data-goto="prices">Prices</button> · <button data-goto="book">Book</button> · <button data-goto="terms">Terms &amp; Policies</button><br>
-      <a href="mailto:xmcaptures@gmail.com">xmcaptures@gmail.com</a> ·
+      <a href="#book" data-contact-link aria-label="Message XMCaptures using the contact form">xmcaptures@gmail.com</a> ·
       <a href="https://www.facebook.com/XMCaptures" target="_blank" rel="noopener">Facebook</a> ·
       <a href="https://instagram.com/sorherstudio" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -1488,13 +1489,29 @@ function showView(name, scrollId, noScroll){
     b.classList.toggle("active", b.getAttribute("data-tab") === name);
   });
   if(history.replaceState) history.replaceState(null, "", "#" + name);
+  notifyPreviewState();
   if(scrollId){
     var el = document.getElementById(scrollId);
     if(el){ setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 30); return; }
   }
   if(!noScroll)window.scrollTo({top:0, behavior:"smooth"});
-  notifyPreviewState();
 }
+function goToContactForm(){
+  showView("book", null, true);
+  var form=document.getElementById("contact-form");
+  var first=document.getElementById("c-need");
+  setTimeout(function(){
+    if(form)form.scrollIntoView({behavior:"smooth",block:"start"});
+    setTimeout(function(){ if(first)first.focus({preventScroll:true}); },450);
+  },40);
+}
+window.goToContactForm=goToContactForm;
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[data-contact-link],a[href^="mailto:"]');
+  if(!a)return;
+  e.preventDefault();
+  goToContactForm();
+});
 document.querySelectorAll("nav.tabs button").forEach(function(b){
   b.addEventListener("click", function(){ showView(b.getAttribute("data-tab")); });
 });
@@ -2286,7 +2303,7 @@ document.getElementById("send-email").addEventListener("click", async function()
      setPhotoOff(img,obj[field+"_hidden"]===true||obj[field]==="",key,img.dataset.imageLabel||"",obj[field+"_hidden"]===true);
      const alt=obj.alt||obj[field+"_alt"]; if(alt)img.alt=alt;
    });
-   document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(c.site&&c.site.email){a.href='mailto:'+c.site.email; if(a.textContent.includes('@'))a.textContent=c.site.email;}});
+   document.querySelectorAll('a[data-contact-link],a[href^="mailto:"]').forEach(a=>{a.href='#book';a.setAttribute('data-contact-link','');a.removeAttribute('target');if(c.site&&c.site.email&&(a.textContent.includes('@')||!a.textContent.trim()))a.textContent=c.site.email;});
    document.querySelectorAll('a[href*="facebook.com"]').forEach(a=>{if(c.site&&c.site.facebook)a.href=c.site.facebook;});
    document.querySelectorAll('a[href*="instagram.com"]').forEach(a=>{if(c.site&&c.site.instagram)a.href=c.site.instagram;});
    document.querySelectorAll('a[href*="google.com/maps"]').forEach(a=>{if(c.site&&c.site.mapsLink)a.href=c.site.mapsLink;});
@@ -2302,7 +2319,7 @@ document.getElementById("send-email").addEventListener("click", async function()
   // Custom layout blocks: add/move/resize text boxes from /admin
   (function renderCustomBlocks(){
     const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    const safeLink=v=>{v=String(v||"").trim(); return /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(v)?v:"#book";};
+    const safeLink=v=>{v=String(v||"").trim(); if(/^mailto:/i.test(v))return "#book"; return /^(https?:\/\/|tel:|#|\/)/i.test(v)?v:"#book";};
     const safeImg=v=>{v=String(v||"").trim(); return /^(\/images\/|https?:\/\/|data:image\/)/i.test(v)?v:"";};
     const pick=(v,list,d)=>list.includes(v)?v:d;
     document.querySelectorAll("[data-custom-placement]").forEach(z=>z.innerHTML="");
@@ -2319,7 +2336,7 @@ document.getElementById("send-email").addEventListener("click", async function()
       const imgOff=b.image_hidden===true||!safeImg(b.image);
       const img=!imgOff?`<div class="cimg-wrap"><img data-edit-path="custom_blocks.${bi}.image" data-image-label="Custom text box #${bi+1} (${esc(b.placement||"")})${b.heading?" › "+esc(b.heading):""}" src="${esc(safeImg(b.image))}" alt="${esc(b.alt||b.heading||"")}" loading="lazy" style="object-fit:cover;object-position:${f.focal_x}% ${f.focal_y}%;transform:scale(${Math.max(f.zoom,112)/100});transform-origin:${f.focal_x}% ${f.focal_y}%"></div>`
         :((type==="image"||type==="image_text")?photoPlaceholder("custom_blocks."+bi+".image","Custom text box #"+(bi+1)+" photo",b.image_hidden===true):"");
-      const btn=(b.button_text&&safeLink(b.button_link))?`<a class="btn cbtn" href="${esc(safeLink(b.button_link))}" ${/^https?:/i.test(b.button_link)?'target="_blank" rel="noopener"':""}>${esc(b.button_text)}</a>`:"";
+      const btn=(b.button_text&&safeLink(b.button_link))?`<a class="btn cbtn" href="${esc(safeLink(b.button_link))}" ${/^mailto:/i.test(String(b.button_link||"").trim())?'data-contact-link':(/^https?:/i.test(b.button_link)?'target="_blank" rel="noopener"':"")}>${esc(b.button_text)}</a>`:"";
       const copy=`<div class="ccopy">${b.heading?`<h2>${esc(b.heading)}</h2>`:""}${b.text?`<p>${esc(b.text)}</p>`:""}${btn}</div>`;
       if(type==="image") el.innerHTML=img||copy;
       else if(type==="image_text") el.innerHTML=(img||"")+copy;
@@ -2472,7 +2489,7 @@ document.getElementById("send-email").addEventListener("click", async function()
       /* Customer controls must work in draft preview: wizard picks/nav,
          booking buttons, tabs, filters and FAQ toggles. Photo editing on
          those cards lives on the ✏️ Photo chip above. */
-      if(e.target.closest('#wizard .pick,#wizard .visual-card,#wizard [data-tpl-size],#wizard .wiz-nav button,#wizard input,#wizard textarea,#wizard select,#contact-form button,#contact-form input,#contact-form textarea,#contact-form select,.book-btn,.book-service,[data-goto],nav.tabs button,.bottom-bar button,[data-filter-btn],summary'))return;
+      if(e.target.closest('#wizard .pick,#wizard .visual-card,#wizard [data-tpl-size],#wizard .wiz-nav button,#wizard input,#wizard textarea,#wizard select,#contact-form button,#contact-form input,#contact-form textarea,#contact-form select,.book-btn,.book-service,[data-goto],[data-contact-link],nav.tabs button,.bottom-bar button,[data-filter-btn],summary'))return;
       const act=e.target.closest('[data-xm-action]');
       if(act&&act.dataset.xmAction==='category-view')return; // View button tests the customer swipe viewer
       if(act){e.preventDefault();e.stopPropagation();

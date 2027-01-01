@@ -380,7 +380,7 @@ collections:
               - {label: "Focus up-down (0=top, 50=center, 100=bottom)", name: focal_y, widget: number, default: 50, min: 0, max: 100, step: 1, value_type: int, required: false, hint: "For faces, try 20-35."}
               - {label: "Zoom / crop tighter (100=normal, 200=close-up)", name: zoom, widget: number, default: 100, min: 100, max: 200, step: 5, value_type: int, required: false}
               - {label: "Button text (optional)", name: button_text, widget: string, required: false}
-              - {label: "Button link (optional)", name: button_link, widget: string, required: false, hint: "Examples: #book  #prices  https://www.facebook.com/XMCaptures  mailto:xmcaptures@gmail.com"}
+              - {label: "Button link (optional)", name: button_link, widget: string, required: false, hint: "Examples: #book  #prices  https://www.facebook.com/XMCaptures"}
               - label: "Box size (resize width)"
                 name: size
                 widget: select
