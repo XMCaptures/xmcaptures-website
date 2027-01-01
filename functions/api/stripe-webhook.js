@@ -21,13 +21,16 @@ export async function onRequestPost({ request, env }) {
     const name = s.customer_details?.name || "Customer";
     const total = ((s.amount_total || 0) / 100).toFixed(2);
     const presets = Object.keys(s.metadata || {})
-      .filter((k) => k.startsWith("print_preset_"))
+      .filter((k) => k.startsWith("print_preset_") || k.startsWith("custom_preset_"))
       .sort()
       .map((k) => {
         try {
           const pr = JSON.parse(s.metadata[k]);
-          const c = pr.crop || {};
-          return `${pr.sizeLabel || pr.sizeId} ${pr.finish || ""}${pr.frame ? ", with " + (pr.frameLabel || "frame") : ", no frame"}, qty ${pr.qty}, file ${pr.fileName}, upload ${pr.uploadId}, crop zoom ${c.zoom}% move ${c.x}%/${c.y}% rotate ${c.rotate}deg ${c.fit}${pr.dpi ? ", " + pr.dpi + " DPI" : ""} | preset JSON: ${s.metadata[k]}`;
+          if (k.startsWith("custom_")) {
+            const opts = Object.entries(pr.options || {}).map(([a, b]) => `${a}: ${b}`).join(", ");
+            return `${pr.name || pr.productId} (${pr.category || "custom"}), ${opts}, qty ${pr.qty}, file ${pr.fileName || "none"}, upload ${pr.uploadId || "none"} | preset JSON: ${s.metadata[k]}`;
+          }
+          return `${pr.sizeLabel || pr.sizeId} ${pr.finish || ""}${pr.frame ? ", with " + (pr.frameLabel || "frame") : ", no frame"}, qty ${pr.qty}, file ${pr.fileName}, upload ${pr.uploadId} | preset JSON: ${s.metadata[k]}`;
         } catch { return s.metadata[k]; }
       });
     const message = [
@@ -39,7 +42,7 @@ export async function onRequestPost({ request, env }) {
       "",
       "ITEMS",
       s.metadata?.order_summary || "(see Stripe dashboard)",
-      ...(presets.length ? ["", "PRINT PRESETS (saved crop settings)", ...presets] : []),
+      ...(presets.length ? ["", "ORDER DETAILS (size, options, uploaded files)", ...presets] : []),
       "",
       "CUSTOMER",
       `Name: ${name}`,
@@ -47,7 +50,7 @@ export async function onRequestPost({ request, env }) {
       `Phone: ${s.customer_details?.phone || ""}`,
       "",
       "WHAT HAPPENS NEXT",
-      "1. The XMCaptures Team will prepare your order.",
+      "1. Our designer checks every photo/design. If there is a problem, the XMCaptures Team will reach out. For stickers, we send a proof to approve before printing.",
       s.metadata?.fulfillment === "shipping"
         ? "2. We will email you when it ships."
         : "2. We will email you when it is ready for pickup at Hmong Village Booth #49.",

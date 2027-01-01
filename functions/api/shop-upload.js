@@ -21,7 +21,6 @@ export async function onRequestPost({ request, env }) {
     customMetadata: {
       originalName: file.name.slice(0, 120),
       sizeId: preset.sizeId,
-      crop: String(form.get("crop") || JSON.stringify(preset.crop || {})).slice(0, 500),
       preset: JSON.stringify(preset).slice(0, 1000),
     },
   });

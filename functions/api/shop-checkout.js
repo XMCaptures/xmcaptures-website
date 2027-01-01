@@ -21,23 +21,38 @@ export function validateCart(items, shop) {
       }
       if (!item.uploadId) throw new Error("Print photo upload missing.");
       const pr = item.preset || {};
-      const crop = pr.crop || item.crop || {};
       const preset = {
         sizeId: size.id, sizeLabel: size.label,
         finish: item.finish === "Matte" ? "Matte" : "Glossy",
         frame: !!item.frame, frameLabel: item.frame ? (frame?.label || "") : "",
         qty, fileName: String(pr.fileName || item.fileName || "").slice(0, 120),
         uploadId: item.uploadId,
-        crop: { x: +crop.x || 0, y: +crop.y || 0, zoom: +crop.zoom || 100, rotate: +crop.rotate || 0, fit: crop.fit === "fit" ? "fit" : "fill" },
-        naturalWidth: +pr.naturalWidth || 0, naturalHeight: +pr.naturalHeight || 0, dpi: +pr.dpi || 0,
       };
       lines.push({ name, cents, qty, preset, meta: `print preset:${JSON.stringify(preset)}`.slice(0, 480) });
     } else if (item.type === "product") {
       const p = (shop.products || []).find((x) => x.id === item.productId && x.hidden !== true);
       if (!p) throw new Error("Unknown product.");
-      const variants = String(p.variantsText || "").split("\n").map((s) => s.trim()).filter(Boolean);
-      const variant = variants.includes(item.variant) ? item.variant : (variants[0] || "");
-      lines.push({ name: p.name + (variant ? ` — ${variant}` : ""), cents: Math.round((+p.price || 0) * 100), qty, meta: `product ${p.id} ${variant}`.slice(0, 480) });
+      const optionDefs = String(p.optionsText || "").split("\n").map((line) => {
+        const i = line.indexOf(":"); if (i < 0) return null;
+        const label = line.slice(0, i).trim();
+        const values = line.slice(i + 1).split("|").map((v) => v.trim()).filter(Boolean);
+        return label && values.length ? { label, values } : null;
+      }).filter(Boolean);
+      if (!optionDefs.length) {
+        const variants = String(p.variantsText || "").split("\n").map((x) => x.trim()).filter(Boolean);
+        if (variants.length) optionDefs.push({ label: "Choose", values: variants });
+      }
+      const chosen = {};
+      for (const def of optionDefs) {
+        const v = item.options && item.options[def.label];
+        chosen[def.label] = def.values.includes(v) ? v : def.values[0];
+      }
+      if (p.uploadArt && !item.uploadId) throw new Error(`Please upload your picture for ${p.name}.`);
+      const detail = Object.entries(chosen).map(([k, v]) => `${k}: ${v}`).join(" · ");
+      const preset = { productId: p.id, name: p.name, category: p.category || "", options: chosen, qty,
+        fileName: String(item.fileName || "").slice(0, 120), uploadId: item.uploadId || "" };
+      lines.push({ name: p.name + (detail ? ` — ${detail}` : ""), cents: Math.round((+p.price || 0) * 100), qty,
+        preset, presetKind: "custom", meta: `custom preset:${JSON.stringify(preset)}`.slice(0, 480) });
     } else {
       throw new Error("Unknown cart item.");
     }
@@ -73,7 +88,7 @@ export async function createCheckoutSession({ env, origin, items, fulfillment, s
   params.set("metadata[fulfillment]", fulfillment === "shipping" ? "shipping" : "pickup");
   params.set("metadata[order_summary]", lines.map((l) => `${l.qty}x ${l.name} [${l.meta}]`).join("; ").slice(0, 480));
   lines.filter((l) => l.preset).slice(0, 20).forEach((l, i) => {
-    params.set(`metadata[print_preset_${i + 1}]`, JSON.stringify(l.preset).slice(0, 480));
+    params.set(`metadata[${l.presetKind === "custom" ? "custom" : "print"}_preset_${i + 1}]`, JSON.stringify(l.preset).slice(0, 480));
   });
   const res = await fetchImpl("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
