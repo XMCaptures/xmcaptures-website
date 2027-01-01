@@ -57,7 +57,7 @@ header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
  .photocontrols button,.photocontrols .filebtn{flex:1 1 28%;font-size:13.5px;padding:10px 5px}
 }
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2027.01.01.6</span><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2027.01.01.10</span><span id="badge">● Live</span>
 <span id="deviceBar" role="group" aria-label="Preview device size">
 <button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
 <button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
@@ -68,13 +68,13 @@ header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
 <button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
 <main>
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
-<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2026.12.31.9#home" title="Draft preview of your website"></iframe></div></div>
+<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2027.01.01.10#home" title="Draft preview of your website"></iframe></div></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
-const EDITOR_VERSION='2026.12.31.9';
+const EDITOR_VERSION='2027.01.01.10';
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null,undoStack=[],addType='text',addPlacement='home_middle';
 /* Where the draft preview currently is. The preview reports every navigation
    (page tab, Work filter, category viewer) so reloads after an edit restore
@@ -131,6 +131,18 @@ async function load(){
  if(!Array.isArray(draft.workCategoriesPhotography)||!draft.workCategoriesPhotography.length)draft.workCategoriesPhotography=(Array.isArray(live.workCategoriesPhotography)&&live.workCategoriesPhotography.length)?clone(live.workCategoriesPhotography):seedCats(draft.galleryPhotography,[['Family Portrait','Families big and small',[0,2,11]],['Graduation','Caps, gowns & senior year',[1,7]],['Business Portraits','Headshots that look professional',[6]],['Couples & Weddings','Love, laughter & your big day',[3,4]],['Maternity','Waiting for baby',[8]],['Kids & Baby','New babies, birthdays & milestones',[5,10]],['Self Portraits','Just you, looking your best',[6,9]],['Events','Birthdays, prom & celebrations',[10,9,4]]]);
  if(!Array.isArray(draft.workCategoriesPhotobooth)||!draft.workCategoriesPhotobooth.length)draft.workCategoriesPhotobooth=(Array.isArray(live.workCategoriesPhotobooth)&&live.workCategoriesPhotobooth.length)?clone(live.workCategoriesPhotobooth):seedCats(draft.galleryPhotobooth,[['Wedding','Guests laughing all night',[0,3,9]],['Birthday','Party faces & big smiles',[1,4,8]],['Graduation','Celebrate the big finish',[7,11,1]],['Corporate','Clean, fun & professional',[5,11,7]],['Parties & Events','Any celebration, any crowd',[6,1,4]],['Backdrops & Strips','See the looks guests take home',[2,9,10,11]]]);
  ['workCategoriesPhotography','workCategoriesPhotobooth'].forEach(k=>draft[k].forEach((cat,ci)=>{cat.id=cat.id||('category-'+ci);cat.name=cat.name||'New category';cat.note=cat.note||'Tap to see examples';cat.cover=cat.cover||'';cat.cover_alt=cat.cover_alt||cat.name;cat.cover_focal_x??=50;cat.cover_focal_y??=50;cat.cover_zoom??=100;if(!Array.isArray(cat.photos))cat.photos=[];cat.photos.forEach(p=>{p.image=p.image||p.img||'';p.caption=p.caption||p.cap||cat.name;p.alt=p.alt||p.caption;p.focal_x??=50;p.focal_y??=50;p.zoom??=100;});if(cat.cover===undefined&&cat.photos[0])cat.cover=cat.photos[0].image;}));
+ // Shop: build categories/guide/print-flow from older drafts, keep Sor's old picture picks
+ (function(){const s=draft.shop=draft.shop||{};const ci=s.categoryImages||{},gi=s.guideImages||{};
+  if(!Array.isArray(s.categories)||!s.categories.length)s.categories=[['prints','Photo Prints','🖼','Print your photo. Pick a size, add your photo.','1. Pick a size  →  2. Add your photo  →  3. Check + add to cart'],['frames','Custom Frames','🖼','A frame for your photo.','1. Pick size + color  →  2. Pick a mat  →  3. Add to cart.'],['shirts','Custom T-Shirts','👕','Your picture on a shirt.','1. Upload your design  →  2. Pick color, size + placement  →  3. Add to cart.'],['stickers','Custom Stickers','🏷','Your picture as a sticker.','1. Upload your picture  →  2. Pick shape, size + finish  →  3. Add to cart.'],['buttons','Custom Buttons','🔘','Your photo on a button.','1. Upload your picture  →  2. Pick size, shape + finish  →  3. Add to cart.']].map(([id,name,icon,cardText,flowText])=>({id,name,icon,cardText,flowText,proofNote:'',image:ci[id]||'',image_hidden:false,alt:name,hidden:false,focal_x:50,focal_y:50,zoom:100}));
+  else s.categories.forEach(cat=>{if(ci[cat.id]&&cat.image!==ci[cat.id]&&!cat._migrated)cat.image=ci[cat.id];cat.image_hidden??=false;cat.hidden??=false;cat.focal_x??=50;cat.focal_y??=50;cat.zoom??=100;cat.alt??=cat.name;cat.icon??='';cat.cardText??='';cat.flowText??='';cat.proofNote??='';});
+  if(!Array.isArray(s.guide)||!s.guide.length)s.guide=[['pick','Pick','Pick a photo'],['choose','Choose','Choose what you want'],['cart','Cart','Add to cart']].map(([k,title,text])=>({title,text,image:gi[k]||'',image_hidden:false,alt:text,hidden:false,focal_x:50,focal_y:50,zoom:100}));
+  else s.guide.forEach((g,i)=>{const k=['pick','choose','cart'][i];if(k&&gi[k]&&g.image!==gi[k]&&!g._migrated)g.image=gi[k];g.image_hidden??=false;g.hidden??=false;g.focal_x??=50;g.focal_y??=50;g.zoom??=100;});
+  delete s.categoryImages;delete s.guideImages;
+  s.eyebrow??='XMCaptures Shop';s.whatText??='What do you want? Tap a picture 👇';s.tapOpenText??='Tap to open →';s.backText??='← Back to Shop';
+  s.guideHidden??=false;s.categoriesHidden??=false;s.finishesText??='Glossy\nMatte';
+  s.printFlow=Object.assign({step1Label:'1 · Pick size',step2Label:'2 · Add photo',step3Label:'3 · Check + cart',step1Heading:'Step 1 — Pick your print size',step1Text:'Tap a size. Big or small — you pick!',step2Heading:'Step 2 — Add your photo',step2Text:'You can pick more than one photo.',uploadText:'📷 Tap here to add photos',uploadHint:'JPG, PNG, WebP or HEIC from your phone.',step3Heading:'Step 3 — Check it, then add to cart',step3Text:'Looks good? Tap the big gold button.',designerNote:'Our designer checks every photo before printing. If there is a problem with your photo, the XMCaptures Team will reach out to you.'},s.printFlow||{});
+  (s.products||[]).forEach(pr=>{pr.image_hidden??=false;pr.focal_x??=50;pr.focal_y??=50;pr.zoom??=100;pr.optionsText??='';pr.proofNote??='';pr.uploadArt??=false;});
+ })();
  draft.sections=Object.assign({hero:true,choices:true,steps:true,workTeaser:true,reviews:true,about:true,visit:true,homeFaq:true,workCta:true,pricesIntro:true,backdrops:true,bookFaq:true,contact:true},draft.sections||{});
  delete draft.offer;if(draft.visual)delete draft.visual.offerBig;if(draft.labels)delete draft.labels.withOffer;
  ['homeFaq','bookFaq','faq'].forEach(k=>(draft[k]||[]).forEach(f=>{if(f&&f.a)f.a=f.a.replace('For the 2027 Print Booth offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.').replace('For the PhotoBooth 2027 offer, a $200 deposit locks your date.','A $200 PhotoBooth deposit locks your date.');}));
@@ -248,12 +260,15 @@ function listWhere(path,i,item){
  if(path==='workCategoriesPhotobooth')return `Work › PhotoBooth › ${item.name||'category '+n} cover photo`;
  if(path==='reviews')return `Home › Happy Customers › review ${n} photo${item.name?' — '+item.name:''}`;
  if(path==='custom_blocks')return `Custom text box #${n} (${PLACEMENT_NAMES[item.placement]||item.placement||''})${item.heading?' › '+item.heading:''}`;
- if(path==='shop.products')return `Shop › ${item.category||'Product'} › ${item.name||'product '+n}`;
+ if(path==='shop.products')return `Shop › ${item.category||'Product'} › ${item.name||'product '+n} photo`;
+ if(path==='shop.categories')return `Shop › ${item.name||'category '+n} picture (card + page top)`;
+ if(path==='shop.guide')return `Shop › 1-2-3 guide › ${n} ${item.title||''} picture`;
  return `${path} #${n}`;
 }
 function imageWhere(path){
  if(IMAGE_WHERE[path])return IMAGE_WHERE[path];
  const m=path.match(/^images\.i(\d+)$/);if(m)return AUTO_WHERE[+m[1]-1]||'Site photo';
+ const sm=path.match(/^shop\.(products|categories|guide)\.(\d+)\.image$/);if(sm)return listWhere('shop.'+sm[1],+sm[2],getP(draft,'shop.'+sm[1]+'.'+sm[2]));
  const lm=path.match(/^([a-zA-Z_]+)\.(\d+)\.image$/);if(lm)return listWhere(lm[1],+lm[2],getP(draft,lm[1]+'.'+lm[2]));
  const cm=path.match(/^(workCategoriesPhotography|workCategoriesPhotobooth)\.(\d+)\.(cover|photos\.(\d+)\.image)$/);
  if(cm){const svc=cm[1]==='workCategoriesPhotography'?'Photography':'PhotoBooth';const cat=getP(draft,cm[1]+'.'+cm[2])||{};
@@ -303,7 +318,7 @@ function focalFields(objPath,fname,where){
 function focal(prefix){ // prefix ends before focal_x or _focal_x handled by caller paths
  return '';
 }
-const ADD_LABEL={'shop.printSizes':'＋ Add print size','shop.frameAddons':'＋ Add frame price','shop.products':'＋ Add product','custom_blocks':'＋ Add another box','reviews':'＋ Add customer review','galleryPhotography':'＋ Add Photography photo','galleryPhotobooth':'＋ Add PhotoBooth photo','photographyPackages':'＋ Add Photography package','photoboothPackages':'＋ Add PhotoBooth package','backdrops':'＋ Add backdrop','print_templates_2x6':'＋ Add Print 2x6 template','digital_templates_2x6':'＋ Add Digital 2x6 template','digital_templates_4x6':'＋ Add Digital 4x6 template','homeFaq':'＋ Add Home question','bookFaq':'＋ Add Book question','availability.blocked_slots':'＋ Add blocked time','availability.blocked_dates':'＋ Add blocked day'};
+const ADD_LABEL={'shop.guide':'＋ Add guide step','shop.categories':'＋ Add shop category','shop.printSizes':'＋ Add print size','shop.frameAddons':'＋ Add frame price','shop.products':'＋ Add product','custom_blocks':'＋ Add another box','reviews':'＋ Add customer review','galleryPhotography':'＋ Add Photography photo','galleryPhotobooth':'＋ Add PhotoBooth photo','photographyPackages':'＋ Add Photography package','photoboothPackages':'＋ Add PhotoBooth package','backdrops':'＋ Add backdrop','print_templates_2x6':'＋ Add Print 2x6 template','digital_templates_2x6':'＋ Add Digital 2x6 template','digital_templates_4x6':'＋ Add Digital 4x6 template','homeFaq':'＋ Add Home question','bookFaq':'＋ Add Book question','availability.blocked_slots':'＋ Add blocked time','availability.blocked_dates':'＋ Add blocked day'};
 function listEditor(title,path,fields,newItem,filterCat){
  const allList=getP(draft,path)||[];
  const list=filterCat?allList.map((item,i)=>({item,i})).filter(x=>(x.item.category||'')===filterCat):allList.map((item,i)=>({item,i}));
@@ -337,9 +352,11 @@ const NEW={
  reviews:{stars:'★★★★★',text:'New review',name:'— Customer',note:'',image:'',image_hidden:false,alt:'',focal_x:50,focal_y:50,zoom:100},
  'availability.blocked_slots':{date:'',start_time:'14:00',end_time:'18:00',payment_status:'pending',service:'both',label:'',private_note:''},
  'availability.blocked_dates':{date:'',payment_status:'owner',service:'both',label:'Day off',private_note:''},
+ 'shop.guide':{title:'New step',text:'Write here',image:'',image_hidden:false,alt:'',hidden:false,focal_x:50,focal_y:50,zoom:100},
+ 'shop.categories':{id:'category-'+Date.now().toString(36),name:'New Category',icon:'🛍',cardText:'Tap to see more.',flowText:'1. Pick  →  2. Choose  →  3. Add to cart',proofNote:'',image:'',image_hidden:false,alt:'New Category',hidden:false,focal_x:50,focal_y:50,zoom:100},
  'shop.printSizes':{id:'new-size',label:'New size',width:8,height:10,price:0},
  'shop.frameAddons':{sizeId:'8x10',label:'New frame',price:0},
- 'shop.products':{id:'product-'+Date.now().toString(36),name:'New product',category:'Custom Frames',price:0,image:'',image_hidden:false,alt:'',description:'',variantsText:'',stock:'',turnaround:'',hidden:false,focal_x:50,focal_y:50,zoom:100},
+ 'shop.products':{id:'product-'+Date.now().toString(36),name:'New product',category:'Custom Frames',price:0,image:'',image_hidden:false,alt:'',description:'',variantsText:'',optionsText:'',uploadArt:false,proofNote:'',stock:'',turnaround:'',hidden:false,focal_x:50,focal_y:50,zoom:100},
  custom_blocks:{enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Write here.',image:'',image_hidden:false,alt:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'}
 };
 const SECTIONS=[['hero','Home › Top hero'],['choices','Home › Photography / PhotoBooth cards'],['steps','Home › Booking 3 steps'],['workTeaser','Home › See what your photos could look like'],['reviews','Home › Happy Customers'],['about','Home › About us'],['visit','Home › Visit us'],['homeFaq','Home › Questions / FAQ'],['workCta','Work › Your event could look like this'],['pricesIntro','Prices › Top intro'],['backdrops','Prices › Backdrop pictures'],['bookFaq','Book › Questions / FAQ'],['contact','Book › Talk to us / contact form']];
@@ -481,17 +498,32 @@ function renderInner(p){
  }
 
  if(tab==='shop'){
-  if(!draft.shop)draft.shop={enabled:true,heading:'Shop',intro:'',pickupNote:'',shippingFlat:6.95,freeShippingOver:75,turnaround:'',printSizes:[],frameAddons:[],products:[]};
-  p.innerHTML=`<h2>🛒 Shop</h2><p>Photo Prints first, then Custom Frames, Custom T-Shirts, Custom Stickers, and Custom Buttons — same order customers see. Draft until Publish. Customers upload photos/designs, add to cart and pay with Stripe Checkout once Stripe keys are set in Cloudflare.</p>
-  ${imgField('Shop › 1 Pick guide picture','shop.guideImages.pick')}${imgField('Shop › 2 Choose guide picture','shop.guideImages.choose')}${imgField('Shop › 3 Cart guide picture','shop.guideImages.cart')}${imgField('Shop › Photo Prints picture (card + page top)','shop.categoryImages.prints')}${imgField('Shop › Custom Frames picture','shop.categoryImages.frames')}${imgField('Shop › Custom T-Shirts picture','shop.categoryImages.shirts')}${imgField('Shop › Custom Stickers picture','shop.categoryImages.stickers')}${imgField('Shop › Custom Buttons picture','shop.categoryImages.buttons')}${field('Shop heading','shop.heading')}${field('Shop intro','shop.intro','textarea')}${field('Pickup note','shop.pickupNote','textarea')}
-  ${field('Shipping flat rate ($)','shop.shippingFlat','number')}${field('Free shipping over ($)','shop.freeShippingOver','number')}${field('Turnaround note','shop.turnaround')}
+  if(!draft.shop)draft.shop={enabled:true,heading:'Shop',intro:'',pickupNote:'',shippingFlat:6.95,freeShippingOver:75,turnaround:'',printSizes:[],frameAddons:[],products:[],categories:[],guide:[]};
+  const s=draft.shop;
+  const prodFields=[['Product photo','image','image'],['Name','name'],['Category (must match a category name below)','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote','textarea'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']];
+  const catNames=(s.categories||[]).filter(c=>c.id!=='prints').map(c=>c.name);
+  const orphans=[...new Set((s.products||[]).map(p=>p.category).filter(c=>c&&!catNames.includes(c)))];
+  p.innerHTML=`<h2>🛒 Shop</h2><p>Tap any photo or words in the Shop preview to edit them here. Add, hide, duplicate, move or delete categories and products below. Draft until Publish. No cart shows in edit mode.</p>
+  <div id="clickEditor"><div class="card"><b>Tap a Shop photo or text in the preview →</b><p>1-2-3 pictures, category pictures, product photos and all Shop words are tap-to-edit.</p></div></div>
+  <h3>Shop words</h3>
+  ${field('Small top line','shop.eyebrow')}${field('Shop heading','shop.heading')}${field('Shop intro','shop.intro','textarea')}
+  ${field('“What do you want?” line','shop.whatText')}${field('Tap-to-open words on category cards','shop.tapOpenText')}${field('Back button words','shop.backText')}
+  ${field('Pickup note','shop.pickupNote','textarea')}${field('Shipping flat rate ($)','shop.shippingFlat','number')}${field('Free shipping over ($)','shop.freeShippingOver','number')}${field('Turnaround note','shop.turnaround')}
+  ${field('Hide 1-2-3 guide section','shop.guideHidden','checkbox')}${field('Hide categories section','shop.categoriesHidden','checkbox')}
+  ${listEditor('1-2-3 guide (Pick → Choose → Cart)','shop.guide',[['Guide picture','image','image'],['Title','title'],['Words under title','text'],['Hide this step','hidden','checkbox'],['Photo description (alt text)','alt']])}
+  ${listEditor('Shop categories (cards + pages, in order)','shop.categories',[['Category picture (card + page top)','image','image'],['Name','name'],['Icon','icon'],['Card words','cardText','textarea'],['Page flow words (1-2-3)','flowText','textarea'],['Proof / designer-check note','proofNote','textarea'],['Hide this category','hidden','checkbox'],['Photo description (alt text)','alt']])}
+  <h3>Photo Prints flow words</h3>
+  ${field('Step 1 label','shop.printFlow.step1Label')}${field('Step 2 label','shop.printFlow.step2Label')}${field('Step 3 label','shop.printFlow.step3Label')}
+  ${field('Step 1 heading','shop.printFlow.step1Heading')}${field('Step 1 words','shop.printFlow.step1Text','textarea')}
+  ${field('Step 2 heading','shop.printFlow.step2Heading')}${field('Step 2 words','shop.printFlow.step2Text','textarea')}
+  ${field('Upload button words','shop.printFlow.uploadText')}${field('Upload hint','shop.printFlow.uploadHint')}
+  ${field('Step 3 heading','shop.printFlow.step3Heading')}${field('Step 3 words','shop.printFlow.step3Text','textarea')}
+  ${field('Designer-check note','shop.printFlow.designerNote','textarea')}
+  ${field('Print finishes — one per line','shop.finishesText','textarea')}
   ${listEditor('Print sizes & prices','shop.printSizes',[['Size ID (e.g. 8x10)','id'],['Label shown','label'],['Width (inches)','width','number'],['Height (inches)','height','number'],['Price ($)','price','number']])}
   ${listEditor('Frame add-on prices','shop.frameAddons',[['Print size ID it fits','sizeId'],['Label shown','label'],['Price ($)','price','number']])}
-  ${listEditor('🖼 Custom Frames','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom Frames')}
-  ${listEditor('👕 Custom T-Shirts','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom T-Shirts')}
-  ${listEditor('🏷 Custom Stickers','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom Stickers')}
-  ${listEditor('🔘 Custom Buttons','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Option groups — Label: A|B|C, one group per line','optionsText','textarea'],['Customer must upload picture/design','uploadArt','checkbox'],['Proof / designer-check note','proofNote'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom Buttons')}
-  <p class="small">Product ID is set automatically for new products. Prices here are what Stripe charges — the server checks them again at checkout.</p>`;
+  ${catNames.map(n=>listEditor('Products › '+n,'shop.products',prodFields,null,n)).join('')}
+  ${orphans.map(n=>listEditor('Products › '+n+' (no matching category — rename category or product)','shop.products',prodFields,null,n)).join('')}`;
  }
  if(tab==='booth'){
   p.innerHTML=`<h2>Backdrops & templates</h2><p>Customers pick these by picture. Print = 2x6 only. Digital = 2x6 or 4x6.</p>
@@ -623,7 +655,7 @@ function bindPanel(){
    status('📷 Photo replaced in draft for: '+imageWhere(el.dataset.upload)+'. '+(saved?'Publish to make it live.':'⚠️ Publish now — draft too large to autosave, do not refresh first.'));
   }catch(e){status('⚠️ That photo could not be read ('+(e.message||e)+'). Try a JPG or PNG photo.');}
  });
- document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);const ni=clone(NEW[path]||{});if(b.dataset.addCat)ni.category=b.dataset.addCat;if(path==='shop.products')ni.id='product-'+Date.now().toString(36);list.push(ni);saveDraft(true);render();status(path.startsWith('gallery')?'✓ New example spot added — tap its Photo upload to choose the picture, then Publish.':'✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');if(path.startsWith('gallery'))card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);});
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);const ni=clone(NEW[path]||{});if(b.dataset.addCat)ni.category=b.dataset.addCat;if(path==='shop.products')ni.id='product-'+Date.now().toString(36);if(path==='shop.categories')ni.id='category-'+Date.now().toString(36);list.push(ni);saveDraft(true);render();status(path.startsWith('gallery')?'✓ New example spot added — tap its Photo upload to choose the picture, then Publish.':'✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');if(path.startsWith('gallery'))card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);});
  document.querySelectorAll('[data-multi-upload]').forEach(el=>el.onchange=async()=>{
   const path=el.dataset.multiUpload,files=[...el.files];if(!files.length)return;
   const cat=path==='galleryPhotography'?'Photography':'PhotoBooth';
@@ -643,7 +675,7 @@ function bindPanel(){
   setTimeout(()=>{const card=$('card-'+path+'-'+first);card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');},80);
  });
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.del.split('|');deleteItem(path,+i);});
- document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.dup.split('|');snapshot();const list=getP(draft,path);list.splice(+i+1,0,clone(list[+i]));saveDraft(true);render();status('⧉ Duplicated in draft. Publish when ready.');});
+ document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{const[path,i]=b.dataset.dup.split('|');snapshot();const list=getP(draft,path);const cp=clone(list[+i]);if(path==='shop.products')cp.id='product-'+Date.now().toString(36);if(path==='shop.categories'){cp.id='category-'+Date.now().toString(36);cp.name=(cp.name||'Category')+' copy';}list.splice(+i+1,0,cp);saveDraft(true);render();status('⧉ Duplicated in draft. Publish when ready.');});
  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const[path,i,d]=b.dataset.move.split('|');const list=getP(draft,path),j=+i+(+d);if(j<0||j>=list.length){status('Already at the '+(+d<0?'top':'bottom')+'.');return;}snapshot();[list[i],list[j]]=[list[j],list[i]];saveDraft(true);render();status((+d<0?'↑ Moved up':'↓ Moved down')+' in draft. Publish to make it live.');});
  document.querySelectorAll('[data-add-type]').forEach(b=>b.onclick=()=>{addType=b.dataset.addType;render();status('Box type picked — now choose where it goes and tap ＋ Add box.');});
  const ap=$('addPlacement');if(ap)ap.onchange=()=>{addPlacement=ap.value;};
@@ -707,6 +739,9 @@ window.addEventListener('message',e=>{
  if(!token){status('Login first.');return;}
  if(e.data.kind==='boxAction'){
   const a=e.data.action,i=e.data.index;
+  if(a==='shop-field'){tab='shop';renderTabs();render();const path=e.data.placement;
+   status('Editing '+(path==='shop.printSizes'?'print size':'product')+' here — price and all fields below. Publish when ready.');
+   setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+i);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');card.querySelector('[data-bind="'+path+'.'+i+'.price"]')?.focus({preventScroll:true});}},60);return;}
   if(a==='gallery-add'||a==='category-add'||a==='category-edit'||a==='category-delete'||a==='category-photos'||a==='category-cover'){
    const service=(e.data.gallery==='photobooth'||e.data.gallery==='galleryPhotobooth')?'photobooth':'photography';setPreviewContext('work',service,e.data.index!=null?e.data.index:null);
    if(!Array.isArray(getP(draft,CAT_PATH[service])))setP(draft,CAT_PATH[service],[]);
@@ -753,19 +788,21 @@ window.addEventListener('message',e=>{
  if(e.data.kind==='review'){tab='reviews';renderTabs();render();status('Happy Customers — edit this card here. Publish when ready.');
   setTimeout(()=>{const card=$('card-reviews-'+e.data.index);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');const f=card.querySelector(e.data.field==='image'?'input[type=file]':'[data-bind="reviews.'+e.data.index+'.'+e.data.field+'"]')||card.querySelector('textarea,input');f?.focus({preventScroll:true});}},60);return;}
  if(e.data.kind==='listImage'){const p=e.data.path,parts=p.split('.'),list=parts[0],idx=+parts[1];
-  tab=list==='reviews'?'reviews':((list.startsWith('gallery')||list.startsWith('workCategories'))?'photos':list.includes('Packages')?'prices':list==='custom_blocks'?'page':'booth');
-  renderTabs();render();const where=e.data.label||imageWhere(p);status('Editing photo: '+where+' — use 📷 Replace / 🙈 Hide / 🗑 Remove in its card below.');
+  tab=p.startsWith('shop.')?'shop':list==='reviews'?'reviews':((list.startsWith('gallery')||list.startsWith('workCategories'))?'photos':list.includes('Packages')?'prices':list==='custom_blocks'?'page':'booth');
+  renderTabs();render();const where=e.data.label||imageWhere(p);status('Editing photo: '+where+' — use 📷 Replace / 🙈 Hide / 🗑 Remove below.');
+  if(p.startsWith('shop.'))openClickImage({path:p,label:where,src:e.data.src||''});
   setTimeout(()=>{
    let card=null;
    if(list.startsWith('workCategories')){const svc=list==='workCategoriesPhotography'?'photography':'photobooth';setPreviewContext('work',svc,idx,parts[2]==='photos'?+parts[3]:null);
     card=parts[2]==='photos'?$('catphoto-'+svc+'-'+idx+'-'+parts[3]):$('cat-'+svc+'-'+idx);}
+   else if(p.startsWith('shop.'))card=$('card-'+parts.slice(0,2).join('-')+'-'+parts[2]);
    else card=$('card-'+list.replace(/[^a-z0-9]/gi,'-')+'-'+idx);
    if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');
     const ctl=card.querySelector('[data-photo-controls="'+p+'"]')||card.querySelector('input[type=file]');
     ctl?.classList.add('changed');ctl?.scrollIntoView({behavior:'smooth',block:'center'});}
   },60);return;}
  if(e.data.kind==='tab'){tab=e.data.tab;renderTabs();render();status('Edit here — draft preview updates. Publish when ready.');return;}
- tab='page';renderTabs();render();
+ tab=(e.data.path||'').startsWith('shop.')?'shop':'page';renderTabs();render();
  const d=e.data,box=$('clickEditor');if(!box)return;
  if(d.kind==='text'){
   box.innerHTML=`<div class="card"><h3>Edit text</h3><textarea id="ct" rows="4">${esc(getP(draft,d.path)??d.value)}</textarea><p class="small">Draft only until Publish.</p></div>`;

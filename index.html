@@ -632,6 +632,12 @@ section{padding:clamp(38px,6vw,56px) 0}
 .size-card .size-box{display:block;margin:0 auto 10px;background:linear-gradient(160deg,#f6ead0,#e8d5a8);border:3px solid var(--gold,#c9a227);border-radius:8px}
 .print-steps span{font-size:17px;padding:12px 16px}
 .shop-back{font-size:19px;padding:14px 4px;min-height:56px}
+.shop-cat-card,.shop-product,.kid-guide figure{position:relative}
+.xm-editing #view-shop [data-edit],.xm-editing #view-shop img[data-shop-path]{cursor:pointer}
+.xm-editing #view-shop [data-edit]:hover,.xm-editing #view-shop img[data-shop-path]:hover{outline:3px dashed #c9a227;outline-offset:2px}
+.shop-ghost{opacity:.45;outline:3px dashed #999!important}
+.shop-hidden-note{background:#eee;border:2px dashed #999;border-radius:12px;padding:8px;font-weight:900;text-align:center;margin:6px}
+.shop-img-off{display:flex;align-items:center;justify-content:center;min-height:120px;background:#fff8df;border:3px dashed #c9a227;border-radius:14px;font-weight:900;color:#5b4300;padding:16px;text-align:center}
 .upload-zone{min-height:150px;font-size:19px}
 .shop-product img{aspect-ratio:4/3;height:auto!important;width:100%;object-fit:cover;object-position:center;display:block}
 @media(max-width:640px){.kid-guide{grid-template-columns:1fr 1fr 1fr;gap:8px}.kid-guide img{height:auto}.kid-guide figcaption{font-size:16px;padding:9px 4px}.kid-guide small{font-size:13px}.shop-cat-card .cat-img{height:auto}.cat-hero{height:auto}.step-pic{height:auto}}
@@ -1025,37 +1031,18 @@ section{padding:clamp(38px,6vw,56px) 0}
 <!-- ============ BOOK ============ -->
 
 <div class="view" id="view-shop"><section><div class="wrap">
-<p class="eyebrow">XMCaptures Shop</p>
-<h1 id="shop-heading">Shop</h1>
-<p id="shop-intro" style="font-size:18px;max-width:760px"></p>
+<p class="eyebrow" data-edit="shop.eyebrow">XMCaptures Shop</p>
+<h1 id="shop-heading" data-edit="shop.heading">Shop</h1>
+<p id="shop-intro" data-edit="shop.intro" style="font-size:18px;max-width:760px"></p>
 <div id="shop-status" class="checkout-note" style="margin:16px 0"></div>
 <div class="shop-grid" id="shop-grid">
 <div>
  <div data-shop-page="home">
-  <div class="kid-guide" aria-label="Easy steps"><figure><img loading="lazy" data-guide-img="pick" src="/images/shop-guide-1-pick.svg" alt="Pick a photo"><figcaption><i>1</i>Pick<small>Pick a photo</small></figcaption></figure><figure><img loading="lazy" data-guide-img="choose" src="/images/shop-guide-2-choose.svg" alt="Choose what you want"><figcaption><i>2</i>Choose<small>Choose what you want</small></figcaption></figure><figure><img loading="lazy" data-guide-img="cart" src="/images/shop-guide-3-cart.svg" alt="Add to cart"><figcaption><i>3</i>Cart<small>Add to cart</small></figcaption></figure></div><p style="font-size:20px;font-weight:800;text-align:center">What do you want? Tap a picture 👇</p><nav class="shop-cats" aria-label="Shop categories" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-   <button class="shop-cat-card" data-shop-open="prints"><img class="cat-img" data-cat-img="prints" loading="lazy" src="/images/photo-e92edd67.svg" alt="Photo Prints"><span class="cat-body"><b>🖼 Photo Prints</b><span>Print your photo. Pick a size, add your photo.</span><span class="cat-go">Tap to open →</span></span></button>
-   <button class="shop-cat-card" data-shop-open="frames"><img class="cat-img" data-cat-img="frames" loading="lazy" src="/images/photo-007b3279.svg" alt="Custom Frames"><span class="cat-body"><b>🖼 Custom Frames</b><span>A frame for your photo.</span><span class="cat-go">Tap to open →</span></span></button>
-   <button class="shop-cat-card" data-shop-open="shirts"><img class="cat-img" data-cat-img="shirts" loading="lazy" src="/images/photo-3a579833.svg" alt="Custom T-Shirts"><span class="cat-body"><b>👕 Custom T-Shirts</b><span>Your picture on a shirt.</span><span class="cat-go">Tap to open →</span></span></button>
-   <button class="shop-cat-card" data-shop-open="stickers"><img class="cat-img" data-cat-img="stickers" loading="lazy" src="/images/photo-5b8cd546.svg" alt="Custom Stickers"><span class="cat-body"><b>🏷 Custom Stickers</b><span>Your picture as a sticker.</span><span class="cat-go">Tap to open →</span></span></button>
-   <button class="shop-cat-card" data-shop-open="buttons"><img class="cat-img" data-cat-img="buttons" loading="lazy" src="/images/photo-0d48c7d6.svg" alt="Custom Buttons"><span class="cat-body"><b>🔘 Custom Buttons</b><span>Your photo on a button.</span><span class="cat-go">Tap to open →</span></span></button>
-  </nav>
+  <div id="shop-guide"></div>
+  <p id="shop-what" data-edit="shop.whatText" style="font-size:20px;font-weight:800;text-align:center"></p>
+  <nav class="shop-cats" id="shop-cats" aria-label="Shop categories" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></nav>
  </div>
- <div data-shop-page="prints" hidden>
-  <button class="shop-back" data-shop-back>&larr; Back to Shop</button>
-  <div class="shop-card">
-   <h2 style="margin-top:0">🖼 Photo Prints</h2><img class="cat-hero" data-cat-img="prints" src="/images/photo-e92edd67.svg" alt="Photo prints"><p style="font-size:19px;font-weight:700">1. Pick a size &nbsp;→&nbsp; 2. Add your photo &nbsp;→&nbsp; 3. Check + add to cart</p>
-   <div class="print-steps" id="print-stepper"></div>
-   <div id="print-step-body"></div>
-  </div>
- </div>
- <div data-shop-page="frames" hidden><button class="shop-back" data-shop-back>&larr; Back to Shop</button>
-  <div class="shop-card"><h2 style="margin-top:0">🖼 Custom Frames</h2><img class="cat-hero" data-cat-img="frames" src="/images/photo-007b3279.svg" alt="Custom Frames"><p style="font-size:19px;font-weight:700">1. Pick size + color &nbsp;→&nbsp; 2. Pick a mat &nbsp;→&nbsp; 3. Add to cart. Add a photo if you want us to print it in the frame.</p><div class="shop-products" data-shop-cat="Custom Frames"></div></div></div>
- <div data-shop-page="shirts" hidden><button class="shop-back" data-shop-back>&larr; Back to Shop</button>
-  <div class="shop-card"><h2 style="margin-top:0">👕 Custom T-Shirts</h2><img class="cat-hero" data-cat-img="shirts" src="/images/photo-3a579833.svg" alt="Custom T-Shirts"><p style="font-size:19px;font-weight:700">1. Upload your design &nbsp;→&nbsp; 2. Pick shirt color, size + placement &nbsp;→&nbsp; 3. Add to cart. We check your design and reach out if there is a problem.</p><div class="shop-products" data-shop-cat="Custom T-Shirts"></div></div></div>
- <div data-shop-page="stickers" hidden><button class="shop-back" data-shop-back>&larr; Back to Shop</button>
-  <div class="shop-card"><h2 style="margin-top:0">🏷 Custom Stickers</h2><img class="cat-hero" data-cat-img="stickers" src="/images/photo-5b8cd546.svg" alt="Custom Stickers"><p style="font-size:19px;font-weight:700">1. Upload your picture &nbsp;→&nbsp; 2. Pick shape, size + finish &nbsp;→&nbsp; 3. Add to cart. We send a proof to approve before printing.</p><div class="shop-products" data-shop-cat="Custom Stickers"></div></div></div>
- <div data-shop-page="buttons" hidden><button class="shop-back" data-shop-back>&larr; Back to Shop</button>
-  <div class="shop-card"><h2 style="margin-top:0">🔘 Custom Buttons</h2><img class="cat-hero" data-cat-img="buttons" src="/images/photo-0d48c7d6.svg" alt="Custom Buttons"><p style="font-size:19px;font-weight:700">1. Upload your picture &nbsp;→&nbsp; 2. Pick size, shape + finish &nbsp;→&nbsp; 3. Add to cart. We check your picture and reach out if there is a problem.</p><div class="shop-products" data-shop-cat="Custom Buttons"></div></div></div>
+ <div id="shop-pages"></div>
 </div>
 <aside class="shop-card cart-box" id="cart-box">
  <h2>Your cart <span id="cart-count"></span></h2>
@@ -2598,6 +2585,13 @@ document.getElementById("send-email").addEventListener("click", async function()
       const chip=e.target.closest('[data-xm-edit-photo]');
       if(chip){e.preventDefault();e.stopPropagation();
         parent.postMessage({type:'xm-edit',kind:chip.dataset.xmEditKind==='image'?'image':'listImage',path:chip.dataset.xmEditPhoto,label:chip.dataset.imageLabel||'',src:''},location.origin);return;}
+      /* Shop: tap photo/text to edit; card body / controls still work for customers. */
+      const shopImg=e.target.closest('#view-shop img[data-shop-path],#view-shop .shop-img-off[data-shop-path]');
+      if(shopImg){e.preventDefault();e.stopPropagation();parent.postMessage({type:'xm-edit',kind:'listImage',path:shopImg.dataset.shopPath,label:shopImg.dataset.imageLabel||'',src:shopImg.getAttribute&&shopImg.getAttribute('src')||''},location.origin);return;}
+      const shopTxt=e.target.closest('#view-shop [data-edit^="shop."]');
+      if(shopTxt&&!shopTxt.classList.contains('cat-go')){e.preventDefault();e.stopPropagation();parent.postMessage({type:'xm-edit',kind:'text',path:shopTxt.dataset.edit,value:shopTxt.innerText.trim()},location.origin);return;}
+      const shopField=e.target.closest('#view-shop [data-shop-field]');
+      if(shopField){e.preventDefault();e.stopPropagation();parent.postMessage({type:'xm-edit',kind:'boxAction',action:'shop-field',placement:shopField.dataset.shopField,index:shopField.dataset.shopIndex!=null?+shopField.dataset.shopIndex:null},location.origin);return;}
       /* Customer controls must work in draft preview: wizard picks/nav,
          booking buttons, tabs, filters and FAQ toggles. Photo editing on
          those cards lives on the ✏️ Photo chip above. */
@@ -2688,40 +2682,104 @@ var DEFAULT_SHOP={enabled:true,heading:"Shop",intro:"Print your photos, add a fr
 printSizes:[{id:"4x6",label:"4x6",width:4,height:6,price:1.5},{id:"5x7",label:"5x7",width:5,height:7,price:3},{id:"8x10",label:"8x10",width:8,height:10,price:8},{id:"8.5x11",label:"8.5x11",width:8.5,height:11,price:10},{id:"11x14",label:"11x14",width:11,height:14,price:16},{id:"16x20",label:"16x20",width:16,height:20,price:28}],
 frameAddons:[{sizeId:"4x6",label:"4x6 frame",price:8},{sizeId:"5x7",label:"5x7 frame",price:10},{sizeId:"8x10",label:"8x10 frame",price:15},{sizeId:"8.5x11",label:"8.5x11 frame",price:16},{sizeId:"11x14",label:"11x14 frame",price:22},{sizeId:"16x20",label:"16x20 frame",price:35}],products:[]};
 var SHOP=DEFAULT_SHOP, uploads=[], cart=[], shopPage="home", printStep=1, printChoice={sizeId:"4x6",finish:"Glossy",frame:false,qty:1};
-try{cart=JSON.parse(localStorage.getItem("xm_cart")||"[]");}catch(e){cart=[];}
+var EDIT_MODE=new URLSearchParams(location.search).get("edit")==="1";
+if(!EDIT_MODE){try{cart=JSON.parse(localStorage.getItem("xm_cart")||"[]");}catch(e){cart=[];}}
 var status={stripe:false,uploads:false,checked:false};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
 function money(n){return "$"+Number(n||0).toFixed(2);}
 function sizeById(id){return SHOP.printSizes.find(function(s){return s.id===id;})||SHOP.printSizes[0];}
 function frameFor(id){return (SHOP.frameAddons||[]).find(function(f){return f.sizeId===id;});}
-function saveCart(){try{localStorage.setItem("xm_cart",JSON.stringify(cart.map(function(i){var c=Object.assign({},i);delete c.file;return c;})));}catch(e){}}
+function saveCart(){if(EDIT_MODE)return;try{localStorage.setItem("xm_cart",JSON.stringify(cart.map(function(i){var c=Object.assign({},i);delete c.file;return c;})));}catch(e){}}
 function cartCount(){return cart.reduce(function(a,i){return a+i.qty;},0);}
 function subtotal(){return cart.reduce(function(a,i){return a+i.unitPrice*i.qty;},0);}
 function fulfillment(){var r=document.querySelector('input[name=fulfillment]:checked');return r?r.value:"pickup";}
 function shippingCost(){if(fulfillment()!=="shipping"||!cart.length)return 0;var s=subtotal();return s>=(+SHOP.freeShippingOver||75)?0:(+SHOP.shippingFlat||6.95);}
 
+function shopCats(){
+ if(Array.isArray(SHOP.categories)&&SHOP.categories.length)return SHOP.categories;
+ var ci=SHOP.categoryImages||{};
+ return [{id:"prints",name:"Photo Prints",icon:"🖼",cardText:"Print your photo. Pick a size, add your photo.",flowText:"1. Pick a size  →  2. Add your photo  →  3. Check + add to cart",image:ci.prints||"/images/shop-cat-prints.svg"},
+ {id:"frames",name:"Custom Frames",icon:"🖼",cardText:"A frame for your photo.",flowText:"1. Pick size + color  →  2. Pick a mat  →  3. Add to cart.",image:ci.frames||"/images/shop-cat-frames.svg"},
+ {id:"shirts",name:"Custom T-Shirts",icon:"👕",cardText:"Your picture on a shirt.",flowText:"1. Upload your design  →  2. Pick color, size + placement  →  3. Add to cart.",image:ci.shirts||"/images/shop-cat-shirts.svg"},
+ {id:"stickers",name:"Custom Stickers",icon:"🏷",cardText:"Your picture as a sticker.",flowText:"1. Upload your picture  →  2. Pick shape, size + finish  →  3. Add to cart.",image:ci.stickers||"/images/shop-cat-stickers.svg"},
+ {id:"buttons",name:"Custom Buttons",icon:"🔘",cardText:"Your photo on a button.",flowText:"1. Upload your picture  →  2. Pick size, shape + finish  →  3. Add to cart.",image:ci.buttons||"/images/shop-cat-buttons.svg"}];
+}
+function shopGuide(){
+ if(Array.isArray(SHOP.guide)&&SHOP.guide.length)return SHOP.guide;
+ var gi=SHOP.guideImages||{};
+ return [{title:"Pick",text:"Pick a photo",image:gi.pick||"/images/shop-guide-1-pick.svg"},{title:"Choose",text:"Choose what you want",image:gi.choose||"/images/shop-guide-2-choose.svg"},{title:"Cart",text:"Add to cart",image:gi.cart||"/images/shop-guide-3-cart.svg"}];
+}
+function pf(){return SHOP.printFlow||{};}
+function imgTag(path,src,alt,cls,label,hidden){
+ if(hidden&&!EDIT_MODE)return "";
+ if(!src||hidden)return EDIT_MODE?'<div class="shop-img-off '+(cls||"")+'" data-shop-path="'+path+'" data-image-label="'+esc(label)+'">'+(hidden?"🙈 Photo hidden — tap to show / replace":"＋ Tap to add photo — "+esc(label))+'</div>':"";
+ return '<img loading="lazy" class="'+(cls||"")+(hidden?" shop-ghost":"")+'" data-shop-path="'+path+'" data-edit-path="'+path+'" data-image-label="'+esc(label)+'" src="'+esc(src)+'" alt="'+esc(alt||"")+'">';
+}
+function photoChip(path,label){return EDIT_MODE?'<span class="xm-edit-photo" data-xm-edit-photo="'+path+'" data-image-label="'+esc(label)+'">✏️ Photo</span>':"";}
+function renderShopHome(){
+ var guide=document.getElementById("shop-guide"),cats=document.getElementById("shop-cats"),pages=document.getElementById("shop-pages");
+ var what=document.getElementById("shop-what");if(what)what.textContent=SHOP.whatText||"What do you want? Tap a picture 👇";
+ if(guide){
+  if(SHOP.guideHidden&&!EDIT_MODE)guide.innerHTML="";
+  else guide.innerHTML=(SHOP.guideHidden?'<div class="shop-hidden-note">🙈 1-2-3 guide hidden — customers do not see this</div>':"")+
+   '<div class="kid-guide'+(SHOP.guideHidden?" shop-ghost":"")+'" aria-label="Easy steps">'+shopGuide().map(function(g,i){
+    if(g.hidden&&!EDIT_MODE)return "";
+    var path="shop.guide."+i+".image",label="Shop › 1-2-3 guide › "+(i+1)+" "+(g.title||"");
+    return '<figure class="'+(g.hidden?"shop-ghost":"")+'">'+photoChip(path,label)+imgTag(path,g.image,g.alt||g.text,"",label,g.image_hidden)+
+    '<figcaption><i>'+(i+1)+'</i><span data-edit="shop.guide.'+i+'.title">'+esc(g.title||"")+'</span><small data-edit="shop.guide.'+i+'.text">'+esc(g.text||"")+'</small></figcaption></figure>';
+   }).join("")+'</div>';
+ }
+ var list=shopCats();
+ if(cats){
+  if(SHOP.categoriesHidden&&!EDIT_MODE)cats.innerHTML="";
+  else cats.innerHTML=(SHOP.categoriesHidden?'<div class="shop-hidden-note">🙈 Categories hidden — customers do not see this</div>':"")+list.map(function(cat,i){
+   if(cat.hidden&&!EDIT_MODE)return "";
+   var path="shop.categories."+i+".image",label="Shop › "+(cat.name||"category")+" picture (card + page top)";
+   return '<button class="shop-cat-card'+(cat.hidden?" shop-ghost":"")+'" data-shop-open="'+esc(cat.id||("cat"+i))+'">'+photoChip(path,label)+
+   imgTag(path,cat.image,cat.alt||cat.name,"cat-img",label,cat.image_hidden)+
+   '<span class="cat-body"><b>'+esc(cat.icon||"")+' <span data-edit="shop.categories.'+i+'.name">'+esc(cat.name||"")+'</span></b>'+
+   '<span data-edit="shop.categories.'+i+'.cardText">'+esc(cat.cardText||"")+'</span>'+
+   (cat.hidden?'<span class="shop-hidden-note">🙈 Hidden</span>':"")+
+   '<span class="cat-go" data-edit="shop.tapOpenText">'+esc(SHOP.tapOpenText||"Tap to open →")+'</span></span></button>';
+  }).join("");
+ }
+ if(pages){
+  pages.innerHTML=list.map(function(cat,i){
+   if(cat.hidden&&!EDIT_MODE)return "";
+   var path="shop.categories."+i+".image",label="Shop › "+(cat.name||"category")+" picture (card + page top)";
+   var isPrints=(cat.id==="prints");
+   return '<div data-shop-page="'+esc(cat.id||("cat"+i))+'" hidden><button class="shop-back" data-shop-back><span data-edit="shop.backText">'+esc(SHOP.backText||"← Back to Shop")+'</span></button>'+
+   '<div class="shop-card'+(cat.hidden?" shop-ghost":"")+'"><h2 style="margin-top:0">'+esc(cat.icon||"")+' <span data-edit="shop.categories.'+i+'.name">'+esc(cat.name||"")+'</span></h2>'+
+   photoChip(path,label)+imgTag(path,cat.image,cat.alt||cat.name,"cat-hero",label,cat.image_hidden)+
+   '<p style="font-size:19px;font-weight:700" data-edit="shop.categories.'+i+'.flowText">'+esc(cat.flowText||"")+'</p>'+
+   (cat.proofNote?'<p data-edit="shop.categories.'+i+'.proofNote">✓ '+esc(cat.proofNote)+'</p>':"")+
+   (isPrints?'<div class="print-steps" id="print-stepper"></div><div id="print-step-body"></div>'
+            :'<div class="shop-products" data-shop-cat="'+esc(cat.name||"")+'"></div>')+
+   '</div></div>';
+  }).join("");
+ }
+}
 window.renderShop=function(c){
  if(c&&c.shop)SHOP=Object.assign({},DEFAULT_SHOP,c.shop);
  var h=document.getElementById("shop-heading");if(h)h.textContent=SHOP.heading||"Shop";
  var intro=document.getElementById("shop-intro");if(intro)intro.textContent=SHOP.intro||"";
- document.querySelectorAll("[data-cat-img]").forEach(function(im){var m=(SHOP.categoryImages||{})[im.dataset.catImg];if(m)im.src=m;});document.querySelectorAll("[data-guide-img]").forEach(function(im){var m=(SHOP.guideImages||{})[im.dataset.guideImg];if(m)im.src=m;});
- renderProducts();renderPrintWizard();openShopPage(shopPage,true);renderCart();checkStatus();
+ renderShopHome();renderProducts();renderPrintWizard();openShopPage(shopPage,true);renderCart();
+ if(!EDIT_MODE)checkStatus();
  var q=new URLSearchParams(location.search);
- if(q.get("shop")==="success"){showView("shop");setStatus("Order received. Thank you. The XMCaptures Team will email you when it is ready for pickup or shipped.");cart=[];saveCart();renderCart();}
- if(q.get("shop")==="cancel"){showView("shop");setStatus("Checkout cancelled. Your cart is still here.");}
+ if(!EDIT_MODE&&q.get("shop")==="success"){showView("shop");setStatus("Order received. Thank you. The XMCaptures Team will email you when it is ready for pickup or shipped.");cart=[];saveCart();renderCart();}
+ if(!EDIT_MODE&&q.get("shop")==="cancel"){showView("shop");setStatus("Checkout cancelled. Your cart is still here.");}
 };
 function setStatus(msg){var el=document.getElementById("shop-status");if(el)el.textContent=msg;}
 function checkStatus(){
  fetch("/api/shop-status").then(function(r){return r.json();}).then(function(s){status=s;status.checked=true;renderCart();})
  .catch(function(){status={stripe:false,uploads:false,checked:true};renderCart();});
 }
-var SHOP_CATS=["Custom Frames","Custom T-Shirts","Custom Stickers","Custom Buttons"];
-function normCat(p){var c=String(p.category||"");if(SHOP_CATS.indexOf(c)>-1)return c;var n=(c+" "+(p.name||"")).toLowerCase();if(n.indexOf("frame")>-1)return "Custom Frames";if(n.indexOf("shirt")>-1||n.indexOf("tee")>-1)return "Custom T-Shirts";if(n.indexOf("sticker")>-1)return "Custom Stickers";if(n.indexOf("button")>-1||n.indexOf("pin")>-1)return "Custom Buttons";return "Custom Frames";}
+function normCat(p){var c=String(p.category||"");var names=shopCats().map(function(x){return x.name;});if(names.indexOf(c)>-1)return c;var SHOP_CATS=["Custom Frames","Custom T-Shirts","Custom Stickers","Custom Buttons"];var n=(c+" "+(p.name||"")).toLowerCase();if(n.indexOf("frame")>-1)return "Custom Frames";if(n.indexOf("shirt")>-1||n.indexOf("tee")>-1)return "Custom T-Shirts";if(n.indexOf("sticker")>-1)return "Custom Stickers";if(n.indexOf("button")>-1||n.indexOf("pin")>-1)return "Custom Buttons";return "Custom Frames";}
 function openShopPage(page,keepScroll){
  shopPage=page||"home";
  document.querySelectorAll("[data-shop-page]").forEach(function(el){el.hidden=el.dataset.shopPage!==shopPage;});
  var cartBox=document.getElementById("cart-box"),grid=document.getElementById("shop-grid");
- var showCart=shopPage!=="home"||cart.length>0;
+ var showCart=!EDIT_MODE&&(shopPage!=="home"||cart.length>0);
  if(cartBox)cartBox.style.display=showCart?"":"none";
  if(grid)grid.style.gridTemplateColumns=showCart?"":"1fr";
  if(!keepScroll){var v=document.getElementById("view-shop");if(v)v.scrollIntoView({behavior:"smooth",block:"start"});}
@@ -2743,21 +2801,22 @@ var productFiles={};
 function renderProducts(){
  document.querySelectorAll("[data-shop-open]").forEach(function(b){b.onclick=function(){openShopPage(b.dataset.shopOpen);};});
  document.querySelectorAll("[data-shop-back]").forEach(function(b){b.onclick=function(){openShopPage("home");};});
- var all=(SHOP.products||[]).filter(function(p){return p&&p.name&&p.hidden!==true;});
+ var all=(SHOP.products||[]).filter(function(p){return p&&p.name&&(EDIT_MODE||p.hidden!==true);});
  document.querySelectorAll("[data-shop-cat]").forEach(function(box){
   var cat=box.dataset.shopCat;
   var list=all.filter(function(p){return normCat(p)===cat;});
   box.innerHTML=list.length?list.map(function(p){
-   var gi=all.indexOf(p),opts=productOptions(p);
+   var gi=(SHOP.products||[]).indexOf(p),opts=productOptions(p);var ipath="shop.products."+gi+".image",ilabel="Shop › "+cat+" › "+p.name+" photo";
    var vars=String(p.variantsText||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
    if(vars.length&&!opts.length)opts=[{label:"Choose",values:vars}];
-   return '<article class="shop-product">'+(p.image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.alt||p.name)+'">':'')+
-   '<div class="sp-body"><small style="font-weight:900;letter-spacing:.08em;text-transform:uppercase">'+esc(cat)+'</small><h3>'+esc(p.name)+'</h3>'+
-   '<div class="shop-price">'+money(p.price)+'</div><p style="margin:0">'+esc(p.description||"")+'</p>'+
-   (p.turnaround?'<small>⏱ '+esc(p.turnaround)+'</small>':'')+(p.stock?'<small>'+esc(p.stock)+'</small>':'')+
+   return '<article class="shop-product'+(p.hidden?" shop-ghost":"")+'">'+photoChip(ipath,ilabel)+imgTag(ipath,p.image,p.alt||p.name,"",ilabel,p.image_hidden)+
+   '<div class="sp-body"><small style="font-weight:900;letter-spacing:.08em;text-transform:uppercase">'+esc(cat)+'</small><h3 data-edit="shop.products.'+gi+'.name">'+esc(p.name)+'</h3>'+
+   (p.hidden?'<div class="shop-hidden-note">🙈 Hidden — customers do not see this</div>':"")+
+   '<div class="shop-price" data-shop-field="shop.products" data-shop-index="'+gi+'" title="Tap to edit price">'+money(p.price)+'</div><p style="margin:0" data-edit="shop.products.'+gi+'.description">'+esc(p.description||"")+'</p>'+
+   (p.turnaround?'<small data-edit="shop.products.'+gi+'.turnaround">⏱ '+esc(p.turnaround)+'</small>':'')+(p.stock?'<small data-edit="shop.products.'+gi+'.stock">'+esc(p.stock)+'</small>':'')+
    opts.map(function(o,oi){return '<label><b>'+esc(o.label)+'</b><select data-opt="'+gi+'|'+oi+'">'+o.values.map(function(v){return '<option>'+esc(v)+'</option>';}).join("")+'</select></label>';}).join("")+
    (p.uploadArt?'<label><b>📷 Upload your picture / design</b><input type="file" accept="image/*" data-art="'+gi+'" style="width:100%;padding:12px;border:2px dashed var(--gold,#c9a227);border-radius:12px;background:#fff"></label><small data-art-name="'+gi+'">No picture yet — tap Choose File.</small>':'')+
-   (p.proofNote?'<small>✓ '+esc(p.proofNote)+'</small>':'')+
+   (p.proofNote?'<small data-edit="shop.products.'+gi+'.proofNote">✓ '+esc(p.proofNote)+'</small>':'')+
    '<label><b>Quantity</b><input type="number" min="1" max="99" value="1" data-pqty="'+gi+'" style="width:100%;padding:12px;border:2px solid var(--border,#e5dcc4);border-radius:12px"></label>'+
    '<button class="btn btn-gold" data-add-product="'+gi+'" style="margin-top:auto;padding:14px;min-height:52px">Add to cart</button></div></article>';
   }).join(""):"<p>Coming soon — check back or message us.</p>";
@@ -2774,6 +2833,7 @@ function renderProducts(){
   if(p.uploadArt&&!file){setStatus("Please upload your picture for "+p.name+" first.");var inp=document.querySelector('[data-art="'+gi+'"]');if(inp)inp.focus();return;}
   var q=document.querySelector('[data-pqty="'+gi+'"]');
   var detail=Object.keys(opts).map(function(k){return k+": "+opts[k];}).join(" · ")+(file?" · "+file.name:"");
+  if(EDIT_MODE){setStatus("Preview only — "+p.name+" would be added to the customer cart. No cart is kept in edit mode.");return;}
   cart.push({type:"product",productId:p.id,name:p.name,options:opts,variant:detail,fileName:file?file.name:"",
    unitPrice:+p.price||0,qty:Math.max(1,Math.min(99,q?+q.value||1:1)),thumb:p.image||"",file:file});
   saveCart();renderCart();openShopPage(shopPage,true);setStatus(p.name+" added to your cart.");
@@ -2781,19 +2841,19 @@ function renderProducts(){
 }
 /* --- print uploads + crop --- */
 function syncChoiceToUploads(){uploads.forEach(function(u){u.sizeId=printChoice.sizeId;u.finish=printChoice.finish;u.frame=printChoice.frame;u.qty=printChoice.qty;});}
-function stepPic(i){var imgs=SHOP.stepImages||["/images/photo-e92edd67.svg","/images/photo-9dc77eb4.svg","/images/photo-007b3279.svg","/images/photo-3a579833.svg"];return '<img class="step-pic" loading="lazy" src="'+esc(imgs[i]||imgs[0])+'" alt="">';}
+function stepPic(i){var g=shopGuide()[i]||shopGuide()[0]||{};var path="shop.guide."+Math.min(i,shopGuide().length-1)+".image";var label="Shop › Photo Prints step "+(i+1)+" picture (1-2-3 guide picture)";return photoChip(path,label)+imgTag(path,g.image,g.alt||"","step-pic",label,g.image_hidden);}
 function renderPrintWizard(){
  var stepper=document.getElementById("print-stepper"),body=document.getElementById("print-step-body");
  if(!stepper||!body)return;
- var labels=["1 · Pick size","2 · Add photo","3 · Check + cart"];
+ var labels=[pf().step1Label||"1 · Pick size",pf().step2Label||"2 · Add photo",pf().step3Label||"3 · Check + cart"];
  stepper.innerHTML=labels.map(function(l,i){return '<span class="'+(printStep===i+1?"on":"")+'">'+l+'</span>';}).join("");
  var size=sizeById(printChoice.sizeId),frame=frameFor(printChoice.sizeId);
  var unit=(+size.price||0)+(printChoice.frame&&frame?+frame.price:0);
  if(printStep===1){
-  body.innerHTML='<h3>Step 1 — Pick your print size</h3>'+stepPic(0)+'<p style="font-size:19px">Tap a size. Big or small — you pick!</p>'+
-  '<div class="size-grid">'+SHOP.printSizes.map(function(sz){return '<button class="size-card'+(sz.id===printChoice.sizeId?" sel":"")+'" data-print-size="'+esc(sz.id)+'" aria-pressed="'+(sz.id===printChoice.sizeId)+'"><span class="size-box" style="width:'+Math.round(34+sz.width*4)+'px;height:'+Math.round(34+sz.height*4)+'px"></span><b>'+esc(sz.label)+'</b>'+money(sz.price)+' each</button>';}).join("")+'</div>'+
+  body.innerHTML='<h3 data-edit="shop.printFlow.step1Heading">'+esc(pf().step1Heading||"Step 1 — Pick your print size")+'</h3>'+stepPic(0)+'<p style="font-size:19px" data-edit="shop.printFlow.step1Text">'+esc(pf().step1Text||"Tap a size. Big or small — you pick!")+'</p>'+
+  '<div class="size-grid">'+SHOP.printSizes.map(function(sz,szi){return '<button class="size-card'+(sz.id===printChoice.sizeId?" sel":"")+'" data-print-size="'+esc(sz.id)+'" aria-pressed="'+(sz.id===printChoice.sizeId)+'"><span class="size-box" style="width:'+Math.round(34+sz.width*4)+'px;height:'+Math.round(34+sz.height*4)+'px"></span><b data-edit="shop.printSizes.'+szi+'.label">'+esc(sz.label)+'</b><span data-shop-field="shop.printSizes" data-shop-index="'+szi+'">'+money(sz.price)+' each</span></button>';}).join("")+'</div>'+
   '<div class="shop-controls">'+
-  '<label>Finish<select id="pc-finish"><option'+(printChoice.finish==="Glossy"?" selected":"")+'>Glossy</option><option'+(printChoice.finish==="Matte"?" selected":"")+'>Matte</option></select></label>'+
+  '<label>Finish<select id="pc-finish">'+String(SHOP.finishesText||"Glossy\nMatte").split("\n").map(function(f){f=f.trim();return f?'<option'+(printChoice.finish===f?" selected":"")+'>'+esc(f)+'</option>':"";}).join("")+'</select></label>'+
   '<label>Frame<select id="pc-frame"><option value="">No frame</option>'+(frame?'<option value="1"'+(printChoice.frame?" selected":"")+'>Add '+esc(frame.label)+' — '+money(frame.price)+'</option>':"")+'</select></label>'+
   '<label>Quantity each photo<input type="number" id="pc-qty" min="1" max="99" value="'+printChoice.qty+'" style="width:100%;padding:12px;border:2px solid var(--border,#e5dcc4);border-radius:12px"></label></div>'+
   '<p><b>'+esc(size.label)+' '+esc(printChoice.finish)+(printChoice.frame&&frame?", with "+esc(frame.label):"")+' — '+money(unit)+' each</b></p>'+
@@ -2804,8 +2864,8 @@ function renderPrintWizard(){
   document.getElementById("pc-qty").onchange=function(e){printChoice.qty=Math.max(1,Math.min(99,+e.target.value||1));syncChoiceToUploads();renderPrintWizard();};
   document.getElementById("pc-next").onclick=function(){printStep=2;renderPrintWizard();};
  }else if(printStep===2){
-  body.innerHTML='<h3>Step 2 — Add your photo</h3>'+stepPic(1)+'<p style="font-size:19px">For <b>'+esc(size.label)+' '+esc(printChoice.finish)+(printChoice.frame&&frame?", with "+esc(frame.label):"")+'</b>, quantity '+printChoice.qty+' each. You can pick more than one photo.</p>'+
-  '<label class="upload-zone"><input type="file" id="print-upload" accept="image/*" multiple style="display:none"><b style="font-size:20px">📷 Tap here to add photos</b><br><span>JPG, PNG, WebP or HEIC from your phone.</span></label>'+
+  body.innerHTML='<h3 data-edit="shop.printFlow.step2Heading">'+esc(pf().step2Heading||"Step 2 — Add your photo")+'</h3>'+stepPic(1)+'<p style="font-size:19px" data-edit="shop.printFlow.step2Text">'+esc(pf().step2Text||"You can pick more than one photo.")+'</p><p style="font-size:19px">For <b>'+esc(size.label)+' '+esc(printChoice.finish)+(printChoice.frame&&frame?", with "+esc(frame.label):"")+'</b>, quantity '+printChoice.qty+' each. You can pick more than one photo.</p>'+
+  '<label class="upload-zone"><input type="file" id="print-upload" accept="image/*" multiple style="display:none"><b style="font-size:20px" data-edit="shop.printFlow.uploadText">'+esc(pf().uploadText||"📷 Tap here to add photos")+'</b><br><span data-edit="shop.printFlow.uploadHint">'+esc(pf().uploadHint||"JPG, PNG, WebP or HEIC from your phone.")+'</span></label>'+
   (uploads.length?'<div style="margin-top:14px">'+uploads.map(function(u,i){return '<p><b>'+esc(u.name)+'</b> <button data-remove-upload="'+i+'" style="background:none;border:none;text-decoration:underline;cursor:pointer;font-family:inherit">Remove</button></p>';}).join("")+'</div>':"")+
   '<div class="wiz-nav"><button class="btn btn-outline" id="pc-back">← Back</button><button class="btn btn-gold" id="pc-next" '+(uploads.length?"":"disabled")+'>Next → Check it</button></div>';
   bindUploadInput();
@@ -2814,12 +2874,13 @@ function renderPrintWizard(){
   document.getElementById("pc-next").onclick=function(){if(uploads.length){printStep=3;renderPrintWizard();}};
  }else{
   var total=uploads.reduce(function(a,u){var sz=sizeById(u.sizeId),fr=frameFor(u.sizeId);return a+((+sz.price||0)+(u.frame&&fr?+fr.price:0))*u.qty;},0);
-  body.innerHTML='<h3>Step 3 — Check it, then add to cart</h3>'+stepPic(2)+'<p style="font-size:19px">Looks good? Tap the big gold button.</p>'+
+  body.innerHTML='<h3 data-edit="shop.printFlow.step3Heading">'+esc(pf().step3Heading||"Step 3 — Check it, then add to cart")+'</h3>'+stepPic(2)+'<p style="font-size:19px" data-edit="shop.printFlow.step3Text">'+esc(pf().step3Text||"Looks good? Tap the big gold button.")+'</p>'+
   uploads.map(function(u){var pr=presetFor(u);return '<div class="print-item" style="display:flex;gap:14px;align-items:center"><img src="'+u.thumb+'" alt="" style="width:72px;height:72px;object-fit:contain;background:#fff;border-radius:12px"><div><b>Photo print '+esc(pr.sizeLabel)+'</b><div class="preset-note">'+esc(presetText(pr))+'</div></div></div>';}).join("")+
-  '<p style="font-size:19px"><b>Total for prints: '+money(total)+'</b></p><p>Our designer checks every photo before printing. If there is a problem with your photo, the XMCaptures Team will reach out to you. Your size, finish, frame, quantity and photo file name are saved in the cart and sent to XMCaptures when you order.</p>'+
+  '<p style="font-size:19px"><b>Total for prints: '+money(total)+'</b></p><p data-edit="shop.printFlow.designerNote">'+esc(pf().designerNote||"Our designer checks every photo before printing. If there is a problem with your photo, the XMCaptures Team will reach out to you.")+'</p>'+
   '<div class="wiz-nav"><button class="btn btn-outline" id="pc-back">← Back</button><button class="btn btn-gold" id="pc-add">🛒 Add to cart — '+money(total)+'</button></div>';
   document.getElementById("pc-back").onclick=function(){printStep=2;renderPrintWizard();};
   document.getElementById("pc-add").onclick=function(){
+   if(EDIT_MODE){setStatus("Preview only — prints would be added to the customer cart. No cart is kept in edit mode.");return;}
    uploads.forEach(function(u){var sz=sizeById(u.sizeId),fr=frameFor(u.sizeId),pr=presetFor(u);
     cart.push({type:"print",name:"Photo print "+sz.label,sizeId:sz.id,finish:u.finish,frame:!!u.frame,
      unitPrice:(+sz.price||0)+(u.frame&&fr?+fr.price:0),qty:u.qty,thumb:u.thumb,
@@ -2853,6 +2914,7 @@ document.addEventListener("DOMContentLoaded",function(){
  renderShop(window.__content||null);
 });
 function renderCart(){
+ if(EDIT_MODE){var cb=document.getElementById("cart-box");if(cb)cb.style.display="none";var g=document.getElementById("shop-grid");if(g)g.style.gridTemplateColumns="1fr";return;}
  openShopPage(shopPage,true);
  var lines=document.getElementById("cart-lines"),sum=document.getElementById("cart-summary"),
      count=document.getElementById("cart-count"),btn=document.getElementById("checkout-btn"),note=document.getElementById("checkout-note");
@@ -2883,6 +2945,7 @@ function renderCart(){
   "You will pay securely on Stripe. Pickup orders: we email you when ready.";
 }
 async function checkout(){
+ if(EDIT_MODE){setStatus("Preview only — checkout does not run in edit mode.");return;}
  var btn=document.getElementById("checkout-btn");btn.disabled=true;btn.textContent="Preparing checkout...";
  try{
   for(var n=0;n<cart.length;n++){var item=cart[n];

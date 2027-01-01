@@ -1392,7 +1392,11 @@
         "alt": "Framed photo",
         "optionsText": "Frame color: Black|White|Gold\nMat: No mat|White mat\nPhoto: Frame only|Print my photo in it",
         "uploadArt": false,
-        "proofNote": "We check your photo and reach out if there is a problem."
+        "proofNote": "We check your photo and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "frame-11x14-wood",
@@ -1408,7 +1412,11 @@
         "alt": "Framed family photo",
         "optionsText": "Frame color: Wood|Black\nMat: No mat|White mat\nPhoto: Frame only|Print my photo in it",
         "uploadArt": false,
-        "proofNote": "We check your photo and reach out if there is a problem."
+        "proofNote": "We check your photo and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "xm-tee",
@@ -1424,7 +1432,11 @@
         "alt": "XMCaptures merchandise",
         "optionsText": "Shirt color: White|Black|Gray\nSize: S|M|L|XL|2XL\nPlacement: Front|Back|Left chest",
         "uploadArt": true,
-        "proofNote": "We check your design before printing and reach out if there is a problem."
+        "proofNote": "We check your design before printing and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "xm-sticker-pack",
@@ -1440,7 +1452,11 @@
         "alt": "XMCaptures stickers",
         "optionsText": "Shape: Die-cut|Circle|Square|Rounded corners\nSize: 2 inch|3 inch|4 inch\nFinish: Glossy|Matte",
         "uploadArt": true,
-        "proofNote": "We send a proof to approve before printing."
+        "proofNote": "We send a proof to approve before printing.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "custom-button",
@@ -1456,7 +1472,11 @@
         "alt": "Custom button",
         "optionsText": "Size: 2.25 inch|3 inch\nShape: Round|Square\nFinish: Glossy|Matte",
         "uploadArt": true,
-        "proofNote": "We check your picture before making it and reach out if there is a problem."
+        "proofNote": "We check your picture before making it and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "custom-frame-4x6",
@@ -1472,7 +1492,11 @@
         "alt": "Photo frame",
         "optionsText": "Frame color: Black|White|Gold\nMat: No mat|White mat\nPhoto: Frame only|Print my photo in it",
         "uploadArt": false,
-        "proofNote": "We check your photo and reach out if there is a problem."
+        "proofNote": "We check your photo and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "custom-frame-16x20",
@@ -1488,7 +1512,11 @@
         "alt": "Large framed photo",
         "optionsText": "Frame color: Black|Wood\nMat: No mat|White mat\nPhoto: Frame only|Print my photo in it",
         "uploadArt": false,
-        "proofNote": "We check your photo and reach out if there is a problem."
+        "proofNote": "We check your photo and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "custom-tee-photo",
@@ -1504,7 +1532,11 @@
         "alt": "Custom photo T-shirt",
         "optionsText": "Shirt color: White|Black|Gray\nSize: S|M|L|XL|2XL\nPlacement: Front|Back|Left chest",
         "uploadArt": true,
-        "proofNote": "We check your photo before printing and reach out if there is a problem."
+        "proofNote": "We check your photo before printing and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "custom-sticker-single",
@@ -1520,7 +1552,11 @@
         "alt": "Custom sticker",
         "optionsText": "Shape: Die-cut|Circle|Square|Rounded corners\nSize: 2 inch|3 inch|4 inch\nFinish: Glossy|Matte",
         "uploadArt": true,
-        "proofNote": "We send a proof to approve before printing."
+        "proofNote": "We send a proof to approve before printing.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       },
       {
         "id": "custom-button-pin",
@@ -1536,25 +1572,150 @@
         "alt": "Custom button pin",
         "optionsText": "Size: 1.25 inch|2.25 inch\nShape: Round|Square\nFinish: Glossy|Matte",
         "uploadArt": true,
-        "proofNote": "We check your picture before making it and reach out if there is a problem."
+        "proofNote": "We check your picture before making it and reach out if there is a problem.",
+        "image_hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
       }
     ],
-    "categoryImages": {
-      "prints": "/images/shop-cat-prints.svg",
-      "frames": "/images/shop-cat-frames.svg",
-      "shirts": "/images/shop-cat-shirts.svg",
-      "stickers": "/images/shop-cat-stickers.svg",
-      "buttons": "/images/shop-cat-buttons.svg"
-    },
     "stepImages": [
-      "/images/shop-cat-prints.svg",
-      "/images/shop-cat-prints.svg",
-      "/images/shop-cat-frames.svg"
+      "/images/shop-guide-1-pick.svg",
+      "/images/shop-guide-2-choose.svg",
+      "/images/shop-guide-3-cart.svg"
     ],
-    "guideImages": {
-      "pick": "/images/shop-guide-1-pick.svg",
-      "choose": "/images/shop-guide-2-choose.svg",
-      "cart": "/images/shop-guide-3-cart.svg"
+    "categories": [
+      {
+        "id": "prints",
+        "name": "Photo Prints",
+        "icon": "🖼",
+        "cardText": "Print your photo. Pick a size, add your photo.",
+        "flowText": "1. Pick a size  →  2. Add your photo  →  3. Check + add to cart",
+        "proofNote": "Our designer checks every photo before printing. If there is a problem with your photo, the XMCaptures Team will reach out to you.",
+        "image": "/images/shop-cat-prints.svg",
+        "image_hidden": false,
+        "alt": "Photo Prints",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      },
+      {
+        "id": "frames",
+        "name": "Custom Frames",
+        "icon": "🖼",
+        "cardText": "A frame for your photo.",
+        "flowText": "1. Pick size + color  →  2. Pick a mat  →  3. Add to cart. Add a photo if you want us to print it in the frame.",
+        "proofNote": "We check your photo and reach out if there is a problem.",
+        "image": "/images/shop-cat-frames.svg",
+        "image_hidden": false,
+        "alt": "Custom Frames",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      },
+      {
+        "id": "shirts",
+        "name": "Custom T-Shirts",
+        "icon": "👕",
+        "cardText": "Your picture on a shirt.",
+        "flowText": "1. Upload your design  →  2. Pick shirt color, size + placement  →  3. Add to cart. We check your design and reach out if there is a problem.",
+        "proofNote": "We check your design before printing and reach out if there is a problem.",
+        "image": "/images/shop-cat-shirts.svg",
+        "image_hidden": false,
+        "alt": "Custom T-Shirts",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      },
+      {
+        "id": "stickers",
+        "name": "Custom Stickers",
+        "icon": "🏷",
+        "cardText": "Your picture as a sticker.",
+        "flowText": "1. Upload your picture  →  2. Pick shape, size + finish  →  3. Add to cart. We send a proof to approve before printing.",
+        "proofNote": "We send a proof to approve before printing.",
+        "image": "/images/shop-cat-stickers.svg",
+        "image_hidden": false,
+        "alt": "Custom Stickers",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      },
+      {
+        "id": "buttons",
+        "name": "Custom Buttons",
+        "icon": "🔘",
+        "cardText": "Your photo on a button.",
+        "flowText": "1. Upload your picture  →  2. Pick size, shape + finish  →  3. Add to cart. We check your picture and reach out if there is a problem.",
+        "proofNote": "We check your picture before making it and reach out if there is a problem.",
+        "image": "/images/shop-cat-buttons.svg",
+        "image_hidden": false,
+        "alt": "Custom Buttons",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      }
+    ],
+    "guide": [
+      {
+        "title": "Pick",
+        "text": "Pick a photo",
+        "image": "/images/shop-guide-1-pick.svg",
+        "image_hidden": false,
+        "alt": "Pick a photo",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      },
+      {
+        "title": "Choose",
+        "text": "Choose what you want",
+        "image": "/images/shop-guide-2-choose.svg",
+        "image_hidden": false,
+        "alt": "Choose what you want",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      },
+      {
+        "title": "Cart",
+        "text": "Add to cart",
+        "image": "/images/shop-guide-3-cart.svg",
+        "image_hidden": false,
+        "alt": "Add to cart",
+        "hidden": false,
+        "focal_x": 50,
+        "focal_y": 50,
+        "zoom": 100
+      }
+    ],
+    "eyebrow": "XMCaptures Shop",
+    "whatText": "What do you want? Tap a picture 👇",
+    "tapOpenText": "Tap to open →",
+    "backText": "← Back to Shop",
+    "guideHidden": false,
+    "categoriesHidden": false,
+    "finishesText": "Glossy\nMatte",
+    "printFlow": {
+      "step1Label": "1 · Pick size",
+      "step2Label": "2 · Add photo",
+      "step3Label": "3 · Check + cart",
+      "step1Heading": "Step 1 — Pick your print size",
+      "step1Text": "Tap a size. Big or small — you pick!",
+      "step2Heading": "Step 2 — Add your photo",
+      "step2Text": "You can pick more than one photo.",
+      "uploadText": "📷 Tap here to add photos",
+      "uploadHint": "JPG, PNG, WebP or HEIC from your phone.",
+      "step3Heading": "Step 3 — Check it, then add to cart",
+      "step3Text": "Looks good? Tap the big gold button.",
+      "designerNote": "Our designer checks every photo before printing. If there is a problem with your photo, the XMCaptures Team will reach out to you. Your size, finish, frame, quantity and photo file name are saved in the cart and sent to XMCaptures when you order."
     }
   }
 }
