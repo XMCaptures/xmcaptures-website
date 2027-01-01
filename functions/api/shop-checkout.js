@@ -29,6 +29,19 @@ export function validateCart(items, shop) {
         uploadId: item.uploadId,
       };
       lines.push({ name, cents, qty, preset, meta: `print preset:${JSON.stringify(preset)}`.slice(0, 480) });
+    } else if (item.type === "frame") {
+      const fp = shop.frameProduct || {};
+      const sizes = (Array.isArray(fp.sizes) && fp.sizes.length) ? fp.sizes
+        : (shop.frameAddons || []).filter((a) => a.sizeId !== "5x7").map((a) => ({ id: a.sizeId, label: a.sizeId, price: a.price }));
+      const size = sizes.find((s) => s.id === item.sizeId);
+      if (!size) throw new Error("Unknown frame size.");
+      const colors = String(fp.colorsText || "Black\nWhite").split("\n").map((x) => x.trim()).filter(Boolean);
+      const color = colors.includes(item.color) ? item.color : (colors[0] || "Black");
+      const preset = { productId: "custom-frame", name: fp.name || "Custom Frame", category: "Custom Frames",
+        options: { "Frame size": size.label, "Frame color": color }, qty, fileName: "", uploadId: "" };
+      lines.push({ name: `${fp.name || "Custom Frame"} ${size.label} — ${color}`,
+        cents: Math.round((+size.price || 0) * 100), qty,
+        preset, presetKind: "custom", meta: `custom preset:${JSON.stringify(preset)}`.slice(0, 480) });
     } else if (item.type === "product") {
       const p = (shop.products || []).find((x) => x.id === item.productId && x.hidden !== true);
       if (!p) throw new Error("Unknown product.");
