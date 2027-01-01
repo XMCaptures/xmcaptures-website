@@ -304,13 +304,14 @@ function focal(prefix){ // prefix ends before focal_x or _focal_x handled by cal
  return '';
 }
 const ADD_LABEL={'shop.printSizes':'＋ Add print size','shop.frameAddons':'＋ Add frame price','shop.products':'＋ Add product','custom_blocks':'＋ Add another box','reviews':'＋ Add customer review','galleryPhotography':'＋ Add Photography photo','galleryPhotobooth':'＋ Add PhotoBooth photo','photographyPackages':'＋ Add Photography package','photoboothPackages':'＋ Add PhotoBooth package','backdrops':'＋ Add backdrop','print_templates_2x6':'＋ Add Print 2x6 template','digital_templates_2x6':'＋ Add Digital 2x6 template','digital_templates_4x6':'＋ Add Digital 4x6 template','homeFaq':'＋ Add Home question','bookFaq':'＋ Add Book question','availability.blocked_slots':'＋ Add blocked time','availability.blocked_dates':'＋ Add blocked day'};
-function listEditor(title,path,fields,newItem){
- const list=getP(draft,path)||[];
+function listEditor(title,path,fields,newItem,filterCat){
+ const allList=getP(draft,path)||[];
+ const list=filterCat?allList.map((item,i)=>({item,i})).filter(x=>(x.item.category||'')===filterCat):allList.map((item,i)=>({item,i}));
  const isGallery=path==='galleryPhotography'||path==='galleryPhotobooth';
  const multi=isGallery?`<label class="filebtn">📷 Add many photos<input type="file" accept="image/*" multiple data-multi-upload="${path}"></label>`:'';
- let h=`<h3 id="list-${path}">${title} (${list.length})</h3>${isGallery?`<p><b>These are the example photos clients see in Work.</b> Add as many as you want — there is no limit. Use <b>📷 Add many photos</b> to pick several at once.</p>`:''}<div class="row"><button class="gold" data-add="${path}">${ADD_LABEL[path]||'＋ Add'}</button>${multi}</div>`;
+ let h=`<h3 id="list-${path}${filterCat?'-'+filterCat.replace(/[^a-z0-9]/gi,'-'):''}">${title} (${list.length})</h3>${isGallery?`<p><b>These are the example photos clients see in Work.</b> Add as many as you want — there is no limit. Use <b>📷 Add many photos</b> to pick several at once.</p>`:''}<div class="row"><button class="gold" data-add="${path}"${filterCat?` data-add-cat="${filterCat}"`:''}>${filterCat?'＋ Add to '+filterCat:(ADD_LABEL[path]||'＋ Add')}</button>${multi}</div>`;
  if(!list.length)h+=`<div class="card"><b>Nothing here yet.</b><p>Tap ${ADD_LABEL[path]||'＋ Add'} above to add the first one.</p></div>`;
- list.forEach((item,i)=>{
+ list.forEach(({item,i})=>{
   const where=listWhere(path,i,item);
   h+=`<div class="card" id="card-${path.replace(/[^a-z0-9]/gi,'-')}-${i}"><h4>📍 ${esc(where)}</h4>${item.image&&!fields.some(f=>f[2]==='image')?`<img src="${esc(item.image)}">`:''}`;
   fields.forEach(([label,key,type])=>{
@@ -320,7 +321,7 @@ function listEditor(title,path,fields,newItem){
   if(item.focal_x!==undefined)h+=`<label>Focus left-right — ${esc(where)}: <span>${item.focal_x}</span></label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_x" data-type="number" value="${item.focal_x}"><label>Focus up-down <span>${item.focal_y}</span> (faces 20–35)</label><input type="range" min="0" max="100" data-bind="${path}.${i}.focal_y" data-type="number" value="${item.focal_y}"><label>Zoom <span>${item.zoom}</span></label><input type="range" min="100" max="200" step="5" data-bind="${path}.${i}.zoom" data-type="number" value="${item.zoom}">`;
   h+=`<div class="row"><button data-move="${path}|${i}|-1">↑ Move up</button><button data-move="${path}|${i}|1">↓ Move down</button><button data-dup="${path}|${i}">⧉ Duplicate</button><button class="del" data-del="${path}|${i}">🗑 Delete this</button></div></div>`;
  });
- h+=`<div class="row"><button class="gold" data-add="${path}">${ADD_LABEL[path]||'＋ Add'}</button>${multi}</div>`;
+ h+=`<div class="row"><button class="gold" data-add="${path}"${filterCat?` data-add-cat="${filterCat}"`:''}>${filterCat?'＋ Add to '+filterCat:(ADD_LABEL[path]||'＋ Add')}</button>${multi}</div>`;
  return h;
 }
 const NEW={
@@ -338,7 +339,7 @@ const NEW={
  'availability.blocked_dates':{date:'',payment_status:'owner',service:'both',label:'Day off',private_note:''},
  'shop.printSizes':{id:'new-size',label:'New size',width:8,height:10,price:0},
  'shop.frameAddons':{sizeId:'8x10',label:'New frame',price:0},
- 'shop.products':{id:'product-'+Date.now().toString(36),name:'New product',category:'Merch',price:0,image:'',image_hidden:false,alt:'',description:'',variantsText:'',stock:'',turnaround:'',hidden:false,focal_x:50,focal_y:50,zoom:100},
+ 'shop.products':{id:'product-'+Date.now().toString(36),name:'New product',category:'Custom Frames',price:0,image:'',image_hidden:false,alt:'',description:'',variantsText:'',stock:'',turnaround:'',hidden:false,focal_x:50,focal_y:50,zoom:100},
  custom_blocks:{enabled:true,placement:'home_middle',type:'text',heading:'New heading',text:'Write here.',image:'',image_hidden:false,alt:'',focal_x:50,focal_y:50,zoom:100,button_text:'',button_link:'',size:'medium',align:'center',background:'light',text_size:'normal'}
 };
 const SECTIONS=[['hero','Home › Top hero'],['choices','Home › Photography / PhotoBooth cards'],['steps','Home › Booking 3 steps'],['workTeaser','Home › See what your photos could look like'],['reviews','Home › Happy Customers'],['about','Home › About us'],['visit','Home › Visit us'],['homeFaq','Home › Questions / FAQ'],['workCta','Work › Your event could look like this'],['pricesIntro','Prices › Top intro'],['backdrops','Prices › Backdrop pictures'],['bookFaq','Book › Questions / FAQ'],['contact','Book › Talk to us / contact form']];
@@ -481,12 +482,15 @@ function renderInner(p){
 
  if(tab==='shop'){
   if(!draft.shop)draft.shop={enabled:true,heading:'Shop',intro:'',pickupNote:'',shippingFlat:6.95,freeShippingOver:75,turnaround:'',printSizes:[],frameAddons:[],products:[]};
-  p.innerHTML=`<h2>🛒 Shop</h2><p>Print sizes, frame prices, frames and merch. Draft until Publish. Customers upload photos, crop, add to cart and pay with Stripe Checkout once Stripe keys are set in Cloudflare.</p>
+  p.innerHTML=`<h2>🛒 Shop</h2><p>Photo Prints first, then Custom Frames, Custom T-Shirts, Custom Stickers, and Custom Buttons — same order customers see. Draft until Publish. Customers upload photos, crop, add to cart and pay with Stripe Checkout once Stripe keys are set in Cloudflare.</p>
   ${field('Shop heading','shop.heading')}${field('Shop intro','shop.intro','textarea')}${field('Pickup note','shop.pickupNote','textarea')}
   ${field('Shipping flat rate ($)','shop.shippingFlat','number')}${field('Free shipping over ($)','shop.freeShippingOver','number')}${field('Turnaround note','shop.turnaround')}
   ${listEditor('Print sizes & prices','shop.printSizes',[['Size ID (e.g. 8x10)','id'],['Label shown','label'],['Width (inches)','width','number'],['Height (inches)','height','number'],['Price ($)','price','number']])}
   ${listEditor('Frame add-on prices','shop.frameAddons',[['Print size ID it fits','sizeId'],['Label shown','label'],['Price ($)','price','number']])}
-  ${listEditor('Frames & merch products','shop.products',[['Product photo','image','image'],['Name','name'],['Category (Frames / Merch)','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']])}
+  ${listEditor('🖼 Custom Frames','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom Frames')}
+  ${listEditor('👕 Custom T-Shirts','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom T-Shirts')}
+  ${listEditor('🏷 Custom Stickers','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom Stickers')}
+  ${listEditor('🔘 Custom Buttons','shop.products',[['Product photo','image','image'],['Name','name'],['Category','category'],['Price ($)','price','number'],['Description','description','textarea'],['Choices — one per line (size/color)','variantsText','textarea'],['Stock note (blank = in stock)','stock'],['Turnaround','turnaround'],['Hide from customers','hidden','checkbox'],['Photo description (alt text)','alt']],null,'Custom Buttons')}
   <p class="small">Product ID is set automatically for new products. Prices here are what Stripe charges — the server checks them again at checkout.</p>`;
  }
  if(tab==='booth'){
@@ -619,7 +623,7 @@ function bindPanel(){
    status('📷 Photo replaced in draft for: '+imageWhere(el.dataset.upload)+'. '+(saved?'Publish to make it live.':'⚠️ Publish now — draft too large to autosave, do not refresh first.'));
   }catch(e){status('⚠️ That photo could not be read ('+(e.message||e)+'). Try a JPG or PNG photo.');}
  });
- document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);list.push(clone(NEW[path]||{}));saveDraft(true);render();status(path.startsWith('gallery')?'✓ New example spot added — tap its Photo upload to choose the picture, then Publish.':'✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');if(path.startsWith('gallery'))card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);});
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const path=b.dataset.add;if(path==='custom_blocks'){addBox(addType,addPlacement);return;}snapshot();const list=getP(draft,path);const ni=clone(NEW[path]||{});if(b.dataset.addCat)ni.category=b.dataset.addCat;if(path==='shop.products')ni.id='product-'+Date.now().toString(36);list.push(ni);saveDraft(true);render();status(path.startsWith('gallery')?'✓ New example spot added — tap its Photo upload to choose the picture, then Publish.':'✓ Added to draft. Edit it below, then Publish to live.');setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+(list.length-1));card?.scrollIntoView({behavior:'smooth',block:'start'});card?.classList.add('changed');if(path.startsWith('gallery'))card?.querySelector('input[type=file]')?.focus({preventScroll:true});},80);});
  document.querySelectorAll('[data-multi-upload]').forEach(el=>el.onchange=async()=>{
   const path=el.dataset.multiUpload,files=[...el.files];if(!files.length)return;
   const cat=path==='galleryPhotography'?'Photography':'PhotoBooth';

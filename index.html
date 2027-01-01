@@ -600,8 +600,13 @@ section{padding:clamp(38px,6vw,56px) 0}
 .cart-qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--border,#e5dcc4);background:#fff;font-weight:900;cursor:pointer}
 .cart-total{font-size:20px;font-weight:900;display:flex;justify-content:space-between;padding:12px 0}
 .checkout-note{background:var(--sand,#faf3e0);border-radius:12px;padding:12px;font-weight:700}
-@media(max-width:1024px){.shop-grid{grid-template-columns:1fr}.cart-box{position:static}}
-@media(max-width:640px){nav.tabs{grid-template-columns:repeat(5,1fr)}nav.tabs button{font-size:13px;padding:8px 2px}.shop-card{padding:18px}}
+.shop-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 22px}
+.shop-cat-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--border,#e5dcc4);border-radius:18px;padding:18px 16px;cursor:pointer;font-family:inherit;min-height:118px}
+.shop-cat-card:hover,.shop-cat-card:focus-visible{border-color:var(--gold,#c9a227);outline:3px solid rgba(201,162,39,.35)}
+.shop-cat-card b{font-size:19px;line-height:1.15}.shop-cat-card span{color:#5a5142;font-size:14px;line-height:1.35}
+.shop-section{scroll-margin-top:150px}.shop-section>h2{margin-top:0}
+@media(max-width:1024px){.shop-grid{grid-template-columns:1fr}.cart-box{position:static}.shop-cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){nav.tabs{grid-template-columns:repeat(5,1fr)}nav.tabs button{font-size:13px;padding:8px 2px}.shop-card{padding:18px}.shop-cats{grid-template-columns:repeat(2,1fr);gap:10px}.shop-cat-card{min-height:104px;padding:14px}.shop-cat-card b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -996,19 +1001,26 @@ section{padding:clamp(38px,6vw,56px) 0}
 <h1 id="shop-heading">Shop</h1>
 <p id="shop-intro" style="font-size:18px;max-width:760px"></p>
 <div id="shop-status" class="checkout-note" style="margin:16px 0"></div>
+<nav class="shop-cats" aria-label="Shop categories">
+ <button class="shop-cat-card" data-shop-jump="shop-prints"><b>Photo Prints</b><span>Upload your photo, crop it, pick a size</span></button>
+ <button class="shop-cat-card" data-shop-jump="shop-frames"><b>Custom Frames</b><span>Frames for your prints</span></button>
+ <button class="shop-cat-card" data-shop-jump="shop-shirts"><b>Custom T-Shirts</b><span>Your design or logo on a tee</span></button>
+ <button class="shop-cat-card" data-shop-jump="shop-stickers"><b>Custom Stickers</b><span>Stickers with your photo or logo</span></button>
+ <button class="shop-cat-card" data-shop-jump="shop-buttons"><b>Custom Buttons</b><span>Photo buttons and pins</span></button>
+</nav>
 <div class="shop-grid">
 <div>
- <div class="shop-card">
-  <h2>Print your photo</h2>
+ <div class="shop-card shop-section" id="shop-prints">
+  <h2>Photo Prints</h2>
   <p>Upload your photos, pick a size, crop it exactly how you want, add a frame if you like, then add to cart.</p>
   <label class="upload-zone" id="upload-zone"><input type="file" id="print-upload" accept="image/*" multiple>
    <b style="font-size:20px">Tap to upload photos</b><br><span>JPG, PNG, WebP or HEIC from your phone. You can pick more than one.</span></label>
   <div id="print-items"></div>
  </div>
- <div class="shop-card">
-  <h2>Frames &amp; merch</h2>
-  <div class="shop-products" id="shop-products"></div>
- </div>
+ <div class="shop-card shop-section" id="shop-frames"><h2>Custom Frames</h2><p>Pick a frame for your print, or order one on its own.</p><div class="shop-products" data-shop-cat="Custom Frames"></div></div>
+ <div class="shop-card shop-section" id="shop-shirts"><h2>Custom T-Shirts</h2><p>Your photo, logo, or design on a T-shirt. We will email you for your artwork after checkout.</p><div class="shop-products" data-shop-cat="Custom T-Shirts"></div></div>
+ <div class="shop-card shop-section" id="shop-stickers"><h2>Custom Stickers</h2><p>Custom stickers from your photo or logo. We will email you for your artwork after checkout.</p><div class="shop-products" data-shop-cat="Custom Stickers"></div></div>
+ <div class="shop-card shop-section" id="shop-buttons"><h2>Custom Buttons</h2><p>Your photo on a button or pin. We will email you for the photo after checkout.</p><div class="shop-products" data-shop-cat="Custom Buttons"></div></div>
 </div>
 <aside class="shop-card cart-box" id="cart-box">
  <h2>Your cart <span id="cart-count"></span></h2>
@@ -2456,7 +2468,7 @@ document.getElementById("send-email").addEventListener("click", async function()
   // Every remaining static text/photo/placeholder is click-editable in /edit.
   // Deterministic index keys (texts.t001 / images.i001 / placeholders.p001);
   // dynamic list areas are excluded so adding gallery/FAQ items never shifts keys.
-  const DYN="#reviews-list,#home-faq,#book-faq,#gallery,#photo-pkgs,#booth-pkgs,#backdrop-grid,#backdrop-picks,#template-picks,#package-picks,#terms-body,#summary,#avail-status,#external-book,#lead-hint,.custom-zone,.cblock,[data-pay-service]";
+  const DYN="#view-shop,#reviews-list,#home-faq,#book-faq,#gallery,#photo-pkgs,#booth-pkgs,#backdrop-grid,#backdrop-picks,#template-picks,#package-picks,#terms-body,#summary,#avail-status,#external-book,#lead-hint,.custom-zone,.cblock,[data-pay-service]";
   const inDyn=el=>el&&el.closest&&el.closest(DYN);
   (function autoWire(){
     const editMode=new URLSearchParams(location.search).get('edit')==='1';
@@ -2667,20 +2679,27 @@ function checkStatus(){
  fetch("/api/shop-status").then(function(r){return r.json();}).then(function(s){status=s;status.checked=true;renderCart();})
  .catch(function(){status={stripe:false,uploads:false,checked:true};renderCart();});
 }
+var SHOP_CATS=["Custom Frames","Custom T-Shirts","Custom Stickers","Custom Buttons"];
+function normCat(p){var c=String(p.category||"");if(SHOP_CATS.indexOf(c)>-1)return c;var n=(c+" "+(p.name||"")).toLowerCase();if(n.indexOf("frame")>-1)return "Custom Frames";if(n.indexOf("shirt")>-1||n.indexOf("tee")>-1)return "Custom T-Shirts";if(n.indexOf("sticker")>-1)return "Custom Stickers";if(n.indexOf("button")>-1||n.indexOf("pin")>-1)return "Custom Buttons";return "Custom Frames";}
 function renderProducts(){
- var box=document.getElementById("shop-products");if(!box)return;
- var list=(SHOP.products||[]).filter(function(p){return p&&p.name&&p.hidden!==true;});
- box.innerHTML=list.length?list.map(function(p,i){
-  var vars=String(p.variantsText||"").split("\n").map(function(s){return s.trim();}).filter(Boolean);
-  return '<article class="shop-product">'+(p.image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.alt||p.name)+'">':'')+
-  '<div class="sp-body"><small style="font-weight:900;letter-spacing:.08em;text-transform:uppercase">'+esc(p.category||"Shop")+'</small><h3>'+esc(p.name)+'</h3>'+
-  '<div class="shop-price">'+money(p.price)+'</div><p style="margin:0">'+esc(p.description||"")+'</p>'+
-  (p.turnaround?'<small>'+esc(p.turnaround)+'</small>':'')+(p.stock?'<small>'+esc(p.stock)+'</small>':'')+
-  (vars.length?'<label><b>Choose</b><select id="variant-'+i+'">'+vars.map(function(v){return '<option>'+esc(v)+'</option>';}).join("")+'</select></label>':'')+
-  '<button class="btn btn-gold" data-add-product="'+i+'" style="margin-top:auto;padding:14px;min-height:52px">Add to cart</button></div></article>';
- }).join(""):"<p>Products coming soon.</p>";
- box.querySelectorAll("[data-add-product]").forEach(function(b){b.onclick=function(){
-  var p=list[+b.dataset.addProduct];var sel=document.getElementById("variant-"+b.dataset.addProduct);
+ document.querySelectorAll("[data-shop-jump]").forEach(function(b){b.onclick=function(){var t=document.getElementById(b.dataset.shopJump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};});
+ var all=(SHOP.products||[]).filter(function(p){return p&&p.name&&p.hidden!==true;});
+ document.querySelectorAll("[data-shop-cat]").forEach(function(box){
+  var cat=box.dataset.shopCat;
+  var list=all.filter(function(p){return normCat(p)===cat;});
+  box.innerHTML=list.length?list.map(function(p){
+   var gi=all.indexOf(p);
+   var vars=String(p.variantsText||"").split("\n").map(function(s){return s.trim();}).filter(Boolean);
+   return '<article class="shop-product">'+(p.image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.alt||p.name)+'">':'')+
+   '<div class="sp-body"><small style="font-weight:900;letter-spacing:.08em;text-transform:uppercase">'+esc(cat)+'</small><h3>'+esc(p.name)+'</h3>'+
+   '<div class="shop-price">'+money(p.price)+'</div><p style="margin:0">'+esc(p.description||"")+'</p>'+
+   (p.turnaround?'<small>'+esc(p.turnaround)+'</small>':'')+(p.stock?'<small>'+esc(p.stock)+'</small>':'')+
+   (vars.length?'<label><b>Choose</b><select id="variant-'+gi+'">'+vars.map(function(v){return '<option>'+esc(v)+'</option>';}).join("")+'</select></label>':'')+
+   '<button class="btn btn-gold" data-add-product="'+gi+'" style="margin-top:auto;padding:14px;min-height:52px">Add to cart</button></div></article>';
+  }).join(""):"<p>Coming soon — check back or message us.</p>";
+ });
+ document.querySelectorAll("[data-add-product]").forEach(function(b){b.onclick=function(){
+  var p=all[+b.dataset.addProduct];var sel=document.getElementById("variant-"+b.dataset.addProduct);
   cart.push({type:"product",productId:p.id,name:p.name,variant:sel?sel.value:"",unitPrice:+p.price||0,qty:1,thumb:p.image||""});
   saveCart();renderCart();document.getElementById("cart-box").scrollIntoView({behavior:"smooth"});
  };});
