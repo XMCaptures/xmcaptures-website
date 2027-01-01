@@ -12,14 +12,26 @@ export function validateCart(items, shop) {
       if (!size) throw new Error("Unknown print size.");
       let cents = Math.round((+size.price || 0) * 100);
       let name = `Photo print ${size.label} (${item.finish === "Matte" ? "Matte" : "Glossy"})`;
+      let frame = null;
       if (item.frame) {
-        const frame = (shop.frameAddons || []).find((f) => f.sizeId === size.id);
+        frame = (shop.frameAddons || []).find((f) => f.sizeId === size.id);
         if (!frame) throw new Error("Frame not available for that size.");
         cents += Math.round((+frame.price || 0) * 100);
         name += ` with ${frame.label}`;
       }
       if (!item.uploadId) throw new Error("Print photo upload missing.");
-      lines.push({ name, cents, qty, meta: `print ${size.id} upload:${item.uploadId} crop:${JSON.stringify(item.crop || {})}`.slice(0, 480) });
+      const pr = item.preset || {};
+      const crop = pr.crop || item.crop || {};
+      const preset = {
+        sizeId: size.id, sizeLabel: size.label,
+        finish: item.finish === "Matte" ? "Matte" : "Glossy",
+        frame: !!item.frame, frameLabel: item.frame ? (frame?.label || "") : "",
+        qty, fileName: String(pr.fileName || item.fileName || "").slice(0, 120),
+        uploadId: item.uploadId,
+        crop: { x: +crop.x || 0, y: +crop.y || 0, zoom: +crop.zoom || 100, rotate: +crop.rotate || 0, fit: crop.fit === "fit" ? "fit" : "fill" },
+        naturalWidth: +pr.naturalWidth || 0, naturalHeight: +pr.naturalHeight || 0, dpi: +pr.dpi || 0,
+      };
+      lines.push({ name, cents, qty, preset, meta: `print preset:${JSON.stringify(preset)}`.slice(0, 480) });
     } else if (item.type === "product") {
       const p = (shop.products || []).find((x) => x.id === item.productId && x.hidden !== true);
       if (!p) throw new Error("Unknown product.");
@@ -60,6 +72,9 @@ export async function createCheckoutSession({ env, origin, items, fulfillment, s
   }
   params.set("metadata[fulfillment]", fulfillment === "shipping" ? "shipping" : "pickup");
   params.set("metadata[order_summary]", lines.map((l) => `${l.qty}x ${l.name} [${l.meta}]`).join("; ").slice(0, 480));
+  lines.filter((l) => l.preset).slice(0, 20).forEach((l, i) => {
+    params.set(`metadata[print_preset_${i + 1}]`, JSON.stringify(l.preset).slice(0, 480));
+  });
   const res = await fetchImpl("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },

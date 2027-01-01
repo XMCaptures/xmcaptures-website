@@ -13,13 +13,21 @@ export async function onRequestPost({ request, env }) {
   const uploadId = crypto.randomUUID();
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "jpg";
   const key = `uploads/${new Date().toISOString().slice(0, 10)}/${uploadId}.${ext}`;
+  let preset = {};
+  try { preset = JSON.parse(String(form.get("preset") || "{}")); } catch { preset = {}; }
+  preset = { ...preset, uploadId, fileName: file.name.slice(0, 120), sizeId: String(form.get("sizeId") || preset.sizeId || "").slice(0, 20) };
   await env.SHOP_UPLOADS.put(key, file.stream(), {
     httpMetadata: { contentType: file.type },
     customMetadata: {
       originalName: file.name.slice(0, 120),
-      sizeId: String(form.get("sizeId") || "").slice(0, 20),
-      crop: String(form.get("crop") || "{}").slice(0, 500),
+      sizeId: preset.sizeId,
+      crop: String(form.get("crop") || JSON.stringify(preset.crop || {})).slice(0, 500),
+      preset: JSON.stringify(preset).slice(0, 1000),
     },
   });
-  return Response.json({ uploadId, key });
+  const presetKey = key.replace(/\.[a-z0-9]+$/i, "") + ".preset.json";
+  await env.SHOP_UPLOADS.put(presetKey, JSON.stringify({ ...preset, originalKey: key }, null, 2), {
+    httpMetadata: { contentType: "application/json" },
+  });
+  return Response.json({ uploadId, key, presetKey });
 }

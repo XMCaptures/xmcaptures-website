@@ -20,6 +20,16 @@ export async function onRequestPost({ request, env }) {
     const email = s.customer_details?.email || "";
     const name = s.customer_details?.name || "Customer";
     const total = ((s.amount_total || 0) / 100).toFixed(2);
+    const presets = Object.keys(s.metadata || {})
+      .filter((k) => k.startsWith("print_preset_"))
+      .sort()
+      .map((k) => {
+        try {
+          const pr = JSON.parse(s.metadata[k]);
+          const c = pr.crop || {};
+          return `${pr.sizeLabel || pr.sizeId} ${pr.finish || ""}${pr.frame ? ", with " + (pr.frameLabel || "frame") : ", no frame"}, qty ${pr.qty}, file ${pr.fileName}, upload ${pr.uploadId}, crop zoom ${c.zoom}% move ${c.x}%/${c.y}% rotate ${c.rotate}deg ${c.fit}${pr.dpi ? ", " + pr.dpi + " DPI" : ""} | preset JSON: ${s.metadata[k]}`;
+        } catch { return s.metadata[k]; }
+      });
     const message = [
       "XMCAPTURES SHOP ORDER",
       "",
@@ -29,6 +39,7 @@ export async function onRequestPost({ request, env }) {
       "",
       "ITEMS",
       s.metadata?.order_summary || "(see Stripe dashboard)",
+      ...(presets.length ? ["", "PRINT PRESETS (saved crop settings)", ...presets] : []),
       "",
       "CUSTOMER",
       `Name: ${name}`,
