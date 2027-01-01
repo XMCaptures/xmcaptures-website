@@ -42,6 +42,40 @@ export function validateCart(items, shop) {
       lines.push({ name: `${fp.name || "Custom Frame"} ${size.label} — ${color}`,
         cents: Math.round((+size.price || 0) * 100), qty,
         preset, presetKind: "custom", meta: `custom preset:${JSON.stringify(preset)}`.slice(0, 480) });
+    } else if (item.type === "custom") {
+      const DEFS = {
+        shirt: { key: "shirtProduct", cat: "Custom T-Shirts", sizeLabel: "Shirt size",
+          opts: [["Shirt color", "colorsText"], ["Placement", "placementsText"]] },
+        sticker: { key: "stickerProduct", cat: "Custom Stickers", sizeLabel: "Sticker size", tiers: true,
+          opts: [["Shape", "shapesText"], ["Finish", "finishesText"]] },
+        button: { key: "buttonProduct", cat: "Custom Buttons", sizeLabel: "Button size",
+          opts: [["Shape", "shapesText"], ["Finish", "finishesText"]] },
+      };
+      const def = DEFS[item.kind];
+      if (!def) throw new Error("Unknown custom product.");
+      const p = shop[def.key] || {};
+      if (p.hidden === true) throw new Error("That product is not available.");
+      const size = (p.sizes || []).find((s) => s.id === item.sizeId);
+      if (!size) throw new Error("Unknown size.");
+      if (!item.uploadId) throw new Error(`Please upload your picture for ${p.name || def.cat}.`);
+      const cqty = Math.max(1, Math.min(999, parseInt(item.qty, 10) || 1));
+      const chosen = { [def.sizeLabel]: size.label };
+      for (const [label, field] of def.opts) {
+        const vals = String(p[field] || "").split("\n").map((x) => x.trim()).filter(Boolean);
+        const v = item.options && item.options[label];
+        chosen[label] = vals.includes(v) ? v : (vals[0] || "");
+      }
+      let cents = Math.round((+size.price || 0) * 100);
+      if (def.tiers) {
+        let disc = 0;
+        for (const t of p.tiers || []) if (cqty >= (+t.minQty || 1)) disc = Math.max(disc, +t.discount || 0);
+        cents = Math.round(cents * (1 - disc / 100));
+      }
+      const detail = Object.entries(chosen).map(([k, v]) => `${k}: ${v}`).join(" · ");
+      const preset = { productId: item.kind, name: p.name || def.cat, category: def.cat, options: chosen,
+        qty: cqty, fileName: String(item.fileName || "").slice(0, 120), uploadId: item.uploadId };
+      lines.push({ name: `${p.name || def.cat} — ${detail}`, cents, qty: cqty,
+        preset, presetKind: "custom", meta: `custom preset:${JSON.stringify(preset)}`.slice(0, 480) });
     } else if (item.type === "product") {
       const p = (shop.products || []).find((x) => x.id === item.productId && x.hidden !== true);
       if (!p) throw new Error("Unknown product.");

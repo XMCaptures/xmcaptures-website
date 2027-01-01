@@ -1377,128 +1377,7 @@
     "price": 35
    }
   ],
-  "products": [
-   {
-    "id": "xm-tee",
-    "name": "Custom T-Shirt",
-    "category": "Custom T-Shirts",
-    "price": 25,
-    "image": "/images/shop-cat-shirts.svg",
-    "description": "Your photo, logo, or design printed on a T-shirt.",
-    "variantsText": "S\nM\nL\nXL\n2XL",
-    "stock": "Made to order",
-    "turnaround": "Ready in 5-7 business days",
-    "hidden": false,
-    "alt": "XMCaptures merchandise",
-    "optionsText": "Shirt color: White|Black|Gray\nSize: S|M|L|XL|2XL\nPlacement: Front|Back|Left chest",
-    "uploadArt": true,
-    "proofNote": "We check your design before printing and reach out if there is a problem.",
-    "image_hidden": false,
-    "focal_x": 50,
-    "focal_y": 50,
-    "zoom": 100
-   },
-   {
-    "id": "xm-sticker-pack",
-    "name": "Custom Stickers — Pack",
-    "category": "Custom Stickers",
-    "price": 6,
-    "image": "/images/shop-cat-stickers.svg",
-    "description": "Custom stickers from your photo or logo.",
-    "variantsText": "Assorted",
-    "stock": "",
-    "turnaround": "Ready in 1-2 business days",
-    "hidden": false,
-    "alt": "XMCaptures stickers",
-    "optionsText": "Shape: Die-cut|Circle|Square|Rounded corners\nSize: 2 inch|3 inch|4 inch\nFinish: Glossy|Matte",
-    "uploadArt": true,
-    "proofNote": "We send a proof to approve before printing.",
-    "image_hidden": false,
-    "focal_x": 50,
-    "focal_y": 50,
-    "zoom": 100
-   },
-   {
-    "id": "custom-button",
-    "name": "Custom Photo Button",
-    "category": "Custom Buttons",
-    "price": 8,
-    "image": "/images/shop-cat-buttons.svg",
-    "description": "Your photo on a pin-back button.",
-    "variantsText": "2.25 inch\n3 inch",
-    "stock": "Made to order",
-    "turnaround": "Ready in 3-5 business days",
-    "hidden": false,
-    "alt": "Custom button",
-    "optionsText": "Size: 2.25 inch|3 inch\nShape: Round|Square\nFinish: Glossy|Matte",
-    "uploadArt": true,
-    "proofNote": "We check your picture before making it and reach out if there is a problem.",
-    "image_hidden": false,
-    "focal_x": 50,
-    "focal_y": 50,
-    "zoom": 100
-   },
-   {
-    "id": "custom-tee-photo",
-    "name": "Custom Photo T-Shirt",
-    "category": "Custom T-Shirts",
-    "price": 28,
-    "image": "/images/shop-cat-shirts.svg",
-    "description": "Your favorite photo printed on a T-shirt.",
-    "variantsText": "S\nM\nL\nXL\n2XL",
-    "stock": "Made to order",
-    "turnaround": "Ready in 5-7 business days",
-    "hidden": false,
-    "alt": "Custom photo T-shirt",
-    "optionsText": "Shirt color: White|Black|Gray\nSize: S|M|L|XL|2XL\nPlacement: Front|Back|Left chest",
-    "uploadArt": true,
-    "proofNote": "We check your photo before printing and reach out if there is a problem.",
-    "image_hidden": false,
-    "focal_x": 50,
-    "focal_y": 50,
-    "zoom": 100
-   },
-   {
-    "id": "custom-sticker-single",
-    "name": "Custom Sticker — Single",
-    "category": "Custom Stickers",
-    "price": 4,
-    "image": "/images/shop-cat-stickers.svg",
-    "description": "One custom sticker from your photo or logo.",
-    "variantsText": "2 inch\n3 inch\n4 inch",
-    "stock": "Made to order",
-    "turnaround": "Ready in 3-5 business days",
-    "hidden": false,
-    "alt": "Custom sticker",
-    "optionsText": "Shape: Die-cut|Circle|Square|Rounded corners\nSize: 2 inch|3 inch|4 inch\nFinish: Glossy|Matte",
-    "uploadArt": true,
-    "proofNote": "We send a proof to approve before printing.",
-    "image_hidden": false,
-    "focal_x": 50,
-    "focal_y": 50,
-    "zoom": 100
-   },
-   {
-    "id": "custom-button-pin",
-    "name": "Custom Button Pin",
-    "category": "Custom Buttons",
-    "price": 6,
-    "image": "/images/shop-cat-buttons.svg",
-    "description": "Your photo or logo on a pin-back button.",
-    "variantsText": "1.25 inch\n2.25 inch",
-    "stock": "Made to order",
-    "turnaround": "Ready in 3-5 business days",
-    "hidden": false,
-    "alt": "Custom button pin",
-    "optionsText": "Size: 1.25 inch|2.25 inch\nShape: Round|Square\nFinish: Glossy|Matte",
-    "uploadArt": true,
-    "proofNote": "We check your picture before making it and reach out if there is a problem.",
-    "image_hidden": false,
-    "focal_x": 50,
-    "focal_y": 50,
-    "zoom": 100
-   }
-  ],
+  "products": [],
   "stepImages": [
    "/images/shop-guide-1-pick.svg",
    "/images/shop-guide-2-choose.svg",
@@ -1674,6 +1553,144 @@
      "id": "16x20",
      "label": "16x20",
      "price": 35
+    }
+   ]
+  },
+  "shirtProduct": {
+   "name": "Custom T-Shirt",
+   "description": "Upload your photo, logo, or design. Pick a size, color, and where it goes.",
+   "image": "/images/shop-cat-shirts.svg",
+   "alt": "Custom T-shirt",
+   "turnaround": "Ready in 5-7 business days",
+   "proofNote": "We check your design before printing and reach out if there is a problem.",
+   "colorsText": "White\nBlack\nGray",
+   "placementsText": "Front\nBack\nLeft chest",
+   "hidden": false,
+   "image_hidden": false,
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "sizes": [
+    {
+     "id": "S",
+     "label": "S",
+     "price": 25
+    },
+    {
+     "id": "M",
+     "label": "M",
+     "price": 25
+    },
+    {
+     "id": "L",
+     "label": "L",
+     "price": 25
+    },
+    {
+     "id": "XL",
+     "label": "XL",
+     "price": 25
+    },
+    {
+     "id": "2XL",
+     "label": "2XL",
+     "price": 27
+    },
+    {
+     "id": "3XL",
+     "label": "3XL",
+     "price": 29
+    }
+   ]
+  },
+  "stickerProduct": {
+   "name": "Custom Stickers",
+   "description": "Upload your picture or logo. Pick a shape, size, and finish.",
+   "image": "/images/shop-cat-stickers.svg",
+   "alt": "Custom stickers",
+   "turnaround": "Ready in 3-5 business days",
+   "proofNote": "We send a proof to approve before printing.",
+   "shapesText": "Die-cut\nCircle\nSquare\nRounded corners",
+   "finishesText": "Glossy\nMatte",
+   "hidden": false,
+   "image_hidden": false,
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "sizes": [
+    {
+     "id": "2in",
+     "label": "2 inch",
+     "price": 4
+    },
+    {
+     "id": "3in",
+     "label": "3 inch",
+     "price": 5
+    },
+    {
+     "id": "4in",
+     "label": "4 inch",
+     "price": 6
+    },
+    {
+     "id": "5in",
+     "label": "5 inch",
+     "price": 8
+    }
+   ],
+   "tiers": [
+    {
+     "minQty": 1,
+     "discount": 0
+    },
+    {
+     "minQty": 10,
+     "discount": 30
+    },
+    {
+     "minQty": 25,
+     "discount": 45
+    },
+    {
+     "minQty": 50,
+     "discount": 55
+    },
+    {
+     "minQty": 100,
+     "discount": 65
+    }
+   ]
+  },
+  "buttonProduct": {
+   "name": "Custom Button",
+   "description": "Upload your photo or logo. Pick a size, shape, and finish.",
+   "image": "/images/shop-cat-buttons.svg",
+   "alt": "Custom button",
+   "turnaround": "Ready in 3-5 business days",
+   "proofNote": "We check your picture before making it and reach out if there is a problem.",
+   "shapesText": "Round\nSquare",
+   "finishesText": "Glossy\nMatte",
+   "hidden": false,
+   "image_hidden": false,
+   "focal_x": 50,
+   "focal_y": 50,
+   "zoom": 100,
+   "sizes": [
+    {
+     "id": "1.25in",
+     "label": "1.25 inch",
+     "price": 5
+    },
+    {
+     "id": "2.25in",
+     "label": "2.25 inch",
+     "price": 6
+    },
+    {
+     "id": "3in",
+     "label": "3 inch",
+     "price": 8
     }
    ]
   }
