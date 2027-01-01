@@ -57,7 +57,7 @@ header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
  .photocontrols button,.photocontrols .filebtn{flex:1 1 28%;font-size:13.5px;padding:10px 5px}
 }
 </style></head><body>
-<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2027.01.01.11</span><span id="badge">● Live</span>
+<header><b>✏️ XMCaptures Editor</b><span id="versionBadge" title="Editor version — if Sor sees an older number, refresh">v2027.01.01.14</span><span id="badge">● Live</span>
 <span id="deviceBar" role="group" aria-label="Preview device size">
 <button data-device="phone" title="Phone preview (390px)">📱 Phone</button>
 <button data-device="tablet" title="Tablet preview (820px)">▭ Tablet</button>
@@ -68,23 +68,23 @@ header{flex-wrap:wrap;white-space:normal;overflow-x:visible;row-gap:6px}
 <button id="loginBtn">Login with GitHub</button><span id="status">Login to edit. Drafts stay private until Publish.</span></header>
 <main>
 <aside><nav id="tabs"></nav><section id="panel"></section></aside>
-<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2027.01.01.11#home" title="Draft preview of your website"></iframe></div></div>
+<div id="previewWrap"><div id="previewFrame"><iframe id="site" src="/?edit=1&v=2027.01.01.14#home" title="Draft preview of your website"></iframe></div></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate"><div class="card"><h1>One editor, draft first</h1><p>See your site, tap text or photos, change prices, galleries, backdrops, availability and settings — all in this one page. Nothing goes live until you tap <b>Publish to live</b>.</p><button class="gold" id="gateLogin" style="font-size:17px;padding:13px 22px">Login with GitHub</button><p class="small">Use the XMCaptures GitHub account. Free. /admin remains as backup.</p><p class="small">Button not working? <a href="/api/auth?mode=redirect&amp;return=/edit">Tap here to login</a></p></div></div>
 <script>
 const REPO='XMCaptures/xmcaptures-website',API='https://api.github.com/repos/'+REPO;
-const EDITOR_VERSION='2027.01.01.13';
+const EDITOR_VERSION='2027.01.01.14';
 let token=sessionStorage.getItem('xm_gh_token')||'',live=null,draft=null,tab='page',page='home',reloadTimer=null,undoStack=[],addType='text',addPlacement='home_middle';
 /* Where the draft preview currently is. The preview reports every navigation
    (page tab, Work filter, category viewer) so reloads after an edit restore
    the same spot instead of resetting to Home. */
-let previewState={view:'home',filter:'photography',categoryService:'photography',categoryIndex:0,lbIndex:0,viewerOpen:false};
+let previewState={view:'home',filter:'photography',categoryService:'photography',categoryIndex:0,lbIndex:0,viewerOpen:false,shopPage:'home'};
 function previewUrl(){
  const q=new URLSearchParams({edit:'1',v:EDITOR_VERSION,ts:Date.now(),view:previewState.view||page,filter:previewState.filter||'photography',
   catService:previewState.categoryService||previewState.filter||'photography',cat:String(previewState.categoryIndex||0),
-  photo:String(previewState.lbIndex||0),viewer:previewState.viewerOpen?'1':'0'});
- return '/?'+q.toString()+'#'+(previewState.view||page);
+  photo:String(previewState.lbIndex||0),viewer:previewState.viewerOpen?'1':'0',shopPage:previewState.shopPage||'home'});
+ const v=previewState.view||page;return '/?'+q.toString()+'#'+(v==='shop'&&previewState.shopPage&&previewState.shopPage!=='home'?'shop/'+previewState.shopPage:v);
 }
 function setPreviewContext(view,service,catIndex,photoIndex){
  if(view){previewState.view=view;page=view;}
@@ -545,12 +545,12 @@ function renderInner(p){
   ${field('Designer-check note','shop.printFlow.designerNote','textarea')}
   ${optionEditor('Photo Prints › Finish dropdown','shop.finishesText')}
   ${listEditor('Photo Prints › Print size dropdown — choices & prices','shop.printSizes',[['Choice shown in dropdown','label'],['Width (inches)','width','number'],['Height (inches)','height','number'],['Price ($)','price','number']])}
+  ${listEditor('Photo Prints › Frame add-on dropdown — choices & prices','shop.frameAddons',[['Choice shown in dropdown','label'],['For print size (must match a print size above)','sizeId'],['Price ($)','price','number']])}
   <h3>Custom Frames — one box</h3>
   ${field('Frame name','shop.frameProduct.name')}${field('Frame words','shop.frameProduct.description','textarea')}
   ${optionEditor('Custom Frames › Frame color dropdown','shop.frameProduct.colorsText')}${field('Frame turnaround','shop.frameProduct.turnaround')}
   ${field('Hide frame box','shop.frameProduct.hidden','checkbox')}
   ${listEditor('Custom Frames › Frame size dropdown — choices & prices','shop.frameProduct.sizes',[['Choice shown in dropdown','label'],['Price ($)','price','number']])}
-  ${listEditor('Photo Prints › Frame add-on dropdown — choices & prices','shop.frameAddons',[['Choice shown in dropdown','label'],['Price ($)','price','number']])}
   <h3>Custom T-Shirts — one box</h3>
   ${field('Shirt name','shop.shirtProduct.name')}${field('Shirt words','shop.shirtProduct.description','textarea')}
   ${optionEditor('Custom T-Shirts › Shirt color dropdown','shop.shirtProduct.colorsText')}${optionEditor('Custom T-Shirts › Placement dropdown','shop.shirtProduct.placementsText')}
@@ -786,7 +786,7 @@ window.addEventListener('message',e=>{
   previewState={view:e.data.view||previewState.view,filter:e.data.filter||previewState.filter,
    categoryService:e.data.categoryService||e.data.filter||previewState.categoryService,
    categoryIndex:e.data.categoryIndex??previewState.categoryIndex,lbIndex:e.data.lbIndex??previewState.lbIndex,
-   viewerOpen:!!e.data.viewerOpen};
+   viewerOpen:!!e.data.viewerOpen,shopPage:e.data.shopPage||previewState.shopPage||'home'};
   page=previewState.view;return;
  }
  if(!token){status('Login first.');return;}
@@ -794,7 +794,7 @@ window.addEventListener('message',e=>{
   const a=e.data.action,i=e.data.index;
   if(a==='shop-dropdown'){tab='shop';renderTabs();render();const path=e.data.placement;
    status('Editing dropdown: '+(e.data.label||path)+' — rename, add, delete or move choices below. Publish when ready.');
-   setTimeout(()=>{const isOpt=/Text$/.test(path);const el=isOpt?$('opt-'+path.replace(/[^a-z0-9]/gi,'-')):$('list-'+path);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('changed');el.querySelector('input')?.focus({preventScroll:true});}},60);return;}
+   setTimeout(()=>{const isOpt=/Text$/.test(path);const el=isOpt?$('opt-'+path.replace(/[^a-z0-9]/gi,'-')):$('list-'+path);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('changed');const inp=el.querySelector('input')||document.querySelector('#card-'+path.replace(/[^a-z0-9]/gi,'-')+'-0 input');inp?.focus({preventScroll:true});}},120);return;}
   if(a==='shop-field'){tab='shop';renderTabs();render();const path=e.data.placement;
    status('Editing '+(path==='shop.printSizes'?'print size':'product')+' here — price and all fields below. Publish when ready.');
    setTimeout(()=>{const card=$('card-'+path.replace(/[^a-z0-9]/gi,'-')+'-'+i);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('changed');card.querySelector('[data-bind="'+path+'.'+i+'.price"]')?.focus({preventScroll:true});}},60);return;}

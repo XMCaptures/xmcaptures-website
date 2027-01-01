@@ -1426,7 +1426,7 @@ function notifyPreviewState(){
     var lb=document.getElementById("lightbox");
     parent.postMessage({type:"xm-edit",kind:"previewState",view:state.view,filter:state.filter,
       categoryService:state.categoryService,categoryIndex:state.categoryIndex,lbIndex:state.lbIndex,
-      viewerOpen:!!(lb&&lb.classList.contains("open"))},location.origin);
+      viewerOpen:!!(lb&&lb.classList.contains("open")),shopPage:(window.__shopPage||"home")},location.origin);
   }catch(e){}
 }
 var BACKDROPS = [
@@ -2281,7 +2281,7 @@ document.getElementById("send-email").addEventListener("click", async function()
   var h = (location.hash || "").replace("#", "");
   var map = {home:"home", work:"work", prices:"prices", shop:"shop", book:"book",
              photography:"prices", photobooth:"prices", about:"home", visit:"home", faq:"book"};
-  if(map[h]) showView(map[h]);
+  if(map[h]) showView(map[h]); else if(h.indexOf("shop/")===0) showView("shop");
 })();
 </script>
 
@@ -2666,7 +2666,7 @@ document.getElementById("send-email").addEventListener("click", async function()
       if(q.get("edit")!=="1")return;
       var view=q.get("view"),filter=q.get("filter");
       if(filter==="photography"||filter==="photobooth")setFilter(filter);
-      if(view&&document.getElementById("view-"+view)){showView(view,null,true);}
+      if(view&&document.getElementById("view-"+view)){showView(view,null,true);} if(view==="shop"&&window.openShopPage){openShopPage(q.get("shopPage")||"home",true);}
       if(q.get("viewer")==="1"){
         var svc=q.get("catService")||filter||"photography";
         openCategory(svc,parseInt(q.get("cat")||"0",10)||0,parseInt(q.get("photo")||"0",10)||0);
@@ -2790,7 +2790,7 @@ function checkStatus(){
 }
 function normCat(p){var c=String(p.category||"");var names=shopCats().map(function(x){return x.name;});if(names.indexOf(c)>-1)return c;var SHOP_CATS=["Custom Frames","Custom T-Shirts","Custom Stickers","Custom Buttons"];var n=(c+" "+(p.name||"")).toLowerCase();if(n.indexOf("frame")>-1)return "Custom Frames";if(n.indexOf("shirt")>-1||n.indexOf("tee")>-1)return "Custom T-Shirts";if(n.indexOf("sticker")>-1)return "Custom Stickers";if(n.indexOf("button")>-1||n.indexOf("pin")>-1)return "Custom Buttons";return "Custom Frames";}
 function openShopPage(page,keepScroll,push){
- shopPage=page||"home";
+ shopPage=page||"home";window.__shopPage=shopPage;
  if(push&&!EDIT_MODE&&history.pushState){try{history.pushState({shopPage:shopPage},"","#shop"+(shopPage!=="home"?"/"+shopPage:""));}catch(e){}}
  document.querySelectorAll("[data-shop-page]").forEach(function(el){el.hidden=el.dataset.shopPage!==shopPage;});
  var cartBox=document.getElementById("cart-box"),grid=document.getElementById("shop-grid");
@@ -2798,12 +2798,14 @@ function openShopPage(page,keepScroll,push){
  if(cartBox)cartBox.style.display=showCart?"":"none";
  if(grid)grid.style.gridTemplateColumns=showCart?"":"1fr";
  if(!keepScroll){var v=document.getElementById("view-shop");if(v)v.scrollIntoView({behavior:"smooth",block:"start"});}
+ if(window.notifyPreviewState)notifyPreviewState();
 }
+window.openShopPage=openShopPage;
 window.addEventListener("popstate",function(e){
  var m=(location.hash||"").match(/^#shop(?:\/(.+))?$/);
  if(m){if(window.showView)showView("shop",null,true);openShopPage(m[1]||"home",true);}
 });
-(function(){var m=(location.hash||"").match(/^#shop\/(.+)$/);if(m)shopPage=m[1];})();
+(function(){var m=(location.hash||"").match(/^#shop\/(.+)$/);var q=new URLSearchParams(location.search).get("shopPage");if(q)shopPage=q;else if(m)shopPage=m[1];})();
 function presetFor(u){
  var size=sizeById(u.sizeId),frame=frameFor(u.sizeId);
  return {sizeId:size.id,sizeLabel:size.label,finish:u.finish,frame:!!u.frame,frameLabel:u.frame&&frame?frame.label:"",qty:u.qty,fileName:u.name};
@@ -3001,6 +3003,7 @@ function bindUploadInput(){
      naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,sizeId:printChoice.sizeId,finish:printChoice.finish,qty:printChoice.qty,frame:printChoice.frame});
     renderPrintWizard();
    };
+   img.onerror=function(){uploads.push({file:file,name:file.name,url:url,thumb:"",naturalWidth:0,naturalHeight:0,sizeId:printChoice.sizeId,finish:printChoice.finish,qty:printChoice.qty,frame:printChoice.frame});renderPrintWizard();};
    img.src=url;
   });
   input.value="";
